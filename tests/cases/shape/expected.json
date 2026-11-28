@@ -270,38 +270,62 @@
     },
     {
       "id": "",
-      "line": 17,
-      "message": "Unknown field 'colour' in a state.",
+      "line": 18,
+      "message": "Unknown field 'name' in a transition.",
       "severity": "error"
     },
     {
       "id": "",
       "line": 22,
+      "message": "Unknown field 'colour' in a state.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 27,
       "message": "Unknown field 'entry' in a choice.",
       "severity": "error"
     },
     {
       "id": "",
-      "line": 31,
+      "line": 36,
       "message": "Unknown field 'via' in a comment anchor.",
       "severity": "error"
     },
     {
       "id": "",
-      "line": 33,
+      "line": 38,
       "message": "Items of 'anchors' must be texts or objects.",
       "severity": "error"
     },
     {
       "id": "",
-      "line": 43,
+      "line": 48,
       "message": "Unknown field 'extra' in a point.",
       "severity": "error"
     },
     {
       "id": "",
-      "line": 48,
+      "line": 53,
       "message": "Unknown field 'guard' in 'initial'.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 54,
+      "message": "Unknown field 'name' in 'initial'.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 55,
+      "message": "Unknown field 'trigger' in 'initial'.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 59,
+      "message": "Unknown field 'guard' in 'history'.",
       "severity": "error"
     }
   ],

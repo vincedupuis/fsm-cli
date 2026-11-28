@@ -477,6 +477,10 @@ namespace sml = boost::sml;
 inline constexpr int STATE_COUNT = {{ states | length }};
 inline constexpr int REGION_COUNT = {{ regions | length }};
 inline constexpr int EVENT_COUNT = {{ events | length }};
+{% if machine.protocol %}
+/// Whether a transition names each event: one that none names is allowed in every state.
+inline constexpr std::array<bool, EVENT_COUNT> TRIGGERED = { {%- for e in events %}{{ ", " if not loop.first }}{{ "true" if e.triggered else "false" }}{% endfor -%} };
+{% endif %}
 inline constexpr int TIMER_COUNT = {{ timers | length }};
 /// Region containing each state.
 inline constexpr std::array<int, STATE_COUNT> REGION_OF = { {{- states | map(attribute="regionIndex") | join(", ") -}} };
@@ -950,9 +954,9 @@ struct Runtime final : Context {
         else if (preconditionFailed) actions.onConstraintViolation({{ machine.name }}Constraint::precondition, preconditionFailed);
 {% endif %}
 {% if machine.protocol %}
-        // An event that no transition of the current states takes: a protocol violation (offered by a parent machine,
-        // the parent may still take it).
-        else if (result == NONE && !offered && signal < EVENT_COUNT) actions.onConstraintViolation({{ machine.name }}Constraint::precondition, SIGNAL_NAMES[signal]);
+        // An event that a transition names but none of the current states takes: a protocol violation (offered by a
+        // parent machine, the parent may still take it).
+        else if (result == NONE && !offered && signal < EVENT_COUNT && TRIGGERED[signal]) actions.onConstraintViolation({{ machine.name }}Constraint::precondition, SIGNAL_NAMES[signal]);
 {% endif %}
         checkInvariants();
         return result;

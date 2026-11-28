@@ -34,6 +34,10 @@
           "type": "exitPoint"
         },
         {
+          "name": "deepHistory",
+          "type": "exitPoint"
+        },
+        {
           "name": "e",
           "type": "entryPoint"
         },

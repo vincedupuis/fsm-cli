@@ -232,7 +232,10 @@ mod tests {
         assert_eq!(resolve(Path::new("/a"), "/x/../y"), PathBuf::from("/y"));
         assert_eq!(resolve(Path::new("/"), "../a"), PathBuf::from("/a"));
         // A `/`-separated absolute path with a drive keeps it as its first folder, on every system.
-        assert_eq!(slash(&resolve(Path::new("/C:/work/sub"), "../Payment.fsm").to_string_lossy()), "/C:/work/Payment.fsm");
+        assert_eq!(
+            slash(&resolve(Path::new("/C:/work/sub"), "../Payment.fsm").to_string_lossy()),
+            "/C:/work/Payment.fsm"
+        );
         assert_eq!(slash(&resolve(Path::new("/C:/work"), "Order.fsm").to_string_lossy()), "/C:/work/Order.fsm");
     }
 

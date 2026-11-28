@@ -241,6 +241,8 @@ pub struct CodeEvent {
     pub signal_index: i64,
     /// False for events only handled by submachines.
     pub own: bool,
+    /// Whether a trigger names it (of this machine or of a submachine); false for an event only deferred.
+    pub triggered: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -697,19 +699,19 @@ impl<'a> Builder<'a> {
             // `all`, the any-receive trigger, is no event of its own.
             for trig in t.triggers.iter().filter(|x| js_trim(x) != expr::ANY_RECEIVE) {
                 if expr::time_trigger_ms(trig).is_none() {
-                    self.event(js_trim(trig), true);
+                    self.event(js_trim(trig), true, true);
                 }
             }
         }
         for v in &m.vertices {
             for d in &v.deferrable {
-                self.event(js_trim(d), true);
+                self.event(js_trim(d), true, false);
             }
         }
         let subs = self.submachine_models()?;
         for (_, sub) in &subs {
             for e in &sub.events {
-                self.event(&e.name, false);
+                self.event(&e.name, false, e.triggered);
             }
         }
         for t in &m.transitions {
@@ -933,12 +935,19 @@ impl<'a> Builder<'a> {
     // -------------------------------------------------------------- signals
 
     /// Registers a named event; all of them are known before the states are built.
-    fn event(&mut self, name: &str, own: bool) -> usize {
+    fn event(&mut self, name: &str, own: bool, triggered: bool) -> usize {
         if let Some(i) = self.events.iter().position(|e| e.name == name) {
             self.events[i].own |= own;
+            self.events[i].triggered |= triggered;
             return i;
         }
-        self.events.push(CodeEvent { name: name.to_string(), index: self.events.len(), signal_index: -1, own });
+        self.events.push(CodeEvent {
+            name: name.to_string(),
+            index: self.events.len(),
+            signal_index: -1,
+            own,
+            triggered,
+        });
         self.events.len() - 1
     }
 
@@ -973,7 +982,7 @@ impl<'a> Builder<'a> {
             let t = self.timer(state, trigger)?;
             self.timers[t].signal_index
         } else {
-            let e = self.event(js_trim(trigger), true);
+            let e = self.event(js_trim(trigger), true, true);
             self.events[e].signal_index
         };
         Ok(self.signals[index as usize].clone())
@@ -1873,7 +1882,7 @@ impl<'a> Builder<'a> {
             .deferrable
             .iter()
             .map(|d| {
-                let e = self.event(js_trim(d), true);
+                let e = self.event(js_trim(d), true, false);
                 Ref { name: self.events[e].name.clone(), index: self.events[e].signal_index as usize }
             })
             .collect();

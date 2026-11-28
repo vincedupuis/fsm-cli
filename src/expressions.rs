@@ -440,6 +440,9 @@ mod tests {
             "Dotted names are not allowed: use a single function name like doThing()."
         );
         assert_eq!(parse_condition("a() b()").unwrap_err(), "Unexpected 'b'.");
+        // No variables or comparisons (nor a choice's left operand).
+        assert!(parse_condition("x > 1").is_err());
+        assert!(parse_condition("a() == b()").is_err());
         assert_eq!(parse_condition("(a()").unwrap_err(), "Missing closing parenthesis.");
     }
 
@@ -486,5 +489,20 @@ mod tests {
             "Events are plain names without (): write go. The only exception is after(...)."
         );
         assert!(check_trigger("when(x)").is_err());
+        // No absolute time events, ports or event parameters.
+        assert!(check_trigger("at(5s)").is_err());
+        assert!(check_trigger("port.go").is_err());
+        assert!(check_trigger("go(x)").is_err());
+    }
+
+    #[test]
+    fn deferrable_events() {
+        assert!(check_event("go").is_ok());
+        assert_eq!(check_event("after(1s)").unwrap_err(), "A time event cannot be deferred; use a named event.");
+        assert_eq!(
+            check_event("all").unwrap_err(),
+            "The any-receive event (all) cannot be deferred; use a named event."
+        );
+        assert!(check_event("go(1)").is_err());
     }
 }

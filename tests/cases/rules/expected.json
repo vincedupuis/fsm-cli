@@ -158,80 +158,86 @@
       "severity": "error"
     },
     {
+      "id": "A.deepHistory",
+      "line": 36,
+      "message": "A point cannot be named 'deepHistory'.",
+      "severity": "error"
+    },
+    {
       "id": "A.e~2",
-      "line": 40,
+      "line": 44,
       "message": "'A' has two points named 'e'.",
       "severity": "error"
     },
     {
       "id": "a*b",
-      "line": 53,
+      "line": 57,
       "message": "Name 'a*b' can contain '*' only as its last character.",
       "severity": "error"
     },
     {
       "id": "~",
-      "line": 59,
+      "line": 63,
       "message": "Every state needs a name.",
       "severity": "error"
     },
     {
       "id": "C.D",
-      "line": 63,
+      "line": 67,
       "message": "Name 'C.D' cannot contain '.'.",
       "severity": "error"
     },
     {
       "id": "Waiting for payment",
-      "line": 67,
+      "line": 71,
       "message": "Name 'Waiting for payment' cannot contain spaces.",
       "severity": "error"
     },
     {
       "id": "Names",
-      "line": 71,
+      "line": 75,
       "message": "Name 'Names' is used more than once in the state machine.",
       "severity": "error"
     },
     {
       "id": "A~2",
-      "line": 75,
+      "line": 79,
       "message": "Name 'A' is used more than once in the state machine.",
       "severity": "error"
     },
     {
       "id": "a*b",
-      "line": 53,
+      "line": 57,
       "message": "State 'a*b' can never be entered.",
       "severity": "error"
     },
     {
       "id": "~",
-      "line": 59,
+      "line": 63,
       "message": "State state can never be entered.",
       "severity": "error"
     },
     {
       "id": "C.D",
-      "line": 63,
+      "line": 67,
       "message": "State 'C.D' can never be entered.",
       "severity": "error"
     },
     {
       "id": "Waiting for payment",
-      "line": 67,
+      "line": 71,
       "message": "State 'Waiting for payment' can never be entered.",
       "severity": "error"
     },
     {
       "id": "Names",
-      "line": 71,
+      "line": 75,
       "message": "State 'Names' can never be entered.",
       "severity": "error"
     },
     {
       "id": "A~2",
-      "line": 75,
+      "line": 79,
       "message": "State 'A' can never be entered.",
       "severity": "error"
     }
@@ -464,6 +470,12 @@
       "severity": "error"
     },
     {
+      "id": "References.initial",
+      "line": 5,
+      "message": "An initial pseudostate cannot have incoming transitions.",
+      "severity": "error"
+    },
+    {
       "id": "References.out#1",
       "line": 11,
       "message": "Exit point 'out' of the state machine cannot have outgoing transitions; the referencing submachine state continues from its connection point reference.",
@@ -495,13 +507,13 @@
     },
     {
       "id": "B.initial#1",
-      "line": 63,
+      "line": 68,
       "message": "Transition target 'Missing' does not exist.",
       "severity": "error"
     },
     {
       "id": "B.history#1",
-      "line": 66,
+      "line": 71,
       "message": "The default transition of a history pseudostate has no target.",
       "severity": "error"
     },
@@ -513,13 +525,13 @@
     },
     {
       "id": "B",
-      "line": 60,
+      "line": 65,
       "message": "State 'B' can never be entered.",
       "severity": "error"
     },
     {
       "id": "C",
-      "line": 70,
+      "line": 75,
       "message": "State 'C' can never be entered.",
       "severity": "error"
     }

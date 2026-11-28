@@ -12,6 +12,11 @@
           "type": "external",
           "gaurd": "x()",
           "target": "B"
+        },
+        {
+          "type": "external",
+          "name": "t",
+          "target": "B"
         }
       ],
       "colour": "red"
@@ -44,6 +49,12 @@
         }
       ],
       "initial": {
+        "target": "A",
+        "guard": "g()",
+        "name": "i",
+        "trigger": "go"
+      },
+      "history": {
         "target": "A",
         "guard": "g()"
       }

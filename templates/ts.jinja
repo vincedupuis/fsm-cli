@@ -256,6 +256,10 @@ const STATE_ACTIVITIES: readonly (readonly string[])[] = [{% for s in states %}{
 const DEFERS: readonly (readonly number[])[] = [{% for s in states %}{{ ", " if not loop.first }}[{{ s.deferred | map(attribute="index") | join(", ") }}]{% endfor %}];
 {% endif %}
 const EVENT_COUNT = {{ events | length }};
+{% if machine.protocol %}
+/** Whether a transition names each event: one that none names is allowed in every state. */
+const TRIGGERED: readonly boolean[] = [{% for e in events %}{{ ", " if not loop.first }}{{ "true" if e.triggered else "false" }}{% endfor %}];
+{% endif %}
 const EVENT_SIGNAL: Readonly<Record<string, number>> = { {% for e in events %}{{ ", " if not loop.first }}{{ e.name | quote }}: {{ e.signalIndex }}{% endfor %} };
 const SIGNAL_NAMES: readonly string[] = [{{ signals | map(attribute="name") | map("quote") | join(", ") }}];
 /** Main source state of each transition. */
@@ -482,9 +486,9 @@ export class {{ machine.name }} {
     else if (this.preconditionFailed) this.actions.onConstraintViolation('precondition', this.preconditionFailed);
 {% endif %}
 {% if machine.protocol %}
-    // An event that no transition of the current states takes: a protocol violation (offered by a parent machine,
-    // the parent may still take it).
-    else if (result === NONE && !offered && signal < EVENT_COUNT) this.actions.onConstraintViolation('precondition', SIGNAL_NAMES[signal]);
+    // An event that a transition names but none of the current states takes: a protocol violation (offered by a
+    // parent machine, the parent may still take it).
+    else if (result === NONE && !offered && signal < EVENT_COUNT && TRIGGERED[signal]) this.actions.onConstraintViolation('precondition', SIGNAL_NAMES[signal]);
 {% endif %}
     this.checkInvariants();
     return result;
