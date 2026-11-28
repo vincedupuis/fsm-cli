@@ -48,6 +48,44 @@
     }
   ],
   "Clean.fsm": [],
+  "CompletionCycles.fsm": [
+    {
+      "id": "Self",
+      "line": 7,
+      "message": "Completion transitions form a cycle: 'Self' -> 'Self'. The machine would take them forever, without waiting for an event.",
+      "severity": "error"
+    },
+    {
+      "id": "Guarded",
+      "line": 15,
+      "message": "Completion transitions form a cycle: 'Guarded' -> 'Guarded'. The machine would take them forever, without waiting for an event.",
+      "severity": "error"
+    },
+    {
+      "id": "Inner",
+      "line": 31,
+      "message": "Completion transitions form a cycle: 'Inner' -> 'Inner'. The machine would take them forever, without waiting for an event.",
+      "severity": "error"
+    },
+    {
+      "id": "Ping",
+      "line": 40,
+      "message": "Completion transitions form a cycle: 'Ping' -> 'Ping'. The machine would take them forever, without waiting for an event.",
+      "severity": "error"
+    },
+    {
+      "id": "Done",
+      "line": 63,
+      "message": "Completion transitions form a cycle: 'Done' -> 'Last' -> 'Done'. The machine would take them forever, without waiting for an event.",
+      "severity": "error"
+    },
+    {
+      "id": "L",
+      "line": 140,
+      "message": "Completion transitions form a cycle: 'L' -> 'L'. The machine would take them forever, without waiting for an event.",
+      "severity": "error"
+    }
+  ],
   "Conflicts.fsm": [
     {
       "id": "A#2",
@@ -77,6 +115,26 @@
       "id": "P#2",
       "line": 88,
       "message": "A transition cannot go from one orthogonal region of 'O' to another.",
+      "severity": "error"
+    }
+  ],
+  "Counts.fsm": [
+    {
+      "id": "join1*",
+      "line": 45,
+      "message": "A join must have at least two incoming transitions.",
+      "severity": "error"
+    },
+    {
+      "id": "junction1*",
+      "line": 55,
+      "message": "A junction must have at least one incoming transition.",
+      "severity": "error"
+    },
+    {
+      "id": "junction1*",
+      "line": 55,
+      "message": "A junction must have at least one outgoing transition.",
       "severity": "error"
     }
   ],
@@ -336,32 +394,38 @@
       "severity": "error"
     },
     {
+      "id": "B.deepHistory",
+      "line": 56,
+      "message": "A protocol state machine cannot have history pseudostates.",
+      "severity": "error"
+    },
+    {
       "id": "fork1*",
-      "line": 79,
+      "line": 82,
       "message": "A fork must have exactly one incoming transition.",
       "severity": "error"
     },
     {
       "id": "fork1*#1",
-      "line": 83,
+      "line": 86,
       "message": "Transitions leaving a fork cannot have preconditions or triggers.",
       "severity": "error"
     },
     {
       "id": "fork1*",
-      "line": 79,
+      "line": 82,
       "message": "The targets of a fork must be in different orthogonal regions.",
       "severity": "error"
     },
     {
       "id": "choice2*",
-      "line": 94,
+      "line": 97,
       "message": "A choice must have at least one incoming transition.",
       "severity": "error"
     },
     {
       "id": "choice2*",
-      "line": 94,
+      "line": 97,
       "message": "Every branch of a choice with several outgoing transitions needs a precondition: use [else] for the default branch.",
       "severity": "error"
     },
@@ -475,6 +539,12 @@
       "id": "fork1*#2",
       "line": 41,
       "message": "Transitions leaving a pseudostate cannot have triggers (from 'fork1*').",
+      "severity": "error"
+    },
+    {
+      "id": "P",
+      "line": 178,
+      "message": "Completion transitions form a cycle: 'P' -> 'P'. The machine would take them forever, without waiting for an event.",
       "severity": "error"
     },
     {

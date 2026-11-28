@@ -27,6 +27,16 @@
       "entry": "x()"
     },
     {
+      "name": "f",
+      "type": "final",
+      "entry": "x()",
+      "exit": "x()",
+      "do": "x()",
+      "submachine": "Other.fsm",
+      "transitions": [],
+      "elements": []
+    },
+    {
       "name": "n",
       "type": "comment",
       "anchors": [

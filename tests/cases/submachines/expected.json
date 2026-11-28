@@ -7,6 +7,14 @@
       "severity": "error"
     }
   ],
+  "Kinds.fsm": [
+    {
+      "id": "Run.again",
+      "line": 14,
+      "message": "'again' is an entry point of 'Sub', but it is referenced as an exit point.",
+      "severity": "error"
+    }
+  ],
   "Leaving.fsm": [
     {
       "id": "Open.done",

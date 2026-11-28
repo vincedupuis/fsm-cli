@@ -9,7 +9,8 @@ cargo build                 # target/debug/fsm; `-t ts` finds templates/ through
 cargo build --release       # target/release/fsm
 cargo build --lib --target wasm32-unknown-unknown   # the library builds without a file system or a process
 cargo test                  # unit tests (the JSON reader, grammar, front matter, case filters, globs, paths, the
-                            # library's requests, arguments), tests/cases.rs (the test cases and the schemas) and
+                            # library's requests, arguments), tests/cases.rs (the test cases, the schemas, and
+                            # tests/uml-constraints.md: each UML constraint and the cases showing it) and
                             # tests/cli.rs (the program as a process)
 FSM_UPDATE_CASES=1 cargo test --test cases   # writes tests/cases/*/expected.json: check the change first
 cargo clippy --all-targets

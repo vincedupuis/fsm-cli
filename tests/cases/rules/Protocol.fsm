@@ -53,6 +53,9 @@
       "history": {
         "target": "C"
       },
+      "deepHistory": {
+        "target": "C"
+      },
       "elements": [
         {
           "name": "C",

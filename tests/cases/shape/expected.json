@@ -288,43 +288,79 @@
     },
     {
       "id": "",
+      "line": 32,
+      "message": "Unknown field 'entry' in a final state.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 33,
+      "message": "Unknown field 'exit' in a final state.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 34,
+      "message": "Unknown field 'do' in a final state.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 35,
+      "message": "Unknown field 'submachine' in a final state.",
+      "severity": "error"
+    },
+    {
+      "id": "",
       "line": 36,
+      "message": "Unknown field 'transitions' in a final state.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 37,
+      "message": "Unknown field 'elements' in a final state.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 46,
       "message": "Unknown field 'via' in a comment anchor.",
       "severity": "error"
     },
     {
       "id": "",
-      "line": 38,
+      "line": 48,
       "message": "Items of 'anchors' must be texts or objects.",
       "severity": "error"
     },
     {
       "id": "",
-      "line": 48,
+      "line": 58,
       "message": "Unknown field 'extra' in a point.",
       "severity": "error"
     },
     {
       "id": "",
-      "line": 53,
+      "line": 63,
       "message": "Unknown field 'guard' in 'initial'.",
       "severity": "error"
     },
     {
       "id": "",
-      "line": 54,
+      "line": 64,
       "message": "Unknown field 'name' in 'initial'.",
       "severity": "error"
     },
     {
       "id": "",
-      "line": 55,
+      "line": 65,
       "message": "Unknown field 'trigger' in 'initial'.",
       "severity": "error"
     },
     {
       "id": "",
-      "line": 59,
+      "line": 69,
       "message": "Unknown field 'guard' in 'history'.",
       "severity": "error"
     }

@@ -133,3 +133,73 @@ fn the_model_schema_agrees_with_the_reader() {
     }
     assert!(counts.0 >= 10 && counts.1 >= 10, "{counts:?}");
 }
+
+/// `tests/uml-constraints.md`: every constraint says how `fsm` keeps it, and the problems it names are errors that
+/// `expected.json` gives those files.
+#[test]
+fn uml_constraints() {
+    let text = std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/uml-constraints.md")).unwrap();
+    let mut expected: BTreeMap<String, Value> = BTreeMap::new();
+    let mut errors = |folder: &str, file: &str| -> Vec<String> {
+        let json = expected.entry(folder.to_string()).or_insert_with(|| {
+            let path = cases().join(folder).join("expected.json");
+            std::fs::read_to_string(&path).map(|t| serde_json::from_str(&t).unwrap()).unwrap_or(Value::Null)
+        });
+        json[file]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|p| p["severity"] == "error")
+            .filter_map(|p| p["message"].as_str().map(str::to_string))
+            .collect()
+    };
+
+    struct Item {
+        heading: String,
+        section: usize,
+        status: Option<String>,
+        problems: usize,
+    }
+    let mut items: Vec<Item> = Vec::new();
+    let mut section = 0;
+    let mut problems: Vec<String> = Vec::new();
+    for line in text.lines() {
+        if line.starts_with("## ") {
+            section += 1;
+        } else if let Some(heading) = line.strip_prefix("### ") {
+            items.push(Item { heading: heading.to_string(), section, status: None, problems: 0 });
+        } else if let Some(item) = items.last_mut() {
+            for status in ["Checked:", "Format:", "Not supported:"] {
+                if line.starts_with(status) {
+                    if item.status.is_some() {
+                        problems.push(format!("{}: two statuses", item.heading));
+                    }
+                    item.status = Some(status.trim_end_matches(':').to_string());
+                }
+            }
+            if let Some(rest) = line.strip_prefix("- `") {
+                let Some((path, message)) = rest.split_once("`: ") else {
+                    problems.push(format!("{}: unreadable line '{line}'", item.heading));
+                    continue;
+                };
+                item.problems += 1;
+                let (folder, file) = path.split_once('/').unwrap_or(("", path));
+                if !errors(folder, file).iter().any(|m| m == message) {
+                    problems.push(format!("{}: {path} has no error '{message}'", item.heading));
+                }
+            }
+        }
+    }
+    for item in &items {
+        match item.status.as_deref() {
+            None => problems.push(format!("{}: no status", item.heading)),
+            Some("Checked") if item.problems == 0 => problems.push(format!("{}: checked, but no case", item.heading)),
+            Some("Not supported") if item.problems > 0 => {
+                problems.push(format!("{}: not supported, but cases", item.heading))
+            }
+            _ => {}
+        }
+    }
+    assert_eq!(items.iter().filter(|i| i.section == 1).count(), 47, "the OCL constraints of 14.5");
+    assert!(problems.is_empty(), "tests/uml-constraints.md:\n{}", problems.join("\n"));
+}
