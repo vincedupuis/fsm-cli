@@ -698,9 +698,24 @@ export class {{ machine.name }} {
 {% endif %}
     this.queue.length = 0;
     this.work.length = 0;
+    this.abortActivities();
     this.actions.onTerminate();
   }
 {% endif %}
+
+  /** @internal The machine is terminated: aborts the do activities of the states still active, without exits. */
+  abortActivities(): void {
+{% for s in states | reverse if s.activities or s.submachine %}
+    if (this.isActive({{ s.index }})) { // {{ s.name }}
+{% for a in s.activities | reverse %}
+      this.actions.stop{{ a | pascal }}();
+{% endfor %}
+{% if s.submachine %}
+      this.submachines[{{ s.index }}].abortActivities();
+{% endif %}
+    }
+{% endfor %}
+  }
 {% if features.choices %}
 
   private noBranch(choice: string): never {

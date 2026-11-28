@@ -7,6 +7,20 @@
       "severity": "error"
     }
   ],
+  "Leaving.fsm": [
+    {
+      "id": "Open.done",
+      "line": 30,
+      "message": "Exit reference 'done' is taken after the submachine has left: it needs an [else] branch, taken when no other guard holds.",
+      "severity": "error"
+    },
+    {
+      "id": "Open.quit",
+      "line": 41,
+      "message": "Every branch of an exit reference with several outgoing transitions needs a guard: use [else] for the default branch.",
+      "severity": "error"
+    }
+  ],
   "Main.fsm": [
     {
       "id": "Gone",

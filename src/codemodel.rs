@@ -1247,6 +1247,19 @@ impl<'a> Builder<'a> {
             return Ok(seq(one(steps), entered));
         }
         let domain = self.common_region(&[pos, target])?;
+        // Into an exit point of a state around `pos`: the states inside it are left, the effect runs, then the state
+        // itself is exited (UML 14.2.3.4.6).
+        let tv = self.ix.v(target);
+        if tv.vtype == VertexType::ExitPoint
+            && let Some(owner) = self.ix.vertex(&tv.parent)
+            && self.ix.is_inside(pos, &self.ix.v(owner).id)
+        {
+            let mut steps = self.exits_from(pos, self.region_in(pos, Some(owner)))?;
+            steps.extend(self.effect(t)?);
+            steps.push(self.exit_step(owner)?);
+            let entered = self.enter_domain(domain, &[target])?;
+            return Ok(seq(one(steps), entered));
+        }
         let mut steps = self.exits_from(pos, domain)?;
         steps.extend(self.effect(t)?);
         let entered = self.enter_domain(domain, &[target])?;
@@ -1646,9 +1659,9 @@ impl<'a> Builder<'a> {
         regions.len() > 1
     }
 
-    /// An exit point acting as a join: from the completion of any source once all have completed, the owner is left
-    /// (the machine, for its own exit point), the incoming transitions' actions run in order, then the point's own
-    /// transitions are taken like a junction's.
+    /// An exit point acting as a join: from the completion of any source once all have completed, the incoming
+    /// transitions' actions run in order, the owner is exited, then the point's own transitions are taken like a
+    /// junction's. For the machine's own exit point, the machine is left before the actions.
     fn exit_point_join(&mut self, ep: usize) -> Result<Vec<CodeCandidate>, CodeGenError> {
         self.features.joins = true;
         let ev = self.ix.v(ep);
@@ -1668,18 +1681,19 @@ impl<'a> Builder<'a> {
             Some(cached) => cached.clone(),
             None => {
                 let owner = self.ix.vertex(&ev.parent);
-                let mut steps = match owner {
-                    Some(o) => vec![self.exit_step(o)?],
-                    None => {
-                        let mut exits = Vec::new();
-                        for r in self.top_region_ids.clone() {
-                            exits.push(self.exit_region_step(r)?);
-                        }
-                        exits
+                // A state's exit point: the incoming actions run, then the owner is exited (UML 14.2.3.4.6). The
+                // machine's own: every state is exited, then the incoming actions run.
+                let mut steps = Vec::new();
+                if owner.is_none() {
+                    for r in self.top_region_ids.clone() {
+                        steps.push(self.exit_region_step(r)?);
                     }
-                };
+                }
                 for t in &incoming {
                     steps.extend(self.effect(t)?);
+                }
+                if let Some(o) = owner {
+                    steps.push(self.exit_step(o)?);
                 }
                 let alts = match owner {
                     Some(_) => {
@@ -1968,10 +1982,26 @@ impl<'a> Builder<'a> {
                     continue;
                 }
                 let point = self.point_name(v, r, PointKind::Exit)?;
+                // The guarded branches, then `else`, taken when none of their guards holds.
+                let outs = self.ix.outgoing(&rv.id);
+                let (elses, guarded): (Vec<&Transition>, Vec<&Transition>) =
+                    outs.into_iter().partition(|t| self.is_else(t));
+                let mut others = Vec::new();
+                for t in &guarded {
+                    others.extend(self.guard_of(t)?);
+                }
                 let mut candidates = Vec::new();
-                for t in self.ix.outgoing(&rv.id) {
+                for (t, is_else) in guarded.into_iter().map(|t| (t, false)).chain(elses.into_iter().map(|t| (t, true)))
+                {
                     let prefix = vec![self.exit_step(v)?];
-                    candidates.extend(self.candidates(t, r, prefix, Some("exitPoint"))?);
+                    let mut list = self.candidates(t, r, prefix, Some("exitPoint"))?;
+                    if is_else {
+                        let none = or(others.clone()).map(not);
+                        for c in &mut list {
+                            c.guard = and(none.clone(), c.guard.take());
+                        }
+                    }
+                    candidates.extend(list);
                 }
                 exits.push(CodeExit { point, candidates });
             }

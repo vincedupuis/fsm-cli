@@ -169,6 +169,8 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
         }
     }
 
+    let after_left = reached_after_leaving(&c);
+
     // Vertices
     for (vi, v) in model.vertices.iter().enumerate() {
         let out: Vec<_> = c.ix.outgoing(&v.id).into_iter().filter(|t| t.kind != TransitionKind::Internal).collect();
@@ -216,6 +218,18 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                         Error,
                         "A history pseudostate can have at most one outgoing (default) transition.".into(),
                     );
+                }
+                // Its default transition goes to a vertex of its region (UML 14.2.3.4.4).
+                for t in &out {
+                    let Some(g) = c.ix.vertex(&t.target) else { continue };
+                    if !std::iter::once(g).chain(c.ix.ancestors(g)).any(|w| c.ix.v(w).parent == v.parent) {
+                        c.add(
+                            &t.id,
+                            Error,
+                            "The default transition of a history pseudostate must target a vertex inside its region."
+                                .into(),
+                        );
+                    }
                 }
             }
             VertexType::Fork => {
@@ -275,31 +289,22 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                 if out.is_empty() {
                     c.add(&v.id, Error, format!("A {kind} must have at least one outgoing transition."));
                 }
-                let what = if protocol { "precondition" } else { "guard" };
-                let unguarded = out.iter().any(|t| js_trim(c.ix.selector(t)).is_empty());
-                if out.len() > 1 {
-                    // An unguarded branch is always true: with others, which one is taken would be arbitrary.
-                    if unguarded {
-                        c.add(
-                            &v.id,
-                            Error,
-                            format!(
-                                "Every branch of a {kind} with several outgoing transitions needs a {what}: use [else] for the default branch."
-                            ),
-                        );
-                    }
-                    let elses: Vec<_> = out.iter().filter(|t| js_trim(c.ix.selector(t)) == "else").collect();
-                    for t in elses.iter().skip(1) {
-                        c.add(&t.id, Error, format!("A {kind} can have at most one [else] branch."));
-                    }
-                }
+                branch_rules(&mut c, &out, kind, protocol);
                 // A choice is reached after its source was left: with no branch to take, the machine would be stuck.
-                if v.vtype == VertexType::Choice
-                    && !out.is_empty()
-                    && !unguarded
-                    && !out.iter().any(|t| js_trim(c.ix.selector(t)) == "else")
-                {
-                    c.add(&v.id, Error, format!("A choice needs an [else] branch, taken when no other {what} holds."));
+                if v.vtype == VertexType::Choice {
+                    let what = if protocol { "precondition" } else { "guard" };
+                    needs_else(
+                        &mut c,
+                        &v.id,
+                        &out,
+                        format!("A choice needs an [else] branch, taken when no other {what} holds."),
+                    );
+                } else if let Some(origin) = after_left.get(v.id.as_str()) {
+                    let what = if protocol { "precondition" } else { "guard" };
+                    let msg = format!(
+                        "A junction reached after {origin} needs an [else] branch, taken when no other {what} holds."
+                    );
+                    needs_else(&mut c, &v.id, &out, msg);
                 }
             }
             VertexType::EntryPoint => {
@@ -394,6 +399,17 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                     );
                     c.add(&v.id, Error, msg);
                 }
+                if owner.is_some() {
+                    branch_rules(&mut c, &out, "exit point", protocol);
+                    if let Some(origin) = after_left.get(v.id.as_str()) {
+                        let what = if protocol { "precondition" } else { "guard" };
+                        let msg = format!(
+                            "Exit point {} is reached after {origin}: it needs an [else] branch, taken when no other {what} holds.",
+                            c.name(Some(vi))
+                        );
+                        needs_else(&mut c, &v.id, &out, msg);
+                    }
+                }
                 if let Some(o) = owner {
                     for t in &out {
                         if let Some(target) = c.ix.vertex(&t.target) {
@@ -472,6 +488,13 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                     if out.is_empty() {
                         c.add(&v.id, Error, format!("Exit reference {label} has no outgoing transition."));
                     }
+                    // Its transitions are taken after the submachine has left: none to take would leave the machine stuck.
+                    branch_rules(&mut c, &out, "exit reference", protocol);
+                    let what = if protocol { "precondition" } else { "guard" };
+                    let msg = format!(
+                        "Exit reference {label} is taken after the submachine has left: it needs an [else] branch, taken when no other {what} holds."
+                    );
+                    needs_else(&mut c, &v.id, &out, msg);
                 }
                 if let Some(o) = owner {
                     let oid = &c.ix.v(o).id;
@@ -804,7 +827,7 @@ fn check_text(c: &mut Checker) {
         for trig in &t.triggers {
             report(c, &t.id, "Trigger", expr::check_trigger(trig));
         }
-        let allow_else = matches!(s, Some(VertexType::Choice | VertexType::Junction));
+        let allow_else = c.ix.vertex(&t.source).is_some_and(|s| allows_else(&c.ix, s));
         report(c, &t.id, "Guard", expr::check_guard(&t.guard, allow_else));
         report(c, &t.id, "Action", expr::check_actions(&t.action));
         // A protocol transition's precondition is its guard: `else` on a choice's or junction's branch.
@@ -838,6 +861,78 @@ fn state_tests(c: &mut Checker, id: &str, what: &str, text: &str) {
             c.add(id, Severity::Error, format!("{what}: '{name}' is not a state of the state machine."));
         }
     }
+}
+
+/// Whether the transitions leaving vertex `v` may have `else`: they are branches, of a choice, a junction, a state's exit
+/// point or an exit reference.
+pub fn allows_else(ix: &ModelIndex, v: usize) -> bool {
+    let vx = ix.v(v);
+    match vx.vtype {
+        VertexType::Choice | VertexType::Junction => true,
+        VertexType::ExitPoint => ix.has_vertex(&vx.parent),
+        VertexType::ConnectionPointRef => vx.point_kind == PointKind::Exit,
+        _ => false,
+    }
+}
+
+/// The branches `out` of a `kind`: with several, every one needs a guard (an unguarded one would make the choice
+/// arbitrary), and at most one is `else`.
+fn branch_rules(c: &mut Checker, out: &[&Transition], kind: &str, protocol: bool) {
+    if out.len() < 2 {
+        return;
+    }
+    let what = if protocol { "precondition" } else { "guard" };
+    let Some(first) = out.first() else { return };
+    if out.iter().any(|t| js_trim(c.ix.selector(t)).is_empty()) {
+        let a = if kind.starts_with('e') { "an" } else { "a" };
+        let msg = format!(
+            "Every branch of {a} {kind} with several outgoing transitions needs a {what}: use [else] for the default branch."
+        );
+        c.add(&first.source, Severity::Error, msg);
+    }
+    let elses: Vec<_> = out.iter().filter(|t| js_trim(c.ix.selector(t)) == "else").collect();
+    for t in elses.iter().skip(1) {
+        let a = if kind.starts_with('e') { "An" } else { "A" };
+        c.add(&t.id, Severity::Error, format!("{a} {kind} can have at most one [else] branch."));
+    }
+}
+
+/// Branches tested after their source state was left: with none to take, the machine would be stuck. They need an
+/// `else`, unless one of them has no guard.
+fn needs_else(c: &mut Checker, id: &str, out: &[&Transition], msg: String) {
+    let open = !out.is_empty()
+        && !out.iter().any(|t| js_trim(c.ix.selector(t)).is_empty())
+        && !out.iter().any(|t| js_trim(c.ix.selector(t)) == "else");
+    if open {
+        c.add(id, Severity::Error, msg);
+    }
+}
+
+/// The junctions and state exit points reached after a choice or an exit reference (through other junctions and exit
+/// points), when their source state has already been left, with what they are reached after.
+fn reached_after_leaving<'m>(c: &Checker<'m>) -> HashMap<&'m str, &'static str> {
+    let mut found: HashMap<&'m str, &'static str> = HashMap::new();
+    let mut work: Vec<(usize, &'static str)> = Vec::new();
+    for (vi, v) in c.model.vertices.iter().enumerate() {
+        match v.vtype {
+            VertexType::Choice => work.push((vi, "a choice")),
+            VertexType::ConnectionPointRef if v.point_kind == PointKind::Exit => work.push((vi, "an exit reference")),
+            _ => {}
+        }
+    }
+    while let Some((v, origin)) = work.pop() {
+        for t in c.ix.outgoing(&c.ix.v(v).id) {
+            let Some(g) = c.ix.vertex(&t.target) else { continue };
+            let gv = c.ix.v(g);
+            let branches =
+                gv.vtype == VertexType::Junction || (gv.vtype == VertexType::ExitPoint && c.ix.has_vertex(&gv.parent));
+            if branches && !found.contains_key(gv.id.as_str()) {
+                found.insert(gv.id.as_str(), origin);
+                work.push((g, origin));
+            }
+        }
+    }
+    found
 }
 
 /// The region of `owner` (None: the machine's top-level regions) holding vertex `v`, itself or through the states
@@ -981,12 +1076,20 @@ fn check_unguarded_conflicts(c: &mut Checker) {
             (c.ix.v(s).vtype == VertexType::State).then_some((t, s, c.ix.vertex(&t.target)?))
         })
         .collect();
+    // Signal and call events, and `all`, which shares every one of them.
     let events = |t: &Transition| -> Vec<String> {
-        t.triggers
-            .iter()
-            .map(|x| js_trim(x).to_string())
-            .filter(|x| expr::time_trigger_ms(x).is_none() && x != expr::ANY_RECEIVE)
-            .collect()
+        t.triggers.iter().map(|x| js_trim(x).to_string()).filter(|x| expr::time_trigger_ms(x).is_none()).collect()
+    };
+    let shared_event = |a: &Transition, b: &Transition| -> Option<String> {
+        let (ea, eb) = (events(a), events(b));
+        let any = |e: &[String]| e.iter().any(|x| x == expr::ANY_RECEIVE);
+        let named = |e: &[String]| e.iter().find(|x| *x != expr::ANY_RECEIVE).cloned();
+        match (any(&ea), any(&eb)) {
+            (true, true) => Some(expr::ANY_RECEIVE.to_string()),
+            (true, false) => named(&eb),
+            (false, true) => named(&ea),
+            (false, false) => ea.into_iter().find(|e| eb.contains(e)),
+        }
     };
     let mut reported: HashSet<&str> = HashSet::new();
     for (i, &(t2, s2, g2)) in candidates.iter().enumerate() {
@@ -994,8 +1097,7 @@ fn check_unguarded_conflicts(c: &mut Checker) {
             if s1 == s2 || reported.contains(t2.id.as_str()) {
                 continue;
             }
-            let shared = events(t1).into_iter().find(|e| events(t2).contains(e));
-            let Some(event) = shared else { continue };
+            let Some(event) = shared_event(t1, t2) else { continue };
             // The innermost state around both, if they are in different regions of it.
             let ancestors2 = c.ix.ancestors(s2);
             let Some(a) = c.ix.ancestors(s1).into_iter().find(|a| ancestors2.contains(a)) else { continue };

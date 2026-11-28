@@ -109,7 +109,7 @@ Fields are listed in the order they are written. `version`, `name` and `type` ar
 
 - `trigger`: the triggers, separated by `, ` (`"play, resume"`, `"after(5m)"`): event names; `after(<number><ms|s|m|h>)`, a time event (`after(0s)` is taken at once); or `all`, any event the state's other transitions don't name. One object per arrow. `defer`, the deferred events, is written the same way, with event names only.
 - `entry`, `exit`, `do`, `action`: argument-less calls separated by `; ` (`"start(); log()"`).
-- `guard`, `invariant`, `precondition`, `postcondition`: calls and state tests combined with `!`, `&&`, `||` and parentheses; `else` on the branches of a choice or junction (their `guard`, or in a protocol machine their `precondition`). A state test `in(<state>)` names a state of the machine and holds while that state is active (`"in(Busy) && !isLate()"`).
+- `guard`, `invariant`, `precondition`, `postcondition`: calls and state tests combined with `!`, `&&`, `||` and parentheses; `else` on the branches of a choice, junction, exit point or exit reference (their `guard`, or in a protocol machine their `precondition`). A state test `in(<state>)` names a state of the machine and holds while that state is active (`"in(Busy) && !isLate()"`).
 - `submachine`: the path of the other `.fsm` file, relative to this one (one machine per file).
 - `stereotype`, `context`: a name. `documentation` and a comment's `text`: free text.
 
@@ -301,7 +301,7 @@ A submachine state, from `Order.fsm`, whose `Payment.fsm` declares the points `r
 
 </details>
 
-A protocol machine has `"type": "protocol"`, and its transitions carry `precondition` and `postcondition` instead of `guard` and `action`. A transition leaving a state is allowed when its precondition holds; a branch of a choice or junction is selected by its precondition, as by a guard. Its states have no `entry`, `exit` or `do`, and it has no `history` or `deepHistory`.
+A protocol machine has `"type": "protocol"`, and its transitions carry `precondition` and `postcondition` instead of `guard` and `action`. A transition leaving a state is allowed when its precondition holds; a branch of a choice, junction, exit point or exit reference is selected by its precondition, as by a guard. Its states have no `entry`, `exit` or `do`, and it has no `history` or `deepHistory`.
 
 ### When files are broken
 

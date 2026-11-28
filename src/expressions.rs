@@ -10,7 +10,7 @@
 //! and       := unary ('&&' unary)*
 //! unary     := '!' unary | call | in | '(' or ')'
 //! in        := 'in(' name ')'                          true while that state of the machine is active
-//! guard     := 'else' | condition                     'else' only on choice/junction branches
+//! guard     := 'else' | condition                     'else' only on branches (choice, junction, exit point, exit reference)
 //! trigger   := event | 'after(' number unit ')'       unit: ms, s, m, h
 //! event     := name                                   also used for deferrable events
 //! call      := name '()'
@@ -252,7 +252,8 @@ pub fn check_guard(text: &str, allow_else: bool) -> Result<(), String> {
         return if allow_else {
             Ok(())
         } else {
-            Err("[else] is only allowed on transitions leaving a choice or junction.".to_string())
+            Err("[else] is only allowed on the branches of a choice, junction, exit point or exit reference."
+                .to_string())
         };
     }
     check_condition(s)

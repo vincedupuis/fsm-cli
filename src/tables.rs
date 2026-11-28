@@ -148,39 +148,29 @@ pub struct Trigger {
 #[derive(Debug, Clone, Serialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum GuardTerm {
+    /// `transitionIndex`: the transition (code model `transitions`) whose candidate it is; -1 on a choice's branch.
     Condition {
         condition: Condition,
+        #[serde(rename = "transitionIndex")]
+        transition_index: i64,
     },
     /// Protocol machines: when false, remember `label` for a protocol violation.
     Precondition {
         condition: Condition,
         label: String,
+        #[serde(rename = "transitionIndex")]
+        transition_index: i64,
     },
     /// Joins: these states are active and completed.
-    Requires {
-        states: Vec<Ref>,
-    },
+    Requires { states: Vec<Ref> },
     /// Offers the event to the submachine of `state`: true when it used it.
-    Offer {
-        state: Ref,
-        submachine: String,
-        event: String,
-    },
+    Offer { state: Ref, submachine: String, event: String },
     /// The region is entered through `route`.
-    Routed {
-        region: usize,
-        route: usize,
-    },
+    Routed { region: usize, route: usize },
     /// The region is entered through `route`, which restores its history, and `state` was its last active state.
-    Restores {
-        region: usize,
-        route: usize,
-        state: Ref,
-    },
+    Restores { region: usize, route: usize, state: Ref },
     /// The region is entered by default (route 0, or route 1 without history).
-    Defaults {
-        region: usize,
-    },
+    Defaults { region: usize },
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -918,10 +908,14 @@ impl<'a> Lowering<'a> {
                 guard.push(GuardTerm::Requires { states: c.requires.clone() });
             }
             if let Some(g) = &c.guard {
-                guard.push(GuardTerm::Condition { condition: g.clone() });
+                guard.push(GuardTerm::Condition { condition: g.clone(), transition_index: c.transition_index as i64 });
             }
             if let Some(p) = &c.precondition {
-                guard.push(GuardTerm::Precondition { condition: p.clone(), label: c.label.clone() });
+                guard.push(GuardTerm::Precondition {
+                    condition: p.clone(),
+                    label: c.label.clone(),
+                    transition_index: c.transition_index as i64,
+                });
             }
             let way = way_via(&tr.via, &tr.steps);
             let origin = Origin::new(format!("t{}", tr.index), tr.label.clone(), tr.id.clone(), tr.via.clone(), way);
@@ -1014,12 +1008,12 @@ impl<'a> Lowering<'a> {
             self.add(key, row(src, trigger, guard, all, target, comment), rank);
             return;
         }
-        if !lead.is_empty() {
-            self.problems.push(note("unexpected", &origin.id, &origin.label, "", "effect before exit"));
-            return;
-        }
         let mut from = 0;
         if src.kind == "state" && hops[0].exit as i64 == src.index {
+            if !lead.is_empty() {
+                self.problems.push(note("unexpected", &origin.id, &origin.label, "", "effect before exit"));
+                return;
+            }
             // The source leaves itself in its own table.
             if hops.len() == 1 {
                 let exited = cm.states[src.index as usize].region_index;
@@ -1058,7 +1052,9 @@ impl<'a> Lowering<'a> {
             let next = self.continuation(origin, 0);
             // A pseudostate (choice) has to be left, or it would be taken again.
             let target = if src.kind == "state" { None } else { Some(self.exiting(key)) };
+            // Effects before the first exit (into an exit point, or a join through one) run here, inside.
             let mut all = first;
+            all.extend(call_actions(&lead));
             all.push(TableAction::Continue { event: next });
             let from_name = if src.kind == "state" { src.name.clone() } else { "a choice".to_string() };
             self.add(key, row(src, trigger, guard, all, target, comment), rank);
@@ -1179,6 +1175,11 @@ impl<'a> Lowering<'a> {
                 }
                 Step::Terminate => {
                     actions.push(TableAction::Terminate);
+                    // The source is left first, with its exit behavior, as by any transition; nothing is entered (the
+                    // action stops the machine before).
+                    if target.is_none() && exited_region.is_some() {
+                        target = Some(self.exiting(key));
+                    }
                     i += 1;
                 }
                 Step::ExitMachine { point } => {
@@ -1343,7 +1344,7 @@ impl<'a> Lowering<'a> {
         self.draft(key).table.pseudostates.push(p.clone());
         for (n, b) in branches.iter().enumerate() {
             let guard = match &b.guard {
-                Some(g) => vec![GuardTerm::Condition { condition: g.clone() }],
+                Some(g) => vec![GuardTerm::Condition { condition: g.clone(), transition_index: -1 }],
                 None => Vec::new(),
             };
             // Each branch is a way of its own. Only pseudostates the origin notes count (default entries and the

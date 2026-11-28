@@ -23,7 +23,7 @@ guard:
   in: "c.isActive({index})"
 options:
   # Methods of the generated class and of the actions interface, which events and behaviors cannot be named after.
-  classMethods: [startMachine, startMachineAt, resumeMachine, stopMachine, setListener, activityDone, isIn, activeStates, isFinished, isTerminated, offer]
+  classMethods: [startMachine, startMachineAt, resumeMachine, stopMachine, setListener, activityDone, isIn, activeStates, isFinished, isTerminated, offer, abortActivities]
   actionsMethods: [onConstraintViolation, onTerminate]
   # Kinds of row triggers that take an event (the others are entry, exit and anonymous).
   triggers: [event, table]
@@ -36,6 +36,10 @@ options:
     never: 4
 ---
 {# ================================================================ pieces of C++ #}
+
+{# Events that several orthogonal regions take, a later one with guards: their guards are evaluated before any of
+   their transitions fires (UML 14.2.3.9.5), where Boost.SML would fire them region by region. #}
+{% set preselected = tables.notes | selectattr("kind", "eq", "orthogonal") | map(attribute="detail") | list %}
 
 {# The first lines of every file. #}
 {% macro generated() %}
@@ -83,7 +87,9 @@ options:
 
 {# A guard term of a table row: one operand of its guard's &&. #}
 {% macro term(t) -%}
-{% if t.kind == "condition" %}({{ t.condition | guard }})
+{% if t.kind == "condition" and preselected and t.transitionIndex >= 0 %}c.guardOf({{ t.transitionIndex }}, [&] { return {{ t.condition | guard }}; })
+{%- elif t.kind == "condition" %}({{ t.condition | guard }})
+{%- elif t.kind == "precondition" and preselected %}c.pre(c.preconditionOf({{ t.transitionIndex }}, [&] { return {{ t.condition | guard }}; }), {{ t.label | quote }})
 {%- elif t.kind == "precondition" %}c.pre({{ t.condition | guard }}, {{ t.label | quote }})
 {%- elif t.kind == "requires" %}c.allCompleted({ {{ t.states | map(attribute="index") | join(", ") }} })
 {%- elif t.kind == "offer" %}c.sub_{{ t.state.name }}.offer({{ t.submachine }}Event::{{ t.event | id }})
@@ -163,8 +169,6 @@ options:
 {% do warn("History '", n.element, "': Boost.SML's history (sml::H) is shallow and applies to every entry of the state; the generated code records each region's last active state, and the region's initial pseudostate restores it when entered through the ", n.detail, " history", id=n.id) %}
 {% elif n.kind == "local" %}
 {% do warn("Transition '", n.element, "': Boost.SML has no local transitions; it is written as a transition of each state of ", n.state, "'s region, which leaves the active substate but not ", n.state, id=n.id) %}
-{% elif n.kind == "orthogonal" %}
-{% do warn("In ", n.state, ", several regions react to '", n.detail, "': Boost.SML fires their transitions one region after the other, so the guards of a later region are evaluated after the transitions of the earlier ones fired", id=n.id) %}
 {% endif %}
 {% endfor %}
 {% for p in tables.problems %}
@@ -421,6 +425,9 @@ public:
 
     /// For a parent machine running this one as a submachine: processes `event` now, and tells whether it was used.
     bool offer({{ machine.name }}Event event);
+    /// For a parent machine running this one as a submachine, when the parent terminates: aborts the do activities of
+    /// the states still active, without exits.
+    void abortActivities();
 
 private:
     std::unique_ptr<{{ machine.name }}_sml::Runtime> runtime_;
@@ -643,6 +650,100 @@ struct Context {
 {% endfor %}
 
     bool isActive(int s) const { return s >= 0 && active[REGION_OF[s]] == s; }
+{% if preselected %}
+
+    /// The guards (and preconditions) of the transitions an event may fire in several orthogonal regions, evaluated
+    /// before any of them fires (UML 14.2.3.9.5): 0 not evaluated, 1 true, 2 false.
+    std::array<signed char, {{ transitions | length }}> guards{};
+    std::array<signed char, {{ transitions | length }}> preconditions{};
+
+    template <class F> bool guardOf(int t, F live) { return guards[t] ? guards[t] == 1 : live(); }
+    template <class F> bool preconditionOf(int t, F live) { return preconditions[t] ? preconditions[t] == 1 : live(); }
+
+    /// Evaluates them as the transitions are selected: nested states first, a state's own transitions only when no
+    /// substate takes the event, in priority order. A submachine state's are left to the dispatch: its submachine
+    /// may take the event.
+    void preselect(int signal) {
+        switch (signal) {
+{% for e in signals if e.name in preselected %}
+        case {{ e.index }}:
+{% for r in topRegions %}
+            preselectRegion({{ r.index }}, signal);
+{% endfor %}
+            break;
+{% endfor %}
+        default:
+            break;
+        }
+    }
+
+    bool preselectRegion(int region, int signal) {
+        const int s = active[region];
+        if (s < 0) return false;
+        bool used = false;
+        switch (s) {
+{% for s in states if s.regions %}
+        case {{ s.index }}: // {{ s.name }}
+{% for r in s.regions %}
+            used = preselectRegion({{ r.index }}, signal) || used;
+{% endfor %}
+            break;
+{% endfor %}
+        default:
+            break;
+        }
+        if (used) return true;
+        switch (s) {
+{% for s in states if s.submachine or s.handlers or s.deferred %}
+        case {{ s.index }}: // {{ s.name }}
+{% if s.submachine %}
+            return true;
+{% else %}
+            switch (signal) {
+{% for h in s.handlers if h.signal in preselected %}
+            case {{ h.signalIndex }}: // {{ h.signal }}
+{% for c in h.candidates %}
+{% if c.guard or c.precondition %}
+                {
+                    const bool g = {{ c.guard | guard(prefix="actions.", in="isActive({index})") }};
+                    guards[{{ c.transitionIndex }}] = g ? 1 : 2;
+{% if c.precondition %}
+                    if (g) {
+                        const bool p = {{ c.precondition | guard(prefix="actions.", in="isActive({index})") }};
+                        preconditions[{{ c.transitionIndex }}] = p ? 1 : 2;
+                        if (p) return true;
+                    }
+{% else %}
+                    if (g) return true;
+{% endif %}
+                }
+{% else %}
+                return true;
+{% endif %}
+{% endfor %}
+                break;
+{% endfor %}
+            default:
+                break;
+            }
+{% if s.deferred %}
+            switch (signal) {
+{% for d in s.deferred %}
+            case {{ d.index }}:
+{% endfor %}
+                return true;
+            default:
+                break;
+            }
+{% endif %}
+            return false;
+{% endif %}
+{% endfor %}
+        default:
+            return false;
+        }
+    }
+{% endif %}
 
     void trace(const char* kind, const char* id, const char* name) {
         if (listener) listener->onTrace({{ machine.name | quote }}, kind, id, name);
@@ -811,10 +912,25 @@ struct Context {
         queue.clear();
         work.clear();
         continuations.clear();
+        abortActivities();
         actions.onTerminate();
         throw Terminated{};
     }
 {% endif %}
+
+    /// The machine is terminated: aborts the do activities of the states still active, without exits.
+    void abortActivities() {
+{% for s in states | reverse if s.activities or s.submachine %}
+        if (isActive({{ s.index }})) { // {{ s.name }}
+{% for a in s.activities | reverse %}
+            actions.stop{{ a | pascal }}();
+{% endfor %}
+{% if s.submachine %}
+            sub_{{ s.name }}.abortActivities();
+{% endif %}
+        }
+{% endfor %}
+    }
 {% if features.choices %}
 
     [[noreturn]] void noBranch(const char* choice) {
@@ -941,7 +1057,14 @@ struct Runtime final : Context {
         fired = false;
         deferredNow = false;
 {% endif %}
+{% if preselected %}
+        preselect(signal);
         const bool handled = step(signal, false);
+        guards.fill(0);
+        preconditions.fill(0);
+{% else %}
+        const bool handled = step(signal, false);
+{% endif %}
         if (terminated) return FIRED;
 {% if features.deferral %}
         const int result = !handled ? NONE : fired || !deferredNow ? FIRED : DEFERRED;
@@ -1126,4 +1249,6 @@ bool {{ machine.name }}::isFinished() const { return runtime_->finished; }
 bool {{ machine.name }}::isTerminated() const { return runtime_->terminated; }
 
 bool {{ machine.name }}::offer({{ machine.name }}Event event) { return runtime_->offer(static_cast<int>(event)); }
+
+void {{ machine.name }}::abortActivities() { runtime_->abortActivities(); }
 {% endfilter %}

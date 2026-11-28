@@ -41,7 +41,7 @@ order.activeStates;      // ['Payment']
 - **Time events** `after(5m)` use `setTimeout`. Pass `{ clock }` to control time in tests.
 - **Submachines:** each machine gets its own class. `OrderActions.submachines.Payment` gives the actions of the `Payment` submachine state. The parent routes events to the running submachine and follows its exit points. `Order.ts` imports `Payment.ts`, so generate `Payment.fsm` too, for example with `fsm write "models/*.fsm" …`.
 - **Constraints:** invariants, preconditions and postconditions call `onConstraintViolation(kind, element)`.
-- `terminate` calls `onTerminate()` and stops the machine.
+- `terminate` calls `onTerminate()` and stops the machine. The transition to the terminate pseudostate leaves its source like any transition; the do activities of the states still active are then aborted, without exit behaviors.
 - **Tracing:** pass `onTrace` in the options to know what the machine does, for example to write a log (see [Tracing](#tracing)).
 - **Other methods:** `startAt(point)` enters through one of the machine's entry points (a machine without an initial pseudostate has no `start()`: it is entered this way only). `stop()` leaves every state. `resume()` re-enters what was active when it was stopped.
 - Identifiers that are TypeScript keywords get a `_` suffix (`delete()` → `delete_()`).
@@ -89,7 +89,7 @@ Boost.SML runs the transition tables: one per composite state, with a `*` initia
 | Transition leaving a composite state from one of its substates, exit point, join | The substate takes the event, then the table of the composite state being left takes an internal event that continues the transition. A join's sources check, when they complete, that the others have completed. |
 | Transition entering a nested state, entry point, fork, history | Every region starts in an initial pseudostate whose anonymous transitions enter the region by default, follow the route set by the transition, or restore the region's last active state (shallow or deep). |
 | Local transition | A transition of each substate of the composite state, which leaves the active substate but not the composite state. |
-| Orthogonal regions reacting to the same event | Boost.SML fires the transitions region after region, so a later region's guards see the earlier regions' actions (UML selects them all first). This is the one difference in behavior, hence the warning. |
+| Orthogonal regions reacting to the same event, a later one with guards | Boost.SML fires the transitions region after region. Before dispatching the event, the runtime evaluates the guards (and preconditions) the transitions are selected with, in the same order, and the rows read these values: a later region's guards don't see the earlier regions' actions. |
 
 What it cannot express stops the generation with an error, and nothing is written: a local transition of a state with several regions, and names that would not compile (an event named like a method of the generated class, a function used both as a behavior and as a condition).
 
@@ -181,7 +181,7 @@ A **condition** is `{ op: "call", name }`, `{ op: "in", state, stateIndex }` (a 
 | `startSubmachine` | `state`, `stateIndex`, `point` | Start the submachine by default, or through its entry point `point`. |
 | `stopSubmachine` | `state`, `stateIndex` | Exit all states of the submachine. |
 | `exitMachine` | `point` | Leave through the machine's exit point: exit every state, then tell the parent machine. |
-| `terminate` | | Stop the machine without exit behaviors. |
+| `terminate` | | Stop the machine: abort the do activities of the states still active, without exit behaviors. |
 | `check` | `constraint` (`postcondition`), `element`, `condition` | Report a violation when the condition is false. |
 | `transition` | `id`, `label` | A transition is taken (one of the transitions of a compound transition, before its action): report it for [tracing](#tracing), or print nothing. |
 
@@ -206,7 +206,7 @@ A **condition** is `{ op: "call", name }`, `{ op: "in", state, stateIndex }` (a 
 
 A **row** has a `source` and a `target` (null for an internal transition), each `{ kind: "state" \| "pseudo", name, index, composite, role }`, `initial` (the region's initial state), `trigger` (`{ kind, name, index }` with kind `event`, `table`, `entry` or `exit`, or null for an anonymous row taken as soon as the source is entered), `guard` (terms that must all hold, in order), `actions` and a `comment`. Rows are in priority order for a source and trigger: offers to a submachine, then the transitions, then deferral.
 
-Guard terms: `condition`, `precondition` (`condition`, `label`), `requires` (joins), `offer` (the submachine of `state` uses the event), `routed` (`region`, `route`), `restores` (`region`, `route`, `state`), `defaults` (`region`).
+Guard terms: `condition`, `precondition` (`condition`, `label`), both with `transitionIndex` (the transition whose candidate it is, in `transitions`; -1 on a choice's branch), `requires` (joins), `offer` (the submachine of `state` uses the event), `routed` (`region`, `route`), `restores` (`region`, `route`, `state`), `defaults` (`region`).
 
 Actions: `stateEntry` and `stateExit` (with the `state`, whose `entry`/`exit` steps to run), `call`, `transition` (`id`, `label`: for tracing, as the step), `postcondition`, `terminate`, `exitMachine`, `continue` (post the continuation `event`), `route` (`region`, `route`, `history`: 0, 1 shallow, 2 deep), `submachineAt` (`state`, `point`, `pointIndex`), `entering` and `restore` (the region forgets its route), `defer`, `noBranch` (`label`).
 
@@ -215,7 +215,7 @@ Actions: `stateEntry` and `stateExit` (with the `state`, whose `entry`/`exit` st
 The code model and the bundled templates implement UML run-to-completion semantics:
 
 - **Events** are queued and processed one at a time. Each run-to-completion step first selects the enabled transitions, then fires them.
-- **Priority:** the innermost states get the event first. A state's own transitions apply only when none of its substates used the event. Orthogonal regions each fire their own transition in the same step. When two selected transitions conflict (the first one fired has left the source of the other), only the first fires.
+- **Priority:** the innermost states get the event first. A state's own transitions apply only when none of its substates used the event. Orthogonal regions each fire their own transition in the same step, every guard evaluated before any of them fires. When two selected transitions conflict (the first one fired has left the source of the other), only the first fires.
 - **Completion events** (states entered, do activities ended, all regions final, submachine finished) are processed before the next event. A completion event whose transitions are all disabled is lost.
 - **State tests** `in(S)` in a guard, an invariant or a pre/postcondition hold while state S is active when the condition is evaluated.
 - **Any-receive events:** a transition triggered by `all` takes every named event that the other transitions of its state don't name, and that the state doesn't defer. Time events and completion events aren't received messages: `all` doesn't take them.
@@ -225,6 +225,6 @@ The code model and the bundled templates implement UML run-to-completion semanti
 - **Junctions** are static: each way through a chain of junctions becomes its own transition whose guard combines all the guards (`else` is the negation of its siblings). A transition fires only when a whole path is enabled.
 - **Forks** enter all their targets, and regions without a target get their default entry. **Joins** fire when all their source states are active and completed (join incoming transitions have no triggers).
 - **History:** shallow history restores the last active substate with default entry below it. Deep history restores all levels, including submachines. A region last left in a final state restores by default.
-- **Entry points** of a composite state: the state is entered, then all the entry point's transitions, which have no guards. **Exit points:** the state is exited, then the exit point's transitions are taken like a junction's. An exit point reached from several orthogonal regions acts as a join: the state is left once all the sources have completed, then the actions of the transitions entering the point run in order.
+- **Entry points** of a composite state: the state is entered, then all the entry point's transitions, which have no guards. **Exit points:** the action of the transition entering the point runs, then the state is exited, then the exit point's transitions are taken like a junction's. An exit point reached from several orthogonal regions acts as a join: once all the sources have completed, the actions of the transitions entering the point run in order, then the state is exited (its sources first). An exit reference's transitions are taken once the submachine has left through its exit point: the submachine's own actions first, then the submachine state's exit, then theirs.
 - **Submachines** run as separate objects. The parent offers them each event before its own transitions (they have priority like substates), starts them by default or through an entry point, stops them when the submachine state is exited, and follows their exit points and completion.
 - **Protocol state machines:** preconditions select transitions. An event that finds no transition, because a precondition is false or because no transition of the current states takes it, is a protocol violation, reported with the transition's label or the event's name (not when a parent machine offers the event to it as a submachine: the parent may still take it). An event that no transition names, only deferred, is allowed in every state: never a violation. On the branches of choices and junctions, the precondition selects the branch, as a guard does (a branch's `guard` in the code model). Postconditions are checked after the transition (a branch's, after the rest of its way), and invariants after every step.

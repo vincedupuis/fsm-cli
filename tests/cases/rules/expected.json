@@ -1,4 +1,38 @@
 {
+  "AfterChoice.fsm": [
+    {
+      "id": "S.open",
+      "line": 16,
+      "message": "Exit point 'open' is reached after a choice: it needs an [else] branch, taken when no other guard holds.",
+      "severity": "error"
+    },
+    {
+      "id": "S.arbitrary",
+      "line": 43,
+      "message": "Every branch of an exit point with several outgoing transitions needs a guard: use [else] for the default branch.",
+      "severity": "error"
+    },
+    {
+      "id": "j",
+      "line": 107,
+      "message": "A junction reached after a choice needs an [else] branch, taken when no other guard holds.",
+      "severity": "error"
+    }
+  ],
+  "AnyConflicts.fsm": [
+    {
+      "id": "Q#1",
+      "line": 42,
+      "message": "'P' and 'Q' are in orthogonal regions of 'O' and both leave it on 'e' without guards.",
+      "severity": "error"
+    },
+    {
+      "id": "U#1",
+      "line": 93,
+      "message": "'R' and 'U' are in orthogonal regions of 'T' and both leave it on 'all' without guards.",
+      "severity": "error"
+    }
+  ],
   "Choices.fsm": [
     {
       "id": "noElse",
@@ -129,6 +163,14 @@
       "id": "H",
       "line": 112,
       "message": "'H' is entered by default but its region has no initial pseudostate.",
+      "severity": "error"
+    }
+  ],
+  "HistoryDefault.fsm": [
+    {
+      "id": "P.history#1",
+      "line": 31,
+      "message": "The default transition of a history pseudostate must target a vertex inside its region.",
       "severity": "error"
     }
   ],
@@ -344,7 +386,7 @@
     {
       "id": "A#2",
       "line": 36,
-      "message": "Precondition: [else] is only allowed on transitions leaving a choice or junction.",
+      "message": "Precondition: [else] is only allowed on the branches of a choice, junction, exit point or exit reference.",
       "severity": "error"
     }
   ],
