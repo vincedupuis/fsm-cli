@@ -9,10 +9,10 @@ use std::rc::Rc;
 
 use crate::codemodel::{CodeModel, Options, to_code_model};
 use crate::format::{is_old_format, read_machine};
-use crate::model::{FsmModel, SubmachineInfo, VertexType, has_default_entry, machine_connection_points};
+use crate::model::{FsmModel, MachineAtOnce, SubmachineInfo, VertexType, has_default_entry, machine_connection_points};
 use crate::paths::{display, resolve};
 use crate::render::{Renderer, TemplateError};
-use crate::validation::{Severity, validate};
+use crate::validation::{Severity, at_once, validate};
 
 pub struct FileIssue {
     /// The file, as displayed.
@@ -66,6 +66,8 @@ struct Loaded {
     /// href as written in this model → path of the loaded machine.
     refs: Vec<(String, PathBuf)>,
     code: Option<Rc<CodeModel>>,
+    /// What entering the machine leads to at once (for the machines using it as a submachine).
+    at_once: MachineAtOnce,
 }
 
 struct Loader<'r> {
@@ -121,7 +123,14 @@ impl Loader<'_> {
             .collect();
         self.loaded.insert(
             path.to_path_buf(),
-            Some(Loaded { model: read.model, hash: read.hash, lines: read.lines, refs: Vec::new(), code: None }),
+            Some(Loaded {
+                model: read.model,
+                hash: read.hash,
+                lines: read.lines,
+                refs: Vec::new(),
+                code: None,
+                at_once: MachineAtOnce::default(),
+            }),
         );
 
         // Submachines, then validation with what is known about them.
@@ -147,12 +156,14 @@ impl Loader<'_> {
                 Err(e) => return Err(e),
             };
             if found {
-                let sub = &self.loaded[&sub_path].as_ref().unwrap().model;
+                let loaded = self.loaded[&sub_path].as_ref().unwrap();
+                let sub = &loaded.model;
                 let found = SubmachineInfo {
                     found: true,
                     name: sub.name.clone(),
                     points: machine_connection_points(sub),
                     default_entry: has_default_entry(sub),
+                    at_once: loaded.at_once.clone(),
                 };
                 self.loaded.get_mut(path).unwrap().as_mut().unwrap().refs.push((href.clone(), sub_path));
                 info.insert(href, found);
@@ -160,6 +171,8 @@ impl Loader<'_> {
                 info.insert(href, SubmachineInfo::default());
             }
         }
+        let l = self.loaded.get_mut(path).unwrap().as_mut().unwrap();
+        l.at_once = at_once(&l.model, &info);
         let l = self.loaded[path].as_ref().unwrap();
         let issues = validate(&l.model, &info);
         for i in issues {

@@ -4,8 +4,8 @@ use std::collections::{HashMap, HashSet};
 
 use crate::expressions as expr;
 use crate::model::{
-    FsmModel, MachineKind, ModelIndex, PointKind, SubmachineInfo, Transition, TransitionKind, VertexType, js_space,
-    js_trim, unresolved,
+    AtOnce, FsmModel, MachineAtOnce, MachineKind, ModelIndex, PointKind, SubmachineInfo, Transition, TransitionKind,
+    VertexType, js_space, js_trim, unresolved,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -691,30 +691,63 @@ fn check_pseudostate_cycles(c: &mut Checker) {
     }
 }
 
-/// Completion transitions that could follow each other forever: a state's completion transition enters a state that
-/// completes at once (or reaches the final state completing its owner), whose completion transition leads back. The
-/// machine would never wait for an event. Guards don't help: none can change while the cycle runs, but through its own
-/// actions. One error per group of states linked by cycles, on its first state, naming the shortest cycle through it.
-///
-/// A state completes at once when it is simple and has no do activity; a composite state, when its region reaches a
-/// final state and its other regions can (some state of each has completion transitions to a final state). A
-/// submachine state is not seen into: it never counts as completing at once.
-fn check_completion_cycles(c: &mut Checker) {
-    let model = c.model;
-    let ix = &c.ix;
-    let completions = |v: usize| -> Vec<&Transition> {
-        ix.outgoing(&ix.v(v).id)
+/// A step of the machine that can follow another at once, without waiting for an event: a state completing (and its
+/// completion transitions firing), or a submachine state entered by default (`None`) or through an entry point, whose
+/// submachine may finish or leave through an exit point at once.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
+enum Step {
+    Completes(usize),
+    Enters(usize, Option<String>),
+}
+
+impl Step {
+    fn vertex(&self) -> usize {
+        match self {
+            Step::Completes(v) | Step::Enters(v, _) => *v,
+        }
+    }
+}
+
+/// What a compound transition leads to at once: the steps that follow, and whether the machine may finish or leave
+/// through its exit points (by name).
+#[derive(Default)]
+struct Leads {
+    steps: Vec<Step>,
+    finishes: bool,
+    exits: Vec<String>,
+}
+
+/// The steps of a machine that follow each other at once (see `Step`). A state completes at once when it is simple
+/// and has no do activity; a composite state, when its region reaches a final state and its other regions can (some
+/// state of each has completion transitions to a final state); a submachine state, when its submachine finishes at
+/// once (`SubmachineInfo::at_once`).
+struct AtOnceGraph<'a, 'm> {
+    ix: &'a ModelIndex<'m>,
+    submachines: &'a HashMap<String, SubmachineInfo>,
+}
+
+impl AtOnceGraph<'_, '_> {
+    fn completions(&self, v: usize) -> Vec<&Transition> {
+        self.ix
+            .outgoing(&self.ix.v(v).id)
             .into_iter()
             .filter(|t| t.triggers.is_empty() && t.kind != TransitionKind::Internal)
             .collect()
-    };
-    let simple_at_once = |v: usize| {
-        let x = ix.v(v);
-        x.vtype == VertexType::State && x.regions.is_empty() && x.submachine.is_none() && x.do_activity.is_empty()
-    };
-    // Whether some state of `region` can reach one of its final states through completion transitions (and the
-    // choices and junctions between them) alone.
-    let can_finish = |region: &str| -> bool {
+    }
+
+    fn submachine(&self, v: usize, point: Option<&str>) -> AtOnce {
+        let x = self.ix.v(v);
+        let Some(info) = x.submachine.as_ref().and_then(|h| self.submachines.get(h)) else { return AtOnce::default() };
+        match point {
+            None => info.at_once.default.clone(),
+            Some(p) => info.at_once.points.get(p).cloned().unwrap_or_default(),
+        }
+    }
+
+    /// Whether some state of `region` can reach one of its final states through completion transitions (and the
+    /// choices and junctions between them) alone.
+    fn can_finish(&self, region: &str) -> bool {
+        let ix = self.ix;
         let mut queue: Vec<usize> =
             ix.children_of(region).into_iter().filter(|&v| ix.v(v).vtype == VertexType::State).collect();
         let mut seen: HashSet<usize> = queue.iter().copied().collect();
@@ -724,7 +757,7 @@ fn check_completion_cycles(c: &mut Checker) {
                 return true;
             }
             let next: Vec<&Transition> = match x.vtype {
-                VertexType::State if x.do_activity.is_empty() => completions(v),
+                VertexType::State if x.do_activity.is_empty() => self.completions(v),
                 VertexType::Choice | VertexType::Junction => ix.outgoing(&x.id),
                 _ => Vec::new(),
             };
@@ -737,93 +770,124 @@ fn check_completion_cycles(c: &mut Checker) {
             }
         }
         false
-    };
-    // The states that complete at once when a compound transition from `source` reaches `w`.
-    struct Walk<'w, 'm> {
-        ix: &'w ModelIndex<'m>,
-        keep: HashSet<usize>,
-        seen: HashSet<usize>,
-        out: Vec<usize>,
     }
-    fn reach(walk: &mut Walk, w: usize, simple_at_once: &dyn Fn(usize) -> bool, can_finish: &dyn Fn(&str) -> bool) {
-        if !walk.seen.insert(w) {
+
+    /// The submachine state `v` entered with `got` from its submachine: it completes, or leaves through exit
+    /// references.
+    fn submachine_leads(
+        &self,
+        v: usize,
+        got: &AtOnce,
+        keep: &HashSet<usize>,
+        leads: &mut Leads,
+        seen: &mut HashSet<usize>,
+    ) {
+        let ix = self.ix;
+        if got.finishes && ix.v(v).do_activity.is_empty() {
+            leads.steps.push(Step::Completes(v));
+        }
+        for exit in &got.exits {
+            for cp in ix.connection_points(v) {
+                let x = ix.v(cp);
+                if x.vtype == VertexType::ConnectionPointRef && x.point_kind == PointKind::Exit && &x.point_ref == exit
+                {
+                    self.follow(cp, keep, leads, seen);
+                }
+            }
+        }
+    }
+
+    fn follow(&self, v: usize, keep: &HashSet<usize>, leads: &mut Leads, seen: &mut HashSet<usize>) {
+        for t in self.ix.outgoing(&self.ix.v(v).id) {
+            if t.kind != TransitionKind::Internal
+                && let Some(n) = self.ix.vertex(&t.target)
+            {
+                self.reach(n, keep, leads, seen);
+            }
+        }
+    }
+
+    fn enter_default(&self, region: &str, keep: &HashSet<usize>, leads: &mut Leads, seen: &mut HashSet<usize>) {
+        if let Some(i) = self.ix.initial_of(region) {
+            self.reach(i, keep, leads, seen);
+        }
+    }
+
+    /// What reaching `w` leads to at once, the states of `keep` staying active (they are not entered again).
+    fn reach(&self, w: usize, keep: &HashSet<usize>, leads: &mut Leads, seen: &mut HashSet<usize>) {
+        let ix = self.ix;
+        if !seen.insert(w) {
             return;
         }
-        let ix = walk.ix;
         // The states entered on the way to w: the regions not on the way are entered by default.
         let mut below = w;
         for a in ix.ancestors(w) {
-            if walk.keep.contains(&a) {
+            if keep.contains(&a) {
                 break;
             }
             if !ix.is_border(below) {
                 let on_the_way = ix.v(below).parent.clone();
                 for r in &ix.v(a).regions {
-                    if r.id != on_the_way
-                        && let Some(i) = ix.initial_of(&r.id)
-                    {
-                        reach(walk, i, simple_at_once, can_finish);
+                    if r.id != on_the_way {
+                        self.enter_default(&r.id, keep, leads, seen);
                     }
                 }
             }
             below = a;
         }
         let x = ix.v(w);
-        let follow = |walk: &mut Walk, id: &str| {
-            for t in ix.outgoing(id) {
-                if t.kind != TransitionKind::Internal
-                    && let Some(n) = ix.vertex(&t.target)
-                {
-                    reach(walk, n, simple_at_once, can_finish);
-                }
-            }
-        };
         match x.vtype {
+            VertexType::State if x.submachine.is_some() => leads.steps.push(Step::Enters(w, None)),
             VertexType::State => {
-                if x.submachine.is_none() {
-                    for r in &x.regions {
-                        if let Some(i) = ix.initial_of(&r.id) {
-                            reach(walk, i, simple_at_once, can_finish);
-                        }
-                    }
+                for r in &x.regions {
+                    self.enter_default(&r.id, keep, leads, seen);
                 }
-                if simple_at_once(w) {
-                    walk.out.push(w);
+                if x.regions.is_empty() && x.do_activity.is_empty() {
+                    leads.steps.push(Step::Completes(w));
                 }
             }
-            VertexType::Final => {
-                if let Some(p) = ix.owner_state(w) {
+            VertexType::Final => match ix.owner_state(w) {
+                Some(p) => {
                     let owner = ix.v(p);
                     if owner.do_activity.is_empty()
-                        && owner.regions.iter().all(|r| r.id == x.parent || can_finish(&r.id))
+                        && owner.regions.iter().all(|r| r.id == x.parent || self.can_finish(&r.id))
                     {
-                        walk.out.push(p);
+                        leads.steps.push(Step::Completes(p));
                     }
                 }
+                None => {
+                    if ix.model.regions.iter().all(|r| r.id == x.parent || self.can_finish(&r.id)) {
+                        leads.finishes = true;
+                    }
+                }
+            },
+            VertexType::ConnectionPointRef if x.point_kind == PointKind::Entry => {
+                if let Some(p) = ix.owner_state(w) {
+                    leads.steps.push(Step::Enters(p, Some(x.point_ref.clone())));
+                }
             }
+            VertexType::ExitPoint if !ix.is_border(w) => leads.exits.push(x.name.clone()),
             VertexType::EntryPoint if ix.is_border(w) && ix.outgoing(&x.id).is_empty() => {
                 if let Some(p) = ix.owner_state(w) {
-                    reach(walk, p, simple_at_once, can_finish);
+                    self.reach(p, keep, leads, seen);
                 }
             }
             VertexType::ShallowHistory | VertexType::DeepHistory => {
                 // It may restore any state of its region (any state inside, for deep history), or enter by default.
-                let mut states = ix.children_of(&x.parent);
-                if x.vtype == VertexType::DeepHistory {
-                    let region = x.parent.clone();
-                    states = (0..ix.model.vertices.len())
-                        .filter(|&v| {
-                            ix.v(v).parent == region || ix.ancestors(v).iter().any(|&a| ix.v(a).parent == region)
-                        })
-                        .collect();
+                let region = x.parent.clone();
+                let states: Vec<usize> = (0..ix.model.vertices.len())
+                    .filter(|&v| ix.v(v).vtype == VertexType::State)
+                    .filter(|&v| {
+                        ix.v(v).parent == region
+                            || (x.vtype == VertexType::DeepHistory
+                                && ix.ancestors(v).iter().any(|&a| ix.v(a).parent == region))
+                    })
+                    .collect();
+                for s in states {
+                    self.reach(s, keep, leads, seen);
                 }
-                for s in states.into_iter().filter(|&s| ix.v(s).vtype == VertexType::State) {
-                    reach(walk, s, simple_at_once, can_finish);
-                }
-                follow(walk, &x.id);
-                if let Some(i) = ix.initial_of(&x.parent) {
-                    reach(walk, i, simple_at_once, can_finish);
-                }
+                self.follow(w, keep, leads, seen);
+                self.enter_default(&region, keep, leads, seen);
             }
             VertexType::Initial
             | VertexType::Choice
@@ -831,85 +895,189 @@ fn check_completion_cycles(c: &mut Checker) {
             | VertexType::Fork
             | VertexType::Join
             | VertexType::EntryPoint
-            | VertexType::ExitPoint => follow(walk, &x.id),
+            | VertexType::ExitPoint => self.follow(w, keep, leads, seen),
             _ => {}
         }
     }
-    // The states each state's completion transitions make complete at once.
-    let mut next: HashMap<usize, Vec<usize>> = HashMap::new();
-    for (v, vertex) in model.vertices.iter().enumerate() {
-        if vertex.vtype != VertexType::State || ix.vertex(&vertex.id) != Some(v) {
-            continue;
-        }
-        let mut out = Vec::new();
-        for t in completions(v) {
-            let Some(w) = ix.vertex(&t.target) else { continue };
-            // The source's enclosing states stay active, and the source itself when the transition is local.
-            let mut keep: HashSet<usize> = ix.ancestors(v).into_iter().collect();
-            if t.kind == TransitionKind::Local {
-                keep.insert(v);
+
+    /// What `step` leads to at once.
+    fn leads(&self, step: &Step) -> Leads {
+        let ix = self.ix;
+        let mut leads = Leads::default();
+        match step {
+            Step::Completes(v) => {
+                for t in self.completions(*v) {
+                    let Some(w) = ix.vertex(&t.target) else { continue };
+                    // The source's enclosing states stay active, and the source itself when the transition is local.
+                    let mut keep: HashSet<usize> = ix.ancestors(*v).into_iter().collect();
+                    if t.kind == TransitionKind::Local {
+                        keep.insert(*v);
+                    }
+                    self.reach(w, &keep, &mut leads, &mut HashSet::new());
+                }
             }
-            let mut walk = Walk { ix, keep, seen: HashSet::new(), out: Vec::new() };
-            reach(&mut walk, w, &simple_at_once, &can_finish);
-            out.extend(walk.out);
+            Step::Enters(v, point) => {
+                let got = self.submachine(*v, point.as_deref());
+                let keep: HashSet<usize> = ix.ancestors(*v).into_iter().collect();
+                self.submachine_leads(*v, &got, &keep, &mut leads, &mut HashSet::new());
+            }
         }
-        out.sort_unstable();
-        out.dedup();
-        next.insert(v, out);
+        leads.steps.sort();
+        leads.steps.dedup();
+        leads
     }
-    let step = |v: usize| next.get(&v).cloned().unwrap_or_default();
-    let mut done: HashSet<usize> = HashSet::new();
-    let mut found: Vec<(usize, Vec<usize>)> = Vec::new();
-    for v in 0..model.vertices.len() {
-        if !next.contains_key(&v) || done.contains(&v) {
+
+    /// Every step reached from `start`'s steps, with what each leads to.
+    fn closure(&self, start: &Leads) -> HashMap<Step, Leads> {
+        let mut out: HashMap<Step, Leads> = HashMap::new();
+        let mut queue: Vec<Step> = start.steps.clone();
+        while let Some(s) = queue.pop() {
+            if out.contains_key(&s) {
+                continue;
+            }
+            let l = self.leads(&s);
+            queue.extend(l.steps.iter().filter(|n| !out.contains_key(n)).cloned());
+            out.insert(s, l);
+        }
+        out
+    }
+}
+
+/// What entering `model` leads to at once, by default and through each of its entry points: whether it may finish,
+/// and through which exit points it may leave, without waiting for an event. `submachines` is what is known of its
+/// own submachines.
+pub fn at_once(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>) -> MachineAtOnce {
+    let ix = ModelIndex::new(model);
+    let g = AtOnceGraph { ix: &ix, submachines };
+    let summary = |start: Leads| -> AtOnce {
+        let all = g.closure(&start);
+        let mut exits: Vec<String> = start.exits.clone();
+        exits.extend(all.values().flat_map(|l| l.exits.iter().cloned()));
+        exits.sort();
+        exits.dedup();
+        AtOnce { finishes: start.finishes || all.values().any(|l| l.finishes), exits }
+    };
+    let none = HashSet::new();
+    let mut start = Leads::default();
+    let mut seen = HashSet::new();
+    for r in &model.regions {
+        g.enter_default(&r.id, &none, &mut start, &mut seen);
+    }
+    let default = summary(start);
+    let mut points = HashMap::new();
+    for (v, x) in model.vertices.iter().enumerate() {
+        if x.vtype != VertexType::EntryPoint || ix.is_border(v) || ix.vertex(&x.id) != Some(v) {
             continue;
         }
-        // Breadth first from v, with the state each was reached from; the shortest cycle ends with the first state
+        let mut start = Leads::default();
+        let mut seen = HashSet::new();
+        g.follow(v, &none, &mut start, &mut seen);
+        // The top-level regions the point's transitions don't go into are entered by default.
+        let targeted: HashSet<String> = ix
+            .outgoing(&x.id)
+            .iter()
+            .filter_map(|t| ix.vertex(&t.target))
+            .map(|t| {
+                let mut top = t;
+                while let Some(a) = ix.owner_state(top) {
+                    top = a;
+                }
+                ix.v(top).parent.clone()
+            })
+            .collect();
+        for r in model.regions.iter().filter(|r| !targeted.contains(&r.id)) {
+            g.enter_default(&r.id, &none, &mut start, &mut seen);
+        }
+        points.insert(x.name.clone(), summary(start));
+    }
+    MachineAtOnce { default, points }
+}
+
+/// Steps that could follow each other forever without waiting for an event (see `Step`): a state's completion
+/// transition enters a state that completes at once, whose completion transition leads back; or a submachine leaves at
+/// once through an exit point whose transition enters it again. Guards don't help: none can change while the cycle
+/// runs, but through its own actions. One error per group of steps linked by cycles, on the state of its first step,
+/// naming the shortest cycle through it.
+fn check_completion_cycles(c: &mut Checker) {
+    let model = c.model;
+    let g = AtOnceGraph { ix: &c.ix, submachines: c.submachines };
+    // Every step of the machine: the states' completions, the submachine states' entries.
+    let mut steps: Vec<Step> = Vec::new();
+    for (v, x) in model.vertices.iter().enumerate() {
+        if x.vtype != VertexType::State || c.ix.vertex(&x.id) != Some(v) {
+            continue;
+        }
+        steps.push(Step::Completes(v));
+        if x.submachine.is_some() {
+            steps.push(Step::Enters(v, None));
+            for cp in c.ix.connection_points(v) {
+                let p = c.ix.v(cp);
+                if p.vtype == VertexType::ConnectionPointRef && p.point_kind == PointKind::Entry {
+                    steps.push(Step::Enters(v, Some(p.point_ref.clone())));
+                }
+            }
+        }
+    }
+    steps.sort();
+    steps.dedup();
+    let next: HashMap<Step, Vec<Step>> = steps.iter().map(|s| (s.clone(), g.leads(s).steps)).collect();
+    let step = |s: &Step| next.get(s).cloned().unwrap_or_else(|| g.leads(s).steps);
+    let mut done: HashSet<Step> = HashSet::new();
+    let mut found: Vec<Vec<Step>> = Vec::new();
+    for v in &steps {
+        if done.contains(v) {
+            continue;
+        }
+        // Breadth first from v, with the step each was reached from; the shortest cycle ends with the first step
         // reached that leads back to v.
-        let mut from: HashMap<usize, Option<usize>> = HashMap::from([(v, None)]);
-        let mut order = vec![v];
+        let mut from: HashMap<Step, Option<Step>> = HashMap::from([(v.clone(), None)]);
+        let mut order = vec![v.clone()];
         let mut i = 0;
         while i < order.len() {
-            for w in step(order[i]) {
-                if let std::collections::hash_map::Entry::Vacant(e) = from.entry(w) {
-                    e.insert(Some(order[i]));
+            for w in step(&order[i]) {
+                if !from.contains_key(&w) {
+                    from.insert(w.clone(), Some(order[i].clone()));
                     order.push(w);
                 }
             }
             i += 1;
         }
-        let Some(last) = order.iter().copied().find(|&u| step(u).contains(&v)) else { continue };
-        // The states on a cycle with v are reported with it.
-        for &u in &order {
-            let mut back: HashSet<usize> = HashSet::from([u]);
-            let mut queue = vec![u];
+        let Some(last) = order.iter().find(|u| step(u).contains(v)).cloned() else { continue };
+        // The steps on a cycle with v are reported with it.
+        for u in &order {
+            let mut back: HashSet<Step> = HashSet::from([u.clone()]);
+            let mut queue = vec![u.clone()];
             while let Some(x) = queue.pop() {
-                for y in step(x) {
-                    if back.insert(y) {
+                for y in step(&x) {
+                    if back.insert(y.clone()) {
                         queue.push(y);
                     }
                 }
             }
-            if back.contains(&v) {
-                done.insert(u);
+            if back.contains(v) {
+                done.insert(u.clone());
             }
         }
-        let mut cycle = vec![v];
+        let mut cycle = vec![v.clone()];
         let mut u = Some(last);
-        while let Some(x) = u.filter(|&x| x != v) {
+        while let Some(x) = u.filter(|x| x != v) {
+            u = from[&x].clone();
             cycle.insert(1, x);
-            u = from[&x];
         }
-        cycle.push(v);
-        found.push((v, cycle));
+        cycle.push(v.clone());
+        found.push(cycle);
     }
-    for (v, cycle) in found {
-        let path: Vec<String> = cycle.iter().map(|&x| c.name(Some(x))).collect();
+    for cycle in found {
+        let mut path: Vec<String> = cycle.iter().map(|s| c.name(Some(s.vertex()))).collect();
+        path.dedup();
+        if path.len() == 1 {
+            path.push(path[0].clone());
+        }
         let msg = format!(
             "Completion transitions form a cycle: {}. The machine would take them forever, without waiting for an event.",
             path.join(" -> ")
         );
-        c.add(&model.vertices[v].id, Severity::Error, msg);
+        c.add(&model.vertices[cycle[0].vertex()].id, Severity::Error, msg);
     }
 }
 

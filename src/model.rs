@@ -282,6 +282,24 @@ pub struct SubmachineInfo {
     pub points: Vec<ConnectionPointInfo>,
     /// It can be started by default (`has_default_entry`).
     pub default_entry: bool,
+    /// What entering it leads to at once, without waiting for an event (`validation::at_once`).
+    pub at_once: MachineAtOnce,
+}
+
+/// What entering a machine leads to at once, through completion transitions alone, without waiting for an event.
+#[derive(Debug, Clone, Default)]
+pub struct AtOnce {
+    /// It may finish: every top-level region reaches a final state.
+    pub finishes: bool,
+    /// The names of its exit points it may leave through.
+    pub exits: Vec<String>,
+}
+
+/// `AtOnce` for a machine entered by default, and through each of its entry points (by name).
+#[derive(Debug, Clone, Default)]
+pub struct MachineAtOnce {
+    pub default: AtOnce,
+    pub points: HashMap<String, AtOnce>,
 }
 
 /// Tree navigation over the flat model. Vertices are designated by their index in `model.vertices`.

@@ -7,6 +7,7 @@
       "severity": "error"
     }
   ],
+  "Done.fsm": [],
   "Kinds.fsm": [
     {
       "id": "Run.again",
@@ -15,6 +16,7 @@
       "severity": "error"
     }
   ],
+  "Leaves.fsm": [],
   "Leaving.fsm": [
     {
       "id": "Open.done",
@@ -26,6 +28,26 @@
       "id": "Open.quit",
       "line": 41,
       "message": "Every branch of an exit reference with several outgoing transitions needs a guard: use [else] for the default branch.",
+      "severity": "error"
+    }
+  ],
+  "Loops.fsm": [
+    {
+      "id": "B",
+      "line": 46,
+      "message": "Completion transitions form a cycle: 'B' -> 'Through' -> 'B'. The machine would take them forever, without waiting for an event.",
+      "severity": "error"
+    },
+    {
+      "id": "Finished",
+      "line": 53,
+      "message": "Completion transitions form a cycle: 'Finished' -> 'Finished'. The machine would take them forever, without waiting for an event.",
+      "severity": "error"
+    },
+    {
+      "id": "Again",
+      "line": 17,
+      "message": "Completion transitions form a cycle: 'Again' -> 'Again'. The machine would take them forever, without waiting for an event.",
       "severity": "error"
     }
   ],
@@ -171,6 +193,7 @@
       "severity": "error"
     }
   ],
+  "Quick.fsm": [],
   "Self.fsm": [],
   "Starts.fsm": [
     {
