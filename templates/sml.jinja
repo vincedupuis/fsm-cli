@@ -192,12 +192,16 @@ enum class {{ machine.name }}Event {
     {{ e.name | id }},
 {% endfor %}
 };
-{% if features.activities %}
+{% if features.activities or features.submachineActivities %}
 
-/// Do activities of {{ machine.displayName }}: report their end with activityDone().
+/// Do activities of {{ machine.displayName }}, and of its submachines (named by the submachine state leading to them:
+/// Run_work for Run.work): report their end with activityDone().
 enum class {{ machine.name }}Activity {
 {% for a in activities %}
     {{ a | id }},
+{% endfor %}
+{% for a in submachineActivities %}
+    {{ a.id | id }},
 {% endfor %}
 };
 {% endif %}
@@ -209,7 +213,7 @@ public:
 {% for e in events %}
     virtual void {{ e.name | id }}() = 0;
 {% endfor %}
-{% if features.activities %}
+{% if features.activities or features.submachineActivities %}
     /// A do activity ended by itself. Its state completes once all of its do activities have ended.
     virtual void activityDone({{ machine.name }}Activity activity) = 0;
 {% endif %}
@@ -412,7 +416,7 @@ public:
 {% for e in events %}
     void {{ e.name | id }}() override;
 {% endfor %}
-{% if features.activities %}
+{% if features.activities or features.submachineActivities %}
     void activityDone({{ machine.name }}Activity activity) override;
 {% endif %}
 
@@ -1221,7 +1225,7 @@ void {{ machine.name }}::{{ e.name | id }}() {
     runtime_->run();
 }
 {% endfor %}
-{% if features.activities %}
+{% if features.activities or features.submachineActivities %}
 
 void {{ machine.name }}::activityDone({{ machine.name }}Activity activity) {
     Runtime& c = *runtime_;
@@ -1229,6 +1233,9 @@ void {{ machine.name }}::activityDone({{ machine.name }}Activity activity) {
 {% for a in s.activities %}
     if (activity == {{ machine.name }}Activity::{{ a | id }} && c.isActive({{ s.index }}) && c.pending[{{ s.index }}] > 0 && --c.pending[{{ s.index }}] == 0) c.completion({{ s.index }});
 {% endfor %}
+{% endfor %}
+{% for a in submachineActivities %}
+    if (activity == {{ machine.name }}Activity::{{ a.id | id }}) c.sub_{{ a.state.name }}.activityDone({{ a.submachine }}Activity::{{ a.activityId | id }});
 {% endfor %}
     c.run();
 }

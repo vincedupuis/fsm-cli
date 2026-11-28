@@ -127,8 +127,8 @@ export type {{ machine.name }}Event = {{ events | map(attribute="name") | map("q
 /** States of {{ machine.displayName }}. */
 export type {{ machine.name }}State = {{ states | map(attribute="name") | map("quote") | join(" | ") or "never" }};
 
-/** Do activities; report their end with activityDone(). */
-export type {{ machine.name }}Activity = {{ activities | map("quote") | join(" | ") or "never" }};
+/** Do activities, the submachines' named by the submachine state leading to them; report their end with activityDone(). */
+export type {{ machine.name }}Activity = {{ (activities | map("quote") | list + submachineActivities | map(attribute="name") | map("quote") | list) | join(" | ") or "never" }};
 
 /** Entry points, for startAt(). */
 export type {{ machine.name }}EntryPoint = {{ entryPoints | map(attribute="name") | map("quote") | join(" | ") or "never" }};
@@ -273,6 +273,8 @@ interface Submachine {
   resume(): void;
   stop(): void;
   offer(event: string): number;
+  /** Missing when the machine has no do activities, itself or through its submachines. */
+  activityDone?(activity: string): void;
 }
 
 /**
@@ -382,13 +384,21 @@ export class {{ machine.name }} {
     this.queue.push(EVENT_SIGNAL[event]);
     this.run();
   }
-{% if features.activities %}
+{% if features.activities or features.submachineActivities %}
 
-  /** A do activity ended by itself; its state completes once all its activities have ended. */
+  /**
+   * A do activity ended by itself; its state completes once all its activities have ended. A submachine's is named
+   * by the submachine state leading to it (`Run.work`).
+   */
   activityDone(activity: {{ machine.name }}Activity): void {
+{% if features.activities %}
     STATE_ACTIVITIES.forEach((list, s) => {
       if (list.includes(activity) && this.isActive(s) && this.pending[s] > 0 && --this.pending[s] === 0) this.completion(s);
     });
+{% endif %}
+{% for a in submachineActivities %}
+    if (activity === {{ a.name | quote }}) this.submachines[{{ a.state.index }}].activityDone?.({{ a.activity | quote }});
+{% endfor %}
     this.run();
   }
 {% endif %}

@@ -74,6 +74,9 @@ pub struct CodeModel {
     pub conditions: Vec<String>,
     /// Functions called by do activities.
     pub activities: Vec<String>,
+    /// The do activities of the submachines, which `activityDone` also takes, named by the submachine state leading to
+    /// them (`Run.work`).
+    pub submachine_activities: Vec<CodeSubmachineActivity>,
     /// Everything that can fire, with its steps. Referenced by the candidates of the states.
     pub transitions: Vec<CodeTransition>,
     /// Distinct machines referenced by submachine states.
@@ -279,6 +282,35 @@ pub struct CodeSubmachine {
     pub default_entry: bool,
     /// Submachine states using it.
     pub states: Vec<Ref>,
+    /// The activities its `activityDone` takes: its own and its submachines'.
+    pub activities: Vec<CodeActivity>,
+}
+
+/// An activity a machine's `activityDone` takes.
+#[derive(Debug, Clone, Serialize)]
+pub struct CodeActivity {
+    /// As `activityDone` takes it: `work`, or `Run.work` for a submachine's.
+    pub name: String,
+    /// An identifier for it, unique among the machine's activities: `work`, `Run_work`.
+    pub id: String,
+}
+
+/// A do activity of a submachine, which the machine's `activityDone` passes on to it.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CodeSubmachineActivity {
+    /// `<submachine state>.<activity>`: what `activityDone` takes.
+    pub name: String,
+    /// An identifier for it, unique among the machine's activities (`<state>_<activity id>`, with `_` added while
+    /// another one has it).
+    pub id: String,
+    /// The submachine state.
+    pub state: Ref,
+    /// The submachine's machine name.
+    pub submachine: String,
+    /// The activity as the submachine's `activityDone` takes it, and its identifier there.
+    pub activity: String,
+    pub activity_id: String,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -306,6 +338,8 @@ pub struct CodeFeatures {
     /// `timers` or `submachineTimers`: the machine needs a clock.
     pub any_timers: bool,
     pub activities: bool,
+    /// A submachine has do activities, itself or through its own submachines: `activityDone` takes them too.
+    pub submachine_activities: bool,
     pub history: bool,
     pub deferral: bool,
     pub choices: bool,
@@ -774,6 +808,38 @@ impl<'a> Builder<'a> {
             || self.features.postconditions
             || self.model.kind == MachineKind::Protocol;
 
+        // What each submachine's activityDone takes, and the same activities as this machine's activityDone takes them.
+        let accepted = |sub: &CodeModel| -> Vec<CodeActivity> {
+            sub.activities
+                .iter()
+                .map(|a| CodeActivity { name: a.clone(), id: a.clone() })
+                .chain(
+                    sub.submachine_activities.iter().map(|a| CodeActivity { name: a.name.clone(), id: a.id.clone() }),
+                )
+                .collect()
+        };
+        let mut used: HashSet<String> = self.activities.list.iter().cloned().collect();
+        let mut submachine_activities = Vec::new();
+        for st in &states {
+            let Some(r) = &st.submachine else { continue };
+            let Some((_, sub)) = subs.iter().find(|(h, _)| h == &r.href) else { continue };
+            for a in accepted(sub) {
+                let mut id = format!("{}_{}", st.name, a.id);
+                while !used.insert(id.clone()) {
+                    id.push('_');
+                }
+                submachine_activities.push(CodeSubmachineActivity {
+                    name: format!("{}.{}", st.name, a.name),
+                    id,
+                    state: Ref { name: st.name.clone(), index: st.index },
+                    submachine: sub.machine.name.clone(),
+                    activity: a.name,
+                    activity_id: a.id,
+                });
+            }
+        }
+        self.features.submachine_activities = !submachine_activities.is_empty();
+
         let submachines = subs
             .iter()
             .map(|(href, sub)| CodeSubmachine {
@@ -789,6 +855,7 @@ impl<'a> Builder<'a> {
                     .filter(|s| s.submachine.as_ref().is_some_and(|x| &x.href == href))
                     .map(|s| Ref { name: s.name.clone(), index: s.index })
                     .collect(),
+                activities: accepted(sub),
             })
             .collect();
 
@@ -818,6 +885,7 @@ impl<'a> Builder<'a> {
             actions: std::mem::take(&mut self.actions.list),
             conditions: std::mem::take(&mut self.conditions.list),
             activities: std::mem::take(&mut self.activities.list),
+            submachine_activities,
             transitions,
             submachines,
             entry_points,
