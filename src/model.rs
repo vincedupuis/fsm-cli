@@ -408,7 +408,9 @@ impl<'a> ModelIndex<'a> {
 
     /// The condition that selects transition `t`: its guard, except in a protocol machine, where a transition leaving
     /// anything but a state (a choice's branch, a junction's) is selected by its precondition, a protocol transition's
-    /// guard. A protocol transition leaving a state has its precondition checked instead (a protocol violation).
+    /// guard, and so is a completion transition or one taken on time events only: they behave as in a behavioral
+    /// machine, and are never a violation. A protocol transition leaving a state on an event has its precondition
+    /// checked instead (a protocol violation).
     pub fn selector<'t>(&self, t: &'t Transition) -> &'t str {
         if self.selected_by_precondition(t) { &t.precondition } else { &t.guard }
     }
@@ -416,7 +418,8 @@ impl<'a> ModelIndex<'a> {
     /// Whether `t` is selected by its precondition (see `selector`).
     pub fn selected_by_precondition(&self, t: &Transition) -> bool {
         self.model.kind == MachineKind::Protocol
-            && !self.vertex(&t.source).is_some_and(|s| self.v(s).vtype == VertexType::State)
+            && (!self.vertex(&t.source).is_some_and(|s| self.v(s).vtype == VertexType::State)
+                || t.triggers.iter().all(|x| crate::expressions::time_trigger_ms(js_trim(x)).is_some()))
     }
 
     pub fn initial_of(&self, region: &str) -> Option<usize> {
