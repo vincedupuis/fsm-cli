@@ -179,6 +179,14 @@
       "severity": "error"
     }
   ],
+  "Nested.fsm": [
+    {
+      "id": "Inner",
+      "line": 14,
+      "message": "Completion transitions form a cycle: 'Inner' -> 'Inner'. The machine would take them forever, without waiting for an event.",
+      "severity": "error"
+    }
+  ],
   "Points.fsm": [
     {
       "id": "B",
@@ -203,5 +211,6 @@
       "severity": "error"
     }
   ],
-  "Sub.fsm": []
+  "Sub.fsm": [],
+  "Wraps.fsm": []
 }
