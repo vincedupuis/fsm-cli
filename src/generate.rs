@@ -77,6 +77,10 @@ struct Loader<'r> {
     loaded: HashMap<PathBuf, Option<Loaded>>,
     issues: Vec<FileIssue>,
     building: HashSet<PathBuf>,
+    /// The machines being loaded, outermost first.
+    loading: Vec<PathBuf>,
+    /// The references (machine, its submachine) that lead back to the machine: each one is on a cycle of submachines.
+    recursive: HashSet<(PathBuf, PathBuf)>,
     /// An old-format file was refused, which stops everything: its error isn't one submachine's problem.
     refused_old: bool,
 }
@@ -87,6 +91,14 @@ impl Loader<'_> {
     /// machine is left out (Ok(false)).
     fn load(&mut self, path: &Path) -> Result<bool, GenerateError> {
         if let Some(known) = self.loaded.get(path) {
+            // Still being loaded: every reference from it to here is on a cycle.
+            if let Some(k) = self.loading.iter().position(|p| p == path) {
+                let mut cycle = self.loading[k..].to_vec();
+                cycle.push(path.to_path_buf());
+                for w in cycle.windows(2) {
+                    self.recursive.insert((w[0].clone(), w[1].clone()));
+                }
+            }
             return Ok(known.is_some());
         }
         let text = (self.read)(path)
@@ -134,6 +146,7 @@ impl Loader<'_> {
         );
 
         // Submachines, then validation with what is known about them.
+        self.loading.push(path.to_path_buf());
         let mut info: HashMap<String, SubmachineInfo> = HashMap::new();
         for (vertex, href) in hrefs {
             if info.contains_key(&href) {
@@ -164,6 +177,7 @@ impl Loader<'_> {
                     points: machine_connection_points(sub),
                     default_entry: has_default_entry(sub),
                     at_once: loaded.at_once.clone(),
+                    recursive: self.recursive.contains(&(path.to_path_buf(), sub_path.clone())),
                 };
                 self.loaded.get_mut(path).unwrap().as_mut().unwrap().refs.push((href.clone(), sub_path));
                 info.insert(href, found);
@@ -171,6 +185,7 @@ impl Loader<'_> {
                 info.insert(href, SubmachineInfo::default());
             }
         }
+        self.loading.pop();
         let l = self.loaded.get_mut(path).unwrap().as_mut().unwrap();
         l.at_once = at_once(&l.model, &info);
         let l = self.loaded[path].as_ref().unwrap();
@@ -293,8 +308,15 @@ pub fn generate(
     renderer: &Renderer,
     read: &dyn Fn(&Path) -> Option<String>,
 ) -> Result<GenerateResult, GenerateError> {
-    let mut loader =
-        Loader { read, loaded: HashMap::new(), issues: Vec::new(), building: HashSet::new(), refused_old: false };
+    let mut loader = Loader {
+        read,
+        loaded: HashMap::new(),
+        issues: Vec::new(),
+        building: HashSet::new(),
+        loading: Vec::new(),
+        recursive: HashSet::new(),
+        refused_old: false,
+    };
     for s in sources {
         loader.load(s)?;
     }
@@ -355,8 +377,15 @@ pub fn generate(
 /// Reads and validates `sources` (absolute paths) and the machines they use, without generating anything: the
 /// problems `fsm write` would report, or why it would stop before validating (a missing file, an old one).
 pub fn check(sources: &[PathBuf], read: &dyn Fn(&Path) -> Option<String>) -> Result<Vec<FileIssue>, String> {
-    let mut loader =
-        Loader { read, loaded: HashMap::new(), issues: Vec::new(), building: HashSet::new(), refused_old: false };
+    let mut loader = Loader {
+        read,
+        loaded: HashMap::new(),
+        issues: Vec::new(),
+        building: HashSet::new(),
+        loading: Vec::new(),
+        recursive: HashSet::new(),
+        refused_old: false,
+    };
     for s in sources {
         match loader.load(s) {
             Ok(_) => {}

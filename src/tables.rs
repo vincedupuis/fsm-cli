@@ -29,7 +29,7 @@ use std::rc::Rc;
 
 use serde::Serialize;
 
-use crate::codemodel::{CodeCandidate, CodeModel, CodeState, CodeVia, Ref, Step};
+use crate::codemodel::{CodeCandidate, CodeModel, CodeState, CodeTransition, CodeVia, Ref, Step};
 use crate::expressions::Condition;
 
 #[derive(Debug, Clone, Default, Serialize)]
@@ -892,7 +892,26 @@ impl<'a> Lowering<'a> {
     fn candidates(&mut self, s: &CodeState, trigger: Trigger, cands: &[CodeCandidate]) {
         let cm = self.cm;
         let local = cands.iter().any(|c| cm.transitions[c.transition_index].kind == "local");
-        if local && s.regions.len() > 1 {
+        // The region of `s` a local transition leaves and re-enters, its target being in that region alone: the
+        // other regions keep their states.
+        let own = |ri: usize| s.regions.iter().any(|r| r.index == ri);
+        let local_region = |tr: &CodeTransition| match tr.steps.split_first() {
+            Some((&Step::ExitRegion { region_index, .. }, rest))
+                if own(region_index)
+                    && !rest.iter().any(|x| matches!(*x, Step::ExitRegion { region_index: r, .. } if own(r))) =>
+            {
+                Some(region_index)
+            }
+            _ => None,
+        };
+        // With several regions, written in the target's region: only when every candidate is such a local transition.
+        if local
+            && s.regions.len() > 1
+            && !cands.iter().all(|c| {
+                let tr = &cm.transitions[c.transition_index];
+                tr.kind == "local" && local_region(tr).is_some()
+            })
+        {
             for c in cands {
                 let tr = &cm.transitions[c.transition_index];
                 if tr.kind == "local" {
@@ -926,7 +945,8 @@ impl<'a> Lowering<'a> {
             } else {
                 // A local transition doesn't leave `s`: its substates take the event, after their own transitions. The
                 // other transitions of `s` for this trigger go along, to keep their order.
-                let Some(region) = s.regions.first().map(|r| r.index) else { continue };
+                let region = if tr.kind == "local" { local_region(tr) } else { s.regions.first().map(|r| r.index) };
+                let Some(region) = region else { continue };
                 let mut steps: &[Step] = &tr.steps;
                 if tr.kind == "local" {
                     self.notes.push(note("local", &tr.id, &tr.label, &s.name, ""));

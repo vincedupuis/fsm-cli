@@ -96,8 +96,9 @@ Checked: preconditions and postconditions, which make a transition a protocol tr
 
 ### Pseudostate::transitions_outgoing (14.5.6.7)
 All transitions outgoing a fork vertex must target states in different regions of an orthogonal state.
-Checked:
+Checked: every two targets are in different regions of the innermost state (or machine) containing both.
 - `rules/Pseudostates.fsm`: The targets of a fork must be in different orthogonal regions.
+- `rules/Forks.fsm`: The targets of a fork must be in different orthogonal regions.
 
 ### Pseudostate::choice_vertex (14.5.6.7)
 In a complete statemachine, a choice Vertex must have at least one incoming and one outgoing Transition.
@@ -141,8 +142,9 @@ Checked:
 
 ### Pseudostate::transitions_incoming (14.5.6.7)
 All Transitions incoming a join Vertex must originate in different Regions of an orthogonal State.
-Checked:
+Checked: every two sources are in different regions of the innermost state (or machine) containing both.
 - `rules/Pseudostates.fsm`: The sources of a join must be in different orthogonal regions.
+- `rules/Forks.fsm`: The sources of a join must be in different orthogonal regions.
 
 ### Region::deep_history_vertex (14.5.8.6)
 A Region can have at most one deep history Vertex.
@@ -286,6 +288,17 @@ If none of the guards evaluates to true, then the model is considered ill formed
 Checked: a choice needs an `[else]` branch.
 - `rules/Choices.fsm`: A choice needs an [else] branch, taken when no other guard holds.
 
+### A junction where the transition can't stay put has a branch to take (14.2.3.7, 14.2.3.9.2)
+If none of the guards evaluates to true … the entire compound transition is disabled. A Transition is enabled if … at
+least one full path from the source state configuration to either the target state configuration or to a dynamic choice
+Pseudostate in which all guard conditions are true.
+Checked: where no source state is left to stay in (after a choice or an exit reference, or after an initial pseudostate,
+a history pseudostate's default, one of the machine's entry points or a join), a junction needs an `[else]` branch.
+- `rules/AfterStart.fsm`: A junction reached after an initial pseudostate needs an [else] branch, taken when no other guard holds.
+- `rules/AfterStart.fsm`: A junction reached after a history pseudostate needs an [else] branch, taken when no other guard holds.
+- `rules/AfterStart.fsm`: A junction reached after an entry point of the machine needs an [else] branch, taken when no other guard holds.
+- `rules/AfterStart.fsm`: A junction reached after a join needs an [else] branch, taken when no other guard holds.
+
 ### The guards of an entry point's transitions are true (14.2.3.4.7)
 Any guards associated with these entry point Transitions must evaluate to true in order for the specification to be
 well formed.
@@ -308,7 +321,7 @@ In a well-formed model, a Transition terminating on an exit point should have a 
 outgoing from the same exit point.
 Checked:
 - `rules/Entries.fsm`: Exit point 'out' has no outgoing transition: leaving 'L' through it would enter no state.
-- `rules/Points.fsm`: Transitions leaving exit point 'out' must target a vertex outside 'C'.
+- `rules/Points.fsm`: Transitions leaving exit point 'out' must target a vertex outside 'C', 'C' itself or one of its entry points.
 
 ### A local transition stays inside its composite state (14.2.3.8.1)
 For local Transitions the target Vertex must be different from its source Vertex. A local Transition can only exist
@@ -326,6 +339,12 @@ Checked:
 A trace of this traversal, known as a compound transition, can be represented by an acyclical directed graph.
 Checked:
 - `rules/Cycles.fsm`: Junctions and choices form a cycle without a state: 'j1*' -> 'c1*' -> 'j1*'.
+
+### A submachine doesn't contain itself (14.2.3.4.7)
+A submachine State implies a macro-like insertion of the specification of the corresponding submachine StateMachine.
+Checked: a machine that uses itself, directly or through other machines, would be inserted into itself without end.
+- `submachines/Self.fsm`: Submachine state 'Again' uses 'Self.fsm', which uses this machine again (directly or through other machines): a machine can't contain itself.
+- `submachines/Ping.fsm`: Submachine state 'UsesPong' uses 'Pong.fsm', which uses this machine again (directly or through other machines): a machine can't contain itself.
 
 ### Default entry without an initial pseudostate (14.2.3.2, 14.2.3.4.5)
 If no initial Pseudostate is defined, there is no single approach defined. One alternative is to treat such a model as

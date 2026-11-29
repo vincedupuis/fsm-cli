@@ -77,12 +77,6 @@
       "severity": "error"
     },
     {
-      "id": "Run#2",
-      "line": 38,
-      "message": "Transitions into entry reference 'again' must come from outside 'Run'.",
-      "severity": "error"
-    },
-    {
       "id": "Run.done",
       "line": 56,
       "message": "Exit reference 'done' cannot have incoming transitions; it is reached when the submachine leaves through its exit point.",
@@ -187,6 +181,14 @@
       "severity": "error"
     }
   ],
+  "Ping.fsm": [
+    {
+      "id": "UsesPong",
+      "line": 7,
+      "message": "Submachine state 'UsesPong' uses 'Pong.fsm', which uses this machine again (directly or through other machines): a machine can't contain itself.",
+      "severity": "error"
+    }
+  ],
   "Points.fsm": [
     {
       "id": "B",
@@ -201,8 +203,23 @@
       "severity": "error"
     }
   ],
+  "Pong.fsm": [
+    {
+      "id": "UsesPing",
+      "line": 7,
+      "message": "Submachine state 'UsesPing' uses 'Ping.fsm', which uses this machine again (directly or through other machines): a machine can't contain itself.",
+      "severity": "error"
+    }
+  ],
   "Quick.fsm": [],
-  "Self.fsm": [],
+  "Self.fsm": [
+    {
+      "id": "Again",
+      "line": 9,
+      "message": "Submachine state 'Again' uses 'Self.fsm', which uses this machine again (directly or through other machines): a machine can't contain itself.",
+      "severity": "error"
+    }
+  ],
   "Starts.fsm": [
     {
       "id": "P",

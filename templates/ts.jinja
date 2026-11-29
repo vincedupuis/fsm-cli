@@ -189,6 +189,13 @@ export interface {{ machine.name }}Options {
   onFinished?(): void;
   /** The machine left through one of its exit points. */
   onExitPoint?(point: {{ machine.name }}ExitPoint): void;
+{% if features.terminate %}
+  /**
+   * The machine reached a terminate pseudostate. Given (by a parent machine, which then terminates as a whole), it is
+   * called instead of the actions' onTerminate, and the parent aborts the do activities.
+   */
+  onTerminate?(): void;
+{% endif %}
   /**
    * Tracing, e.g. to a log: called for each event processed, state entered or left, and
    * transition taken (each segment of a compound transition, so the branches taken at choices and junctions too).
@@ -293,7 +300,10 @@ export class {{ machine.name }} {
   private finished = false;
   private terminated = false;
 {% if features.activities %}
+  /** The do activities of each active state that haven't ended yet. */
   private readonly pending: number[] = new Array({{ states | length }}).fill(0);
+  /** A composite or submachine state that has finished inside, waiting for its do activities to end to complete. */
+  private readonly waiting: boolean[] = new Array({{ states | length }}).fill(false);
 {% endif %}
 {% if features.deferral %}
   private deferred: number[] = [];
@@ -320,8 +330,17 @@ export class {{ machine.name }} {
 {% for s in states if s.submachine %}
     this.submachines[{{ s.index }}] = new {{ s.submachine.machine }}(actions.submachines.{{ s.name }}, {
       clock: options.clock,
+{% if s.activities %}
+      onFinished: () => {
+        if (this.ready({{ s.index }})) this.post(COMPLETION, {{ s.index }}, '');
+      },
+{% else %}
       onFinished: () => this.post(COMPLETION, {{ s.index }}, ''),
+{% endif %}
       onExitPoint: (point: string) => this.post(EXIT_POINT, {{ s.index }}, point),
+{% if s.submachine.terminates %}
+      onTerminate: () => this.terminate(),
+{% endif %}
       onTrace: (machine, kind, id, name) => this.options.onTrace?.(`{{ machine.name }}.{{ s.name }}${machine.includes('.') ? machine.slice(machine.indexOf('.')) : ''}`, kind, id, name),
     });
 {% endfor %}
@@ -393,7 +412,13 @@ export class {{ machine.name }} {
   activityDone(activity: {{ machine.name }}Activity): void {
 {% if features.activities %}
     STATE_ACTIVITIES.forEach((list, s) => {
-      if (list.includes(activity) && this.isActive(s) && this.pending[s] > 0 && --this.pending[s] === 0) this.completion(s);
+      if (!list.includes(activity) || !this.isActive(s) || this.pending[s] === 0 || --this.pending[s] > 0) return;
+      if (COMPLETES[s] === 'activities') this.completion(s);
+      else if (this.waiting[s]) {
+        this.waiting[s] = false;
+        if (COMPLETES[s] === 'submachine') this.work.push([COMPLETION, s, '']);
+        else this.completion(s);
+      }
     });
 {% endif %}
 {% for a in submachineActivities %}
@@ -610,7 +635,8 @@ export class {{ machine.name }} {
     this.completed[s] = false;
     this.trace('enter', STATE_IDS[s], STATE_NAMES[s]);
 {% if features.activities %}
-    if (COMPLETES[s] === 'activities') this.pending[s] = STATE_ACTIVITIES[s].length;
+    this.pending[s] = STATE_ACTIVITIES[s].length;
+    this.waiting[s] = false;
 {% endif %}
     switch (s) {
 {% for s in states if s.entry %}
@@ -675,13 +701,30 @@ export class {{ machine.name }} {
     const owner = OWNER_OF[region];
     const regions = owner < 0 ? TOP_REGIONS : REGIONS_OF[owner];
     if (!regions.every((r) => this.active[r] >= 0 && IS_FINAL[this.active[r]])) return;
-    if (owner >= 0) this.completion(owner);
-    else {
+    if (owner >= 0) {
+{% if features.activities %}
+      if (this.ready(owner)) this.completion(owner);
+{% else %}
+      this.completion(owner);
+{% endif %}
+    } else {
       this.finished = true;
       this.options.onFinished?.();
     }
   }
 
+{% if features.activities %}
+  /**
+   * A composite or submachine state finished inside: whether it completes now, or once its do activities have ended
+   * (14.2.3.8.3).
+   */
+  private ready(s: number): boolean {
+    if (this.pending[s] === 0) return true;
+    this.waiting[s] = true;
+    return false;
+  }
+
+{% endif %}
   private completion(s: number): void {
     this.completed[s] = true;
     this.work.push([COMPLETION, s, '']);
@@ -708,6 +751,11 @@ export class {{ machine.name }} {
 {% endif %}
     this.queue.length = 0;
     this.work.length = 0;
+    // Inside a parent machine, the whole machine terminates (14.2.3.7): the outermost one aborts the do activities.
+    if (this.options.onTerminate) {
+      this.options.onTerminate();
+      return;
+    }
     this.abortActivities();
     this.actions.onTerminate();
   }

@@ -284,6 +284,9 @@ pub struct SubmachineInfo {
     pub default_entry: bool,
     /// What entering it leads to at once, without waiting for an event (`validation::at_once`).
     pub at_once: MachineAtOnce,
+    /// It uses, directly or through other machines, the machine referencing it: a submachine that would contain
+    /// itself.
+    pub recursive: bool,
 }
 
 /// What entering a machine leads to at once, through completion transitions alone, without waiting for an event.

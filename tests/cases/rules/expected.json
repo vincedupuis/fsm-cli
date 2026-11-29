@@ -19,6 +19,32 @@
       "severity": "error"
     }
   ],
+  "AfterStart.fsm": [
+    {
+      "id": "start",
+      "line": 16,
+      "message": "A junction reached after an initial pseudostate needs an [else] branch, taken when no other guard holds.",
+      "severity": "error"
+    },
+    {
+      "id": "fromPoint",
+      "line": 24,
+      "message": "A junction reached after an entry point of the machine needs an [else] branch, taken when no other guard holds.",
+      "severity": "error"
+    },
+    {
+      "id": "byDefault",
+      "line": 53,
+      "message": "A junction reached after a history pseudostate needs an [else] branch, taken when no other guard holds.",
+      "severity": "error"
+    },
+    {
+      "id": "afterJoin",
+      "line": 123,
+      "message": "A junction reached after a join needs an [else] branch, taken when no other guard holds.",
+      "severity": "error"
+    }
+  ],
   "AnyConflicts.fsm": [
     {
       "id": "Q#1",
@@ -224,6 +250,26 @@
       "severity": "error"
     }
   ],
+  "Forks.fsm": [
+    {
+      "id": "cousinsFork",
+      "line": 16,
+      "message": "The targets of a fork must be in different orthogonal regions.",
+      "severity": "error"
+    },
+    {
+      "id": "nestedFork",
+      "line": 24,
+      "message": "The targets of a fork must be in different orthogonal regions.",
+      "severity": "error"
+    },
+    {
+      "id": "cousinsJoin",
+      "line": 71,
+      "message": "The sources of a join must be in different orthogonal regions.",
+      "severity": "error"
+    }
+  ],
   "HistoryDefault.fsm": [
     {
       "id": "P.history#1",
@@ -358,7 +404,7 @@
     {
       "id": "C.out#1",
       "line": 71,
-      "message": "Transitions leaving exit point 'out' must target a vertex outside 'C'.",
+      "message": "Transitions leaving exit point 'out' must target a vertex outside 'C', 'C' itself or one of its entry points.",
       "severity": "error"
     },
     {
@@ -485,6 +531,12 @@
       "id": "O#1",
       "line": 107,
       "message": "Transitions entering a join cannot have guards or triggers.",
+      "severity": "error"
+    },
+    {
+      "id": "join1*",
+      "line": 49,
+      "message": "The sources of a join must be in different orthogonal regions.",
       "severity": "error"
     },
     {
@@ -709,6 +761,12 @@
       "id": "fork1*#1",
       "line": 13,
       "message": "Transitions leaving a fork must target a state.",
+      "severity": "error"
+    },
+    {
+      "id": "fork1*",
+      "line": 9,
+      "message": "The targets of a fork must be in different orthogonal regions.",
       "severity": "error"
     },
     {

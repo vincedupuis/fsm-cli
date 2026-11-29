@@ -37,11 +37,11 @@ order.activeStates;      // ['Payment']
 ```
 
 - **Actions:** every function called by an entry, exit or transition action behavior is a `void` method of the actions interface. Every function called by a guard, invariant or pre/postcondition is a `boolean` method.
-- **Do activities** `do / blinkLed()` become `startBlinkLed()` and `stopBlinkLed()`. Call `machine.activityDone('blinkLed')` when an activity ends by itself; a submachine's is named by the submachine state leading to it: `order.activityDone('Payment.authorize')`. A state with do activities completes when all of them have ended. An activity listed twice in one `do` is started, stopped and awaited once.
+- **Do activities** `do / blinkLed()` become `startBlinkLed()` and `stopBlinkLed()`. Call `machine.activityDone('blinkLed')` when an activity ends by itself; a submachine's is named by the submachine state leading to it: `order.activityDone('Payment.authorize')`. A state with do activities completes when all of them have ended; a composite or submachine state, once its regions have reached their final states (or its submachine has finished) and its do activities have ended. An activity listed twice in one `do` is started, stopped and awaited once.
 - **Time events** `after(5m)` use `setTimeout`. Pass `{ clock }` to control time in tests.
 - **Submachines:** each machine gets its own class. `OrderActions.submachines.Payment` gives the actions of the `Payment` submachine state. The parent routes events to the running submachine and follows its exit points. `Order.ts` imports `Payment.ts`, so generate `Payment.fsm` too, for example with `fsm write "models/*.fsm" …`.
 - **Constraints:** invariants, preconditions and postconditions call `onConstraintViolation(kind, element)`.
-- `terminate` calls `onTerminate()` and stops the machine. The transition to the terminate pseudostate leaves its source like any transition; the do activities of the states still active are then aborted, without exit behaviors.
+- `terminate` calls `onTerminate()` and stops the machine; reached inside a submachine, it terminates the outermost machine, whose `onTerminate()` is called instead. The transition to the terminate pseudostate leaves its source like any transition; the do activities of the states still active are then aborted, without exit behaviors.
 - **Tracing:** pass `onTrace` in the options to know what the machine does, for example to write a log (see [Tracing](#tracing)).
 - **Other methods:** `startAt(point)` enters through one of the machine's entry points (a machine without an initial pseudostate has no `start()`: it is entered this way only). `stop()` leaves every state. `resume()` re-enters what was active when it was stopped.
 - Identifiers that are TypeScript keywords get a `_` suffix (`delete()` → `delete_()`).
@@ -88,10 +88,10 @@ Boost.SML runs the transition tables: one per composite state, with a `*` initia
 | --- | --- |
 | Transition leaving a composite state from one of its substates, exit point, join | The substate takes the event, then the table of the composite state being left takes an internal event that continues the transition. A join's sources check, when they complete, that the others have completed. |
 | Transition entering a nested state, entry point, fork, history | Every region starts in an initial pseudostate whose anonymous transitions enter the region by default, follow the route set by the transition, or restore the region's last active state (shallow or deep). |
-| Local transition | A transition of each substate of the composite state, which leaves the active substate but not the composite state. |
+| Local transition | A transition of each substate of the composite state, in the region holding the target when it has several, which leaves the active substate of that region but not the composite state. |
 | Orthogonal regions reacting to the same event, a later one with guards | Boost.SML fires the transitions region after region. Before dispatching the event, the runtime evaluates the guards (and preconditions) the transitions are selected with, in the same order, and the rows read these values: a later region's guards don't see the earlier regions' actions. |
 
-What it cannot express stops the generation with an error, and nothing is written: a local transition of a state with several regions, and names that would not compile (an event named like a method of the generated class, a function used both as a behavior and as a condition).
+What it cannot express stops the generation with an error, and nothing is written: a local transition of a state with several regions whose target is in more than one of them, or that shares its trigger with a transition leaving the state, and names that would not compile (an event named like a method of the generated class, a function used both as a behavior and as a condition).
 
 ## Tracing
 
@@ -139,11 +139,11 @@ Top level:
 | `actions`, `conditions`, `activities` | Names of the functions called by behaviors, by conditions, and by do activities. |
 | `submachineActivities` | The do activities of the submachines, which the machine's `activityDone` also takes: `name` (`Payment.authorize`, the submachine state then the activity as the submachine's `activityDone` takes it), `id` (`Payment_authorize`, an identifier unique among the machine's activities), `state` (the submachine state), `submachine` (its machine's name), `activity` and `activityId` (the activity as the submachine's `activityDone` takes it, and its identifier there) |
 | `transitions` | Everything that can fire: `index`, `id` (of the UML transition, or of the join), `name`, `label`, `kind` (`external`/`internal`/`local`/`join`/`exitPoint`), `source`/`sourceIndex`, `steps`, `via` (the pseudostates it goes through, in order: `kind`, `name`, `id`; those of its own way through junctions, and those of every branch of its choices) |
-| `submachines` | Distinct machines used by submachine states: `name`, `href` (the path of its file, as the submachine state writes it), `events`, `entryPoints` and `exitPoints` (names), `defaultEntry` (it can be started by default), `timers` (it uses time events, itself or in its submachines), `states`, `activities` (what its `activityDone` takes, its own and its submachines': `name`, `id`) |
+| `submachines` | Distinct machines used by submachine states: `name`, `href` (the path of its file, as the submachine state writes it), `events`, `entryPoints` and `exitPoints` (names), `defaultEntry` (it can be started by default), `timers` (it uses time events, itself or in its submachines), `terminates` (it can reach a terminate pseudostate, itself or in its submachines), `states`, `activities` (what its `activityDone` takes, its own and its submachines': `name`, `id`) |
 | `entryPoints`, `exitPoints` | The machine's own connection points: `name`, `id`, and `steps` for entry points. |
 | `start` | Steps of the default entry. |
 | `invariants` | The states that have an invariant. |
-| `features` | Booleans: `defaultEntry` (every top-level region has an initial pseudostate; without it, the machine is entered through its entry points only, and the bundled templates write no `start()`/`startMachine()`), `timers`, `submachineTimers`, `anyTimers` (one of the two), `activities`, `submachineActivities` (a submachine has do activities, itself or through its own submachines), `history`, `deferral`, `choices`, `joins`, `terminate`, `submachines`, `entryPoints`, `exitPoints`, `invariants`, `preconditions`, `postconditions`, `constraints`, so a template can leave out unused runtime parts. |
+| `features` | Booleans: `defaultEntry` (every top-level region has an initial pseudostate; without it, the machine is entered through its entry points only, and the bundled templates write no `start()`/`startMachine()`), `timers`, `submachineTimers`, `anyTimers` (one of the two), `activities`, `submachineActivities` (a submachine has do activities, itself or through its own submachines), `history`, `deferral`, `choices`, `joins`, `terminate` (a terminate pseudostate, the machine's or a submachine's), `submachines`, `entryPoints`, `exitPoints`, `invariants`, `preconditions`, `postconditions`, `constraints`, so a template can leave out unused runtime parts. |
 | `tables` | The machine as nested transition tables ([below](#transition-tables)). |
 
 References to other elements are `{ name, index }` objects, or a `…Index` number.
@@ -156,7 +156,7 @@ References to other elements are `{ name, index }` objects, or a `…Index` numb
 | `kind`, `isFinal` | `simple`, `composite`, `submachine`, `final` |
 | `region`/`regionIndex`, `parent`/`parentIndex`, `depth`, `regions` | Position in the hierarchy. |
 | `entry`, `exit` | Steps of the state's own entry: the entry behavior, then starting do activities and timers. Steps of its own exit: stopping the submachine, timers and activities, then the exit behavior. |
-| `activities`, `timers`, `deferred`, `invariant`, `stereotype`, `submachine` | `submachine` is `{ machine, href }` or null. |
+| `activities`, `timers`, `deferred`, `invariant`, `stereotype`, `submachine` | `submachine` is `{ machine, href, terminates }` or null (`terminates`: the submachine can reach a terminate pseudostate, itself or through its own submachines). |
 | `completes` | When the completion event occurs: `immediate`, `activities`, `regions`, `submachine`, `never` |
 | `handlers` | Triggered transitions grouped by signal: `signal`, `signalIndex`, `kind`, `candidates`, `exhaustive` (the last candidate is unconditional). A transition triggered by `all` is a candidate for every event the state's other transitions don't name and the state doesn't defer. |
 | `completion` | Candidates for the completion event. |

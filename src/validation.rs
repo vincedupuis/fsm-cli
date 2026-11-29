@@ -251,9 +251,8 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                         c.add(&t.id, Error, "Transitions leaving a fork must target a state.".into());
                     }
                 }
-                let regions: Vec<Option<&str>> =
-                    out.iter().map(|t| c.ix.vertex(&t.target).map(|g| c.ix.v(g).parent.as_str())).collect();
-                if distinct(&regions) != regions.len() {
+                let targets: Vec<usize> = out.iter().filter_map(|t| c.ix.vertex(&t.target)).collect();
+                if !pairwise_orthogonal(&c, &targets) {
                     c.add(&v.id, Error, "The targets of a fork must be in different orthogonal regions.".into());
                 }
             }
@@ -275,9 +274,8 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                         c.add(&t.id, Error, "Transitions entering a join must come from a state.".into());
                     }
                 }
-                let regions: Vec<Option<&str>> =
-                    inc.iter().map(|t| c.ix.vertex(&t.source).map(|s| c.ix.v(s).parent.as_str())).collect();
-                if distinct(&regions) != regions.len() {
+                let sources: Vec<usize> = inc.iter().filter_map(|t| c.ix.vertex(&t.source)).collect();
+                if !pairwise_orthogonal(&c, &sources) {
                     c.add(&v.id, Error, "The sources of a join must be in different orthogonal regions.".into());
                 }
             }
@@ -414,10 +412,15 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                     for t in &out {
                         if let Some(target) = c.ix.vertex(&t.target) {
                             let oid = &c.ix.v(o).id;
-                            if c.ix.v(target).id == *oid || c.ix.is_inside(target, oid) {
+                            // Back into the state, as an external self-transition may (14.2.4.9): the state itself
+                            // or one of its entry points.
+                            let gv = c.ix.v(target);
+                            let back = gv.id == *oid || (gv.vtype == VertexType::EntryPoint && gv.parent == *oid);
+                            if !back && c.ix.is_inside(target, oid) {
                                 let msg = format!(
-                                    "Transitions leaving exit point {} must target a vertex outside {}.",
+                                    "Transitions leaving exit point {} must target a vertex outside {}, {} itself or one of its entry points.",
                                     c.name(Some(vi)),
+                                    c.name(Some(o)),
                                     c.name(Some(o))
                                 );
                                 c.add(&t.id, Error, msg);
@@ -472,9 +475,17 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                     for t in &inc {
                         if let (Some(src), Some(o)) = (c.ix.vertex(&t.source), owner) {
                             let oid = &c.ix.v(o).id;
-                            if c.ix.v(src).id == *oid || c.ix.is_inside(src, oid) {
+                            // Back into the state, as an external self-transition may (14.2.4.9): from the state
+                            // itself or one of its exit references.
+                            let sv = c.ix.v(src);
+                            let back = sv.id == *oid
+                                || (sv.vtype == VertexType::ConnectionPointRef
+                                    && sv.point_kind == PointKind::Exit
+                                    && sv.parent == *oid);
+                            if !back && c.ix.is_inside(src, oid) {
                                 let msg = format!(
-                                    "Transitions into entry reference {label} must come from outside {}.",
+                                    "Transitions into entry reference {label} must come from outside {}, from {} itself or from one of its exit references.",
+                                    c.name(Some(o)),
                                     c.name(Some(o))
                                 );
                                 c.add(&t.id, Error, msg);
@@ -515,6 +526,13 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                 if let Some(sub) = &v.submachine {
                     if c.submachines.get(sub).is_some_and(|i| !i.found) {
                         c.add(&v.id, Error, format!("The referenced state machine '{sub}' was not found."));
+                    }
+                    if c.submachines.get(sub).is_some_and(|i| i.found && i.recursive) {
+                        let msg = format!(
+                            "Submachine state {} uses '{sub}', which uses this machine again (directly or through other machines): a machine can't contain itself.",
+                            c.name(Some(vi))
+                        );
+                        c.add(&v.id, Error, msg);
                     }
                     if !v.regions.is_empty() {
                         let msg = format!("Submachine state {} cannot also own regions.", c.name(Some(vi)));
@@ -1102,8 +1120,24 @@ fn cycle_kinds(cycle: &[VertexType]) -> String {
     chars.next().map_or_else(String::new, |f| f.to_uppercase().collect::<String>() + chars.as_str())
 }
 
-fn distinct(items: &[Option<&str>]) -> usize {
-    items.iter().collect::<HashSet<_>>().len()
+/// Every two of `vertices` are in different regions of the innermost state (or the machine) containing both, as
+/// the OCL of `transitions_outgoing` and `transitions_incoming` (14.5.6.7) asks: never one inside the other, nor in
+/// one region of a state further out.
+fn pairwise_orthogonal(c: &Checker, vertices: &[usize]) -> bool {
+    vertices.iter().enumerate().all(|(i, &a)| {
+        vertices[i + 1..].iter().all(|&b| {
+            let around_b = c.ix.ancestors(b);
+            let lca = c.ix.ancestors(a).into_iter().map(Some).chain(std::iter::once(None)).find(|o| match o {
+                Some(s) => around_b.contains(s),
+                None => true,
+            });
+            let Some(lca) = lca else { return false };
+            match (region_within(c, a, lca), region_within(c, b, lca)) {
+                (Some(ra), Some(rb)) => ra != rb,
+                _ => false,
+            }
+        })
+    })
 }
 
 /// Names are the identity of elements in the file: the rules of a name (no spaces, as ids and trace lines are
@@ -1299,8 +1333,10 @@ fn needs_else(c: &mut Checker, id: &str, out: &[&Transition], msg: String) {
     }
 }
 
-/// The junctions and state exit points reached after a choice or an exit reference (through other junctions and exit
-/// points), when their source state has already been left, with what they are reached after.
+/// The junctions and state exit points reached where the transition can no longer stay put (through other junctions
+/// and exit points), with what they are reached after: after a choice or an exit reference, when their source state
+/// has already been left; after an initial pseudostate, a history pseudostate's default, one of the machine's entry
+/// points or a join, when there is no source state to stay in.
 fn reached_after_leaving<'m>(c: &Checker<'m>) -> HashMap<&'m str, &'static str> {
     let mut found: HashMap<&'m str, &'static str> = HashMap::new();
     let mut work: Vec<(usize, &'static str)> = Vec::new();
@@ -1308,6 +1344,10 @@ fn reached_after_leaving<'m>(c: &Checker<'m>) -> HashMap<&'m str, &'static str> 
         match v.vtype {
             VertexType::Choice => work.push((vi, "a choice")),
             VertexType::ConnectionPointRef if v.point_kind == PointKind::Exit => work.push((vi, "an exit reference")),
+            VertexType::Initial => work.push((vi, "an initial pseudostate")),
+            VertexType::ShallowHistory | VertexType::DeepHistory => work.push((vi, "a history pseudostate")),
+            VertexType::EntryPoint if !c.ix.has_vertex(&v.parent) => work.push((vi, "an entry point of the machine")),
+            VertexType::Join => work.push((vi, "a join")),
             _ => {}
         }
     }

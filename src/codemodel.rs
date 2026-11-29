@@ -176,6 +176,9 @@ pub struct CodeState {
 pub struct SubmachineRef {
     pub machine: String,
     pub href: String,
+    /// The submachine can reach a terminate pseudostate (itself or through its own submachines): it then terminates
+    /// this machine too.
+    pub terminates: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -284,6 +287,8 @@ pub struct CodeSubmachine {
     pub states: Vec<Ref>,
     /// The activities its `activityDone` takes: its own and its submachines'.
     pub activities: Vec<CodeActivity>,
+    /// It can reach a terminate pseudostate (itself or through its own submachines), which terminates this machine.
+    pub terminates: bool,
 }
 
 /// An activity a machine's `activityDone` takes.
@@ -849,6 +854,7 @@ impl<'a> Builder<'a> {
                 entry_points: sub.entry_points.iter().map(|p| p.name.clone()).collect(),
                 exit_points: sub.exit_points.iter().map(|p| p.name.clone()).collect(),
                 timers: uses_timers(sub),
+                terminates: sub.features.terminate,
                 default_entry: sub.features.default_entry,
                 states: states
                     .iter()
@@ -2120,10 +2126,17 @@ impl<'a> Builder<'a> {
             invariant,
             stereotype: vx.stereotype.clone(),
             submachine: match &vx.submachine {
-                Some(href) => Some(SubmachineRef {
-                    machine: self.options.submachines.get(href).map(|s| s.machine.name.clone()).unwrap_or_default(),
-                    href: href.clone(),
-                }),
+                Some(href) => {
+                    let sub = self.options.submachines.get(href);
+                    let terminates = sub.is_some_and(|s| s.features.terminate);
+                    // A terminate inside the submachine terminates this machine (14.2.3.7).
+                    self.features.terminate |= terminates;
+                    Some(SubmachineRef {
+                        machine: sub.map(|s| s.machine.name.clone()).unwrap_or_default(),
+                        href: href.clone(),
+                        terminates,
+                    })
+                }
                 None => None,
             },
             completes,

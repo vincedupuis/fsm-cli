@@ -175,7 +175,7 @@ options:
 {% if p.kind == "topRegions" %}
 {% do error("Transition '", p.element, "': Boost.SML cannot run a transition between the machine's top-level regions", id=p.id) %}
 {% elif p.kind == "localRegions" %}
-{% do error("Transition '", p.element, "': Boost.SML has no local transitions, and ", p.state, " has several regions, which a transition of one region cannot leave together", id=p.id) %}
+{% do error("Transition '", p.element, "': Boost.SML has no local transitions, and this one would leave several regions of ", p.state, " together, or shares its trigger with a transition that leaves ", p.state, id=p.id) %}
 {% else %}
 {% do error("Transition '", p.element, "': the Boost.SML tables cannot express it (", p.detail, ")", id=p.id) %}
 {% endif %}
@@ -371,6 +371,11 @@ public:
         virtual ~Listener() = default;
         /// Every top-level region reached a final state.
         virtual void onFinished() {}
+{% if features.terminate %}
+        /// The machine reached a terminate pseudostate. Returns true when the listener, a parent machine running this
+        /// one, terminates as a whole (14.2.3.7): the parent then aborts the do activities and is told instead.
+        virtual bool onTerminate() { return false; }
+{% endif %}
 {% if exitPoints %}
         /// The machine left through one of its exit points.
         virtual void onExitPoint({{ machine.name }}ExitPoint point) { (void)point; }
@@ -595,6 +600,8 @@ struct Context {
     std::array<bool, STATE_COUNT> completed{};
     /// Do activities still running in each state.
     std::array<int, STATE_COUNT> pending{};
+    /// A composite or submachine state that has finished inside, waiting for its do activities to end to complete.
+    std::array<bool, STATE_COUNT> waiting{};
 {% if features.submachines %}
     /// How each submachine state starts its submachine: 0 by default, 1 resumed, 2 + n at its entry point n.
     std::array<int, STATE_COUNT> submode{};
@@ -616,6 +623,8 @@ struct Context {
 {% endif %}
     bool finished = false;
     bool terminated = false;
+    /// The machine is processing an event or a completion.
+    bool running = false;
 {% if features.deferral %}
     bool fired = false;
     bool deferredNow = false;
@@ -628,9 +637,15 @@ struct Context {
     struct {{ st.name }}Listener final : {{ sub.name }}::Listener {
         explicit {{ st.name }}Listener(Context& c) : c(c) {}
         void onFinished() override {
-            if (c.isActive({{ st.index }})) c.completion({{ st.index }});
+            if (c.isActive({{ st.index }}) && c.ready({{ st.index }})) c.completion({{ st.index }});
             c.run();
         }
+{% if sub.terminates %}
+        bool onTerminate() override {
+            c.submachineTerminated();
+            return true;
+        }
+{% endif %}
 {% if sub.exitPoints %}
         void onExitPoint({{ sub.name }}ExitPoint point) override {
             (void)point;
@@ -757,7 +772,8 @@ struct Context {
         active[REGION_OF[s]] = s;
         completed[s] = false;
         trace("enter", STATE_IDS[s], STATE_NAMES[s]);
-        if (COMPLETES[s] == 1) pending[s] = ACTIVITY_COUNT[s];
+        pending[s] = ACTIVITY_COUNT[s];
+        waiting[s] = false;
     }
 
     void entered(int s) {
@@ -779,10 +795,29 @@ struct Context {
             if (OWNER_OF[r] == owner && (active[r] < 0 || !IS_FINAL[active[r]])) return;
         }
         if (owner >= 0) {
-            completion(owner);
+            if (ready(owner)) completion(owner);
         } else {
             finished = true;
             if (listener) listener->onFinished();
+        }
+    }
+
+    /// A composite or submachine state finished inside: whether it completes now, or once its do activities have
+    /// ended (14.2.3.8.3).
+    bool ready(int s) {
+        if (pending[s] == 0) return true;
+        waiting[s] = true;
+        return false;
+    }
+
+    /// One of the do activities of `s` ended by itself.
+    void activityEnded(int s) {
+        if (!isActive(s) || pending[s] == 0 || --pending[s] > 0) return;
+        if (COMPLETES[s] == 1) {
+            completion(s);
+        } else if (waiting[s]) {
+            waiting[s] = false;
+            completion(s);
         }
     }
 
@@ -909,6 +944,13 @@ struct Context {
 {% if features.terminate %}
 
     [[noreturn]] void terminate() {
+        stopTerminated();
+        throw Terminated{};
+    }
+
+    /// Stops at a terminate pseudostate; inside a parent machine, the parent terminates as a whole and aborts the do
+    /// activities.
+    void stopTerminated() {
         terminated = true;
 {% if features.timers %}
         for (int t = 0; t < TIMER_COUNT; ++t) cancelTimer(t);
@@ -916,9 +958,16 @@ struct Context {
         queue.clear();
         work.clear();
         continuations.clear();
+        if (listener && listener->onTerminate()) return;
         abortActivities();
         actions.onTerminate();
-        throw Terminated{};
+    }
+
+    /// A submachine reached a terminate pseudostate: this machine terminates too, and stops at once when it is the
+    /// one running.
+    void submachineTerminated() {
+        stopTerminated();
+        if (running) throw Terminated{};
     }
 {% endif %}
 
@@ -997,7 +1046,6 @@ struct Runtime final : Context {
     using Context::Context;
 
     std::optional<sml::sm<Machine>> sm;
-    bool running = false;
 
     /// Sets running while processing, and resets it even when an exception leaves.
     struct Running {
@@ -1231,7 +1279,7 @@ void {{ machine.name }}::activityDone({{ machine.name }}Activity activity) {
     Runtime& c = *runtime_;
 {% for s in states %}
 {% for a in s.activities %}
-    if (activity == {{ machine.name }}Activity::{{ a | id }} && c.isActive({{ s.index }}) && c.pending[{{ s.index }}] > 0 && --c.pending[{{ s.index }}] == 0) c.completion({{ s.index }});
+    if (activity == {{ machine.name }}Activity::{{ a | id }}) c.activityEnded({{ s.index }});
 {% endfor %}
 {% endfor %}
 {% for a in submachineActivities %}
