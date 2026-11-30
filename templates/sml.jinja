@@ -730,49 +730,54 @@ struct Context {
         (void)signal;
         const int s = active[region];
         if (s < 0) return false;
+{% for s in states if s.regions %}
+{% if loop.first %}
         bool used = false;
         switch (s) {
-{% for s in states if s.regions %}
+{% endif %}
         case {{ s.index }}: // {{ s.name }}
 {% for r in s.regions %}
             used = preselectRegion({{ r.index }}, signal) || used;
 {% endfor %}
             break;
-{% endfor %}
+{% if loop.last %}
         default:
             break;
         }
         if (used) return true;
-        switch (s) {
+{% endif %}
+{% endfor %}
 {% for s in states if s.submachine or s.handlers or s.deferred %}
+{% if loop.first %}
+        switch (s) {
+{% endif %}
         case {{ s.index }}: // {{ s.name }}
 {% if s.submachine %}
             // What the submachine picks fires in this machine's region order; when it takes nothing, it ends its
             // step now.
-            switch (signal) {
 {% for sub in submachines if sub.href == s.submachine.href %}
 {% for name in sub.events %}
 {% for e in events if e.name == name %}
-            case {{ e.signalIndex }}:
+            if (signal == {{ e.signalIndex }}) {
                 if (sub_{{ s.name }}.offer({{ sub.name }}Event::{{ e.name | id }})) {
                     picks.push_back({{ -2 - s.index }});
                     return true;
                 }
                 sub_{{ s.name }}.fireOffered();
-                break;
-{% endfor %}
-{% endfor %}
-{% endfor %}
-            default:
-                break;
             }
+{% endfor %}
+{% endfor %}
+{% endfor %}
 {% endif %}
 {% if s.handlers %}
             switch (signal) {
 {% for h in s.handlers %}
             case {{ h.signalIndex }}: // {{ h.signal }}
+{# Candidates after one without a guard or a precondition can't be reached: not written. #}
+{% set taken = namespace(always=false) %}
 {% for c in h.candidates %}
-{% if c.guard or c.precondition %}
+{% if taken.always %}
+{% elif c.guard or c.precondition %}
                 {
                     const bool g = {{ c.guard | guard(prefix="actions.", in="isActive({index})") }};
                     guards[{{ c.transitionIndex }}] = g ? 1 : 2;
@@ -796,11 +801,14 @@ struct Context {
 {% endif %}
                 }
 {% else %}
+{% set taken.always = true %}
                 picks.push_back({{ c.transitionIndex }});
                 return true;
 {% endif %}
 {% endfor %}
+{% if not taken.always %}
                 break;
+{% endif %}
 {% endfor %}
             default:
                 break;
@@ -817,10 +825,13 @@ struct Context {
             }
 {% endif %}
             return false;
-{% endfor %}
+{% if loop.last %}
         default:
-            return false;
+            break;
         }
+{% endif %}
+{% endfor %}
+        return false;
     }
 
     void trace(const char* kind, const char* id, const char* name) {
