@@ -148,6 +148,12 @@ pub struct Trigger {
 #[derive(Debug, Clone, Serialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum GuardTerm {
+    /// The event's transition being fired: the transitions an event fires are picked first (code model
+    /// `transitions[].exitsIndex` for their conflicts), then fired one by one, in region order.
+    Picked {
+        #[serde(rename = "transitionIndex")]
+        transition_index: usize,
+    },
     /// `transitionIndex`: the transition (code model `transitions`) whose candidate it is; -1 on a choice's branch.
     Condition {
         condition: Condition,
@@ -235,7 +241,7 @@ pub enum TableAction {
 
 #[derive(Debug, Clone, Serialize)]
 pub struct TableNote {
-    /// `leave`, `enter`, `entryPoint`, `exitPoint`, `fork`, `join`, `history`, `local`, `orthogonal`; problems:
+    /// `leave`, `enter`, `entryPoint`, `exitPoint`, `fork`, `join`, `history`, `local`; problems:
     /// `topRegions`, `localRegions`, `unexpected`.
     pub kind: &'static str,
     /// Id of the element (derived from the names, see format.rs), for locations ('' when unknown).
@@ -562,8 +568,6 @@ impl<'a> Lowering<'a> {
             self.state_rows(s);
         }
 
-        self.orthogonal_notes();
-
         let mut list = Vec::new();
         for key in order {
             let mut d = self.drafts.remove(&key).unwrap();
@@ -863,7 +867,7 @@ impl<'a> Lowering<'a> {
             } else {
                 table_trigger(&self.timer_events[h.signal_index - cm.events.len()])
             };
-            self.candidates(s, trigger, &h.candidates);
+            self.candidates(s, trigger, &h.candidates, true);
         }
         for d in &s.deferred {
             let Some(e) = cm.events.iter().find(|x| x.name == d.name) else { continue };
@@ -876,7 +880,7 @@ impl<'a> Lowering<'a> {
         }
         if !s.completion.is_empty() {
             let e = self.completion_event(s.index);
-            self.candidates(s, table_trigger(&e), &s.completion);
+            self.candidates(s, table_trigger(&e), &s.completion, false);
         }
         for x in &s.exits {
             let e = self.event(
@@ -885,11 +889,12 @@ impl<'a> Lowering<'a> {
                 Some(Ref { name: s.name.clone(), index: s.index }),
                 &x.point,
             );
-            self.candidates(s, table_trigger(&e), &x.candidates);
+            self.candidates(s, table_trigger(&e), &x.candidates, false);
         }
     }
 
-    fn candidates(&mut self, s: &CodeState, trigger: Trigger, cands: &[CodeCandidate]) {
+    /// The rows of the candidates of `s` for `trigger`; `picked`: an event's, fired only once picked.
+    fn candidates(&mut self, s: &CodeState, trigger: Trigger, cands: &[CodeCandidate], picked: bool) {
         let cm = self.cm;
         let local = cands.iter().any(|c| cm.transitions[c.transition_index].kind == "local");
         // The region of `s` a local transition leaves and re-enters, its target being in that region alone: the
@@ -923,6 +928,9 @@ impl<'a> Lowering<'a> {
         for c in cands {
             let tr = &cm.transitions[c.transition_index];
             let mut guard = Vec::new();
+            if picked {
+                guard.push(GuardTerm::Picked { transition_index: c.transition_index });
+            }
             if !c.requires.is_empty() {
                 guard.push(GuardTerm::Requires { states: c.requires.clone() });
             }
@@ -1404,61 +1412,6 @@ impl<'a> Lowering<'a> {
         }
         if let Some((state, target)) = &found.entered {
             self.notes.push(note("enter", &origin.id, &origin.label, state, target));
-        }
-    }
-
-    /// Orthogonal regions that react to the same signal run one after the other: a later region's guards see the
-    /// earlier ones' effects.
-    fn orthogonal_notes(&mut self) {
-        let cm = self.cm;
-        let owners: Vec<Option<&Rc<CodeState>>> =
-            std::iter::once(None).chain(cm.states.iter().filter(|s| s.regions.len() > 1).map(Some)).collect();
-        for owner in owners {
-            let regions: Vec<usize> = match owner {
-                Some(o) => o.regions.iter().map(|r| r.index).collect(),
-                None => cm.top_regions.iter().map(|r| r.index).collect(),
-            };
-            if regions.len() < 2 {
-                continue;
-            }
-            // Signal → (region, guarded), in order of discovery.
-            let mut signals: Vec<(String, Vec<(usize, bool)>)> = Vec::new();
-            for &r in &regions {
-                let mut inside = Vec::new();
-                fn walk(cm: &CodeModel, rr: usize, inside: &mut Vec<usize>) {
-                    for s in &cm.regions[rr].states {
-                        inside.push(s.index);
-                        for sub in &cm.states[s.index].regions {
-                            walk(cm, sub.index, inside);
-                        }
-                    }
-                }
-                walk(cm, r, &mut inside);
-                for s in inside {
-                    for h in &cm.states[s].handlers {
-                        let guarded = h.candidates.iter().any(|c| c.guard.is_some() || c.precondition.is_some());
-                        let list = match signals.iter().position(|(name, _)| *name == h.signal) {
-                            Some(p) => &mut signals[p].1,
-                            None => {
-                                signals.push((h.signal.clone(), Vec::new()));
-                                &mut signals.last_mut().unwrap().1
-                            }
-                        };
-                        match list.iter_mut().find(|x| x.0 == r) {
-                            Some(known) => known.1 |= guarded,
-                            None => list.push((r, guarded)),
-                        }
-                    }
-                }
-            }
-            let name = owner.map_or(cm.machine.name.as_str(), |o| o.name.as_str());
-            let id = owner.map_or("", |o| o.id.as_str());
-            for (signal, list) in &signals {
-                if list.len() < 2 || !list[1..].iter().any(|x| x.1) {
-                    continue;
-                }
-                self.notes.push(note("orthogonal", id, name, name, signal));
-            }
         }
     }
 }

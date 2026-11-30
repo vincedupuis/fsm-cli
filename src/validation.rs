@@ -1451,8 +1451,8 @@ fn check_orthogonal_regions(c: &mut Checker) {
 }
 
 /// Transitions that could fire together without a guard to choose between them: two leaving the same state on the
-/// same trigger (or several completion transitions), and two in orthogonal regions that leave the same state on the
-/// same event.
+/// same trigger (or several completion transitions), and two in orthogonal regions of a state on the same event, one
+/// of them at least leaving that state (UML 14.2.3.9.3: they conflict, only the first in region order fires).
 fn check_unguarded_conflicts(c: &mut Checker) {
     let model = c.model;
     let protocol = model.kind == MachineKind::Protocol;
@@ -1496,15 +1496,16 @@ fn check_unguarded_conflicts(c: &mut Checker) {
             }
         }
     }
-    // Orthogonal regions: two transitions on the same event, without guards, that both leave the state owning the
-    // regions (only one can fire).
+    // Orthogonal regions: two transitions on the same event, without guards, one of them at least leaving the state
+    // owning the regions (only one can fire). An internal transition stays in its state.
     let candidates: Vec<(&Transition, usize, usize)> = model
         .transitions
         .iter()
-        .filter(|t| t.kind != TransitionKind::Internal && unguarded(t))
+        .filter(|t| unguarded(t))
         .filter_map(|t| {
             let s = c.ix.vertex(&t.source)?;
-            (c.ix.v(s).vtype == VertexType::State).then_some((t, s, c.ix.vertex(&t.target)?))
+            let g = if t.kind == TransitionKind::Internal { s } else { c.ix.vertex(&t.target)? };
+            (c.ix.v(s).vtype == VertexType::State).then_some((t, s, g))
         })
         .collect();
     // Signal and call events, and `all`, which shares every one of them.
@@ -1537,17 +1538,30 @@ fn check_unguarded_conflicts(c: &mut Checker) {
                 continue;
             }
             let aid = &c.ix.v(a).id;
-            let leaves = |g: usize| g == a || !c.ix.is_inside(g, aid);
-            if leaves(g1) && leaves(g2) {
-                let msg = format!(
+            // Its target is the state, a point on its border (leaving it, or leaving and entering it again), or outside.
+            let border = |g: usize| {
+                let v = c.ix.v(g);
+                &v.parent == aid && matches!(v.vtype, VertexType::EntryPoint | VertexType::ExitPoint)
+            };
+            let leaves = |g: usize| g == a || border(g) || !c.ix.is_inside(g, aid);
+            let msg = match (leaves(g1), leaves(g2)) {
+                (true, true) => format!(
                     "{} and {} are in orthogonal regions of {} and both leave it on '{event}' without {what}.",
                     c.name(Some(s1)),
                     c.name(Some(s2)),
                     c.name(Some(a))
-                );
-                reported.insert(t2.id.as_str());
-                found.push((t2.id.clone(), msg));
-            }
+                ),
+                (false, false) => continue,
+                (l1, _) => format!(
+                    "{} and {} are in orthogonal regions of {} and take '{event}' without {what}, but {} leaves it: only one can fire.",
+                    c.name(Some(s1)),
+                    c.name(Some(s2)),
+                    c.name(Some(a)),
+                    c.name(Some(if l1 { s1 } else { s2 }))
+                ),
+            };
+            reported.insert(t2.id.as_str());
+            found.push((t2.id.clone(), msg));
         }
     }
     for (id, msg) in found {

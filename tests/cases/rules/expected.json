@@ -278,6 +278,26 @@
       "severity": "error"
     }
   ],
+  "LeavingConflicts.fsm": [
+    {
+      "id": "B#1",
+      "line": 54,
+      "message": "'A' and 'B' are in orthogonal regions of 'O' and take 'e' without guards, but 'A' leaves it: only one can fire.",
+      "severity": "error"
+    },
+    {
+      "id": "B#2",
+      "line": 55,
+      "message": "'A' and 'B' are in orthogonal regions of 'O' and take 'f' without guards, but 'A' leaves it: only one can fire.",
+      "severity": "error"
+    },
+    {
+      "id": "B#3",
+      "line": 56,
+      "message": "'A' and 'B' are in orthogonal regions of 'O' and take 'g' without guards, but 'A' leaves it: only one can fire.",
+      "severity": "error"
+    }
+  ],
   "Names.fsm": [
     {
       "id": "A.",

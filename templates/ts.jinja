@@ -271,6 +271,38 @@ const EVENT_SIGNAL: Readonly<Record<string, number>> = { {% for e in events %}{{
 const SIGNAL_NAMES: readonly string[] = [{{ signals | map(attribute="name") | map("quote") | join(", ") }}];
 /** Main source state of each transition. */
 const SOURCE_OF: readonly number[] = [{{ transitions | map(attribute="sourceIndex") | join(", ") }}];
+/** The region whose active states each transition leaves (-1: none, an internal transition). */
+const EXITS: readonly number[] = [{{ transitions | map(attribute="exitsIndex") | join(", ") }}];
+
+/** Whether `region` is `scope` or inside one of its states. */
+function within(region: number, scope: number): boolean {
+  for (let r = region; r >= 0; r = OWNER_OF[r] < 0 ? -1 : REGION_OF[OWNER_OF[r]]) if (r === scope) return true;
+  return false;
+}
+
+/**
+ * Whether two picks of one event leave a same state (UML 14.2.3.9.3): a pick is a transition (its index) or what the
+ * submachine of state s picked (-2 - s), which leaves states inside s only, as an internal transition of s does.
+ */
+function conflicts(a: number, b: number): boolean {
+  const scope = (x: number) => (x >= 0 ? EXITS[x] : -1);
+  const inside = (x: number) => (x >= 0 ? (EXITS[x] < 0 ? SOURCE_OF[x] : -1) : -2 - x);
+  const sa = scope(a);
+  const sb = scope(b);
+  if (sa >= 0 && sb >= 0) return within(sa, sb) || within(sb, sa);
+  if (sa >= 0) return inside(b) >= 0 && within(REGION_OF[inside(b)], sa);
+  if (sb >= 0) return inside(a) >= 0 && within(REGION_OF[inside(a)], sb);
+  return false;
+}
+
+/** The transitions an event fires, picked before any of them fires. */
+interface Picked {
+  signal: number;
+  /** NONE, DEFERRED or FIRED. */
+  result: number;
+  /** Transitions, and -2 - s for what the submachine of state s picked. */
+  chosen: number[];
+}
 
 /** A generated state machine used as a submachine. */
 interface Submachine {
@@ -279,7 +311,10 @@ interface Submachine {
   startAt(point: string): void;
   resume(): void;
   stop(): void;
+  /** Picks the transitions `event` fires, without firing them: NONE when it takes none. */
   offer(event: string): number;
+  /** Fires what offer() picked. */
+  fireOffered(): void;
   /** Missing when the machine has no do activities, itself or through its submachines. */
   activityDone?(activity: string): void;
 }
@@ -297,6 +332,8 @@ export class {{ machine.name }} {
   private readonly queue: number[] = [];
   private readonly work: [number, number, string][] = [];
   private running = false;
+  /** Running as a submachine: what offer() picked, for fireOffered(). */
+  private selected: Picked | undefined;
   private finished = false;
   private terminated = false;
 {% if features.activities %}
@@ -446,19 +483,35 @@ export class {{ machine.name }} {
     return this.terminated;
   }
 
-  /** @internal Offers an event to this machine running as a submachine; returns whether it was used. */
+  /**
+   * @internal This machine running as a submachine: picks the transitions `event` fires (its parent fires them, with
+   * fireOffered(), once every region has picked); returns whether it takes the event.
+   */
   offer(event: string): number {
     const signal = EVENT_SIGNAL[event];
+    this.selected = undefined;
     if (signal === undefined || this.terminated || this.running) return NONE;
-    let result: number;
     this.running = true;
     try {
-      result = this.process(signal{{ ", true" if machine.protocol }});
+      this.selected = this.pick(signal);
+    } finally {
+      this.running = false;
+    }
+    return this.selected.result === NONE ? NONE : FIRED;
+  }
+
+  /** @internal Fires what offer() picked. */
+  fireOffered(): void {
+    const picked = this.selected;
+    this.selected = undefined;
+    if (!picked || this.terminated || this.running) return;
+    this.running = true;
+    try {
+      this.fireAll(picked{{ ", true" if machine.protocol }});
     } finally {
       this.running = false;
     }
     this.run();
-    return result === NONE ? NONE : FIRED;
   }
 
   // ---------------------------------------------------------------- run to completion
@@ -503,8 +556,16 @@ export class {{ machine.name }} {
     this.run();
   }
 
-  /** One run-to-completion step: selects the enabled transitions, then fires them. */
-  private process(signal: number{{ ", offered = false" if machine.protocol }}): number {
+  /** One run-to-completion step: picks the transitions the event fires, then fires them. */
+  private process(signal: number): number {
+    return this.fireAll(this.pick(signal));
+  }
+
+  /**
+   * Picks the enabled transitions, in region order (nested states first), every guard evaluated before any fires;
+   * drops a pick that leaves a state an earlier one leaves.
+   */
+  private pick(signal: number): Picked {
     this.trace('event', SIGNAL_NAMES[signal], SIGNAL_NAMES[signal]);
 {% if features.preconditions %}
     this.preconditionFailed = '';
@@ -512,10 +573,22 @@ export class {{ machine.name }} {
     const chosen: number[] = [];
     let result = NONE;
     for (const region of TOP_REGIONS) result = Math.max(result, this.selectRegion(region, signal, chosen));
-    for (const t of chosen) if (!this.terminated && this.isActive(SOURCE_OF[t])) this.fire(t);
+    const kept: number[] = [];
+    for (const x of chosen) if (!kept.some((k) => conflicts(k, x))) kept.push(x);
+    return { signal, result, chosen: kept };
+  }
+
+  /** Fires the picks in order: a transition, or what a submachine picked (-2 - its state). */
+  private fireAll(picked: Picked{{ ", offered = false" if machine.protocol }}): number {
+    const { result, chosen } = picked;
+    for (const x of chosen) {
+      if (this.terminated) break;
+      if (x <= -2) this.submachines[-2 - x].fireOffered();
+      else if (this.isActive(SOURCE_OF[x])) this.fire(x);
+    }
     if (result === FIRED) this.changed();
 {% if features.deferral %}
-    else if (result === DEFERRED) this.deferred.push(signal);
+    else if (result === DEFERRED) this.deferred.push(picked.signal);
 {% endif %}
 {% if features.preconditions %}
     else if (this.preconditionFailed) this.actions.onConstraintViolation('precondition', this.preconditionFailed);
@@ -523,7 +596,7 @@ export class {{ machine.name }} {
 {% if machine.protocol %}
     // An event that a transition names but none of the current states takes: a protocol violation (offered by a
     // parent machine, the parent may still take it).
-    else if (result === NONE && !offered && signal < EVENT_COUNT && TRIGGERED[signal]) this.actions.onConstraintViolation('precondition', SIGNAL_NAMES[signal]);
+    else if (result === NONE && !offered && picked.signal < EVENT_COUNT && TRIGGERED[picked.signal]) this.actions.onConstraintViolation('precondition', SIGNAL_NAMES[picked.signal]);
 {% endif %}
     this.checkInvariants();
     return result;
@@ -549,7 +622,13 @@ export class {{ machine.name }} {
     let result = NONE;
     for (const region of REGIONS_OF[s]) result = Math.max(result, this.selectRegion(region, signal, chosen));
     const sub = this.submachines[s];
-    if (sub && signal < EVENT_COUNT) result = Math.max(result, sub.offer(SIGNAL_NAMES[signal]));
+    if (sub && signal < EVENT_COUNT) {
+      // What the submachine picked fires in this machine's region order; when it takes nothing, it ends its step now.
+      if (sub.offer(SIGNAL_NAMES[signal]) !== NONE) {
+        chosen.push(-2 - s);
+        result = FIRED;
+      } else sub.fireOffered();
+    }
     if (result !== NONE) return result;
     if (this.select(s, signal, chosen)) return FIRED;
 {% if features.deferral %}

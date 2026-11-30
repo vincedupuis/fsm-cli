@@ -23,7 +23,7 @@ guard:
   in: "c.isActive({index})"
 options:
   # Methods of the generated class and of the actions interface, which events and behaviors cannot be named after.
-  classMethods: [startMachine, startMachineAt, resumeMachine, stopMachine, setListener, activityDone, isIn, activeStates, isFinished, isTerminated, offer, abortActivities]
+  classMethods: [startMachine, startMachineAt, resumeMachine, stopMachine, setListener, activityDone, isIn, activeStates, isFinished, isTerminated, offer, fireOffered, abortActivities]
   actionsMethods: [onConstraintViolation, onTerminate]
   # Kinds of row triggers that take an event (the others are entry, exit and anonymous).
   triggers: [event, table]
@@ -36,10 +36,6 @@ options:
     never: 4
 ---
 {# ================================================================ pieces of C++ #}
-
-{# Events that several orthogonal regions take, a later one with guards: their guards are evaluated before any of
-   their transitions fires (UML 14.2.3.9.5), where Boost.SML would fire them region by region. #}
-{% set preselected = tables.notes | selectattr("kind", "eq", "orthogonal") | map(attribute="detail") | list %}
 
 {# The first lines of every file. #}
 {% macro generated() %}
@@ -87,12 +83,12 @@ options:
 
 {# A guard term of a table row: one operand of its guard's &&. #}
 {% macro term(t) -%}
-{% if t.kind == "condition" and preselected and t.transitionIndex >= 0 %}c.guardOf({{ t.transitionIndex }}, [&] { return {{ t.condition | guard }}; })
+{% if t.kind == "picked" %}c.picked({{ t.transitionIndex }})
+{%- elif t.kind == "condition" and t.transitionIndex >= 0 %}c.guardOf({{ t.transitionIndex }}, [&] { return {{ t.condition | guard }}; })
 {%- elif t.kind == "condition" %}({{ t.condition | guard }})
-{%- elif t.kind == "precondition" and preselected %}c.pre(c.preconditionOf({{ t.transitionIndex }}, [&] { return {{ t.condition | guard }}; }), {{ t.label | quote }})
-{%- elif t.kind == "precondition" %}c.pre({{ t.condition | guard }}, {{ t.label | quote }})
+{%- elif t.kind == "precondition" %}c.pre(c.preconditionOf({{ t.transitionIndex }}, [&] { return {{ t.condition | guard }}; }), {{ t.label | quote }})
 {%- elif t.kind == "requires" %}c.allCompleted({ {{ t.states | map(attribute="index") | join(", ") }} })
-{%- elif t.kind == "offer" %}c.sub_{{ t.state.name }}.offer({{ t.submachine }}Event::{{ t.event | id }})
+{%- elif t.kind == "offer" %}c.offered({{ t.state.index }}) && (c.sub_{{ t.state.name }}.fireOffered(), true)
 {%- elif t.kind == "routed" %}c.routed({{ t.region }}, {{ t.route }})
 {%- elif t.kind == "restores" %}c.restores({{ t.region }}, {{ t.route }}, {{ t.state.index }})
 {%- elif t.kind == "defaults" %}c.defaults({{ t.region }})
@@ -432,8 +428,10 @@ public:
     /// A terminate pseudostate was reached.
     bool isTerminated() const;
 
-    /// For a parent machine running this one as a submachine: processes `event` now, and tells whether it was used.
+    /// For a parent machine running this one as a submachine: picks the transitions `event` fires, without firing
+    /// them, and tells whether it takes the event; fireOffered() fires them, once every region of the parent picked.
     bool offer({{ machine.name }}Event event);
+    void fireOffered();
     /// For a parent machine running this one as a submachine, when the parent terminates: aborts the do activities of
     /// the states still active, without exits.
     void abortActivities();
@@ -502,6 +500,10 @@ inline constexpr int TIMER_COUNT = {{ timers | length }};
 inline constexpr std::array<int, STATE_COUNT> REGION_OF = { {{- states | map(attribute="regionIndex") | join(", ") -}} };
 /// State owning each region (-1 for the top-level ones).
 inline constexpr std::array<int, REGION_COUNT> OWNER_OF = { {{- regions | map(attribute="ownerIndex") | join(", ") -}} };
+inline constexpr int TRANSITION_COUNT = {{ transitions | length }};
+/// Main source state of each transition, and the region whose active states it leaves (-1: none, an internal one).
+inline constexpr std::array<int, TRANSITION_COUNT> SOURCE_OF = { {{- transitions | map(attribute="sourceIndex") | join(", ") -}} };
+inline constexpr std::array<int, TRANSITION_COUNT> EXITS = { {{- transitions | map(attribute="exitsIndex") | join(", ") -}} };
 inline constexpr std::array<bool, STATE_COUNT> IS_FINAL = { {{- states | map(attribute="isFinal") | map("lower") | join(", ") -}} };
 /// When each state completes: 0 when entered, 1 when its do activities end, 2 when its regions are final, 3 when its
 /// submachine finishes, 4 never (final states).
@@ -669,34 +671,63 @@ struct Context {
 {% endfor %}
 
     bool isActive(int s) const { return s >= 0 && active[REGION_OF[s]] == s; }
-{% if preselected %}
-
-    /// The guards (and preconditions) of the transitions an event may fire in several orthogonal regions, evaluated
-    /// before any of them fires (UML 14.2.3.9.5): 0 not evaluated, 1 true, 2 false.
-    std::array<signed char, {{ transitions | length }}> guards{};
-    std::array<signed char, {{ transitions | length }}> preconditions{};
+    /// The guards (and preconditions) of the transitions the event being processed may fire, evaluated once, before
+    /// any of them fires (UML 14.2.3.9.5): 0 not evaluated, 1 true, 2 false.
+    std::array<signed char, TRANSITION_COUNT> guards{};
+    std::array<signed char, TRANSITION_COUNT> preconditions{};
+    /// What the event fires, in region order: transitions, and -2 - s for what the submachine of state s picked.
+    std::vector<int> picks;
+    /// The pick being fired: the only one the tables let fire (-1: none, only deferral).
+    int only = -1;
 
     template <class F> bool guardOf(int t, F live) { return guards[t] ? guards[t] == 1 : live(); }
     template <class F> bool preconditionOf(int t, F live) { return preconditions[t] ? preconditions[t] == 1 : live(); }
+    bool picked(int t) const { return only == t; }
+    bool offered(int s) const { return only == -2 - s; }
 
-    /// Evaluates them as the transitions are selected: nested states first, a state's own transitions only when no
-    /// substate takes the event, in priority order. A submachine state's are left to the dispatch: its submachine
-    /// may take the event.
-    void preselect(int signal) {
-        switch (signal) {
-{% for e in signals if e.name in preselected %}
-        case {{ e.index }}:
-{% for r in topRegions %}
-            preselectRegion({{ r.index }}, signal);
-{% endfor %}
-            break;
-{% endfor %}
-        default:
-            break;
+    /// Whether `region` is `scope` or inside one of its states.
+    static bool within(int region, int scope) {
+        for (int r = region; r >= 0; r = OWNER_OF[r] < 0 ? -1 : REGION_OF[OWNER_OF[r]]) {
+            if (r == scope) return true;
         }
+        return false;
+    }
+
+    /// Whether two picks leave a same state (UML 14.2.3.9.3); a submachine's leave states inside its state only.
+    static bool conflicts(int a, int b) {
+        auto scope = [](int x) { return x >= 0 ? EXITS[x] : -1; };
+        auto inside = [](int x) { return x >= 0 ? (EXITS[x] < 0 ? SOURCE_OF[x] : -1) : -2 - x; };
+        const int sa = scope(a);
+        const int sb = scope(b);
+        if (sa >= 0 && sb >= 0) return within(sa, sb) || within(sb, sa);
+        if (sa >= 0) return inside(b) >= 0 && within(REGION_OF[inside(b)], sa);
+        if (sb >= 0) return inside(a) >= 0 && within(REGION_OF[inside(a)], sb);
+        return false;
+    }
+
+    /// Picks what `signal` fires: nested states first, a state's own transitions only when no substate (or its
+    /// submachine) takes the event, in priority order; then drops a pick leaving a state an earlier one leaves.
+    /// Returns whether the event is taken or deferred.
+    bool preselect(int signal) {
+        guards.fill(0);
+        preconditions.fill(0);
+        picks.clear();
+        bool used = false;
+{% for r in topRegions %}
+        used = preselectRegion({{ r.index }}, signal) || used;
+{% endfor %}
+        std::vector<int> kept;
+        for (int x : picks) {
+            bool clash = false;
+            for (int k : kept) clash = clash || conflicts(k, x);
+            if (!clash) kept.push_back(x);
+        }
+        picks = kept;
+        return used;
     }
 
     bool preselectRegion(int region, int signal) {
+        (void)signal;
         const int s = active[region];
         if (s < 0) return false;
         bool used = false;
@@ -716,10 +747,29 @@ struct Context {
 {% for s in states if s.submachine or s.handlers or s.deferred %}
         case {{ s.index }}: // {{ s.name }}
 {% if s.submachine %}
-            return true;
-{% else %}
+            // What the submachine picks fires in this machine's region order; when it takes nothing, it ends its
+            // step now.
             switch (signal) {
-{% for h in s.handlers if h.signal in preselected %}
+{% for sub in submachines if sub.href == s.submachine.href %}
+{% for name in sub.events %}
+{% for e in events if e.name == name %}
+            case {{ e.signalIndex }}:
+                if (sub_{{ s.name }}.offer({{ sub.name }}Event::{{ e.name | id }})) {
+                    picks.push_back({{ -2 - s.index }});
+                    return true;
+                }
+                sub_{{ s.name }}.fireOffered();
+                break;
+{% endfor %}
+{% endfor %}
+{% endfor %}
+            default:
+                break;
+            }
+{% endif %}
+{% if s.handlers %}
+            switch (signal) {
+{% for h in s.handlers %}
             case {{ h.signalIndex }}: // {{ h.signal }}
 {% for c in h.candidates %}
 {% if c.guard or c.precondition %}
@@ -730,13 +780,23 @@ struct Context {
                     if (g) {
                         const bool p = {{ c.precondition | guard(prefix="actions.", in="isActive({index})") }};
                         preconditions[{{ c.transitionIndex }}] = p ? 1 : 2;
-                        if (p) return true;
+                        if (p) {
+                            picks.push_back({{ c.transitionIndex }});
+                            return true;
+                        }
+{% if features.preconditions %}
+                        if (!preconditionFailed) preconditionFailed = {{ c.label | quote }};
+{% endif %}
                     }
 {% else %}
-                    if (g) return true;
+                    if (g) {
+                        picks.push_back({{ c.transitionIndex }});
+                        return true;
+                    }
 {% endif %}
                 }
 {% else %}
+                picks.push_back({{ c.transitionIndex }});
                 return true;
 {% endif %}
 {% endfor %}
@@ -745,6 +805,7 @@ struct Context {
             default:
                 break;
             }
+{% endif %}
 {% if s.deferred %}
             switch (signal) {
 {% for d in s.deferred %}
@@ -756,13 +817,11 @@ struct Context {
             }
 {% endif %}
             return false;
-{% endif %}
 {% endfor %}
         default:
             return false;
         }
     }
-{% endif %}
 
     void trace(const char* kind, const char* id, const char* name) {
         if (listener) listener->onTrace({{ machine.name | quote }}, kind, id, name);
@@ -1097,8 +1156,14 @@ struct Runtime final : Context {
         }
     }
 
-    /// One run-to-completion step for `signal`: Boost.SML selects and fires the transitions.
-    int process(int signal{{ ", bool offered = false" if machine.protocol }}) {
+    /// One run-to-completion step for `signal`: picks what it fires, then Boost.SML fires the picks one by one.
+    int process(int signal) {
+        pick(signal);
+        return fireAll(signal{{ ", false" if machine.protocol }});
+    }
+
+    /// The start of a step: picks what `signal` fires, every guard evaluated before any of it fires.
+    bool pick(int signal) {
 {% if signals %}
         trace("event", SIGNAL_NAMES[signal], SIGNAL_NAMES[signal]);
 {% endif %}
@@ -1109,14 +1174,21 @@ struct Runtime final : Context {
         fired = false;
         deferredNow = false;
 {% endif %}
-{% if preselected %}
-        preselect(signal);
-        const bool handled = step(signal, false);
-        guards.fill(0);
-        preconditions.fill(0);
-{% else %}
-        const bool handled = step(signal, false);
-{% endif %}
+        return preselect(signal);
+    }
+
+    /// The rest of the step: fires the picks in order (with none, the event may still be deferred).
+    int fireAll(int signal{{ ", bool offered" if machine.protocol }}) {
+        bool handled = false;
+        const std::vector<int> list = picks;
+        if (list.empty()) handled = step(signal, false);
+        for (int x : list) {
+            if (terminated) break;
+            only = x;
+            handled = step(signal, false) || handled;
+            only = -1;
+        }
+        only = -1;
         if (terminated) return FIRED;
 {% if features.deferral %}
         const int result = !handled ? NONE : fired || !deferredNow ? FIRED : DEFERRED;
@@ -1198,15 +1270,30 @@ struct Runtime final : Context {
         }
     }
 
+    /// This machine running as a submachine: the event offer() picked for, for fireOffered() (-1: none).
+    int selected = -1;
+
     bool offer(int signal) {
+        selected = -1;
         if (terminated || running || !sm) return false;
-        int result;
+        bool used;
         {
             Running guard(running);
-            result = process(signal{{ ", true" if machine.protocol }});
+            used = pick(signal);
+        }
+        selected = signal;
+        return used;
+    }
+
+    void fireOffered() {
+        const int signal = selected;
+        selected = -1;
+        if (signal < 0 || terminated || running || !sm) return;
+        {
+            Running guard(running);
+            fireAll(signal{{ ", true" if machine.protocol }});
         }
         run();
-        return result != NONE;
     }
 };
 
@@ -1304,6 +1391,8 @@ bool {{ machine.name }}::isFinished() const { return runtime_->finished; }
 bool {{ machine.name }}::isTerminated() const { return runtime_->terminated; }
 
 bool {{ machine.name }}::offer({{ machine.name }}Event event) { return runtime_->offer(static_cast<int>(event)); }
+
+void {{ machine.name }}::fireOffered() { runtime_->fireOffered(); }
 
 void {{ machine.name }}::abortActivities() { runtime_->abortActivities(); }
 {% endfilter %}

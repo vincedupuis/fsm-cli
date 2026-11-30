@@ -228,6 +228,10 @@ pub struct CodeTransition {
     /// Main source state; the transition is skipped when it is no longer active.
     pub source: Ref,
     pub source_index: usize,
+    /// The region whose active states the transition leaves (the outermost, through its choices too), -1 for none
+    /// (an internal transition). Two transitions picked by one event conflict when one's region holds the other's
+    /// (UML 14.2.3.9.3).
+    pub exits_index: i64,
     pub steps: Vec<Step>,
 }
 
@@ -451,6 +455,35 @@ pub fn to_code_model(model: &FsmModel, options: &Options) -> Result<CodeModel, C
 }
 
 // ------------------------------------------------------------------ helpers
+
+/// The outermost region whose active states `steps` leave (an exit of a state leaves its region's), -1 for none.
+fn exits_region(steps: &[Step], states: &[Rc<CodeState>], regions: &[CodeRegion]) -> i64 {
+    fn collect(steps: &[Step], states: &[Rc<CodeState>], out: &mut Vec<usize>) {
+        for s in steps {
+            match s {
+                Step::Exit { state_index, .. } => out.push(states[*state_index].region_index),
+                Step::ExitRegion { region_index, .. } => out.push(*region_index),
+                Step::Choice { branches, .. } => {
+                    for b in branches {
+                        collect(&b.steps, states, out);
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    let depth = |mut r: usize| {
+        let mut d = 0;
+        while regions[r].owner_index >= 0 {
+            r = states[regions[r].owner_index as usize].region_index;
+            d += 1;
+        }
+        d
+    };
+    let mut found = Vec::new();
+    collect(steps, states, &mut found);
+    found.into_iter().min_by_key(|&r| depth(r)).map_or(-1, |r| r as i64)
+}
 
 /// A way through a compound transition: taken when `guard` holds, doing `steps`, through the pseudostates `via`.
 #[derive(Clone)]
@@ -869,7 +902,10 @@ impl<'a> Builder<'a> {
         for r in self.top_region_ids.clone() {
             start.push(self.enter_region_step(r)?);
         }
-        let transitions = std::mem::take(&mut self.transitions);
+        let mut transitions = std::mem::take(&mut self.transitions);
+        for t in &mut transitions {
+            t.exits_index = exits_region(&t.steps, &states, &regions);
+        }
         let mut code = CodeModel {
             machine: CodeMachine {
                 name: ident(&m.name, "StateMachine"),
@@ -1647,6 +1683,7 @@ impl<'a> Builder<'a> {
                 via: join_via(&own, &a.via),
                 kind,
                 source_index: source.index,
+                exits_index: -1,
                 source: source.clone(),
                 steps: a.steps,
             });
@@ -1804,6 +1841,7 @@ impl<'a> Builder<'a> {
                         via,
                         kind: "join",
                         source_index: source.index,
+                        exits_index: -1,
                         source: source.clone(),
                         steps: a.steps,
                     });
@@ -1907,6 +1945,7 @@ impl<'a> Builder<'a> {
                     via,
                     kind: "join",
                     source_index: source.index,
+                    exits_index: -1,
                     source,
                     steps,
                 });
