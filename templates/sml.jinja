@@ -171,7 +171,7 @@ options:
 {% if p.kind == "topRegions" %}
 {% do error("Transition '", p.element, "': Boost.SML cannot run a transition between the machine's top-level regions", id=p.id) %}
 {% elif p.kind == "localRegions" %}
-{% do error("Transition '", p.element, "': Boost.SML has no local transitions, and this one would leave several regions of ", p.state, " together, or shares its trigger with a transition that leaves ", p.state, id=p.id) %}
+{% do error("Transition '", p.element, "': Boost.SML has no local transitions, and this one would leave several regions of ", p.state, " together, or is a completion transition along with one that leaves ", p.state, id=p.id) %}
 {% else %}
 {% do error("Transition '", p.element, "': the Boost.SML tables cannot express it (", p.detail, ")", id=p.id) %}
 {% endif %}

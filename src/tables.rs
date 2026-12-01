@@ -909,13 +909,20 @@ impl<'a> Lowering<'a> {
             }
             _ => None,
         };
-        // With several regions, written in the target's region: only when every candidate is such a local transition.
-        if local
+        // With several regions, written in the target's region: when every candidate is such a local transition, or
+        // when only the picked transition fires (an event's), the others then written on `s` itself.
+        let mixed = local
             && s.regions.len() > 1
             && !cands.iter().all(|c| {
                 let tr = &cm.transitions[c.transition_index];
                 tr.kind == "local" && local_region(tr).is_some()
-            })
+            });
+        if mixed
+            && !(picked
+                && cands.iter().all(|c| {
+                    let tr = &cm.transitions[c.transition_index];
+                    tr.kind != "local" || local_region(tr).is_some()
+                }))
         {
             for c in cands {
                 let tr = &cm.transitions[c.transition_index];
@@ -946,7 +953,7 @@ impl<'a> Lowering<'a> {
             }
             let way = way_via(&tr.via, &tr.steps);
             let origin = Origin::new(format!("t{}", tr.index), tr.label.clone(), tr.id.clone(), tr.via.clone(), way);
-            if !local {
+            if !local || (mixed && tr.kind != "local") {
                 let src = self.state_of(s.index);
                 let key = self.table_of_state(s.index);
                 self.lower_fire(src, key, Some(trigger.clone()), guard, &tr.steps, &origin, 1, vec![]);

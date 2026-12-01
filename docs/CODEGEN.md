@@ -91,7 +91,7 @@ Boost.SML runs the transition tables: one per composite state, with a `*` initia
 | Local transition | A transition of each substate of the composite state, in the region holding the target when it has several, which leaves the active substate of that region but not the composite state. |
 | Picking every transition an event fires before any of them fires | Boost.SML fires transitions table by table, the inner tables first. Before dispatching an event, the runtime picks what it fires as the TypeScript does (every guard and precondition evaluated once, the submachines' included, conflicts dropped), then dispatches the event once per pick, in region order; a row fires only for its own pick (guard term `picked`), and reads the guards' values from the picking. |
 
-What it cannot express stops the generation with an error, and nothing is written: a local transition of a state with several regions whose target is in more than one of them, or that shares its trigger with a transition leaving the state, and names that would not compile (an event named like a method of the generated class, a function used both as a behavior and as a condition).
+What it cannot express stops the generation with an error, and nothing is written: a local transition of a state with several regions whose target is in more than one of them, or a local completion transition along with a completion transition leaving the state, and names that would not compile (an event named like a method of the generated class, a function used both as a behavior and as a condition).
 
 ## Tracing
 
