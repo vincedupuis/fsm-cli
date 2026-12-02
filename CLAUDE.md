@@ -49,6 +49,7 @@ The library (`src/`) holds the pipeline; the program (`src/cli/`) holds the comm
 - **Old files** (XMI) are refused with their own message. fsm-cli has no XML code.
 - **Output:** a change that alters generated files, messages or exit codes is a change of behavior: say so. Otherwise compare `fsm write` on many models before and after.
 - Templates are Jinja only (`.jinja`): `.hbs` is refused with a pointer to the README's "Coming from the Handlebars templates".
+- MiniJinja evaluates a `for ... if` filter before the loop's body runs: a `namespace` flag set in the body must be tested inside the loop, not in its filter.
 - Templates are data: no filter or function may run code or read files from the template's repository.
 - Template-facing names (filters, functions, variables, the `file` block) are documented in `README.md`; update it when they change.
 - Out of scope: state machine inheritance/redefinition and the transition-oriented notation.
