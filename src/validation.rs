@@ -629,76 +629,119 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
     c.issues
 }
 
+// ------------------------------------------------------------------ compound transitions
+
+/// Whether a compound transition (UML 14.2.3.8.4) reaching vertex `v` goes on with the transitions leaving `v`, inside
+/// this machine. Every pseudostate does, but a terminate, an entry reference (the transition goes on inside the
+/// submachine) and the machine's own entry and exit points (the transition enters or leaves the machine there).
+/// States and final states end it. The rules walking compound transitions go through these vertices, and only these.
+fn goes_on(ix: &ModelIndex, v: usize) -> bool {
+    let x = ix.v(v);
+    match x.vtype {
+        VertexType::Initial
+        | VertexType::Choice
+        | VertexType::Junction
+        | VertexType::ShallowHistory
+        | VertexType::DeepHistory
+        | VertexType::Fork
+        | VertexType::Join => true,
+        VertexType::EntryPoint | VertexType::ExitPoint => ix.has_vertex(&x.parent),
+        VertexType::ConnectionPointRef => x.point_kind == PointKind::Exit,
+        VertexType::State | VertexType::Final | VertexType::Terminate | VertexType::Comment => false,
+    }
+}
+
+/// The vertices the transitions leaving `v` go to, internal transitions aside.
+fn next_vertices(ix: &ModelIndex, v: usize) -> Vec<usize> {
+    ix.outgoing(&ix.v(v).id)
+        .iter()
+        .filter(|t| t.kind != TransitionKind::Internal)
+        .filter_map(|t| ix.vertex(&t.target))
+        .collect()
+}
+
+/// The vertices a walk reached, breadth first, each with the vertex it was first reached from (None for the first
+/// ones).
+struct Walk {
+    order: Vec<usize>,
+    from: HashMap<usize, Option<usize>>,
+}
+
+impl Walk {
+    /// Breadth first from `first`, to the vertices `step` gives.
+    fn new(first: impl IntoIterator<Item = usize>, step: impl Fn(usize) -> Vec<usize>) -> Walk {
+        let mut from: HashMap<usize, Option<usize>> = HashMap::new();
+        let mut order = Vec::new();
+        for v in first {
+            if let std::collections::hash_map::Entry::Vacant(e) = from.entry(v) {
+                e.insert(None);
+                order.push(v);
+            }
+        }
+        let mut i = 0;
+        while i < order.len() {
+            for w in step(order[i]) {
+                if let std::collections::hash_map::Entry::Vacant(e) = from.entry(w) {
+                    e.insert(Some(order[i]));
+                    order.push(w);
+                }
+            }
+            i += 1;
+        }
+        Walk { order, from }
+    }
+
+    fn reached(&self, v: usize) -> bool {
+        self.from.contains_key(&v)
+    }
+
+    /// The vertices from a first one to `v`, `v` included.
+    fn path_to(&self, v: usize) -> Vec<usize> {
+        let mut path = vec![v];
+        while let Some(&Some(u)) = self.from.get(&path[0]) {
+            path.insert(0, u);
+        }
+        path
+    }
+}
+
+/// Walks compound transitions on from `first`, the vertices their first segments reach: through every vertex that
+/// `goes_on`, unless `stop` ends the walk there.
+fn walk(ix: &ModelIndex, first: impl IntoIterator<Item = usize>, stop: impl Fn(usize) -> bool) -> Walk {
+    Walk::new(first, |v| if goes_on(ix, v) && !stop(v) { next_vertices(ix, v) } else { Vec::new() })
+}
+
 /// Pseudostates that transitions go through in a cycle: a compound transition taking the cycle would never reach a
 /// state, and the code generator can't express it. One error per group of pseudostates linked by cycles, on its first
 /// vertex, naming the shortest cycle through it.
 fn check_pseudostate_cycles(c: &mut Checker) {
     let model = c.model;
     let ix = &c.ix;
-    // The pseudostates a compound transition goes on from (the machine's own entry and exit points end it).
-    let passes = |v: usize| {
-        let v = ix.v(v);
-        match v.vtype {
-            VertexType::Junction
-            | VertexType::Choice
-            | VertexType::ShallowHistory
-            | VertexType::DeepHistory
-            | VertexType::Fork => true,
-            VertexType::EntryPoint | VertexType::ExitPoint => ix.has_vertex(&v.parent),
-            _ => false,
-        }
-    };
-    let next = |v: usize| -> Vec<usize> {
-        ix.outgoing(&ix.v(v).id)
-            .iter()
-            .filter(|t| t.kind != TransitionKind::Internal)
-            .filter_map(|t| ix.vertex(&t.target))
-            .filter(|&w| passes(w))
-            .collect()
-    };
+    // The vertices a compound transition comes to `v` from.
     let previous = |v: usize| -> Vec<usize> {
         ix.incoming(&ix.v(v).id)
             .iter()
             .filter(|t| t.kind != TransitionKind::Internal)
             .filter_map(|t| ix.vertex(&t.source))
-            .filter(|&w| passes(w))
+            .filter(|&w| goes_on(ix, w))
             .collect()
-    };
-    // `start` and every vertex reached from it through `step`, breadth first, with the vertex each was reached from.
-    let walk = |start: usize, step: &dyn Fn(usize) -> Vec<usize>| {
-        let mut from: HashMap<usize, Option<usize>> = HashMap::from([(start, None)]);
-        let mut queue = vec![start];
-        let mut i = 0;
-        while i < queue.len() {
-            for w in step(queue[i]) {
-                if let std::collections::hash_map::Entry::Vacant(e) = from.entry(w) {
-                    e.insert(Some(queue[i]));
-                    queue.push(w);
-                }
-            }
-            i += 1;
-        }
-        (queue, from)
     };
     let mut done: HashSet<usize> = HashSet::new();
     let mut found: Vec<(usize, Vec<usize>)> = Vec::new();
     for (v, vertex) in model.vertices.iter().enumerate() {
         // A vertex whose id is used again later is not the one transitions refer to.
-        if !passes(v) || ix.vertex(&vertex.id) != Some(v) || done.contains(&v) {
+        if !goes_on(ix, v) || ix.vertex(&vertex.id) != Some(v) || done.contains(&v) {
             continue;
         }
-        let (order, from) = walk(v, &next);
-        // The shortest cycle through v ends with the first vertex reached that has a transition back to v.
-        let Some(last) = order.iter().copied().find(|&u| next(u).contains(&v)) else { continue };
-        let (_, backward) = walk(v, &previous);
-        done.extend(order.iter().copied().filter(|u| backward.contains_key(u)));
-        let mut cycle = vec![v];
-        let mut u = Some(last);
-        while let Some(x) = u.filter(|&x| x != v) {
-            cycle.insert(1, x);
-            u = from[&x];
+        // The shortest cycle through v: the way the walk from it first comes back to it.
+        let ahead = walk(ix, next_vertices(ix, v), |_| false);
+        if !ahead.reached(v) {
+            continue;
         }
-        cycle.push(v);
+        let behind = Walk::new([v], previous);
+        done.extend(ahead.order.iter().copied().filter(|&u| behind.reached(u)));
+        let mut cycle = vec![v];
+        cycle.extend(ahead.path_to(v));
         found.push((v, cycle));
     }
     for (v, cycle) in found {
@@ -762,32 +805,20 @@ impl AtOnceGraph<'_, '_> {
         }
     }
 
-    /// Whether some state of `region` can reach one of its final states through completion transitions (and the
-    /// choices and junctions between them) alone.
+    /// Whether some state of `region` can reach one of its final states through a completion transition alone (a
+    /// compound one, through pseudostates).
     fn can_finish(&self, region: &str) -> bool {
         let ix = self.ix;
-        let mut queue: Vec<usize> =
-            ix.children_of(region).into_iter().filter(|&v| ix.v(v).vtype == VertexType::State).collect();
-        let mut seen: HashSet<usize> = queue.iter().copied().collect();
-        while let Some(v) = queue.pop() {
+        let first = ix
+            .children_of(region)
+            .into_iter()
+            .filter(|&v| ix.v(v).vtype == VertexType::State && ix.v(v).do_activity.is_empty())
+            .flat_map(|v| self.completions(v))
+            .filter_map(|t| ix.vertex(&t.target));
+        walk(ix, first, |_| false).order.into_iter().any(|v| {
             let x = ix.v(v);
-            if x.vtype == VertexType::Final && x.parent == region {
-                return true;
-            }
-            let next: Vec<&Transition> = match x.vtype {
-                VertexType::State if x.do_activity.is_empty() => self.completions(v),
-                VertexType::Choice | VertexType::Junction => ix.outgoing(&x.id),
-                _ => Vec::new(),
-            };
-            for t in next {
-                if let Some(w) = ix.vertex(&t.target)
-                    && seen.insert(w)
-                {
-                    queue.push(w);
-                }
-            }
-        }
-        false
+            x.vtype == VertexType::Final && x.parent == region
+        })
     }
 
     /// The submachine state `v` entered with `got` from its submachine: it completes, or leaves through exit
@@ -907,13 +938,7 @@ impl AtOnceGraph<'_, '_> {
                 self.follow(w, keep, leads, seen);
                 self.enter_default(&region, keep, leads, seen);
             }
-            VertexType::Initial
-            | VertexType::Choice
-            | VertexType::Junction
-            | VertexType::Fork
-            | VertexType::Join
-            | VertexType::EntryPoint
-            | VertexType::ExitPoint => self.follow(w, keep, leads, seen),
+            _ if goes_on(ix, w) => self.follow(w, keep, leads, seen),
             _ => {}
         }
     }
@@ -1333,33 +1358,32 @@ fn needs_else(c: &mut Checker, id: &str, out: &[&Transition], msg: String) {
     }
 }
 
-/// The junctions and state exit points reached where the transition can no longer stay put (through other junctions
-/// and exit points), with what they are reached after: after a choice or an exit reference, when their source state
+/// The junctions and state exit points reached where the transition can no longer stay put (through any pseudostate
+/// the compound transition goes on from, such as a state's entry point), with what they are reached after: after a choice or an exit reference, when their source state
 /// has already been left; after an initial pseudostate, a history pseudostate's default, one of the machine's entry
 /// points or a join, when there is no source state to stay in.
 fn reached_after_leaving<'m>(c: &Checker<'m>) -> HashMap<&'m str, &'static str> {
-    let mut found: HashMap<&'m str, &'static str> = HashMap::new();
-    let mut work: Vec<(usize, &'static str)> = Vec::new();
-    for (vi, v) in c.model.vertices.iter().enumerate() {
-        match v.vtype {
-            VertexType::Choice => work.push((vi, "a choice")),
-            VertexType::ConnectionPointRef if v.point_kind == PointKind::Exit => work.push((vi, "an exit reference")),
-            VertexType::Initial => work.push((vi, "an initial pseudostate")),
-            VertexType::ShallowHistory | VertexType::DeepHistory => work.push((vi, "a history pseudostate")),
-            VertexType::EntryPoint if !c.ix.has_vertex(&v.parent) => work.push((vi, "an entry point of the machine")),
-            VertexType::Join => work.push((vi, "a join")),
-            _ => {}
+    let ix = &c.ix;
+    let origin = |v: usize| -> Option<&'static str> {
+        let x = ix.v(v);
+        match x.vtype {
+            VertexType::Choice => Some("a choice"),
+            VertexType::ConnectionPointRef if x.point_kind == PointKind::Exit => Some("an exit reference"),
+            VertexType::Initial => Some("an initial pseudostate"),
+            VertexType::ShallowHistory | VertexType::DeepHistory => Some("a history pseudostate"),
+            VertexType::EntryPoint if !ix.has_vertex(&x.parent) => Some("an entry point of the machine"),
+            VertexType::Join => Some("a join"),
+            _ => None,
         }
-    }
-    while let Some((v, origin)) = work.pop() {
-        for t in c.ix.outgoing(&c.ix.v(v).id) {
-            let Some(g) = c.ix.vertex(&t.target) else { continue };
-            let gv = c.ix.v(g);
-            let branches =
-                gv.vtype == VertexType::Junction || (gv.vtype == VertexType::ExitPoint && c.ix.has_vertex(&gv.parent));
-            if branches && !found.contains_key(gv.id.as_str()) {
-                found.insert(gv.id.as_str(), origin);
-                work.push((g, origin));
+    };
+    let mut found: HashMap<&'m str, &'static str> = HashMap::new();
+    for v in 0..c.model.vertices.len() {
+        let Some(what) = origin(v) else { continue };
+        // On to the next origin, which has its own walk.
+        for w in walk(ix, next_vertices(ix, v), |w| origin(w).is_some()).order {
+            let x = ix.v(w);
+            if x.vtype == VertexType::Junction || (x.vtype == VertexType::ExitPoint && ix.has_vertex(&x.parent)) {
+                found.entry(x.id.as_str()).or_insert(what);
             }
         }
     }

@@ -14,7 +14,13 @@
     },
     {
       "id": "j",
-      "line": 107,
+      "line": 112,
+      "message": "A junction reached after a choice needs an [else] branch, taken when no other guard holds.",
+      "severity": "error"
+    },
+    {
+      "id": "m",
+      "line": 170,
       "message": "A junction reached after a choice needs an [else] branch, taken when no other guard holds.",
       "severity": "error"
     }

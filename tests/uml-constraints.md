@@ -293,7 +293,9 @@ If none of the guards evaluates to true … the entire compound transition is di
 least one full path from the source state configuration to either the target state configuration or to a dynamic choice
 Pseudostate in which all guard conditions are true.
 Checked: where no source state is left to stay in (after a choice or an exit reference, or after an initial pseudostate,
-a history pseudostate's default, one of the machine's entry points or a join), a junction needs an `[else]` branch.
+a history pseudostate's default, one of the machine's entry points or a join), a junction needs an `[else]` branch,
+however many pseudostates are on the way (a state's entry point, for instance).
+- `rules/AfterChoice.fsm`: A junction reached after a choice needs an [else] branch, taken when no other guard holds.
 - `rules/AfterStart.fsm`: A junction reached after an initial pseudostate needs an [else] branch, taken when no other guard holds.
 - `rules/AfterStart.fsm`: A junction reached after a history pseudostate needs an [else] branch, taken when no other guard holds.
 - `rules/AfterStart.fsm`: A junction reached after an entry point of the machine needs an [else] branch, taken when no other guard holds.
