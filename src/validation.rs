@@ -333,6 +333,15 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                         format!("Entry point {} of the state machine has no outgoing transition.", c.name(Some(vi)));
                     c.add(&v.id, Error, msg);
                 }
+                if owner.is_none() {
+                    for t in &inc {
+                        let msg = format!(
+                            "Entry point {} of the state machine cannot have incoming transitions; it is entered from a referencing submachine state's connection point reference.",
+                            c.name(Some(vi))
+                        );
+                        c.add(&t.id, Error, msg);
+                    }
+                }
                 if let Some(o) = owner {
                     for t in &out {
                         if let Some(target) = c.ix.vertex(&t.target)

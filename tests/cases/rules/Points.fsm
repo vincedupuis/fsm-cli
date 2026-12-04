@@ -30,6 +30,11 @@
           "type": "external",
           "trigger": "go",
           "target": "C"
+        },
+        {
+          "type": "external",
+          "trigger": "restart",
+          "target": "Points.start"
         }
       ],
       "points": [

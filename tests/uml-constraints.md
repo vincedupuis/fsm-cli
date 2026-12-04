@@ -325,6 +325,12 @@ Checked:
 - `rules/Entries.fsm`: Exit point 'out' has no outgoing transition: leaving 'L' through it would enter no state.
 - `rules/Points.fsm`: Transitions leaving exit point 'out' must target a vertex outside 'C', 'C' itself or one of its entry points.
 
+### A machine's entry point is entered from a submachine state (14.2.3.4.7)
+A submachine StateMachine can be entered via its default (initial) Pseudostate or via any of its entry points.
+Checked: the machine's own entry point is entered from outside the machine, through a connection point reference of a
+submachine state using it, never by a transition inside the machine.
+- `rules/Points.fsm`: Entry point 'start' of the state machine cannot have incoming transitions; it is entered from a referencing submachine state's connection point reference.
+
 ### A local transition stays inside its composite state (14.2.3.8.1)
 For local Transitions the target Vertex must be different from its source Vertex. A local Transition can only exist
 within a composite State.

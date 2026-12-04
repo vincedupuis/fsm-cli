@@ -417,19 +417,19 @@
   "Points.fsm": [
     {
       "id": "Simple.in",
-      "line": 36,
+      "line": 41,
       "message": "Only composite states can have entry/exit points; add a region to 'Simple'.",
       "severity": "error"
     },
     {
       "id": "C.in#1",
-      "line": 57,
+      "line": 62,
       "message": "Transitions leaving entry point 'in' must target a vertex inside 'C'.",
       "severity": "error"
     },
     {
       "id": "C.out#1",
-      "line": 71,
+      "line": 76,
       "message": "Transitions leaving exit point 'out' must target a vertex outside 'C', 'C' itself or one of its entry points.",
       "severity": "error"
     },
@@ -440,6 +440,12 @@
       "severity": "error"
     },
     {
+      "id": "Simple#2",
+      "line": 34,
+      "message": "Entry point 'start' of the state machine cannot have incoming transitions; it is entered from a referencing submachine state's connection point reference.",
+      "severity": "error"
+    },
+    {
       "id": "Points.stop#1",
       "line": 17,
       "message": "Exit point 'stop' of the state machine cannot have outgoing transitions; the referencing submachine state continues from its connection point reference.",
@@ -447,7 +453,7 @@
     },
     {
       "id": "C.in#2",
-      "line": 61,
+      "line": 66,
       "message": "Transitions leaving an entry point must be local.",
       "severity": "error"
     }
