@@ -5,7 +5,10 @@
 //! `--check`, which the caller does with the files it gets. It touches neither files nor the process, so a program
 //! built for WebAssembly can use it. See README.md, "Library".
 
+pub mod checked;
 mod codemodel;
+#[cfg(test)]
+mod combinations;
 pub mod expressions;
 pub mod format;
 pub mod generate;

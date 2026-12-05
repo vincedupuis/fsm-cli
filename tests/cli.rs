@@ -1,5 +1,5 @@
 //! The `fsm` program as a process: commands, exit codes, `fsm write` giving the files the library gives, the refusal
-//! of old files, problems reported with their file and line, and the model hash.
+//! of old files, problems reported with their file and line, `fsm check`, and the model hash.
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -55,7 +55,7 @@ fn commands() {
     assert_eq!(o.status.code(), Some(2));
     assert_eq!(stderr(&o), "fsm: Unknown command 'Lamp.fsm'.\nRun 'fsm --help' for usage.\n");
 
-    for args in [&["-h"][..], &["write", "--help"], &["write"]] {
+    for args in [&["-h"][..], &["write", "--help"], &["write"], &["check", "--help"], &["check"]] {
         let o = fsm(&dir, args);
         assert_eq!(o.status.code(), Some(0));
         assert!(String::from_utf8_lossy(&o.stdout).starts_with("Usage: fsm "));
@@ -182,5 +182,37 @@ fn problems_with_file_and_line() {
         "Bad.fsm:18: error: Transition target 'Of' does not exist.\nfsm: 1 error in the state machine; nothing was generated.\n"
     );
     assert!(!dir.join("out").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn check_validates_without_writing() {
+    let dir = folder("check");
+    std::fs::write(dir.join("Lamp.fsm"), MACHINE).unwrap();
+    let o = fsm(&dir, &["check", "*.fsm"]);
+    assert_eq!(o.status.code(), Some(0), "{}", stderr(&o));
+    assert_eq!(stderr(&o), "");
+    assert_eq!(String::from_utf8_lossy(&o.stdout), "");
+    // The problems fsm write reports, without its "nothing was generated".
+    std::fs::write(dir.join("Bad.fsm"), MACHINE.replace(r#""target": "On""#, r#""target": "Onn""#)).unwrap();
+    let o = fsm(&dir, &["check", "Lamp.fsm", "Bad.fsm"]);
+    assert_eq!(o.status.code(), Some(1));
+    assert_eq!(
+        stderr(&o),
+        "Bad.fsm:11: error: Transition target 'Onn' does not exist.\n\
+         Bad.fsm:14: error: State 'On' can never be entered.\n\
+         fsm: 2 errors in the state machines.\n"
+    );
+    let o = fsm(&dir, &["check", "Missing.fsm"]);
+    assert_eq!(o.status.code(), Some(1));
+    assert_eq!(stderr(&o), "fsm: Missing.fsm does not exist or cannot be read.\n");
+    let o = fsm(&dir, &["check", "m/*.fsm"]);
+    assert_eq!(o.status.code(), Some(2));
+    assert_eq!(stderr(&o), "fsm: No files match 'm/*.fsm'.\nRun 'fsm check --help' for usage.\n");
+    std::fs::write(dir.join("Old.fsm"), "<?xml version=\"1.0\"?>\n<xmi:XMI/>\n").unwrap();
+    let o = fsm(&dir, &["check", "Old.fsm"]);
+    assert_eq!(o.status.code(), Some(1));
+    assert_eq!(stderr(&o), "fsm: Old.fsm is in the old XMI format: fsm reads the JSON format only.\n");
+    assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 3);
     let _ = std::fs::remove_dir_all(&dir);
 }

@@ -7,6 +7,7 @@ use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
+use crate::checked::Checked;
 use crate::codemodel::{CodeModel, Options, to_code_model};
 use crate::format::{is_old_format, read_machine};
 use crate::model::{FsmModel, MachineAtOnce, SubmachineInfo, VertexType, has_default_entry, machine_connection_points};
@@ -65,6 +66,8 @@ struct Loaded {
     lines: HashMap<String, usize>,
     /// href as written in this model → path of the loaded machine.
     refs: Vec<(String, PathBuf)>,
+    /// The machine checked by validation (None when it has errors).
+    checked: Option<Checked>,
     code: Option<Rc<CodeModel>>,
     /// What entering the machine leads to at once (for the machines using it as a submachine).
     at_once: MachineAtOnce,
@@ -140,6 +143,7 @@ impl Loader<'_> {
                 hash: read.hash,
                 lines: read.lines,
                 refs: Vec::new(),
+                checked: None,
                 code: None,
                 at_once: MachineAtOnce::default(),
             }),
@@ -188,9 +192,11 @@ impl Loader<'_> {
         self.loading.pop();
         let l = self.loaded.get_mut(path).unwrap().as_mut().unwrap();
         l.at_once = at_once(&l.model, &info);
+        let l = self.loaded.get_mut(path).unwrap().as_mut().unwrap();
+        let validation = validate(&l.model, &info);
+        l.checked = validation.checked;
         let l = self.loaded[path].as_ref().unwrap();
-        let issues = validate(&l.model, &info);
-        for i in issues {
+        for i in validation.issues {
             let line = l.lines.get(&i.id).copied().unwrap_or(1);
             self.issues.push(FileIssue {
                 file: display(path),
@@ -215,14 +221,16 @@ impl Loader<'_> {
         });
     }
 
+    /// `N errors in the state machines`, when the machines have errors.
+    fn errors(&self) -> Option<String> {
+        let errors = self.issues.iter().filter(|i| i.severity == Severity::Error).count();
+        (errors > 0)
+            .then(|| format!("{errors} error{} in the state machine{}", plural(errors), plural(self.loaded.len())))
+    }
+
     /// Stops the generation on the errors in the machines.
     fn failed(&mut self) -> GenerateError {
-        let errors = self.issues.iter().filter(|i| i.severity == Severity::Error).count();
-        let message = format!(
-            "{errors} error{} in the state machine{}; nothing was generated.",
-            plural(errors),
-            plural(self.loaded.len())
-        );
+        let message = format!("{}; nothing was generated.", self.errors().unwrap_or_default());
         GenerateError::Failed { message, issues: std::mem::take(&mut self.issues) }
     }
 
@@ -245,49 +253,20 @@ impl Loader<'_> {
         }
         let l = self.loaded[path].as_ref().unwrap();
         let options = Options { submachines, source_file: display(path), model_hash: l.hash.clone() };
-        let code = match to_code_model(&without_generated_names(&l.model), &options) {
-            Ok(mut code) => {
-                code.point_ids = machine_points(&l.model);
-                Rc::new(code)
-            }
-            Err(e) => {
-                // Reported at the element it is about, as a validation error would be.
-                self.issue(path, &e.id, e.message);
-                return Err(self.failed());
-            }
-        };
+        let checked = l.checked.as_ref().expect("machines are generated only without validation errors");
+        let mut code = to_code_model(checked, &options);
+        code.point_ids = machine_points(&l.model);
+        let code = Rc::new(code);
         self.loaded.get_mut(path).unwrap().as_mut().unwrap().code = Some(code.clone());
         self.building.remove(path);
         Ok(code)
     }
 }
 
-/// The model as the code model sees it: generated names (ending with `*`) are no
-/// names, so that the code names such elements as it names unnamed ones (`Final`, `choice`, `entry`).
-fn without_generated_names(model: &FsmModel) -> FsmModel {
-    let mut m = model.clone();
-    for v in &mut m.vertices {
-        if v.name.ends_with('*') {
-            v.name.clear();
-        }
-        for r in &mut v.regions {
-            if r.name.ends_with('*') {
-                r.name.clear();
-            }
-        }
-    }
-    for r in &mut m.regions {
-        if r.name.ends_with('*') {
-            r.name.clear();
-        }
-    }
-    m
-}
-
 /// The ids of a machine's own points by their names in the file (the first of a name used twice), which connection
 /// point references name: not rebuilt from the names, as an id already taken (a point named `initial`, beside the
 /// machine's initial pseudostate) gets `~2`.
-fn machine_points(model: &FsmModel) -> HashMap<String, String> {
+pub(crate) fn machine_points(model: &FsmModel) -> HashMap<String, String> {
     let top: HashSet<&str> = model.regions.iter().map(|r| r.id.as_str()).collect();
     let mut out = HashMap::new();
     for v in &model.vertices {
@@ -374,9 +353,17 @@ pub fn generate(
     Ok(GenerateResult { files, issues: loader.issues })
 }
 
+/// What `check` found.
+pub struct CheckResult {
+    /// The problems `fsm write` would report.
+    pub issues: Vec<FileIssue>,
+    /// `N errors in the state machines.`, when they have errors.
+    pub errors: Option<String>,
+}
+
 /// Reads and validates `sources` (absolute paths) and the machines they use, without generating anything: the
 /// problems `fsm write` would report, or why it would stop before validating (a missing file, an old one).
-pub fn check(sources: &[PathBuf], read: &dyn Fn(&Path) -> Option<String>) -> Result<Vec<FileIssue>, String> {
+pub fn check(sources: &[PathBuf], read: &dyn Fn(&Path) -> Option<String>) -> Result<CheckResult, String> {
     let mut loader = Loader {
         read,
         loaded: HashMap::new(),
@@ -393,5 +380,6 @@ pub fn check(sources: &[PathBuf], read: &dyn Fn(&Path) -> Option<String>) -> Res
             Err(GenerateError::Template(_)) => unreachable!("loading renders no template"),
         }
     }
-    Ok(loader.issues)
+    let errors = loader.errors().map(|e| format!("{e}."));
+    Ok(CheckResult { issues: loader.issues, errors })
 }

@@ -331,10 +331,11 @@ Checked: the machine's own entry point is entered from outside the machine, thro
 submachine state using it, never by a transition inside the machine.
 - `rules/Points.fsm`: Entry point 'start' of the state machine cannot have incoming transitions; it is entered from a referencing submachine state's connection point reference.
 
-### A local transition stays inside its composite state (14.2.3.8.1)
+### A local transition stays inside its composite state (14.2.3.8.1, 14.2.4.9)
 For local Transitions the target Vertex must be different from its source Vertex. A local Transition can only exist
-within a composite State.
-Checked:
+within a composite State. Transitions of this kind can only terminate on the border of the composite State, or one of
+its exit points, or on a Vertex within the composite State.
+Checked: a local transition from a state can't end on one of the state's own entry points.
 - `rules/Transitions.fsm`: A local transition must go from a composite state to a vertex it contains.
 
 ### No transition between orthogonal regions (14.2.3.9.6)

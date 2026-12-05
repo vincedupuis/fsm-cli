@@ -66,6 +66,10 @@
             {
               "type": "external",
               "target": "Inner"
+            },
+            {
+              "type": "local",
+              "target": "C.out"
             }
           ]
         },

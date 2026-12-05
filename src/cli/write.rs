@@ -3,11 +3,11 @@
 
 use std::path::{Path, PathBuf};
 
-use fsm_cli::generate::{FileIssue, GenerateError, GeneratedFile, generate};
-use fsm_cli::paths::{absolute, display, expand_glob, slash};
+use fsm_cli::generate::{GenerateError, GeneratedFile, generate};
+use fsm_cli::paths::{absolute, display, slash};
 use fsm_cli::render::{Renderer, TemplateError, parse_template, refuse_handlebars};
 
-use crate::Failure;
+use crate::{Failure, report, sources};
 
 const USAGE: &str = "Usage: fsm write <files...> --template <template> [--out <folder>] [options]
 
@@ -103,23 +103,6 @@ fn parse_args(argv: &[String]) -> Result<Command, Failure> {
     }
 }
 
-/// The files matching the patterns, without duplicates.
-fn sources(patterns: &[String]) -> Result<Vec<PathBuf>, Failure> {
-    let mut files: Vec<PathBuf> = Vec::new();
-    for p in patterns {
-        let found = expand_glob(p);
-        if found.is_empty() {
-            return Err(usage(format!("No files match '{p}'.")));
-        }
-        for f in found {
-            if !files.contains(&f) {
-                files.push(f);
-            }
-        }
-    }
-    Ok(files)
-}
-
 /// The template file: a path, or a bare name looked up in the `templates` folder next to the program (or, for
 /// `cargo run`, of the project).
 fn template_path(name: &str) -> Result<PathBuf, Failure> {
@@ -145,13 +128,6 @@ fn template_path(name: &str) -> Result<PathBuf, Failure> {
     }
     let looked: Vec<String> = dirs.iter().map(|d| slash(&d.to_string_lossy())).collect();
     Err(usage(format!("Template '{name}' not found (looked for {name}.jinja in {}).", looked.join(", "))))
-}
-
-/// `file:line: severity: message`, the format editors and CI problem matchers understand.
-fn report(issues: &[FileIssue]) {
-    for i in issues {
-        eprintln!("{}:{}: {}: {}", i.file, i.line, i.severity.as_str(), i.message);
-    }
 }
 
 fn template_failure(file: &Path, e: TemplateError) -> Failure {
@@ -182,7 +158,7 @@ fn run(args: Args) -> Result<(), Failure> {
     let template = parse_template(&text).map_err(|e| template_failure(&tpl_file, e))?;
     let name = tpl_file.file_name().map_or("template".to_string(), |n| n.to_string_lossy().into_owned());
     let renderer = Renderer::new(&template, &name).map_err(|e| template_failure(&tpl_file, e))?;
-    let result = match generate(&sources(&args.files)?, &renderer, &|p| std::fs::read_to_string(p).ok()) {
+    let result = match generate(&sources(&args.files, "write")?, &renderer, &|p| std::fs::read_to_string(p).ok()) {
         Ok(result) => result,
         Err(GenerateError::Failed { message, issues }) => {
             report(&issues);

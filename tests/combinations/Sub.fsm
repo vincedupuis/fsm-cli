@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "Sub",
+  "type": "behavioral",
+  "points": [
+    {
+      "name": "in",
+      "type": "entryPoint",
+      "transitions": [
+        { "type": "local", "target": "X" }
+      ]
+    },
+    { "name": "out", "type": "exitPoint" }
+  ],
+  "initial": { "target": "X" },
+  "elements": [
+    {
+      "name": "X",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "o", "target": "Sub.out" }
+      ]
+    }
+  ]
+}

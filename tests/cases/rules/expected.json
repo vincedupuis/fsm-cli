@@ -428,8 +428,14 @@
       "severity": "error"
     },
     {
+      "id": "C.in#3",
+      "line": 70,
+      "message": "Transitions leaving entry point 'in' must target a vertex inside 'C'.",
+      "severity": "error"
+    },
+    {
       "id": "C.out#1",
-      "line": 76,
+      "line": 80,
       "message": "Transitions leaving exit point 'out' must target a vertex outside 'C', 'C' itself or one of its entry points.",
       "severity": "error"
     },
@@ -965,8 +971,14 @@
     },
     {
       "id": "C#1",
-      "line": 75,
+      "line": 87,
       "message": "Transition target 'C.' does not exist.",
+      "severity": "error"
+    },
+    {
+      "id": "C#3",
+      "line": 97,
+      "message": "A local transition must go from a composite state to a vertex it contains.",
       "severity": "error"
     },
     {
@@ -995,7 +1007,7 @@
     },
     {
       "id": "Inner",
-      "line": 90,
+      "line": 107,
       "message": "State 'Inner' can never be entered.",
       "severity": "error"
     }

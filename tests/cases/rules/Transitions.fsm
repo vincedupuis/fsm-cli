@@ -71,6 +71,18 @@
     {
       "name": "C",
       "type": "state",
+      "points": [
+        {
+          "name": "in",
+          "type": "entryPoint",
+          "transitions": [
+            {
+              "type": "local",
+              "target": "Inner"
+            }
+          ]
+        }
+      ],
       "transitions": [
         {
           "type": "local",
@@ -81,6 +93,11 @@
           "type": "local",
           "trigger": "y",
           "target": "Inner"
+        },
+        {
+          "type": "local",
+          "trigger": "z",
+          "target": "C.in"
         }
       ],
       "initial": {

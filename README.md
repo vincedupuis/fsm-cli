@@ -1,6 +1,6 @@
 # fsm-cli
 
-`fsm`, a command-line tool for UML 2.5.1 state machines (`.fsm` files, JSON: see [The .fsm file format](#the-fsm-file-format)). `fsm write` generates code from them with [Jinja](https://jinja.palletsprojects.com/) templates, rendered by [MiniJinja](https://github.com/mitsuhiko/minijinja). One template can write any number of files, in any language.
+`fsm`, a command-line tool for UML 2.5.1 state machines (`.fsm` files, JSON: see [The .fsm file format](#the-fsm-file-format)). `fsm check` validates them; `fsm write` generates code from them with [Jinja](https://jinja.palletsprojects.com/) templates, rendered by [MiniJinja](https://github.com/mitsuhiko/minijinja). One template can write any number of files, in any language.
 
 It validates the machines, then builds the code model, the language-neutral description of a machine that templates print ([docs/CODEGEN.md](docs/CODEGEN.md)). The same pipeline is a [library](#library), without a file system, for any host that passes it the files' texts. The file format is defined here: its description below, its JSON Schemas (`schemas/`) and its test cases (`tests/cases`, the files with the problems `fsm` reports for them), which other readers of the format can check themselves against.
 
@@ -34,6 +34,21 @@ fsm --version
 
 A missing or unknown command is bad usage (exit code `2`).
 
+### fsm check
+
+```sh
+fsm check <files...>
+```
+
+Validates the machines and the machines their submachine states use, without generating anything: it reports the problems `fsm write` would report, in the same format, and the files it would refuse (missing, or in the old format), and writes nothing. Files can be glob patterns, as for `fsm write`.
+
+```sh
+fsm check "models/**/*.fsm"
+```
+
+- Exit codes: `0` no errors (warnings are reported too), `1` errors in the machines, `2` bad usage.
+- A machine `fsm check` accepts is one `fsm write` generates code for, with any template that can express it.
+
 ### fsm write
 
 ```sh
@@ -55,7 +70,7 @@ fsm write "models/**/*.fsm" -t sml -o src/generated
 - Files in the old format (XMI, see [The old format](#the-old-format)) are refused: `fsm: Order.fsm is in the old XMI format: fsm reads the JSON format only.` The same when a machine uses a submachine file still in the old format; the message names that file.
 - Machines used by submachine states are read and validated too, but only the given files are generated. Generate the submachines' files as well, e.g. with `"models/*.fsm"`.
 - Quote glob patterns (`*`, `?`, `[...]`, `**`): the program expands them itself, the same in bash, zsh, PowerShell and cmd.
-- Problems, including the errors found while building the code model (such as pseudostates forming a cycle) and the warnings and errors a template reports, are printed to stderr as `file:line: severity: message`, which editors' problem matchers and CI logs understand.
+- Problems, including the warnings and errors a template reports, are printed to stderr as `file:line: severity: message`, which editors' problem matchers and CI logs understand.
 - Exit codes: `0` success, `1` errors in the machines or the template (with `--check`, also files missing or out of date), `2` bad usage.
 - Generated files are always overwritten.
 - Handlebars templates (`.hbs`) are refused: see [Coming from the Handlebars templates](#coming-from-the-handlebars-templates).

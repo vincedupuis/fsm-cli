@@ -1,6 +1,6 @@
 # fsm-cli
 
-`fsm`, a command-line tool in Rust for UML state machines (`*.fsm` files, JSON). It has one command, `fsm write`, a code generator with Jinja templates rendered by MiniJinja, and is also a library without a file system (JSON in and out). It owns the file format: its description (README.md, "The .fsm file format"), the JSON Schemas (`schemas/`), the reader and the validator, and the test cases (`tests/cases`). User docs: `README.md` and `docs/CODEGEN.md` (the bundled templates, the code model, the semantics of the generated code).
+`fsm`, a command-line tool in Rust for UML state machines (`*.fsm` files, JSON). It has two commands, `fsm check`, the validator, and `fsm write`, a code generator with Jinja templates rendered by MiniJinja, and is also a library without a file system (JSON in and out). It owns the file format: its description (README.md, "The .fsm file format"), the JSON Schemas (`schemas/`), the reader and the validator, and the test cases (`tests/cases`). User docs: `README.md` and `docs/CODEGEN.md` (the bundled templates, the code model, the semantics of the generated code).
 
 ## Commands
 
@@ -9,9 +9,11 @@ cargo build                 # target/debug/fsm; `-t ts` finds templates/ through
 cargo build --release       # target/release/fsm
 cargo build --lib --target wasm32-unknown-unknown   # the library builds without a file system or a process
 cargo test                  # unit tests (the JSON reader, grammar, front matter, case filters, globs, paths, the
-                            # library's requests, arguments), tests/cases.rs (the test cases, the schemas, and
-                            # tests/uml-constraints.md: each UML constraint and the cases showing it) and
-                            # tests/cli.rs (the program as a process)
+                            # library's requests, arguments), src/combinations.rs (every machine the validator
+                            # accepts builds its code model: tests/combinations/Base.fsm with one or two transitions
+                            # more, of every kind, between all its vertices; about 20 s, the test profile is optimized), tests/cases.rs (the
+                            # test cases, the schemas, and tests/uml-constraints.md: each UML constraint and the
+                            # cases showing it) and tests/cli.rs (the program as a process)
 FSM_UPDATE_CASES=1 cargo test --test cases   # writes tests/cases/*/expected.json: check the change first
 cargo clippy --all-targets
 cargo fmt                   # rustfmt.toml: 120 columns
@@ -24,16 +26,18 @@ The library (`src/`) holds the pipeline; the program (`src/cli/`) holds the comm
 
 | Module | |
 | --- | --- |
-| `cli/main.rs` | `fsm <command>`: dispatch, `-h`, `-v`, usage errors (exit 2). One module per command. |
-| `cli/write.rs` | `fsm write`: arguments, glob expansion, template lookup (a bare name: `templates/<name>.jinja` next to the executable), writing the files, `--check`. |
+| `cli/main.rs` | `fsm <command>`: dispatch, `-h`, `-v`, usage errors (exit 2), glob expansion, the problems' format. One module per command. |
+| `cli/check.rs` | `fsm check`: arguments, validating without generating. |
+| `cli/write.rs` | `fsm write`: arguments, template lookup (a bare name: `templates/<name>.jinja` next to the executable), writing the files, `--check`. |
 | `lib.rs` | The pipeline without a file system: a JSON request (the `.fsm` texts, the template's text) → a JSON response (files, issues, exit code): `run`, `run_json`. Documented in `README.md`, "Library". |
-| `generate.rs` | Loading the machines and their submachines through a reader callback (the refusal of old XMI files), validating, rendering; `check`, the problems without generating (the test cases). Generated names (`*`) are no names for the code model. |
+| `generate.rs` | Loading the machines and their submachines through a reader callback (the refusal of old XMI files), validating, rendering; `check`, the problems without generating (`fsm check`, the test cases). |
 | `json.rs` | A strict JSON reader keeping the line of every value and field, the minimal escapes, the canonical form the model hash is computed from. |
 | `format.rs` | Reading `.fsm` files: the shape (every problem with its line), the flat model with ids derived from the names, the lines of the elements, the model hash. |
 | `model.rs` | `FsmModel`; `ModelIndex` designates vertices by index in `model.vertices`. A reference that names nothing is a target starting with `UNRESOLVED`. |
 | `expressions.rs` | The text grammar. |
-| `validation.rs` | The validation rules and their messages. |
-| `codemodel.rs` | `to_code_model()`. Serialized with serde in camelCase. |
+| `validation.rs` | The validation rules and their messages; `validate` gives the problems and, for a machine without errors, the machine checked. `goes_on` decides where a compound transition goes on, `joined_regions` when an exit point acts as a join, for the rules and the code model. |
+| `checked.rs` | `Checked`, a machine that passed validation: references resolved to indices, texts parsed, where each vertex's compound transitions go on, and every route (what taking a transition, or a fork's, an entry point's or a join's transitions together, exits and enters), worked out by `Router`. Only `validate` builds one; a route it can't work out is a validation error. |
+| `codemodel.rs` | `to_code_model()`, from a `Checked` only: it translates, routes included, and decides nothing about the machine's tree. It can't fail (a broken assumption panics, an fsm-cli bug: `src/combinations.rs` looks for them). Generated names (`*`) are no names for the code model. Serialized with serde in camelCase. |
 | `tables.rs` | The nested transition tables (`tables` in the code model). |
 | `render.rs`, `languages.rs` | Front matter, the MiniJinja environment and its filters and functions, the refusal of `.hbs` templates. |
 | `paths.rs` | Resolving and displaying paths (with a current-folder override for the library), globs. |

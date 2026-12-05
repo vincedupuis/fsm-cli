@@ -2,7 +2,8 @@
 
 use std::collections::{HashMap, HashSet};
 
-use crate::expressions as expr;
+use crate::checked::{Checked, CheckedTransition, CheckedVertex, Route, Router};
+use crate::expressions::{self as expr, Condition};
 use crate::model::{
     AtOnce, FsmModel, MachineAtOnce, MachineKind, ModelIndex, PointKind, SubmachineInfo, Transition, TransitionKind,
     VertexType, js_space, js_trim, unresolved,
@@ -52,11 +53,45 @@ fn type_label(t: VertexType) -> &'static str {
     }
 }
 
+/// The result of `validate`.
+pub struct Validation {
+    pub issues: Vec<Issue>,
+    /// The machine, checked: None when it has errors.
+    pub checked: Option<Checked>,
+}
+
 struct Checker<'a> {
     model: &'a FsmModel,
     ix: ModelIndex<'a>,
     submachines: &'a HashMap<String, SubmachineInfo>,
     issues: Vec<Issue>,
+    /// The texts `check_text` parsed.
+    texts: Texts,
+}
+
+/// The texts of the machine, as `check_text` parsed them: empty where a text breaks the grammar (an error then).
+#[derive(Default)]
+struct Texts {
+    vertices: Vec<VertexTexts>,
+    transitions: Vec<TransitionTexts>,
+}
+
+/// A state's behaviors and invariant.
+#[derive(Default, Clone)]
+struct VertexTexts {
+    entry: Vec<String>,
+    exit: Vec<String>,
+    activities: Vec<String>,
+    invariant: Option<Condition>,
+}
+
+/// A transition's guard and precondition (None for `else`), postcondition and effect.
+#[derive(Default, Clone)]
+struct TransitionTexts {
+    guard: Option<Condition>,
+    precondition: Option<Condition>,
+    postcondition: Option<Condition>,
+    action: Vec<String>,
 }
 
 impl Checker<'_> {
@@ -82,10 +117,18 @@ impl Checker<'_> {
     }
 }
 
-/// Checks the UML 2.5.1 well-formedness rules that apply to state machines.
-/// `submachines` describes the machines referenced by submachine states, when known.
-pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>) -> Vec<Issue> {
-    let mut c = Checker { model, ix: ModelIndex::new(model), submachines, issues: Vec::new() };
+/// The error on a transition whose route can't be worked out (`checked`). Only a missing rule lets one through: every
+/// case reaching it should get a rule with its own message first (`src/combinations.rs` checks it).
+pub(crate) const UNROUTED: &str = "fsm can't work out which states taking this transition exits and enters.";
+
+/// Checks the UML 2.5.1 well-formedness rules that apply to state machines, and gives the machine checked when it has
+/// no errors. `submachines` describes the machines referenced by submachine states, when known.
+pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>) -> Validation {
+    let texts = Texts {
+        vertices: vec![VertexTexts::default(); model.vertices.len()],
+        transitions: vec![TransitionTexts::default(); model.transitions.len()],
+    };
+    let mut c = Checker { model, ix: ModelIndex::new(model), submachines, issues: Vec::new(), texts };
     let protocol = model.kind == MachineKind::Protocol;
     use Severity::*;
 
@@ -318,7 +361,7 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                 let mut regions = HashSet::new();
                 for t in &out {
                     let Some(target) = c.ix.vertex(&t.target) else { continue };
-                    if let Some(r) = region_within(&c, target, owner)
+                    if let Some(r) = c.ix.region_within(target, owner)
                         && !regions.insert(r)
                     {
                         let msg = format!(
@@ -342,10 +385,11 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                         c.add(&t.id, Error, msg);
                     }
                 }
+                // Inside: in one of its regions, not on its border (an "internal Vertex", 14.2.3.4.6).
                 if let Some(o) = owner {
                     for t in &out {
                         if let Some(target) = c.ix.vertex(&t.target)
-                            && !c.ix.is_inside(target, &c.ix.v(o).id)
+                            && c.ix.region_within(target, Some(o)).is_none()
                         {
                             let msg = format!(
                                 "Transitions leaving entry point {} must target a vertex inside {}.",
@@ -359,13 +403,7 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
             }
             VertexType::ExitPoint => {
                 let owner = c.ix.vertex(&v.parent);
-                // Reached from several orthogonal regions, an exit point acts as a join (UML 14.2.3.7).
-                let regions: HashSet<String> = inc
-                    .iter()
-                    .filter_map(|t| c.ix.vertex(&t.source))
-                    .filter_map(|s| region_within(&c, s, owner))
-                    .collect();
-                if regions.len() > 1 {
+                if acts_as_join(&c.ix, vi) {
                     for t in &inc {
                         if !t.guard.is_empty() || !t.triggers.is_empty() || (protocol && !t.precondition.is_empty()) {
                             let what = if protocol { "preconditions" } else { "guards" };
@@ -598,9 +636,12 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
         if t.kind == TransitionKind::Local {
             let composite = sv.vtype == VertexType::State && !sv.regions.is_empty();
             let container = if sv.vtype == VertexType::EntryPoint { &sv.parent } else { &sv.id };
+            // On its border, the state's own entry points aren't inside it: a local transition ends on the border,
+            // an exit point or a vertex inside (14.2.4.9).
+            let own_entry_point = gv.vtype == VertexType::EntryPoint && gv.parent == sv.id;
             // An entry point's targets are checked with the entry point (inside its state; anywhere in the machine).
             if !(composite || sv.vtype == VertexType::EntryPoint)
-                || !(sv.vtype == VertexType::EntryPoint || c.ix.is_inside(g, container))
+                || !(sv.vtype == VertexType::EntryPoint || (c.ix.is_inside(g, container) && !own_entry_point))
             {
                 c.add(
                     &t.id,
@@ -635,7 +676,119 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
     check_text(&mut c);
     check_reachability(&mut c);
     check_default_entries(&mut c);
-    c.issues
+    let mut checked_machine = None;
+    if !c.issues.iter().any(|i| i.severity == Error) {
+        match checked(&c) {
+            Ok(m) => checked_machine = Some(m),
+            // A rule is missing: the transition can't be generated.
+            Err(id) => c.add(&id, Error, UNROUTED.into()),
+        }
+    }
+    Validation { issues: c.issues, checked: checked_machine }
+}
+
+/// The machine of `c`, which has no errors, checked: its references resolve, its texts parse, its transitions are
+/// routed. Err: the id of a transition, or vertex, whose route can't be worked out.
+fn checked(c: &Checker) -> Result<Checked, String> {
+    let model = c.model;
+    let ix = &c.ix;
+    let router = Router { ix };
+    let vertex = |id: &str| ix.vertex(id).expect("the references of a machine without errors name vertices");
+    // A state test gets its state's index.
+    fn resolve(model: &FsmModel, c: &Option<Condition>) -> Option<Condition> {
+        fn visit(model: &FsmModel, c: &mut Condition) {
+            match c {
+                Condition::Call { .. } => {}
+                Condition::In { state, state_index } => *state_index = state_of(model, state),
+                Condition::Not { arg } => visit(model, arg),
+                Condition::And { args } | Condition::Or { args } => args.iter_mut().for_each(|a| visit(model, a)),
+            }
+        }
+        let mut c = c.clone();
+        if let Some(c) = &mut c {
+            visit(model, c);
+        }
+        c
+    }
+    let mut transitions = Vec::new();
+    for (i, (t, x)) in model.transitions.iter().zip(&c.texts.transitions).enumerate() {
+        let by_precondition = ix.selected_by_precondition(t);
+        let selector = if by_precondition { &x.precondition } else { &x.guard };
+        let checked_precondition = model.kind == MachineKind::Protocol && !by_precondition;
+        transitions.push(CheckedTransition {
+            source: vertex(&t.source),
+            target: vertex(&t.target),
+            is_else: js_trim(ix.selector(t)) == "else",
+            selector: resolve(model, selector),
+            precondition: if checked_precondition { resolve(model, &x.precondition) } else { None },
+            postcondition: resolve(model, &x.postcondition),
+            action: x.action.clone(),
+            route: router.transition(i).map_err(|_| t.id.clone())?,
+        });
+    }
+    let target = |t: usize| transitions[t].target;
+    let mut vertices = Vec::new();
+    for ((v, x), texts) in model.vertices.iter().enumerate().zip(&c.texts.vertices) {
+        let incoming = entering(ix, v);
+        let next = goes_on_through(ix, v);
+        let targets: Vec<usize> = next.iter().map(|&t| target(t)).collect();
+        let route = match x.vtype {
+            VertexType::Fork => {
+                let targets: Vec<usize> = targets.iter().copied().filter(|&g| g != v).collect();
+                router.fork(v, &targets)
+            }
+            VertexType::EntryPoint if ix.is_border(v) => router.entry_point(v, &targets),
+            VertexType::Join => {
+                let sources: Vec<usize> =
+                    incoming.iter().map(|&t| transitions[t].source).filter(|&s| router.is_state(s)).collect();
+                router.join(&sources, targets.first().copied())
+            }
+            _ => Ok(Route::default()),
+        };
+        vertices.push(CheckedVertex {
+            owner: ix.owner_state(v),
+            outgoing: (0..model.transitions.len()).filter(|&t| model.transitions[t].source == x.id).collect(),
+            incoming: (0..model.transitions.len()).filter(|&t| model.transitions[t].target == x.id).collect(),
+            next,
+            entry: texts.entry.clone(),
+            exit: texts.exit.clone(),
+            activities: texts.activities.clone(),
+            invariant: resolve(model, &texts.invariant),
+            route: route.map_err(|_| x.id.clone())?,
+            joins: if acts_as_join(ix, v) { exit_point_joins(ix, &router, v) } else { Vec::new() },
+        });
+    }
+    Ok(Checked { model: model.clone(), vertices, transitions })
+}
+
+/// The joins of exit point `ep`, which acts as one (`CheckedVertex::joins`).
+fn exit_point_joins(ix: &ModelIndex, router: &Router, ep: usize) -> Vec<Vec<usize>> {
+    let incoming = entering(ix, ep);
+    let mut groups: Vec<(&str, Vec<usize>)> = Vec::new();
+    for &t in &incoming {
+        let Some(s) = ix.vertex(&ix.model.transitions[t].source) else { continue };
+        if !router.is_state(s) {
+            continue;
+        }
+        let Some(r) = ix.region_within(s, ix.owner_state(ep)) else { continue };
+        match groups.iter_mut().find(|(g, _)| *g == r) {
+            Some((_, ts)) => ts.push(t),
+            None => groups.push((r, vec![t])),
+        }
+    }
+    let mut combos: Vec<Vec<usize>> = vec![Vec::new()];
+    for (_, ts) in &groups {
+        combos = combos.iter().flat_map(|c| ts.iter().map(move |&t| [c.as_slice(), &[t]].concat())).collect();
+    }
+    for c in &mut combos {
+        c.sort_by_key(|t| incoming.iter().position(|o| o == t));
+    }
+    combos
+}
+
+/// The state or final state named `name`, which a state test names (the first one, if names repeat).
+fn state_of(model: &FsmModel, name: &str) -> Option<usize> {
+    model.vertices.iter().position(|v| v.name == name && matches!(v.vtype, VertexType::State | VertexType::Final))
 }
 
 // ------------------------------------------------------------------ compound transitions
@@ -643,7 +796,8 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
 /// Whether a compound transition (UML 14.2.3.8.4) reaching vertex `v` goes on with the transitions leaving `v`, inside
 /// this machine. Every pseudostate does, but a terminate, an entry reference (the transition goes on inside the
 /// submachine) and the machine's own entry and exit points (the transition enters or leaves the machine there).
-/// States and final states end it. The rules walking compound transitions go through these vertices, and only these.
+/// States and final states end it. The rules walking compound transitions go through these vertices, and only these,
+/// and so does the code model (`goes_on_through`, `CheckedVertex::next`).
 fn goes_on(ix: &ModelIndex, v: usize) -> bool {
     let x = ix.v(v);
     match x.vtype {
@@ -660,13 +814,39 @@ fn goes_on(ix: &ModelIndex, v: usize) -> bool {
     }
 }
 
+/// The transitions leaving `v`, internal ones aside (indices in `model.transitions`): those starting a compound
+/// transition there, or going on with it.
+fn leaving(ix: &ModelIndex, v: usize) -> Vec<usize> {
+    let id = &ix.v(v).id;
+    let transitions = &ix.model.transitions;
+    (0..transitions.len())
+        .filter(|&i| transitions[i].source == *id && transitions[i].kind != TransitionKind::Internal)
+        .collect()
+}
+
+/// The transitions entering `v`, internal ones aside.
+fn entering(ix: &ModelIndex, v: usize) -> Vec<usize> {
+    let id = &ix.v(v).id;
+    let transitions = &ix.model.transitions;
+    (0..transitions.len())
+        .filter(|&i| transitions[i].target == *id && transitions[i].kind != TransitionKind::Internal)
+        .collect()
+}
+
+/// The transitions a compound transition reaching `v` goes on through: those `leaving` it where it goes on
+/// (`goes_on`), none where it ends. The rules walking compound transitions and the code model follow these.
+fn goes_on_through(ix: &ModelIndex, v: usize) -> Vec<usize> {
+    if goes_on(ix, v) { leaving(ix, v) } else { Vec::new() }
+}
+
+/// The vertices the transitions `t` go to.
+fn targets(ix: &ModelIndex, t: Vec<usize>) -> Vec<usize> {
+    t.into_iter().filter_map(|t| ix.vertex(&ix.model.transitions[t].target)).collect()
+}
+
 /// The vertices the transitions leaving `v` go to, internal transitions aside.
 fn next_vertices(ix: &ModelIndex, v: usize) -> Vec<usize> {
-    ix.outgoing(&ix.v(v).id)
-        .iter()
-        .filter(|t| t.kind != TransitionKind::Internal)
-        .filter_map(|t| ix.vertex(&t.target))
-        .collect()
+    targets(ix, leaving(ix, v))
 }
 
 /// The vertices a walk reached, breadth first, each with the vertex it was first reached from (None for the first
@@ -717,7 +897,7 @@ impl Walk {
 /// Walks compound transitions on from `first`, the vertices their first segments reach: through every vertex that
 /// `goes_on`, unless `stop` ends the walk there.
 fn walk(ix: &ModelIndex, first: impl IntoIterator<Item = usize>, stop: impl Fn(usize) -> bool) -> Walk {
-    Walk::new(first, |v| if goes_on(ix, v) && !stop(v) { next_vertices(ix, v) } else { Vec::new() })
+    Walk::new(first, |v| if stop(v) { Vec::new() } else { targets(ix, goes_on_through(ix, v)) })
 }
 
 /// Pseudostates that transitions go through in a cycle: a compound transition taking the cycle would never reach a
@@ -1166,7 +1346,7 @@ fn pairwise_orthogonal(c: &Checker, vertices: &[usize]) -> bool {
                 None => true,
             });
             let Some(lca) = lca else { return false };
-            match (region_within(c, a, lca), region_within(c, b, lca)) {
+            match (c.ix.region_within(a, lca), c.ix.region_within(b, lca)) {
                 (Some(ra), Some(rb)) => ra != rb,
                 _ => false,
             }
@@ -1254,52 +1434,57 @@ fn check_names(c: &mut Checker) {
     }
 }
 
-/// Behaviors and conditions are argument-less function calls; triggers are event names or after(...).
+/// Behaviors and conditions are argument-less function calls; triggers are event names or after(...). Keeps what it
+/// parses in `c.texts`.
 fn check_text(c: &mut Checker) {
     let model = c.model;
     let protocol = model.kind == MachineKind::Protocol;
-    let report = |c: &mut Checker, id: &str, what: &str, r: Result<(), String>| {
-        if let Err(e) = r {
+    // The text parsed; an error, and the default, when it breaks the grammar.
+    fn parsed<T: Default>(c: &mut Checker, id: &str, what: &str, r: Result<T, String>) -> T {
+        r.unwrap_or_else(|e| {
             c.add(id, Severity::Error, format!("{what}: {e}"));
-        }
-    };
-    report(c, "", "Context of the state machine", expr::check_name(&model.context));
+            T::default()
+        })
+    }
+    parsed(c, "", "Context of the state machine", expr::check_name(&model.context));
     for (vi, v) in model.vertices.iter().enumerate() {
         if v.vtype != VertexType::State {
             continue;
         }
         let n = c.name(Some(vi));
-        report(c, &v.id, &format!("entry of {n}"), expr::check_actions(&v.entry));
-        report(c, &v.id, &format!("exit of {n}"), expr::check_actions(&v.exit));
-        report(c, &v.id, &format!("do of {n}"), expr::check_actions(&v.do_activity));
-        report(c, &v.id, &format!("Invariant of {n}"), expr::check_condition(&v.invariant));
-        state_tests(c, &v.id, &format!("Invariant of {n}"), &v.invariant);
+        let entry = parsed(c, &v.id, &format!("entry of {n}"), expr::parse_actions(&v.entry));
+        let exit = parsed(c, &v.id, &format!("exit of {n}"), expr::parse_actions(&v.exit));
+        let activities = parsed(c, &v.id, &format!("do of {n}"), expr::parse_actions(&v.do_activity));
+        let invariant = parsed(c, &v.id, &format!("Invariant of {n}"), expr::parse_condition(&v.invariant));
+        state_tests(c, &v.id, &format!("Invariant of {n}"), &invariant);
+        c.texts.vertices[vi] = VertexTexts { entry, exit, activities, invariant };
         if !v.stereotype.is_empty() {
-            report(c, &v.id, &format!("Stereotype of {n}"), expr::check_name(&v.stereotype));
+            parsed(c, &v.id, &format!("Stereotype of {n}"), expr::check_name(&v.stereotype));
         }
         for d in &v.deferrable {
-            report(c, &v.id, &format!("Deferrable event of {n}"), expr::check_event(d));
+            parsed(c, &v.id, &format!("Deferrable event of {n}"), expr::check_event(d));
         }
     }
-    for t in &model.transitions {
+    for (ti, t) in model.transitions.iter().enumerate() {
         let s = c.ix.vertex(&t.source).map(|s| c.ix.v(s).vtype);
         for trig in &t.triggers {
-            report(c, &t.id, "Trigger", expr::check_trigger(trig));
+            parsed(c, &t.id, "Trigger", expr::check_trigger(trig));
         }
         let allow_else = c.ix.vertex(&t.source).is_some_and(|s| allows_else(&c.ix, s));
-        report(c, &t.id, "Guard", expr::check_guard(&t.guard, allow_else));
-        report(c, &t.id, "Action", expr::check_actions(&t.action));
+        let guard = parsed(c, &t.id, "Guard", expr::parse_guard(&t.guard, allow_else));
+        let action = parsed(c, &t.id, "Action", expr::parse_actions(&t.action));
         // A protocol transition's precondition is its guard: `else` on a choice's or junction's branch.
         let pre = if protocol {
-            expr::check_guard(&t.precondition, allow_else)
+            expr::parse_guard(&t.precondition, allow_else)
         } else {
-            expr::check_condition(&t.precondition)
+            expr::parse_condition(&t.precondition)
         };
-        report(c, &t.id, "Precondition", pre);
-        report(c, &t.id, "Postcondition", expr::check_condition(&t.postcondition));
-        state_tests(c, &t.id, "Guard", &t.guard);
-        state_tests(c, &t.id, "Precondition", &t.precondition);
-        state_tests(c, &t.id, "Postcondition", &t.postcondition);
+        let precondition = parsed(c, &t.id, "Precondition", pre);
+        let postcondition = parsed(c, &t.id, "Postcondition", expr::parse_condition(&t.postcondition));
+        state_tests(c, &t.id, "Guard", &guard);
+        state_tests(c, &t.id, "Precondition", &precondition);
+        state_tests(c, &t.id, "Postcondition", &postcondition);
+        c.texts.transitions[ti] = TransitionTexts { guard, precondition, postcondition, action };
         let times = t.triggers.iter().any(|x| expr::time_trigger_ms(x).is_some());
         if times && s.is_some_and(|s| s != VertexType::State) {
             c.add(
@@ -1311,12 +1496,10 @@ fn check_text(c: &mut Checker) {
     }
 }
 
-/// A state test `in(S)` names a state of this machine.
-fn state_tests(c: &mut Checker, id: &str, what: &str, text: &str) {
-    for name in expr::state_tests(text) {
-        let known =
-            c.model.vertices.iter().any(|v| v.name == name && matches!(v.vtype, VertexType::State | VertexType::Final));
-        if !known {
+/// A state test `in(S)` of `condition` names a state of this machine.
+fn state_tests(c: &mut Checker, id: &str, what: &str, condition: &Option<Condition>) {
+    for name in condition.as_ref().map(Condition::state_tests).unwrap_or_default() {
+        if state_of(c.model, &name).is_none() {
             c.add(id, Severity::Error, format!("{what}: '{name}' is not a state of the state machine."));
         }
     }
@@ -1399,13 +1582,25 @@ fn reached_after_leaving<'m>(c: &Checker<'m>) -> HashMap<&'m str, &'static str> 
     found
 }
 
-/// The region of `owner` (None: the machine's top-level regions) holding vertex `v`, itself or through the states
-/// around it.
-fn region_within(c: &Checker, v: usize, owner: Option<usize>) -> Option<String> {
-    std::iter::once(v).chain(c.ix.ancestors(v)).find_map(|w| {
-        let parent = &c.ix.v(w).parent;
-        (c.ix.region_owner(parent) == Some(owner)).then(|| parent.clone())
-    })
+/// The regions of exit point `ep`'s owner (of the machine, for the machine's own) holding the sources of the
+/// transitions entering it, in their order. From several of them, the point acts as a join (UML 14.2.3.7): its owner is
+/// left once a source in each of these regions has completed.
+fn joined_regions<'m>(ix: &ModelIndex<'m>, ep: usize) -> Vec<&'m str> {
+    let mut regions = Vec::new();
+    for t in entering(ix, ep) {
+        let source = ix.vertex(&ix.model.transitions[t].source);
+        if let Some(r) = source.and_then(|s| ix.region_within(s, ix.owner_state(ep)))
+            && !regions.contains(&r)
+        {
+            regions.push(r);
+        }
+    }
+    regions
+}
+
+/// Whether exit point `ep` acts as a join (`joined_regions`).
+fn acts_as_join(ix: &ModelIndex, ep: usize) -> bool {
+    ix.v(ep).vtype == VertexType::ExitPoint && joined_regions(ix, ep).len() > 1
 }
 
 /// The containers of `v`, innermost first: regions and states, by id (a point on a state's border is in the state,
@@ -1531,42 +1726,41 @@ fn check_unguarded_conflicts(c: &mut Checker) {
     }
     // Orthogonal regions: two transitions on the same event, without guards, one of them at least leaving the state
     // owning the regions (only one can fire). An internal transition stays in its state.
-    let candidates: Vec<(&Transition, usize, usize)> = model
+    // Each with its signal and call events, and `all`, which shares every one of them.
+    let candidates: Vec<(&Transition, usize, usize, Vec<&str>)> = model
         .transitions
         .iter()
         .filter(|t| unguarded(t))
         .filter_map(|t| {
             let s = c.ix.vertex(&t.source)?;
             let g = if t.kind == TransitionKind::Internal { s } else { c.ix.vertex(&t.target)? };
-            (c.ix.v(s).vtype == VertexType::State).then_some((t, s, g))
+            let events = t.triggers.iter().map(|x| js_trim(x)).filter(|x| expr::time_trigger_ms(x).is_none()).collect();
+            (c.ix.v(s).vtype == VertexType::State).then_some((t, s, g, events))
         })
         .collect();
-    // Signal and call events, and `all`, which shares every one of them.
-    let events = |t: &Transition| -> Vec<String> {
-        t.triggers.iter().map(|x| js_trim(x).to_string()).filter(|x| expr::time_trigger_ms(x).is_none()).collect()
-    };
-    let shared_event = |a: &Transition, b: &Transition| -> Option<String> {
-        let (ea, eb) = (events(a), events(b));
-        let any = |e: &[String]| e.iter().any(|x| x == expr::ANY_RECEIVE);
-        let named = |e: &[String]| e.iter().find(|x| *x != expr::ANY_RECEIVE).cloned();
-        match (any(&ea), any(&eb)) {
+    let shared_event = |ea: &[&str], eb: &[&str]| -> Option<String> {
+        let any = |e: &[&str]| e.contains(&expr::ANY_RECEIVE);
+        let named = |e: &[&str]| e.iter().find(|x| **x != expr::ANY_RECEIVE).map(|x| x.to_string());
+        match (any(ea), any(eb)) {
             (true, true) => Some(expr::ANY_RECEIVE.to_string()),
-            (true, false) => named(&eb),
-            (false, true) => named(&ea),
-            (false, false) => ea.into_iter().find(|e| eb.contains(e)),
+            (true, false) => named(eb),
+            (false, true) => named(ea),
+            (false, false) => ea.iter().find(|e| eb.contains(e)).map(|x| x.to_string()),
         }
     };
     let mut reported: HashSet<&str> = HashSet::new();
-    for (i, &(t2, s2, g2)) in candidates.iter().enumerate() {
-        for &(t1, s1, g1) in &candidates[..i] {
+    for (i, (t2, s2, g2, e2)) in candidates.iter().enumerate() {
+        let (t2, s2, g2) = (*t2, *s2, *g2);
+        for (_, s1, g1, e1) in &candidates[..i] {
+            let (s1, g1) = (*s1, *g1);
             if s1 == s2 || reported.contains(t2.id.as_str()) {
                 continue;
             }
-            let Some(event) = shared_event(t1, t2) else { continue };
+            let Some(event) = shared_event(e1, e2) else { continue };
             // The innermost state around both, if they are in different regions of it.
             let ancestors2 = c.ix.ancestors(s2);
             let Some(a) = c.ix.ancestors(s1).into_iter().find(|a| ancestors2.contains(a)) else { continue };
-            let (r1, r2) = (region_within(c, s1, Some(a)), region_within(c, s2, Some(a)));
+            let (r1, r2) = (c.ix.region_within(s1, Some(a)), c.ix.region_within(s2, Some(a)));
             if r1.is_none() || r1 == r2 {
                 continue;
             }
@@ -1609,13 +1803,17 @@ fn check_unguarded_conflicts(c: &mut Checker) {
 /// restores.
 fn check_default_entries(c: &mut Checker) {
     let model = c.model;
-    let lacks = |r: &crate::model::Region| {
-        c.ix.initial_of(&r.id).is_none()
-            && c.ix
-                .children_of(&r.id)
-                .into_iter()
-                .any(|k| matches!(model.vertices[k].vtype, VertexType::State | VertexType::Final))
-    };
+    // The regions holding states but no initial pseudostate.
+    let lacking: HashSet<&str> = all_regions(model)
+        .into_iter()
+        .map(|r| r.id.as_str())
+        .filter(|&r| {
+            let kids = || model.vertices.iter().filter(move |v| v.parent == r);
+            !kids().any(|v| v.vtype == VertexType::Initial)
+                && kids().any(|v| matches!(v.vtype, VertexType::State | VertexType::Final))
+        })
+        .collect();
+    let lacks = |r: &crate::model::Region| lacking.contains(r.id.as_str());
     let mut flagged: Vec<(Option<usize>, String)> = Vec::new();
     let mut flag = |owner: Option<usize>, r: &crate::model::Region| {
         if lacks(r) && !flagged.iter().any(|(_, id)| *id == r.id) {
@@ -1654,7 +1852,7 @@ fn check_default_entries(c: &mut Checker) {
     for (s, targets, local_self) in groups {
         let sid = c.ix.v(s).id.clone();
         // The states entered, with the regions a target is in.
-        let mut entered: Vec<(usize, HashSet<String>)> = Vec::new();
+        let mut entered: Vec<(usize, HashSet<&str>)> = Vec::new();
         for &x in &targets {
             let point_owner = c.ix.is_border(x).then(|| c.ix.owner_state(x)).flatten();
             for a in c.ix.ancestors(x) {
@@ -1670,8 +1868,8 @@ fn check_default_entries(c: &mut Checker) {
                 };
                 if Some(a) == point_owner {
                     // Entered through one of its points: the point's own transitions say which regions.
-                    entered[i].1.extend(c.ix.v(a).regions.iter().map(|r| r.id.clone()));
-                } else if let Some(r) = region_within(c, x, Some(a)) {
+                    entered[i].1.extend(c.ix.v(a).regions.iter().map(|r| r.id.as_str()));
+                } else if let Some(r) = c.ix.region_within(x, Some(a)) {
                     entered[i].1.insert(r);
                 }
             }
@@ -1689,14 +1887,14 @@ fn check_default_entries(c: &mut Checker) {
         if sv.vtype == VertexType::EntryPoint {
             match c.ix.vertex(&sv.parent) {
                 Some(a) if !c.ix.incoming(&sv.id).is_empty() => {
-                    let explicit = targets.iter().filter_map(|&x| region_within(c, x, Some(a))).collect();
+                    let explicit = targets.iter().filter_map(|&x| c.ix.region_within(x, Some(a))).collect();
                     entered.push((a, explicit));
                 }
                 Some(_) => {}
                 None => {
-                    let explicit: HashSet<String> = targets.iter().filter_map(|&x| region_within(c, x, None)).collect();
+                    let explicit: HashSet<&str> = targets.iter().filter_map(|&x| c.ix.region_within(x, None)).collect();
                     for r in &model.regions {
-                        if !explicit.contains(&r.id) {
+                        if !explicit.contains(r.id.as_str()) {
                             flag(None, r);
                         }
                     }
@@ -1705,7 +1903,7 @@ fn check_default_entries(c: &mut Checker) {
         }
         for (a, explicit) in entered {
             for r in &c.ix.v(a).regions {
-                if !explicit.contains(&r.id) {
+                if !explicit.contains(r.id.as_str()) {
                     flag(Some(a), r);
                 }
             }
@@ -1877,6 +2075,7 @@ mod tests {
 
     fn cycles(m: &FsmModel) -> Vec<(String, &'static str, String)> {
         validate(m, &HashMap::new())
+            .issues
             .into_iter()
             .filter(|i| i.message.contains("form a cycle"))
             .map(|i| (i.id, i.severity.as_str(), i.message))

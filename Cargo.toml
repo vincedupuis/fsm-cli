@@ -29,5 +29,9 @@ lto = true
 codegen-units = 1
 strip = true
 
+# The combination test (src/combinations.rs) validates some 340,000 machines: three times faster optimized.
+[profile.test]
+opt-level = 1
+
 [dev-dependencies]
 boon = "0.6.1"

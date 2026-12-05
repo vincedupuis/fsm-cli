@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "name": "Base",
+  "type": "behavioral",
+  "points": [
+    {
+      "name": "men",
+      "type": "entryPoint",
+      "transitions": [
+        { "type": "local", "target": "A" },
+        { "type": "local", "target": "Q" }
+      ]
+    },
+    { "name": "mex", "type": "exitPoint" }
+  ],
+  "regions": [
+    {
+      "name": "R",
+      "initial": { "target": "A" },
+      "elements": [
+        {
+          "name": "A",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "c", "target": "Ch" },
+            { "type": "external", "trigger": "f", "target": "F" },
+            { "type": "external", "trigger": "m", "target": "Base.mex" },
+            { "type": "external", "trigger": "k", "target": "C" },
+            { "type": "external", "trigger": "n", "target": "C.en" },
+            { "type": "external", "trigger": "u", "target": "C2.en" },
+            { "type": "external", "trigger": "o", "target": "P.en" },
+            { "type": "external", "trigger": "j", "target": "Jn" },
+            { "type": "external", "trigger": "s", "target": "S.in" },
+            { "type": "external", "trigger": "t", "target": "T" },
+            { "type": "external", "trigger": "e", "target": "Fin" },
+            { "type": "external", "trigger": "h", "target": "C.history" },
+            { "type": "external", "trigger": "d", "target": "C.deepHistory" },
+            { "type": "external", "trigger": "i", "target": "P1r.history" }
+          ]
+        },
+        {
+          "name": "C",
+          "type": "state",
+          "points": [
+            {
+              "name": "en",
+              "type": "entryPoint",
+              "transitions": [
+                { "type": "local", "target": "Cj" }
+              ]
+            },
+            {
+              "name": "ex",
+              "type": "exitPoint",
+              "transitions": [
+                { "type": "external", "target": "A" }
+              ]
+            }
+          ],
+          "initial": { "target": "C1" },
+          "history": {},
+          "deepHistory": { "target": "C1" },
+          "elements": [
+            {
+              "name": "C1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "x", "target": "C.ex" },
+                { "type": "external", "trigger": "y", "target": "Cch" },
+                { "type": "external", "trigger": "g", "target": "Cf" },
+                { "type": "external", "trigger": "s", "target": "S2.in" }
+              ]
+            },
+            {
+              "name": "C2",
+              "type": "state",
+              "points": [
+                {
+                  "name": "en",
+                  "type": "entryPoint",
+                  "transitions": [
+                    { "type": "local", "target": "C21" }
+                  ]
+                },
+                {
+                  "name": "ex",
+                  "type": "exitPoint",
+                  "transitions": [
+                    { "type": "external", "target": "C.ex" }
+                  ]
+                }
+              ],
+              "initial": { "target": "C21" },
+              "elements": [
+                {
+                  "name": "C21",
+                  "type": "state",
+                  "transitions": [
+                    { "type": "external", "trigger": "w", "target": "C2fin" },
+                    { "type": "external", "trigger": "v", "target": "C2.ex" }
+                  ]
+                },
+                { "name": "C2fin", "type": "final" }
+              ]
+            },
+            {
+              "name": "S2",
+              "type": "state",
+              "submachine": "Sub.fsm",
+              "points": [
+                { "name": "in", "type": "entryPoint" },
+                {
+                  "name": "out",
+                  "type": "exitPoint",
+                  "transitions": [
+                    { "type": "external", "target": "C1" }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Cj",
+              "type": "junction",
+              "transitions": [
+                { "type": "external", "target": "C2" }
+              ]
+            },
+            {
+              "name": "Cf",
+              "type": "fork",
+              "transitions": [
+                { "type": "external", "target": "P1" },
+                { "type": "external", "target": "P2" }
+              ]
+            },
+            {
+              "name": "Cjn",
+              "type": "join",
+              "transitions": [
+                { "type": "external", "target": "C1" }
+              ]
+            },
+            {
+              "name": "Cch",
+              "type": "choice",
+              "transitions": [
+                { "type": "external", "guard": "else", "target": "C21" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "P",
+          "type": "state",
+          "points": [
+            {
+              "name": "en",
+              "type": "entryPoint",
+              "transitions": [
+                { "type": "local", "target": "P1" },
+                { "type": "local", "target": "P2" }
+              ]
+            },
+            {
+              "name": "ex",
+              "type": "exitPoint",
+              "transitions": [
+                { "type": "external", "target": "A" }
+              ]
+            }
+          ],
+          "regions": [
+            {
+              "name": "P1r",
+              "initial": { "target": "P1" },
+              "history": {},
+              "elements": [
+                {
+                  "name": "P1",
+                  "type": "state",
+                  "transitions": [
+                    { "type": "external", "target": "Cjn" },
+                    { "type": "external", "trigger": "p", "target": "P.ex" },
+                    { "type": "external", "trigger": "r", "target": "P1ch" }
+                  ]
+                },
+                {
+                  "name": "P1ch",
+                  "type": "choice",
+                  "transitions": [
+                    { "type": "external", "guard": "else", "target": "P1" }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "P2r",
+              "initial": { "target": "P2" },
+              "elements": [
+                {
+                  "name": "P2",
+                  "type": "state",
+                  "transitions": [
+                    { "type": "external", "target": "Cjn" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "type": "fork",
+          "transitions": [
+            { "type": "external", "target": "P1" },
+            { "type": "external", "target": "P2" }
+          ]
+        },
+        {
+          "name": "S",
+          "type": "state",
+          "submachine": "Sub.fsm",
+          "points": [
+            { "name": "in", "type": "entryPoint" },
+            {
+              "name": "out",
+              "type": "exitPoint",
+              "transitions": [
+                { "type": "external", "target": "A" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ch",
+          "type": "choice",
+          "transitions": [
+            { "type": "external", "guard": "else", "target": "A" }
+          ]
+        },
+        {
+          "name": "Jn",
+          "type": "junction",
+          "transitions": [
+            { "type": "external", "target": "A" }
+          ]
+        },
+        { "name": "T", "type": "terminate" },
+        { "name": "Fin", "type": "final" }
+      ]
+    },
+    {
+      "name": "R2",
+      "initial": { "target": "Q" },
+      "elements": [
+        { "name": "Q", "type": "state" }
+      ]
+    }
+  ]
+}

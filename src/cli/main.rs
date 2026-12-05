@@ -1,14 +1,20 @@
 //! `fsm`, a command-line tool for UML state machines: `fsm <command> [options]`. One module per command.
 
+mod check;
 mod write;
 
+use std::path::PathBuf;
 use std::process::ExitCode;
+
+use fsm_cli::generate::FileIssue;
+use fsm_cli::paths::expand_glob;
 
 const USAGE: &str = "Usage: fsm <command> [options]
 
 A command-line tool for UML state machines (.fsm files).
 
 Commands:
+  check    Validates state machines.
   write    Generates code from state machines with a Jinja template.
 
 Run 'fsm <command> --help' for the options of a command.
@@ -20,7 +26,7 @@ Options:
 /// Why the program stops.
 #[derive(Debug, PartialEq)]
 pub enum Failure {
-    /// Bad usage: exit code 2. `command` names the help that explains it (`write`, or "" for `fsm --help`).
+    /// Bad usage: exit code 2. `command` names the help that explains it (`write`, `check`, or "" for `fsm --help`).
     Usage { message: String, command: &'static str },
     /// Exit code 1.
     Error(String),
@@ -28,6 +34,30 @@ pub enum Failure {
 
 fn version() {
     println!("{}", env!("CARGO_PKG_VERSION"));
+}
+
+/// The files matching the patterns given to `command`, without duplicates.
+fn sources(patterns: &[String], command: &'static str) -> Result<Vec<PathBuf>, Failure> {
+    let mut files: Vec<PathBuf> = Vec::new();
+    for p in patterns {
+        let found = expand_glob(p);
+        if found.is_empty() {
+            return Err(Failure::Usage { message: format!("No files match '{p}'."), command });
+        }
+        for f in found {
+            if !files.contains(&f) {
+                files.push(f);
+            }
+        }
+    }
+    Ok(files)
+}
+
+/// `file:line: severity: message`, the format editors and CI problem matchers understand.
+fn report(issues: &[FileIssue]) {
+    for i in issues {
+        eprintln!("{}:{}: {}: {}", i.file, i.line, i.severity.as_str(), i.message);
+    }
 }
 
 /// Runs the command line (without the program's name).
@@ -38,6 +68,7 @@ fn run(argv: &[String]) -> Result<(), Failure> {
     };
     let args = &argv[1..];
     match command.as_str() {
+        "check" => check::main(args),
         "write" => write::main(args),
         "-h" | "--help" => {
             println!("{USAGE}");

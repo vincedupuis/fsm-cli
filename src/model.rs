@@ -405,6 +405,15 @@ impl<'a> ModelIndex<'a> {
         out
     }
 
+    /// The region of `owner` (None: the machine's top-level regions) holding vertex `v`, itself or through the states
+    /// around it.
+    pub fn region_within(&self, v: usize, owner: Option<usize>) -> Option<&'a str> {
+        std::iter::once(v).chain(self.ancestors(v)).find_map(|w| {
+            let parent = self.model.vertices[w].parent.as_str();
+            (self.region_owner(parent) == Some(owner)).then_some(parent)
+        })
+    }
+
     pub fn is_inside(&self, v: usize, state_id: &str) -> bool {
         self.ancestors(v).iter().any(|&a| self.model.vertices[a].id == state_id)
     }

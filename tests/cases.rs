@@ -39,7 +39,7 @@ fn problems(dir: &Path) -> Value {
     let read = |p: &Path| std::fs::read_to_string(p).ok();
     // Paths displayed relative to the folder.
     fsm_cli::paths::set_cwd(Some(dir.to_path_buf()));
-    let issues = check(&sources, &read).unwrap();
+    let issues = check(&sources, &read).unwrap().issues;
     fsm_cli::paths::set_cwd(None);
     let mut out: BTreeMap<String, Vec<Value>> = BTreeMap::new();
     for s in &sources {

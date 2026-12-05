@@ -29,8 +29,8 @@ pub enum Condition {
     Call {
         name: String,
     },
-    /// A state test: true while `state` (a state of the machine, by name) is active. The code model gives
-    /// `stateIndex`, its index in `states`.
+    /// A state test: true while `state` (a state of the machine, by name) is active. `stateIndex` is the state's
+    /// index: in the machine's vertices in a checked machine (checked.rs), in `states` in the code model.
     In {
         state: String,
         #[serde(rename = "stateIndex", skip_serializing_if = "Option::is_none")]
@@ -228,35 +228,47 @@ pub fn check_condition(text: &str) -> Result<(), String> {
     parse_condition(text).map(|_| ())
 }
 
-/// The states a condition tests with `in(...)`, in order (empty when the text breaks the grammar).
-pub fn state_tests(text: &str) -> Vec<String> {
-    fn visit(c: &Condition, out: &mut Vec<String>) {
-        match c {
-            Condition::Call { .. } => {}
-            Condition::In { state, .. } => out.push(state.clone()),
-            Condition::Not { arg } => visit(arg, out),
-            Condition::And { args } | Condition::Or { args } => args.iter().for_each(|a| visit(a, out)),
+impl Condition {
+    /// The states it tests with `in(...)`, in order.
+    pub fn state_tests(&self) -> Vec<String> {
+        fn visit(c: &Condition, out: &mut Vec<String>) {
+            match c {
+                Condition::Call { .. } => {}
+                Condition::In { state, .. } => out.push(state.clone()),
+                Condition::Not { arg } => visit(arg, out),
+                Condition::And { args } | Condition::Or { args } => args.iter().for_each(|a| visit(a, out)),
+            }
         }
+        let mut out = Vec::new();
+        visit(self, &mut out);
+        out
     }
-    let mut out = Vec::new();
-    if let Ok(Some(c)) = parse_condition(text) {
-        visit(&c, &mut out);
-    }
-    out
 }
 
-/// Transition guard: a condition, or `else` when `allow_else` is set.
-pub fn check_guard(text: &str, allow_else: bool) -> Result<(), String> {
+/// The states a condition tests with `in(...)`, in order (empty when the text breaks the grammar).
+pub fn state_tests(text: &str) -> Vec<String> {
+    match parse_condition(text) {
+        Ok(Some(c)) => c.state_tests(),
+        _ => Vec::new(),
+    }
+}
+
+/// Transition guard: a condition, or `else` (None, as no condition) when `allow_else` is set.
+pub fn parse_guard(text: &str, allow_else: bool) -> Result<Option<Condition>, String> {
     let s = js_trim(text);
     if s == "else" {
         return if allow_else {
-            Ok(())
+            Ok(None)
         } else {
             Err("[else] is only allowed on the branches of a choice, junction, exit point or exit reference."
                 .to_string())
         };
     }
-    check_condition(s)
+    parse_condition(s)
+}
+
+pub fn check_guard(text: &str, allow_else: bool) -> Result<(), String> {
+    parse_guard(text, allow_else).map(|_| ())
 }
 
 /// Names of the functions a behavior calls, in order: calls separated by ';'. Empty text is allowed (no behavior).

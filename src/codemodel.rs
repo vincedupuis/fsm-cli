@@ -1,6 +1,7 @@
-//! Turns an FsmModel into a language-neutral code model: everything a code
-//! template needs, with the UML semantics already worked out: `to_code_model()`.
-//! docs/CODEGEN.md ("Code model reference") documents it.
+//! Turns a checked state machine (checked.rs) into a language-neutral code
+//! model: everything a code template needs, with the UML semantics already
+//! worked out: `to_code_model()`. docs/CODEGEN.md ("Code model reference")
+//! documents it. Validation has ruled out every machine it couldn't translate.
 //!
 //! - The state hierarchy becomes tables (states, regions, their indices).
 //! - Every transition becomes a list of steps (exit, call, enter, ...) in UML
@@ -17,8 +18,9 @@ use std::rc::Rc;
 
 use serde::{Serialize, Serializer};
 
+use crate::checked::{Checked, Entered, Exits};
 use crate::expressions::{self as expr, Condition};
-use crate::model::{FsmModel, MachineKind, ModelIndex, PointKind, Transition, TransitionKind, VertexType, js_trim};
+use crate::model::{FsmModel, MachineKind, ModelIndex, PointKind, TransitionKind, VertexType, js_trim};
 use crate::tables::{CodeTables, to_tables};
 
 // ------------------------------------------------------------------ code model
@@ -428,6 +430,7 @@ fn choice(label: String, branches: Vec<ChoiceBranch>, region: Ref) -> Step {
     Step::Choice { label, branches, has_else, region: region.name, region_index: region.index }
 }
 
+#[derive(Default)]
 pub struct Options {
     /// Code models of the machines referenced by submachine states, keyed by href as written in the model.
     pub submachines: HashMap<String, Rc<CodeModel>>,
@@ -437,21 +440,32 @@ pub struct Options {
     pub model_hash: String,
 }
 
-/// A model the code generator can't handle.
-pub struct CodeGenError {
-    pub message: String,
-    /// Id of the element it is about (derived from the names, see format.rs).
-    pub id: String,
+/// The code model of a checked machine.
+pub fn to_code_model(checked: &Checked, options: &Options) -> CodeModel {
+    let model = without_generated_names(&checked.model);
+    Builder::new(&model, checked, options).build()
 }
 
-impl CodeGenError {
-    fn new(id: &str, message: String) -> CodeGenError {
-        CodeGenError { message, id: id.to_string() }
+/// The model as the code model sees it: generated names (ending with `*`) are no
+/// names, so that the code names such elements as it names unnamed ones (`Final`, `choice`, `entry`).
+fn without_generated_names(model: &FsmModel) -> FsmModel {
+    let mut m = model.clone();
+    for v in &mut m.vertices {
+        if v.name.ends_with('*') {
+            v.name.clear();
+        }
+        for r in &mut v.regions {
+            if r.name.ends_with('*') {
+                r.name.clear();
+            }
+        }
     }
-}
-
-pub fn to_code_model(model: &FsmModel, options: &Options) -> Result<CodeModel, CodeGenError> {
-    Builder::new(model, options).build()
+    for r in &mut m.regions {
+        if r.name.ends_with('*') {
+            r.name.clear();
+        }
+    }
+    m
 }
 
 // ------------------------------------------------------------------ helpers
@@ -546,27 +560,6 @@ fn not(c: Condition) -> Condition {
         Condition::Not { arg } => *arg,
         c => Condition::Not { arg: Box::new(c) },
     }
-}
-
-/// The kinds of pseudostates in a cycle, for its error: `Junctions`, `Junctions and choices`, ...
-fn cycle_kinds(cycle: impl Iterator<Item = VertexType> + Clone) -> String {
-    let kinds: [(&str, &[VertexType]); 6] = [
-        ("junctions", &[VertexType::Junction]),
-        ("choices", &[VertexType::Choice]),
-        ("history pseudostates", &[VertexType::ShallowHistory, VertexType::DeepHistory]),
-        ("entry points", &[VertexType::EntryPoint]),
-        ("exit points", &[VertexType::ExitPoint]),
-        ("forks", &[VertexType::Fork]),
-    ];
-    let found: Vec<&str> =
-        kinds.iter().filter(|(_, types)| cycle.clone().any(|t| types.contains(&t))).map(|(name, _)| *name).collect();
-    let text = match found.split_last() {
-        None => "pseudostates".to_string(),
-        Some((last, [])) => last.to_string(),
-        Some((last, rest)) => format!("{} and {last}", rest.join(", ")),
-    };
-    let mut chars = text.chars();
-    chars.next().map(|c| c.to_uppercase().chain(chars).collect()).unwrap_or_default()
 }
 
 /// Every combination of a way through `a` followed by a way through `b`.
@@ -686,14 +679,20 @@ struct RegionEntry<'a> {
 
 // ------------------------------------------------------------------ builder
 
+/// Builds the code model of a checked machine. Vertices and transitions are designated by their indices in the
+/// machine; the checked machine resolves every reference and gives every text parsed, so nothing here can fail: a
+/// broken assumption is an internal error.
 struct Builder<'a> {
+    /// The machine as the code model sees it (generated names cleared, see `to_code_model`).
     model: &'a FsmModel,
+    checked: &'a Checked,
     options: &'a Options,
     ix: ModelIndex<'a>,
     top_region_ids: Vec<&'a str>,
     state_list: Vec<usize>,
     region_list: Vec<RegionEntry<'a>>,
-    state_index: HashMap<&'a str, usize>,
+    /// The index in `state_list` of each vertex that is a state or final state.
+    state_index: Vec<Option<usize>>,
     region_index: HashMap<&'a str, usize>,
     state_names: Vec<String>,
     region_names: Vec<String>,
@@ -709,20 +708,21 @@ struct Builder<'a> {
     transition_names: Names,
     fire_cache: HashMap<String, Vec<Fireable>>,
     features: CodeFeatures,
-    /// Pseudostates on the way being compiled, to report cycles.
+    /// Pseudostates on the way being compiled: a checked machine has no cycle of them.
     pseudostate_path: Vec<usize>,
 }
 
 impl<'a> Builder<'a> {
-    fn new(model: &'a FsmModel, options: &'a Options) -> Builder<'a> {
+    fn new(model: &'a FsmModel, checked: &'a Checked, options: &'a Options) -> Builder<'a> {
         Builder {
             model,
+            checked,
             options,
             ix: ModelIndex::new(model),
             top_region_ids: model.regions.iter().map(|r| r.id.as_str()).collect(),
             state_list: Vec::new(),
             region_list: Vec::new(),
-            state_index: HashMap::new(),
+            state_index: vec![None; model.vertices.len()],
             region_index: HashMap::new(),
             state_names: Vec::new(),
             region_names: Vec::new(),
@@ -749,7 +749,7 @@ impl<'a> Builder<'a> {
             if !matches!(vx.vtype, VertexType::State | VertexType::Final) || self.ix.is_border(v) {
                 continue;
             }
-            self.state_index.insert(&vx.id, self.state_list.len());
+            self.state_index[v] = Some(self.state_list.len());
             self.state_list.push(v);
             for (i, r) in vx.regions.iter().enumerate() {
                 self.walk(&r.id, &r.name, Some(v), i);
@@ -757,7 +757,7 @@ impl<'a> Builder<'a> {
         }
     }
 
-    fn build(mut self) -> Result<CodeModel, CodeGenError> {
+    fn build(mut self) -> CodeModel {
         let m = self.model;
         // Structure, depth first.
         for (i, r) in m.regions.iter().enumerate() {
@@ -780,20 +780,20 @@ impl<'a> Builder<'a> {
                 self.event(js_trim(d), true, false);
             }
         }
-        let subs = self.submachine_models()?;
+        let subs = self.submachine_models();
         for (_, sub) in &subs {
             for e in &sub.events {
                 self.event(&e.name, false, e.triggered);
             }
         }
-        for t in &m.transitions {
-            let Some(s) = self.ix.vertex(&t.source) else { continue };
+        for (t, tx) in m.transitions.iter().enumerate() {
+            let s = self.source(t);
             if !self.is_state(s) {
                 continue;
             }
-            for trig in &t.triggers {
+            for trig in &tx.triggers {
                 if expr::time_trigger_ms(trig).is_some() {
-                    self.timer(s, trig)?;
+                    self.timer(s, trig);
                 }
             }
         }
@@ -816,15 +816,15 @@ impl<'a> Builder<'a> {
 
         let mut states = Vec::new();
         for i in 0..self.state_list.len() {
-            states.push(Rc::new(self.state(self.state_list[i], i)?));
+            states.push(Rc::new(self.state(self.state_list[i], i)));
         }
         let mut regions = Vec::new();
         for i in 0..self.region_list.len() {
-            regions.push(self.region(i)?);
+            regions.push(self.region(i));
         }
         let mut entry_points = Vec::new();
         for v in self.machine_points(VertexType::EntryPoint) {
-            entry_points.push(self.entry_point(v)?);
+            entry_points.push(self.entry_point(v));
         }
         let exit_points: Vec<CodeExitPoint> = self
             .machine_points(VertexType::ExitPoint)
@@ -898,10 +898,7 @@ impl<'a> Builder<'a> {
             })
             .collect();
 
-        let mut start = Vec::new();
-        for r in self.top_region_ids.clone() {
-            start.push(self.enter_region_step(r)?);
-        }
+        let start = self.top_region_ids.clone().into_iter().map(|r| self.enter_region_step(r)).collect();
         let mut transitions = std::mem::take(&mut self.transitions);
         for t in &mut transitions {
             t.exits_index = exits_region(&t.steps, &states, &regions);
@@ -938,7 +935,7 @@ impl<'a> Builder<'a> {
             point_ids: HashMap::new(),
         };
         code.tables = to_tables(&code);
-        Ok(code)
+        code
     }
 
     // -------------------------------------------------------------- names
@@ -981,7 +978,7 @@ impl<'a> Builder<'a> {
                 }
                 Some(o) => {
                     let ov = self.ix.v(o);
-                    let owner = &self.state_names[self.state_index[ov.id.as_str()]];
+                    let owner = &self.state_names[self.state_ref(o).index];
                     let suffix = if !r.name.is_empty() {
                         ident(r.name, "x")
                     } else if ov.regions.len() == 1 {
@@ -996,35 +993,27 @@ impl<'a> Builder<'a> {
         }
     }
 
-    fn state_ref(&self, v: usize) -> Result<Ref, CodeGenError> {
-        match self.state_index.get(self.ix.v(v).id.as_str()) {
-            Some(&index) => Ok(Ref { name: self.state_names[index].clone(), index }),
-            None => Err(CodeGenError::new(
-                &self.ix.v(v).id,
-                format!("{} is not in a region of the state machine.", self.label(Some(v))),
-            )),
-        }
+    fn state_ref(&self, v: usize) -> Ref {
+        let index = self.state_index[v].expect("a state of a checked machine is in one of its regions");
+        Ref { name: self.state_names[index].clone(), index }
     }
 
-    fn region_ref(&self, id: &str) -> Result<Ref, CodeGenError> {
-        match self.region_index.get(id) {
-            Some(&index) => Ok(Ref { name: self.region_names[index].clone(), index }),
-            None => Err(CodeGenError::new(id, format!("Unknown region '{id}'."))),
-        }
+    fn region_ref(&self, id: &str) -> Ref {
+        let index = self.region_index[id];
+        Ref { name: self.region_names[index].clone(), index }
     }
 
     fn submachine(&self, href: Option<&str>) -> Option<&'a Rc<CodeModel>> {
         self.options.submachines.get(href.unwrap_or(""))
     }
 
-    fn label(&self, v: Option<usize>) -> String {
-        let Some(v) = v else { return "?".to_string() };
+    fn label(&self, v: usize) -> String {
         let vx = self.ix.v(v);
-        if let Some(&i) = self.state_index.get(vx.id.as_str()) {
+        if let Some(i) = self.state_index[v] {
             return self.state_names[i].clone();
         }
         if vx.vtype == VertexType::ConnectionPointRef {
-            let owner = self.ix.vertex(&vx.parent);
+            let owner = self.checked.vertices[v].owner;
             let sub = self.submachine(owner.and_then(|o| self.ix.v(o).submachine.as_deref()));
             let point = sub.and_then(|s| {
                 let id = point_id(s, &vx.point_ref);
@@ -1036,7 +1025,7 @@ impl<'a> Builder<'a> {
                     .map(|(_, name)| name)
             });
             if let (Some(o), Some(point)) = (owner, point) {
-                return format!("{}.{point}", self.label(Some(o)));
+                return format!("{}.{point}", self.label(o));
             }
         }
         if vx.name.is_empty() { type_name(vx.vtype).to_string() } else { vx.name.clone() }
@@ -1061,13 +1050,13 @@ impl<'a> Builder<'a> {
         self.events.len() - 1
     }
 
-    fn timer(&mut self, state: usize, trigger: &str) -> Result<usize, CodeGenError> {
+    fn timer(&mut self, state: usize, trigger: &str) -> usize {
         let text: String = trigger.chars().filter(|c| !c.is_whitespace()).collect();
         let key = format!("{}|{text}", self.ix.v(state).id);
         if let Some(&known) = self.timer_by_key.get(&key) {
-            return Ok(known);
+            return known;
         }
-        let r = self.state_ref(state)?;
+        let r = self.state_ref(state);
         let inner = text.strip_prefix("after(").and_then(|s| s.strip_suffix(')')).unwrap_or(&text);
         let mut name = ident(&format!("{}_after_{inner}", r.name), "x");
         while self.events.iter().any(|e| e.name == name) || self.timers.iter().any(|t| t.name == name) {
@@ -1084,455 +1073,307 @@ impl<'a> Builder<'a> {
         };
         self.timer_by_key.insert(key, timer.index);
         self.timers.push(timer);
-        Ok(self.timers.len() - 1)
+        self.timers.len() - 1
     }
 
-    fn signal_of(&mut self, state: usize, trigger: &str) -> Result<CodeSignal, CodeGenError> {
+    fn signal_of(&mut self, state: usize, trigger: &str) -> CodeSignal {
         let index = if expr::time_trigger_ms(trigger).is_some() {
-            let t = self.timer(state, trigger)?;
+            let t = self.timer(state, trigger);
             self.timers[t].signal_index
         } else {
             let e = self.event(js_trim(trigger), true, true);
             self.events[e].signal_index
         };
-        Ok(self.signals[index as usize].clone())
+        self.signals[index as usize].clone()
     }
 
     // -------------------------------------------------------------- text
 
-    /// The calls of a behavior of the element `id`.
-    fn calls(&mut self, text: &str, what: &str, id: &str, into: SetKind) -> Result<Vec<String>, CodeGenError> {
-        let calls = expr::parse_actions(text).map_err(|e| CodeGenError::new(id, format!("{what}: {e}")))?;
+    /// The calls of a behavior, listed in the machine's actions or activities.
+    fn calls(&mut self, calls: &[String], into: SetKind) -> Vec<String> {
         let set = match into {
             SetKind::Actions => &mut self.actions,
             SetKind::Activities => &mut self.activities,
         };
-        for c in &calls {
+        for c in calls {
             set.add(c);
         }
-        Ok(calls)
+        calls.to_vec()
     }
 
-    /// A constraint of the element `id`.
-    fn condition(&mut self, text: &str, what: &str, id: &str) -> Result<Option<Condition>, CodeGenError> {
-        let mut c = expr::parse_condition(text).map_err(|e| CodeGenError::new(id, format!("{what}: {e}")))?;
-        // Calls are the conditions to implement; a state test gets the index of its state.
-        fn visit(
-            b: &Builder,
-            c: &mut Condition,
-            set: &mut OrderedSet,
-            what: &str,
-            id: &str,
-        ) -> Result<(), CodeGenError> {
+    /// A constraint, its calls listed in the machine's conditions and its state tests given their states' indices.
+    fn condition(&mut self, c: &Option<Condition>) -> Option<Condition> {
+        fn visit(b: &Builder, c: &mut Condition, set: &mut OrderedSet) {
             match c {
                 Condition::Call { name } => set.add(name),
-                Condition::In { state, state_index } => {
-                    let v = b
-                        .model
-                        .vertices
-                        .iter()
-                        .position(|v| v.name == *state && matches!(v.vtype, VertexType::State | VertexType::Final))
-                        .ok_or_else(|| {
-                            CodeGenError::new(id, format!("{what}: '{state}' is not a state of the machine."))
-                        })?;
-                    *state_index = Some(b.state_ref(v)?.index);
+                Condition::In { state_index, .. } => {
+                    let v = state_index.expect("a checked machine's state tests name states");
+                    *state_index = Some(b.state_ref(v).index);
                 }
-                Condition::Not { arg } => visit(b, arg, set, what, id)?,
+                Condition::Not { arg } => visit(b, arg, set),
                 Condition::And { args } | Condition::Or { args } => {
                     for a in args {
-                        visit(b, a, set, what, id)?;
+                        visit(b, a, set);
                     }
                 }
             }
-            Ok(())
         }
+        let mut c = c.clone();
         if let Some(c) = &mut c {
             let mut set = std::mem::take(&mut self.conditions);
-            let r = visit(self, c, &mut set, what, id);
+            visit(self, c, &mut set);
             self.conditions = set;
-            r?;
         }
-        Ok(c)
+        c
     }
 
     /// The condition selecting the transition (see `ModelIndex::selector`): its guard, or a branch's precondition in a
-    /// protocol machine.
-    fn guard_of(&mut self, t: &Transition) -> Result<Option<Condition>, CodeGenError> {
-        if self.is_else(t) {
-            return Ok(None);
-        }
-        let selector = self.ix.selector(t);
-        let what = if self.ix.selected_by_precondition(t) { "Precondition" } else { "Guard" };
-        let what = format!("{what} of {}", self.transition_label(t));
-        self.condition(selector, &what, &t.id)
+    /// protocol machine. None for `else`.
+    fn guard_of(&mut self, t: usize) -> Option<Condition> {
+        let checked = self.checked;
+        self.condition(&checked.transitions[t].selector)
     }
 
     /// A protocol transition's postcondition, checked once it is taken: after the whole compound transition for the
     /// transition leaving the state, after the rest of the way for a branch.
-    fn postcondition_of(&mut self, t: &Transition, label: &str) -> Result<Option<Step>, CodeGenError> {
+    fn postcondition_of(&mut self, t: usize, label: &str) -> Option<Step> {
         if self.model.kind != MachineKind::Protocol {
-            return Ok(None);
+            return None;
         }
-        let Some(condition) = self.condition(&t.postcondition, &format!("Postcondition of {label}"), &t.id)? else {
-            return Ok(None);
-        };
+        let checked = self.checked;
+        let condition = self.condition(&checked.transitions[t].postcondition)?;
         self.features.postconditions = true;
-        Ok(Some(Step::Check { constraint: "postcondition", element: label.to_string(), condition }))
+        Some(Step::Check { constraint: "postcondition", element: label.to_string(), condition })
     }
 
     /// A branch's way, with its postcondition (protocol machines).
-    fn branch_segment(&mut self, v: usize, t: &'a Transition) -> Result<Vec<Alt>, CodeGenError> {
-        let ways = self.segment(v, t)?;
+    fn branch_segment(&mut self, t: usize) -> Vec<Alt> {
+        let ways = self.segment(t);
         let label = self.transition_label(t);
-        Ok(match self.postcondition_of(t, &label)? {
+        match self.postcondition_of(t, &label) {
             Some(check) => seq(ways, one(vec![check])),
             None => ways,
-        })
+        }
     }
 
-    fn is_else(&self, t: &Transition) -> bool {
-        js_trim(self.ix.selector(t)) == "else"
+    fn is_else(&self, t: usize) -> bool {
+        self.checked.transitions[t].is_else
     }
 
     /// Taking the transition (one segment of a compound transition): its `transition` step, for tracing, then its
     /// effect.
-    fn effect(&mut self, t: &Transition) -> Result<Vec<Step>, CodeGenError> {
+    fn effect(&mut self, t: usize) -> Vec<Step> {
         let label = self.transition_label(t);
-        let calls = self.calls(&t.action, &format!("Action of {label}"), &t.id, SetKind::Actions)?;
-        let mut steps = vec![Step::Transition { id: t.id.clone(), label }];
+        let checked = self.checked;
+        let calls = self.calls(&checked.transitions[t].action, SetKind::Actions);
+        let mut steps = vec![Step::Transition { id: self.model.transitions[t].id.clone(), label }];
         steps.extend(calls.into_iter().map(|action| Step::Call { action }));
-        Ok(steps)
+        steps
     }
 
-    fn transition_label(&self, t: &Transition) -> String {
-        let s = self.label(self.ix.vertex(&t.source));
-        let g = self.label(self.ix.vertex(&t.target));
-        if t.triggers.is_empty() { format!("{s} -> {g}") } else { format!("{s} -> {g} ({})", t.triggers.join(", ")) }
+    fn transition_label(&self, t: usize) -> String {
+        let s = self.label(self.source(t));
+        let g = self.label(self.target(t));
+        let triggers = &self.model.transitions[t].triggers;
+        if triggers.is_empty() { format!("{s} -> {g}") } else { format!("{s} -> {g} ({})", triggers.join(", ")) }
     }
 
     // -------------------------------------------------------------- geometry of the hierarchy
 
-    fn vertex(&self, id: &str) -> Result<usize, CodeGenError> {
-        self.ix.vertex(id).ok_or_else(|| CodeGenError::new(id, format!("Unknown vertex '{id}'.")))
+    fn source(&self, t: usize) -> usize {
+        self.checked.transitions[t].source
     }
 
-    /// The region a vertex sits in; the owner's region for entry/exit points and connection point references.
-    fn region_of(&self, v: usize) -> Result<&'a str, CodeGenError> {
-        if self.ix.is_border(v) {
-            return Ok(&self.ix.v(self.vertex(&self.ix.v(v).parent)?).parent);
-        }
-        Ok(&self.ix.v(v).parent)
+    fn target(&self, t: usize) -> usize {
+        self.checked.transitions[t].target
     }
 
-    /// Regions containing `v`, outermost first.
-    fn chain(&self, v: usize) -> Result<Vec<&'a str>, CodeGenError> {
-        let mut out = Vec::new();
-        let mut r = Some(self.region_of(v)?);
-        let mut seen = HashSet::new();
-        while let Some(region) = r.filter(|r| !r.is_empty() && !seen.contains(r)) {
-            seen.insert(region);
-            out.insert(0, region);
-            r = self.ix.region_owner(region).flatten().map(|o| self.ix.v(o).parent.as_str());
-        }
-        Ok(out)
-    }
-
-    /// Innermost region containing all of `vs`; None when they are in different top-level regions.
-    fn common_region(&self, vs: &[usize]) -> Result<Option<&'a str>, CodeGenError> {
-        let chains = vs.iter().map(|&v| self.chain(v)).collect::<Result<Vec<_>, _>>()?;
-        if chains.is_empty() {
-            return Ok(None);
-        }
-        let mut common = None;
-        let mut i = 0;
-        while chains.iter().all(|c| i < c.len() && c[i] == chains[0][i]) {
-            common = Some(chains[0][i]);
-            i += 1;
-        }
-        Ok(common)
-    }
-
-    /// The vertex directly in `region` (or at the top level when None) on the way to `v`.
-    fn child_on_path(&self, v: usize, region: Option<&str>) -> Result<usize, CodeGenError> {
-        let in_region = |x: usize| -> Result<bool, CodeGenError> {
-            let r = self.region_of(x)?;
-            Ok(match region {
-                None => self.top_region_ids.contains(&r),
-                Some(region) => r == region,
-            })
-        };
-        if in_region(v)? {
-            return Ok(v);
-        }
-        for a in self.ix.ancestors(v) {
-            if in_region(a)? {
-                return Ok(a);
-            }
-        }
-        Err(CodeGenError::new(&self.ix.v(v).id, format!("{} is not inside the expected region.", self.label(Some(v)))))
+    /// The state owning `v`: around it, or with `v` on its border.
+    fn owner(&self, v: usize) -> Option<usize> {
+        self.checked.vertices[v].owner
     }
 
     fn is_state(&self, v: usize) -> bool {
-        self.state_index.contains_key(self.ix.v(v).id.as_str())
+        self.state_index[v].is_some()
     }
 
     // -------------------------------------------------------------- steps
 
-    fn enter_step(&self, v: usize) -> Result<Step, CodeGenError> {
-        let r = self.state_ref(v)?;
-        Ok(Step::Enter { state: r.name, state_index: r.index })
+    fn enter_step(&self, v: usize) -> Step {
+        let r = self.state_ref(v);
+        Step::Enter { state: r.name, state_index: r.index }
     }
 
-    fn exit_step(&self, v: usize) -> Result<Step, CodeGenError> {
-        let r = self.state_ref(v)?;
-        Ok(Step::Exit { state: r.name, state_index: r.index })
+    fn exit_step(&self, v: usize) -> Step {
+        let r = self.state_ref(v);
+        Step::Exit { state: r.name, state_index: r.index }
     }
 
-    fn enter_region_step(&self, id: &str) -> Result<Step, CodeGenError> {
-        let r = self.region_ref(id)?;
-        Ok(Step::EnterRegion { region: r.name, region_index: r.index })
+    fn enter_region_step(&self, id: &str) -> Step {
+        let r = self.region_ref(id);
+        Step::EnterRegion { region: r.name, region_index: r.index }
     }
 
-    fn exit_region_step(&self, id: &str) -> Result<Step, CodeGenError> {
-        let r = self.region_ref(id)?;
-        Ok(Step::ExitRegion { region: r.name, region_index: r.index })
+    fn exit_region_step(&self, id: &str) -> Step {
+        let r = self.region_ref(id);
+        Step::ExitRegion { region: r.name, region_index: r.index }
     }
 
     /// `alts` as steps: a choice evaluated in `region` when there are several ways.
-    fn alts_to_steps(&mut self, mut alts: Vec<Alt>, label: &str, region: &str) -> Result<Vec<Step>, CodeGenError> {
+    fn alts_to_steps(&mut self, mut alts: Vec<Alt>, label: &str, region: &str) -> Vec<Step> {
         if alts.len() == 1 && alts[0].guard.is_none() {
-            return Ok(alts.pop().unwrap().steps);
+            return alts.pop().unwrap().steps;
         }
         self.features.choices = true;
         let branches = alts
             .into_iter()
             .map(|a| ChoiceBranch { guard: a.guard, is_else: false, steps: a.steps, via: a.via })
             .collect();
-        Ok(vec![choice(label.to_string(), branches, self.region_ref(region)?)])
+        vec![choice(label.to_string(), branches, self.region_ref(region))]
     }
 
     /// The pseudostate `v` as an element of `via`.
     fn via_of(&self, v: usize) -> CodeVia {
         let vx = self.ix.v(v);
         let on_border = vx.vtype != VertexType::ConnectionPointRef && self.ix.is_border(v);
-        let name = if on_border {
-            format!("{}.{}", self.label(self.ix.vertex(&vx.parent)), self.label(Some(v)))
-        } else {
-            self.label(Some(v))
+        let name = match self.owner(v) {
+            Some(o) if on_border => format!("{}.{}", self.label(o), self.label(v)),
+            _ => self.label(v),
         };
         CodeVia { kind: vx.vtype.as_str(), name, id: vx.id.clone() }
     }
 
-    /// Exits for a transition from `pos` whose domain is `domain`.
-    fn exits_from(&self, pos: usize, domain: Option<&str>) -> Result<Vec<Step>, CodeGenError> {
-        let Some(domain) = domain else {
-            return self.top_region_ids.iter().map(|r| self.exit_region_step(r)).collect();
-        };
-        let root = self.child_on_path(pos, Some(domain))?;
-        Ok(if self.is_state(root) { vec![self.exit_step(root)?] } else { Vec::new() })
+    /// The steps exiting `exits`.
+    fn exits(&self, exits: &Exits) -> Vec<Step> {
+        match exits {
+            Exits::States(states) => states.iter().map(|&s| self.exit_step(s)).collect(),
+            Exits::Regions(regions) => regions.iter().map(|r| self.exit_region_step(r)).collect(),
+        }
     }
 
-    /// One segment of a compound transition, from `pos` (a state or a pseudostate already reached).
-    fn segment(&mut self, pos: usize, t: &'a Transition) -> Result<Vec<Alt>, CodeGenError> {
-        let target = self.vertex(&t.target)?;
-        if t.kind == TransitionKind::Internal {
-            return Ok(one(self.effect(t)?));
-        }
-        let pv = self.ix.v(pos);
-        if t.kind == TransitionKind::Local
-            && self.is_state(pos)
-            && !pv.regions.is_empty()
-            && self.ix.is_inside(target, &pv.id)
-        {
-            let chain = self.chain(target)?;
-            let region = &pv
-                .regions
-                .iter()
-                .find(|r| chain.contains(&r.id.as_str()))
-                .ok_or_else(|| CodeGenError::new(&t.id, "Unknown region.".to_string()))?
-                .id;
-            let mut steps = vec![self.exit_region_step(region)?];
-            steps.extend(self.effect(t)?);
-            let entered = self.enter_region(region, &[target])?;
-            return Ok(seq(one(steps), entered));
-        }
-        let domain = self.common_region(&[pos, target])?;
-        // Into an exit point of a state around `pos`: the states inside it are left, the effect runs, then the state
-        // itself is exited (UML 14.2.3.4.6).
-        let tv = self.ix.v(target);
-        if tv.vtype == VertexType::ExitPoint
-            && let Some(owner) = self.ix.vertex(&tv.parent)
-            && self.ix.is_inside(pos, &self.ix.v(owner).id)
-        {
-            let mut steps = self.exits_from(pos, self.region_in(pos, Some(owner)))?;
-            steps.extend(self.effect(t)?);
-            steps.push(self.exit_step(owner)?);
-            let entered = self.enter_domain(domain, &[target])?;
-            return Ok(seq(one(steps), entered));
-        }
-        let mut steps = self.exits_from(pos, domain)?;
-        steps.extend(self.effect(t)?);
-        let entered = self.enter_domain(domain, &[target])?;
-        Ok(seq(one(steps), entered))
-    }
-
-    fn enter_domain(&mut self, domain: Option<&str>, targets: &[usize]) -> Result<Vec<Alt>, CodeGenError> {
-        if let Some(domain) = domain {
-            return self.enter_region(domain, targets);
-        }
+    /// The ways of entering `enters`, region after region.
+    fn enters(&mut self, enters: &'a [(String, Entered)]) -> Vec<Alt> {
         let mut alts = one(Vec::new());
-        for r in self.top_region_ids.clone() {
-            let mut inside = Vec::new();
-            for &t in targets {
-                if self.chain(t)?.first() == Some(&r) {
-                    inside.push(t);
-                }
-            }
-            let entered = self.enter_region(r, &inside)?;
-            alts = seq(alts, entered);
+        for (region, entered) in enters {
+            let ways = self.enter(region, entered);
+            alts = seq(alts, ways);
         }
-        Ok(alts)
+        alts
     }
 
-    /// Enters `region` (currently inactive) so that every target gets entered; default entry when there is none.
-    fn enter_region(&mut self, region: &str, targets: &[usize]) -> Result<Vec<Alt>, CodeGenError> {
-        if targets.is_empty() {
-            return Ok(one(vec![self.enter_region_step(region)?]));
+    /// The ways of entering `region` (currently inactive) as `entered` says.
+    fn enter(&mut self, region: &'a str, entered: &'a Entered) -> Vec<Alt> {
+        match entered {
+            Entered::Default => one(vec![self.enter_region_step(region)]),
+            Entered::At(v) => self.reach(*v, region),
+            Entered::State(state, regions) => seq(one(vec![self.enter_step(*state)]), self.enters(regions)),
         }
-        for &t in targets {
-            if self.region_of(t)? == region {
-                return self.reach(t, region);
-            }
-        }
-        let state = self.child_on_path(targets[0], Some(region))?;
-        let mut inside = Vec::new();
-        for &t in targets {
-            if self.child_on_path(t, Some(region))? == state {
-                inside.push(t);
-            }
-        }
-        let mut alts = one(vec![self.enter_step(state)?]);
-        for r in &self.ix.v(state).regions {
-            let mut targets = Vec::new();
-            for &t in &inside {
-                if self.chain(t)?.contains(&r.id.as_str()) {
-                    targets.push(t);
-                }
-            }
-            let entered = self.enter_region(&r.id, &targets)?;
-            alts = seq(alts, entered);
-        }
-        Ok(alts)
+    }
+
+    /// One segment of a compound transition: taking transition `t` from its source (a state, or a pseudostate already
+    /// reached), along its route.
+    fn segment(&mut self, t: usize) -> Vec<Alt> {
+        let checked = self.checked;
+        let route = &checked.transitions[t].route;
+        let mut steps = self.exits(&route.exits);
+        steps.extend(self.effect(t));
+        steps.extend(route.exits_after.map(|o| self.exit_step(o)));
+        seq(one(steps), self.enters(&route.enters))
     }
 
     /// Arriving at `v`, which sits directly in `region`: every way on from it goes through it.
-    fn reach(&mut self, v: usize, region: &str) -> Result<Vec<Alt>, CodeGenError> {
+    fn reach(&mut self, v: usize, region: &str) -> Vec<Alt> {
         let vx = self.ix.v(v);
         let machine_point =
-            matches!(vx.vtype, VertexType::EntryPoint | VertexType::ExitPoint) && !self.ix.has_vertex(&vx.parent);
+            matches!(vx.vtype, VertexType::EntryPoint | VertexType::ExitPoint) && self.owner(v).is_none();
         if matches!(vx.vtype, VertexType::State | VertexType::Final | VertexType::Initial | VertexType::Terminate)
             || machine_point
         {
             return self.arrive(v, region);
         }
-        // Reaching a pseudostate again on its own way would never end. Reported at that pseudostate.
-        if let Some(cycle) = self.pseudostate_path.iter().position(|&x| self.ix.v(x).id == vx.id) {
-            let kinds = cycle_kinds(self.pseudostate_path[cycle..].iter().map(|&x| self.ix.v(x).vtype));
-            return Err(CodeGenError::new(&vx.id, format!("{kinds} form a cycle.")));
-        }
+        assert!(!self.pseudostate_path.contains(&v), "a checked machine has no cycle of pseudostates");
         self.pseudostate_path.push(v);
         let own = [self.via_of(v)];
         let alts = self.arrive(v, region);
         self.pseudostate_path.pop();
-        Ok(alts?.into_iter().map(|a| Alt { via: join_via(&own, &a.via), ..a }).collect())
+        alts.into_iter().map(|a| Alt { via: join_via(&own, &a.via), ..a }).collect()
     }
 
-    /// The ways on from `v` (see reach()).
-    fn arrive(&mut self, v: usize, region: &str) -> Result<Vec<Alt>, CodeGenError> {
+    /// The ways on from `v` (see reach()), through the transitions the compound transition goes on through there.
+    fn arrive(&mut self, v: usize, region: &str) -> Vec<Alt> {
         let vx = self.ix.v(v);
-        let outs = self.ix.outgoing(&vx.id);
+        let next = &self.checked.vertices[v].next;
         match vx.vtype {
             VertexType::State => {
-                let mut alts = one(vec![self.enter_step(v)?]);
+                let mut alts = one(vec![self.enter_step(v)]);
                 for r in &vx.regions {
-                    alts = seq(alts, one(vec![self.enter_region_step(&r.id)?]));
+                    alts = seq(alts, one(vec![self.enter_region_step(&r.id)]));
                 }
                 if vx.submachine.is_some() {
-                    alts = seq(alts, one(vec![self.start_submachine(v, None)?]));
+                    alts = seq(alts, one(vec![self.start_submachine(v, None)]));
                 }
-                Ok(alts)
+                alts
             }
-            VertexType::Final => Ok(one(vec![self.enter_step(v)?])),
+            VertexType::Final => one(vec![self.enter_step(v)]),
             VertexType::EntryPoint => {
-                let Some(owner) = self.ix.vertex(&vx.parent) else {
-                    return Ok(one(Vec::new())); // the machine's own entry point: see entry_point()
+                let Some(owner) = self.owner(v) else {
+                    return one(Vec::new()); // the machine's own entry point: see entry_point()
                 };
-                let mut steps = vec![self.enter_step(owner)?];
-                for t in &outs {
-                    steps.extend(self.effect(t)?);
+                // Its state is entered, its transitions are taken, then its state's regions are entered.
+                let mut steps = vec![self.enter_step(owner)];
+                for &t in next {
+                    steps.extend(self.effect(t));
                 }
-                let mut alts = one(steps);
-                let targets = outs.iter().map(|t| self.vertex(&t.target)).collect::<Result<Vec<_>, _>>()?;
-                for r in &self.ix.v(owner).regions {
-                    let mut inside = Vec::new();
-                    for &t in &targets {
-                        if self.chain(t)?.contains(&r.id.as_str()) {
-                            inside.push(t);
-                        }
-                    }
-                    let entered = self.enter_region(&r.id, &inside)?;
-                    alts = seq(alts, entered);
-                }
-                Ok(alts)
+                seq(one(steps), self.enters(&self.checked.vertices[v].route.enters))
             }
             VertexType::ConnectionPointRef => {
                 if vx.point_kind == PointKind::Exit {
-                    return Ok(one(Vec::new()));
+                    return one(Vec::new());
                 }
-                let owner = self.vertex(&vx.parent)?;
-                let point = self.point_name(owner, v, PointKind::Entry)?;
-                Ok(one(vec![self.enter_step(owner)?, self.start_submachine(owner, Some(point))?]))
+                let owner = self.owner(v).expect("a connection point reference is on a submachine state");
+                let point = self.point_name(owner, v, PointKind::Entry);
+                one(vec![self.enter_step(owner), self.start_submachine(owner, Some(point))])
             }
             VertexType::ExitPoint => {
-                if !self.ix.has_vertex(&vx.parent) {
-                    return Ok(one(vec![Step::ExitMachine { point: ident(&vx.name, "exit") }]));
+                if self.owner(v).is_none() {
+                    return one(vec![Step::ExitMachine { point: ident(&vx.name, "exit") }]);
                 }
                 // The owner was exited on the way here; continue with the transitions leaving the point.
-                self.branches(v, &outs)
+                self.branches(v)
             }
             VertexType::Choice => {
                 self.features.choices = true;
-                let ordered: Vec<&Transition> = outs
+                let ordered: Vec<usize> = next
                     .iter()
-                    .filter(|t| !self.is_else(t))
-                    .chain(outs.iter().filter(|t| self.is_else(t)))
+                    .filter(|&&t| !self.is_else(t))
+                    .chain(next.iter().filter(|&&t| self.is_else(t)))
                     .copied()
                     .collect();
-                let r = self.region_ref(region)?;
+                let r = self.region_ref(region);
                 let label = format!("choice in {}", r.name);
                 let mut branches = Vec::new();
                 for t in ordered {
-                    let guard = self.guard_of(t)?;
-                    let ways = self.branch_segment(v, t)?;
+                    let guard = self.guard_of(t);
+                    let ways = self.branch_segment(t);
                     let via = union_via(ways.iter().map(|w| &w.via));
-                    let steps = self.alts_to_steps(ways, &label, region)?;
+                    let steps = self.alts_to_steps(ways, &label, region);
                     branches.push(ChoiceBranch { guard, is_else: self.is_else(t), steps, via });
                 }
                 // One way through the choice, going through the pseudostates of all its branches.
                 let via = union_via(branches.iter().map(|b| &b.via));
-                Ok(vec![Alt { guard: None, steps: vec![choice(label, branches, r)], via }])
+                vec![Alt { guard: None, steps: vec![choice(label, branches, r)], via }]
             }
-            VertexType::Junction => self.branches(v, &outs),
+            VertexType::Junction => self.branches(v),
             VertexType::ShallowHistory | VertexType::DeepHistory => {
                 self.features.history = true;
-                let r = self.region_ref(region)?;
-                let (default_steps, via) = match outs.first() {
-                    Some(t) => {
-                        let ways = self.segment(v, t)?;
+                let r = self.region_ref(region);
+                let (default_steps, via) = match next.first() {
+                    Some(&t) => {
+                        let ways = self.segment(t);
                         let via = union_via(ways.iter().map(|w| &w.via));
-                        (self.alts_to_steps(ways, "history default", region)?, via)
+                        (self.alts_to_steps(ways, "history default", region), via)
                     }
-                    None => (vec![self.enter_region_step(region)?], Vec::new()),
+                    None => (vec![self.enter_region_step(region)], Vec::new()),
                 };
                 let step = Step::RestoreHistory {
                     region: r.name,
@@ -1540,105 +1381,77 @@ impl<'a> Builder<'a> {
                     deep: vx.vtype == VertexType::DeepHistory,
                     default_steps,
                 };
-                Ok(vec![Alt { guard: None, steps: vec![step], via }])
+                vec![Alt { guard: None, steps: vec![step], via }]
             }
             VertexType::Fork => {
-                let mut effects = Vec::new();
-                for t in &outs {
-                    effects.extend(self.effect(t)?);
+                // Its transitions are taken together.
+                let route = &self.checked.vertices[v].route;
+                let mut steps = self.exits(&route.exits);
+                for &t in next {
+                    steps.extend(self.effect(t));
                 }
-                let mut targets = Vec::new();
-                for t in &outs {
-                    let target = self.vertex(&t.target)?;
-                    if target != v {
-                        targets.push(target);
-                    }
-                }
-                let entered = self.enter_region(region, &targets)?;
-                Ok(seq(one(effects), entered))
+                seq(one(steps), self.enters(&route.enters))
             }
             VertexType::Terminate => {
                 self.features.terminate = true;
-                Ok(one(vec![Step::Terminate]))
+                one(vec![Step::Terminate])
             }
             // Joins are compiled as a whole (see join()); initial pseudostates only start regions.
-            _ => Ok(one(Vec::new())),
+            _ => one(Vec::new()),
         }
     }
 
-    /// The transitions leaving a static pseudostate (junction, state exit point) as alternative ways.
-    fn branches(&mut self, v: usize, outs: &[&'a Transition]) -> Result<Vec<Alt>, CodeGenError> {
+    /// The transitions a static pseudostate (junction, state exit point) goes on through, as alternative ways.
+    fn branches(&mut self, v: usize) -> Vec<Alt> {
+        let outs = &self.checked.vertices[v].next;
         if outs.is_empty() {
-            return Ok(one(Vec::new()));
+            return one(Vec::new());
         }
-        let guarded: Vec<&Transition> = outs.iter().filter(|t| !self.is_else(t)).copied().collect();
-        let mut guards = Vec::new();
-        for t in &guarded {
-            guards.push(self.guard_of(t)?);
-        }
+        let guarded: Vec<usize> = outs.iter().copied().filter(|&t| !self.is_else(t)).collect();
+        let guards: Vec<Option<Condition>> = guarded.iter().map(|&t| self.guard_of(t)).collect();
         let mut out = Vec::new();
-        for (i, t) in guarded.iter().enumerate() {
-            let segment = self.branch_segment(v, t)?;
+        for (i, &t) in guarded.iter().enumerate() {
+            let segment = self.branch_segment(t);
             out.extend(seq(vec![Alt { guard: guards[i].clone(), steps: Vec::new(), via: Vec::new() }], segment));
         }
-        if let Some(else_t) = outs.iter().find(|t| self.is_else(t)) {
+        if let Some(&else_t) = outs.iter().find(|&&t| self.is_else(t)) {
             let others = or(guards.into_iter().flatten().collect());
-            let segment = self.branch_segment(v, else_t)?;
+            let segment = self.branch_segment(else_t);
             out.extend(seq(vec![Alt { guard: others.map(not), steps: Vec::new(), via: Vec::new() }], segment));
         }
-        Ok(out)
+        out
     }
 
-    fn start_submachine(&self, state: usize, point: Option<String>) -> Result<Step, CodeGenError> {
-        let r = self.state_ref(state)?;
-        Ok(Step::StartSubmachine { state: r.name, state_index: r.index, point })
+    fn start_submachine(&self, state: usize, point: Option<String>) -> Step {
+        let r = self.state_ref(state);
+        Step::StartSubmachine { state: r.name, state_index: r.index, point }
     }
 
     // -------------------------------------------------------------- submachines
 
-    fn submachine_models(&self) -> Result<Vec<(String, Rc<CodeModel>)>, CodeGenError> {
+    fn submachine_models(&self) -> Vec<(String, Rc<CodeModel>)> {
         let mut out: Vec<(String, Rc<CodeModel>)> = Vec::new();
         for &v in &self.state_list {
             let Some(href) = &self.ix.v(v).submachine else { continue };
             if out.iter().any(|(h, _)| h == href) {
                 continue;
             }
-            match self.options.submachines.get(href) {
-                Some(sub) => out.push((href.clone(), sub.clone())),
-                None => {
-                    return Err(CodeGenError::new(
-                        &self.ix.v(v).id,
-                        format!("The state machine '{href}' used by {} was not provided.", self.label(Some(v))),
-                    ));
-                }
-            }
+            let sub = self.options.submachines.get(href).expect("the code models of a machine's submachines are given");
+            out.push((href.clone(), sub.clone()));
         }
-        Ok(out)
+        out
     }
 
-    fn point_name(&self, owner: usize, r: usize, kind: PointKind) -> Result<String, CodeGenError> {
-        let ov = self.ix.v(owner);
+    fn point_name(&self, owner: usize, r: usize, kind: PointKind) -> String {
         let rv = self.ix.v(r);
-        let sub = self.submachine(ov.submachine.as_deref());
-        let found = sub.and_then(|s| {
-            let id = point_id(s, &rv.point_ref);
-            match kind {
-                PointKind::Entry => s.entry_points.iter().find(|p| p.id == id).map(|p| p.name.clone()),
-                PointKind::Exit => s.exit_points.iter().find(|p| p.id == id).map(|p| p.name.clone()),
-            }
-        });
-        found.ok_or_else(|| {
-            CodeGenError::new(
-                &rv.id,
-                format!(
-                    "{} references {} point '{}', which '{}' does not have.",
-                    self.label(Some(owner)),
-                    kind.as_str(),
-                    rv.point_ref,
-                    ov.submachine.as_deref().unwrap_or("undefined")
-                ),
-            )
-        })
+        let sub =
+            self.submachine(self.ix.v(owner).submachine.as_deref()).expect("a submachine state's machine is given");
+        let id = point_id(sub, &rv.point_ref);
+        let found = match kind {
+            PointKind::Entry => sub.entry_points.iter().find(|p| p.id == id).map(|p| p.name.clone()),
+            PointKind::Exit => sub.exit_points.iter().find(|p| p.id == id).map(|p| p.name.clone()),
+        };
+        found.expect("a checked connection point reference names a point of its submachine")
     }
 
     // -------------------------------------------------------------- transitions
@@ -1647,26 +1460,26 @@ impl<'a> Builder<'a> {
     fn fireables(
         &mut self,
         key: String,
-        t: &'a Transition,
+        t: usize,
         pos: usize,
         prefix: Vec<Step>,
         kind: &'static str,
         label: &str,
-    ) -> Result<Vec<Fireable>, CodeGenError> {
+    ) -> Vec<Fireable> {
         if let Some(cached) = self.fire_cache.get(&key) {
-            return Ok(cached.clone());
+            return cached.clone();
         }
         let own = if self.is_state(pos) { Vec::new() } else { vec![self.via_of(pos)] };
-        let segment = self.segment(pos, t)?;
+        let segment = self.segment(t);
         let mut alts = seq(one(prefix), segment);
-        if let Some(check) = self.postcondition_of(t, label)? {
+        if let Some(check) = self.postcondition_of(t, label) {
             alts = seq(alts, one(vec![check]));
         }
-        let source = self.owner_state_of(pos)?;
-        let target = self.label(self.ix.vertex(&t.target));
-        let trig = match t.triggers.first() {
+        let source = self.owner_state_of(pos);
+        let target = self.label(self.target(t));
+        let trig = match self.model.transitions[t].triggers.first() {
             Some(trig) => trig.clone(),
-            None if kind == "exitPoint" => self.label(Some(pos)).rsplit('.').next().unwrap_or("").to_string(),
+            None if kind == "exitPoint" => self.label(pos).rsplit('.').next().unwrap_or("").to_string(),
             None => "done".to_string(),
         };
         let base = collapse_underscores(&ident(&format!("{}_{trig}_{target}", source.name), "x"));
@@ -1677,7 +1490,7 @@ impl<'a> Builder<'a> {
             let index = self.transitions.len();
             self.transitions.push(CodeTransition {
                 index,
-                id: t.id.clone(),
+                id: self.model.transitions[t].id.clone(),
                 name,
                 label: label.to_string(),
                 via: join_via(&own, &a.via),
@@ -1690,48 +1503,41 @@ impl<'a> Builder<'a> {
             list.push((index, a.guard));
         }
         self.fire_cache.insert(key, list.clone());
-        Ok(list)
+        list
     }
 
-    fn owner_state_of(&self, pos: usize) -> Result<Ref, CodeGenError> {
+    /// The state a transition from `pos` leaves: `pos`, or the state it is on the border of.
+    fn owner_state_of(&self, pos: usize) -> Ref {
         if self.is_state(pos) {
             return self.state_ref(pos);
         }
-        match self.ix.owner_state(pos) {
-            Some(owner) => self.state_ref(owner),
-            None => {
-                Err(CodeGenError::new(&self.ix.v(pos).id, format!("{} has no owning state.", self.label(Some(pos)))))
-            }
-        }
+        self.state_ref(self.owner(pos).expect("a transition starting a compound transition leaves a state"))
     }
 
     fn candidates(
         &mut self,
-        t: &'a Transition,
+        t: usize,
         pos: usize,
         prefix: Vec<Step>,
         kind: Option<&'static str>,
-    ) -> Result<Vec<CodeCandidate>, CodeGenError> {
+    ) -> Vec<CodeCandidate> {
         let label = self.transition_label(t);
-        let guard = self.guard_of(t)?;
+        let guard = self.guard_of(t);
         // A protocol transition leaving a state: its precondition is checked (a protocol violation when false). Leaving
         // anything else, its precondition selects it, as its guard (`guard_of`).
-        let pre = if self.model.kind == MachineKind::Protocol && !self.ix.selected_by_precondition(t) {
-            self.condition(&t.precondition, &format!("Precondition of {label}"), &t.id)?
-        } else {
-            None
-        };
+        let checked = self.checked;
+        let pre = self.condition(&checked.transitions[t].precondition);
         if pre.is_some() {
             self.features.preconditions = true;
         }
-        let k = kind.unwrap_or(match t.kind {
+        let k = kind.unwrap_or(match self.model.transitions[t].kind {
             TransitionKind::Internal => "internal",
             TransitionKind::Local => "local",
             TransitionKind::External => "external",
         });
-        let key = format!("{}|{}", t.id, self.ix.v(pos).id);
-        let fireables = self.fireables(key, t, pos, prefix, k, &label)?;
-        Ok(fireables
+        let key = format!("{}|{}", self.model.transitions[t].id, self.ix.v(pos).id);
+        let fireables = self.fireables(key, t, pos, prefix, k, &label);
+        fireables
             .into_iter()
             .map(|(tr, g)| CodeCandidate {
                 transition: self.transitions[tr].name.clone(),
@@ -1741,130 +1547,58 @@ impl<'a> Builder<'a> {
                 requires: Vec::new(),
                 label: label.clone(),
             })
-            .collect())
-    }
-
-    /// The region of `owner` (None: a top-level region) holding `v`, itself or through the states around it.
-    fn region_in(&self, v: usize, owner: Option<usize>) -> Option<&'a str> {
-        std::iter::once(v).chain(self.ix.ancestors(v)).find_map(|w| {
-            let parent = self.ix.v(w).parent.as_str();
-            (self.ix.region_owner(parent) == Some(owner)).then_some(parent)
-        })
-    }
-
-    /// An exit point reached from several orthogonal regions of its state (of the machine, for the machine's own) acts
-    /// as a join (UML 14.2.3.7): its owner is left once a source in each of these regions has completed.
-    fn exit_point_joins(&self, ep: usize) -> bool {
-        let ev = self.ix.v(ep);
-        if ev.vtype != VertexType::ExitPoint {
-            return false;
-        }
-        let owner = self.ix.vertex(&ev.parent);
-        let regions: HashSet<&str> = self
-            .ix
-            .incoming(&ev.id)
-            .iter()
-            .filter_map(|t| self.ix.vertex(&t.source))
-            .filter_map(|s| self.region_in(s, owner))
-            .collect();
-        regions.len() > 1
-    }
-
-    /// The joins of an exit point acting as one: a combination of its incoming transitions from states, one per region
-    /// of its owner holding sources (UML 14.2.3.7 joins transitions from orthogonal regions; two sources in one region
-    /// are never active together, so each is joined with the other regions' sources). In the incoming order.
-    fn exit_point_combinations(&self, ep: usize) -> Vec<Vec<&'a Transition>> {
-        let ev = self.ix.v(ep);
-        let owner = self.ix.vertex(&ev.parent);
-        let mut groups: Vec<(&'a str, Vec<&'a Transition>)> = Vec::new();
-        for t in self.ix.incoming(&ev.id) {
-            let Some(s) = self.ix.vertex(&t.source) else { continue };
-            if !self.is_state(s) {
-                continue;
-            }
-            let Some(r) = self.region_in(s, owner) else { continue };
-            match groups.iter_mut().find(|(g, _)| *g == r) {
-                Some((_, ts)) => ts.push(t),
-                None => groups.push((r, vec![t])),
-            }
-        }
-        let mut combos: Vec<Vec<&'a Transition>> = vec![Vec::new()];
-        for (_, ts) in &groups {
-            combos = combos.iter().flat_map(|c| ts.iter().map(move |t| [c.as_slice(), &[*t]].concat())).collect();
-        }
-        let order = self.ix.incoming(&ev.id);
-        let pos = |t: &Transition| order.iter().position(|o| o.id == t.id);
-        for c in &mut combos {
-            c.sort_by_key(|t| pos(t));
-        }
-        combos
+            .collect()
     }
 
     /// An exit point acting as a join, from `from` (one of its incoming transitions): one join per combination holding
     /// `from` (`exit_point_combinations`), each firing from the completion of any of its sources once all have
     /// completed. The combination's actions run in order, the owner is exited, then the point's own transitions are
     /// taken like a junction's. For the machine's own exit point, the machine is left before the actions.
-    fn exit_point_join(&mut self, ep: usize, from: &Transition) -> Result<Vec<CodeCandidate>, CodeGenError> {
+    fn exit_point_join(&mut self, ep: usize, from: usize) -> Vec<CodeCandidate> {
         self.features.joins = true;
         let mut out = Vec::new();
-        for (i, combo) in self.exit_point_combinations(ep).into_iter().enumerate() {
-            if combo.iter().any(|t| t.id == from.id) {
-                out.extend(self.exit_point_combination(ep, i, &combo)?);
+        let checked = self.checked;
+        for (i, combo) in checked.vertices[ep].joins.iter().enumerate() {
+            if combo.contains(&from) {
+                out.extend(self.exit_point_combination(ep, i, combo));
             }
         }
-        Ok(out)
+        out
     }
 
     /// The join of combination `i` of an exit point (`exit_point_join`).
-    fn exit_point_combination(
-        &mut self,
-        ep: usize,
-        i: usize,
-        incoming: &[&'a Transition],
-    ) -> Result<Vec<CodeCandidate>, CodeGenError> {
+    fn exit_point_combination(&mut self, ep: usize, i: usize, incoming: &[usize]) -> Vec<CodeCandidate> {
         let ev = self.ix.v(ep);
-        let sources = incoming.iter().map(|t| self.vertex(&t.source)).collect::<Result<Vec<_>, _>>()?;
-        let requires = sources.iter().map(|&s| self.state_ref(s)).collect::<Result<Vec<_>, _>>()?;
+        let requires: Vec<Ref> = incoming.iter().map(|&t| self.state_ref(self.source(t))).collect();
         let names: Vec<&str> = requires.iter().map(|r| r.name.as_str()).collect();
-        let label = format!("join {} -> {}", names.join(" + "), self.label(Some(ep)));
+        let label = format!("join {} -> {}", names.join(" + "), self.label(ep));
         let key = format!("join|{}|{i}", ev.id);
         let fireables = match self.fire_cache.get(&key) {
             Some(cached) => cached.clone(),
             None => {
-                let owner = self.ix.vertex(&ev.parent);
+                let owner = self.owner(ep);
                 // A state's exit point: the incoming actions run, then the owner is exited (UML 14.2.3.4.6). The
                 // machine's own: every state is exited, then the incoming actions run.
                 let mut steps = Vec::new();
                 if owner.is_none() {
                     for r in self.top_region_ids.clone() {
-                        steps.push(self.exit_region_step(r)?);
+                        steps.push(self.exit_region_step(r));
                     }
                 }
-                for t in incoming {
-                    steps.extend(self.effect(t)?);
+                for &t in incoming {
+                    steps.extend(self.effect(t));
                 }
                 if let Some(o) = owner {
-                    steps.push(self.exit_step(o)?);
+                    steps.push(self.exit_step(o));
                 }
                 let alts = match owner {
-                    Some(_) => {
-                        let outs: Vec<&'a Transition> = self
-                            .ix
-                            .outgoing(&ev.id)
-                            .into_iter()
-                            .filter(|t| t.kind != TransitionKind::Internal)
-                            .collect();
-                        seq(one(steps), self.branches(ep, &outs)?)
-                    }
+                    Some(_) => seq(one(steps), self.branches(ep)),
                     None => {
                         steps.push(Step::ExitMachine { point: ident(&ev.name, "exit") });
                         one(steps)
                     }
                 };
-                let source = requires
-                    .first()
-                    .cloned()
-                    .ok_or_else(|| CodeGenError::new(&ev.id, format!("{label} has no source state.")))?;
+                let source = requires[0].clone();
                 let base = ident(&format!("join_{}", names.join("_")), "x");
                 let count = alts.len();
                 let mut list = Vec::new();
@@ -1891,7 +1625,7 @@ impl<'a> Builder<'a> {
                 list
             }
         };
-        Ok(fireables
+        fireables
             .into_iter()
             .map(|(tr, guard)| CodeCandidate {
                 transition: self.transitions[tr].name.clone(),
@@ -1901,81 +1635,42 @@ impl<'a> Builder<'a> {
                 requires: requires.clone(),
                 label: label.clone(),
             })
-            .collect())
+            .collect()
     }
 
     /// A join: fires from the completion of any source once all sources have completed.
-    fn join(&mut self, j: usize) -> Result<Vec<CodeCandidate>, CodeGenError> {
+    fn join(&mut self, j: usize) -> Vec<CodeCandidate> {
         self.features.joins = true;
         let jv = self.ix.v(j);
-        let incoming = self.ix.incoming(&jv.id);
-        let mut sources = Vec::new();
-        for t in &incoming {
-            let s = self.vertex(&t.source)?;
-            if self.is_state(s) {
-                sources.push(s);
-            }
-        }
-        let out = self.ix.outgoing(&jv.id).into_iter().next();
-        let requires = sources.iter().map(|&s| self.state_ref(s)).collect::<Result<Vec<_>, _>>()?;
+        let incoming = &self.checked.vertices[j].incoming;
+        let sources: Vec<usize> = incoming.iter().map(|&t| self.source(t)).filter(|&s| self.is_state(s)).collect();
+        let out = self.checked.vertices[j].next.first().copied();
+        let requires: Vec<Ref> = sources.iter().map(|&s| self.state_ref(s)).collect();
         let names: Vec<&str> = requires.iter().map(|r| r.name.as_str()).collect();
         let label = match out {
-            Some(o) => format!("join {} -> {}", names.join(" + "), self.label(self.ix.vertex(&o.target))),
+            Some(o) => format!("join {} -> {}", names.join(" + "), self.label(self.target(o))),
             None => format!("join {}", names.join(" + ")),
         };
         let key = format!("join|{}", jv.id);
-        let guard = match out {
-            Some(o) => self.guard_of(o)?,
-            None => None,
-        };
+        let guard = out.and_then(|o| self.guard_of(o));
         let tr = match self.fire_cache.get(&key) {
             Some(cached) => cached[0].0,
             None => {
-                let target = out.map(|o| self.vertex(&o.target)).transpose()?;
-                let mut ends = sources.clone();
-                ends.extend(target);
-                let domain = self.common_region(&ends)?;
-                let mut exits = Vec::new();
-                match domain {
-                    None => {
-                        for r in self.top_region_ids.clone() {
-                            exits.push(self.exit_region_step(r)?);
-                        }
-                    }
-                    Some(domain) => {
-                        for &s in &sources {
-                            let root = self.child_on_path(s, Some(domain))?;
-                            if self.is_state(root) {
-                                let index = self.state_ref(root)?.index;
-                                if !exits
-                                    .iter()
-                                    .any(|e| matches!(e, Step::Exit { state_index, .. } if *state_index == index))
-                                {
-                                    exits.push(self.exit_step(root)?);
-                                }
-                            }
-                        }
-                    }
-                }
-                let mut steps = exits;
-                for t in &incoming {
-                    steps.extend(self.effect(t)?);
+                let checked = self.checked;
+                let route = &checked.vertices[j].route;
+                let mut steps = self.exits(&route.exits);
+                for &t in incoming {
+                    steps.extend(self.effect(t));
                 }
                 if let Some(o) = out {
-                    steps.extend(self.effect(o)?);
+                    steps.extend(self.effect(o));
                 }
-                let entered = match target {
-                    Some(target) => self.enter_domain(domain, &[target])?,
-                    None => one(Vec::new()),
-                };
-                let alts = seq(one(steps), entered);
+                let alts = seq(one(steps), self.enters(&route.enters));
+                let domain = route.domain.as_deref();
                 let via = join_via(&[self.via_of(j)], &union_via(alts.iter().map(|a| &a.via)));
-                let source = requires
-                    .first()
-                    .cloned()
-                    .ok_or_else(|| CodeGenError::new(&jv.id, format!("{label} has no source state.")))?;
+                let source = requires[0].clone();
                 let name = self.transition_names.take(&ident(&format!("join_{}", names.join("_")), "x"));
-                let steps = self.alts_to_steps(alts, &label, domain.unwrap_or(self.top_region_ids[0]))?;
+                let steps = self.alts_to_steps(alts, &label, domain.unwrap_or(self.top_region_ids[0]));
                 let index = self.transitions.len();
                 self.transitions.push(CodeTransition {
                     index,
@@ -1993,40 +1688,38 @@ impl<'a> Builder<'a> {
                 index
             }
         };
-        Ok(vec![CodeCandidate {
+        vec![CodeCandidate {
             transition: self.transitions[tr].name.clone(),
             transition_index: tr,
             guard,
             precondition: None,
             requires,
             label,
-        }])
+        }]
     }
 
     // -------------------------------------------------------------- states and regions
 
-    fn state(&mut self, v: usize, index: usize) -> Result<CodeState, CodeGenError> {
+    fn state(&mut self, v: usize, index: usize) -> CodeState {
         let vx = self.ix.v(v);
+        let cv = &self.checked.vertices[v];
         let name = self.state_names[index].clone();
         let is_final = vx.vtype == VertexType::Final;
         let owner = self.ix.region_owner(&vx.parent).flatten();
-        let regions = vx.regions.iter().map(|r| self.region_ref(&r.id)).collect::<Result<Vec<_>, _>>()?;
+        let regions: Vec<Ref> = vx.regions.iter().map(|r| self.region_ref(&r.id)).collect();
         let activities = if is_final {
             Vec::new()
         } else {
             // Listed twice, an activity is still started, stopped and awaited once.
             let mut seen = HashSet::new();
-            let calls = self.calls(&vx.do_activity, &format!("do of {name}"), &vx.id, SetKind::Activities)?;
+            let calls = self.calls(&cv.activities, SetKind::Activities);
             calls.into_iter().filter(|c| seen.insert(c.clone())).collect()
         };
         let timer_steps: Vec<CodeTimer> = self.timers.iter().filter(|t| t.state_index == index).cloned().collect();
         let timers = timer_steps.iter().map(|t| Ref { name: t.name.clone(), index: t.index }).collect();
 
-        let mut entry: Vec<Step> = self
-            .calls(&vx.entry, &format!("entry of {name}"), &vx.id, SetKind::Actions)?
-            .into_iter()
-            .map(|action| Step::Call { action })
-            .collect();
+        let mut entry: Vec<Step> =
+            self.calls(&cv.entry, SetKind::Actions).into_iter().map(|action| Step::Call { action }).collect();
         entry.extend(activities.iter().map(|a| Step::StartActivity { activity: a.clone() }));
         entry.extend(timer_steps.iter().map(|t| Step::StartTimer {
             timer: t.name.clone(),
@@ -2039,11 +1732,7 @@ impl<'a> Builder<'a> {
         }
         exit.extend(timer_steps.iter().map(|t| Step::CancelTimer { timer: t.name.clone(), timer_index: t.index }));
         exit.extend(activities.iter().rev().map(|a| Step::StopActivity { activity: a.clone() }));
-        exit.extend(
-            self.calls(&vx.exit, &format!("exit of {name}"), &vx.id, SetKind::Actions)?
-                .into_iter()
-                .map(|action| Step::Call { action }),
-        );
+        exit.extend(self.calls(&cv.exit, SetKind::Actions).into_iter().map(|action| Step::Call { action }));
 
         let deferred: Vec<Ref> = vx
             .deferrable
@@ -2056,8 +1745,7 @@ impl<'a> Builder<'a> {
         if !deferred.is_empty() {
             self.features.deferral = true;
         }
-        let invariant =
-            if is_final { None } else { self.condition(&vx.invariant, &format!("Invariant of {name}"), &vx.id)? };
+        let invariant = if is_final { None } else { self.condition(&cv.invariant) };
         if invariant.is_some() {
             self.features.invariants = true;
         }
@@ -2067,25 +1755,26 @@ impl<'a> Builder<'a> {
         let mut completion = Vec::new();
         // Transitions triggered by `all` (UML's AnyReceiveEvent): every event the others don't name.
         let mut any_receive = Vec::new();
-        for t in self.ix.outgoing(&vx.id) {
-            let Some(target) = self.ix.vertex(&t.target) else { continue };
-            if t.triggers.is_empty() {
+        for &t in &cv.outgoing {
+            let target = self.target(t);
+            let triggers = &self.model.transitions[t].triggers;
+            if triggers.is_empty() {
                 if self.ix.v(target).vtype == VertexType::Join {
-                    completion.extend(self.join(target)?);
-                } else if self.exit_point_joins(target) {
-                    completion.extend(self.exit_point_join(target, t)?);
+                    completion.extend(self.join(target));
+                } else if !self.checked.vertices[target].joins.is_empty() {
+                    completion.extend(self.exit_point_join(target, t));
                 } else {
-                    completion.extend(self.candidates(t, v, Vec::new(), None)?);
+                    completion.extend(self.candidates(t, v, Vec::new(), None));
                 }
                 continue;
             }
-            let cands = self.candidates(t, v, Vec::new(), None)?;
-            for trig in &t.triggers {
+            let cands = self.candidates(t, v, Vec::new(), None);
+            for trig in triggers {
                 if js_trim(trig) == expr::ANY_RECEIVE {
                     any_receive.extend(cands.iter().cloned());
                     continue;
                 }
-                let sig = self.signal_of(v, trig)?;
+                let sig = self.signal_of(v, trig);
                 let h = match handlers.iter().position(|x| x.signal == sig.name) {
                     Some(h) => h,
                     None => {
@@ -2134,20 +1823,19 @@ impl<'a> Builder<'a> {
                 if rv.vtype != VertexType::ConnectionPointRef || rv.point_kind != PointKind::Exit {
                     continue;
                 }
-                let point = self.point_name(v, r, PointKind::Exit)?;
+                let point = self.point_name(v, r, PointKind::Exit);
                 // The guarded branches, then `else`, taken when none of their guards holds.
-                let outs = self.ix.outgoing(&rv.id);
-                let (elses, guarded): (Vec<&Transition>, Vec<&Transition>) =
-                    outs.into_iter().partition(|t| self.is_else(t));
+                let next = &self.checked.vertices[r].next;
+                let (elses, guarded): (Vec<usize>, Vec<usize>) = next.iter().partition(|&&t| self.is_else(t));
                 let mut others = Vec::new();
-                for t in &guarded {
-                    others.extend(self.guard_of(t)?);
+                for &t in &guarded {
+                    others.extend(self.guard_of(t));
                 }
                 let mut candidates = Vec::new();
                 for (t, is_else) in guarded.into_iter().map(|t| (t, false)).chain(elses.into_iter().map(|t| (t, true)))
                 {
-                    let prefix = vec![self.exit_step(v)?];
-                    let mut list = self.candidates(t, r, prefix, Some("exitPoint"))?;
+                    let prefix = vec![self.exit_step(v)];
+                    let mut list = self.candidates(t, r, prefix, Some("exitPoint"));
                     if is_else {
                         let none = or(others.clone()).map(not);
                         for c in &mut list {
@@ -2176,9 +1864,9 @@ impl<'a> Builder<'a> {
             _ if !activities.is_empty() => "activities",
             _ => "immediate",
         };
-        let parent = owner.map(|o| self.state_ref(o)).transpose()?;
-        let region = self.region_ref(&vx.parent)?;
-        Ok(CodeState {
+        let parent = owner.map(|o| self.state_ref(o));
+        let region = self.region_ref(&vx.parent);
+        CodeState {
             index,
             id: vx.id.clone(),
             display_name: if !vx.name.is_empty() {
@@ -2222,24 +1910,23 @@ impl<'a> Builder<'a> {
             handlers,
             completion,
             exits,
-        })
+        }
     }
 
-    fn region(&mut self, index: usize) -> Result<CodeRegion, CodeGenError> {
+    fn region(&mut self, index: usize) -> CodeRegion {
         let (id, name_attr, owner) = {
             let r = &self.region_list[index];
             (r.id, r.name, r.owner)
         };
-        let initial = self.ix.initial_of(id);
-        let out = initial.and_then(|i| self.ix.outgoing(&self.ix.v(i).id).into_iter().next());
-        let owner = owner.map(|o| self.state_ref(o)).transpose()?;
+        let out = self.ix.initial_of(id).and_then(|i| self.checked.vertices[i].next.first().copied());
+        let owner = owner.map(|o| self.state_ref(o));
         let name = self.region_names[index].clone();
-        let default_steps = match (initial, out) {
-            (Some(initial), Some(out)) => {
-                let segment = self.segment(initial, out)?;
-                self.alts_to_steps(segment, &format!("initial of {name}"), id)?
+        let default_steps = match out {
+            Some(out) => {
+                let segment = self.segment(out);
+                self.alts_to_steps(segment, &format!("initial of {name}"), id)
             }
-            _ => Vec::new(),
+            None => Vec::new(),
         };
         let states = self
             .state_list
@@ -2248,7 +1935,7 @@ impl<'a> Builder<'a> {
             .filter(|&(_, &v)| self.ix.v(v).parent == id)
             .map(|(i, _)| Ref { name: self.state_names[i].clone(), index: i })
             .collect();
-        Ok(CodeRegion {
+        CodeRegion {
             index,
             display_name: if name_attr.is_empty() { name.clone() } else { name_attr.to_string() },
             name,
@@ -2257,7 +1944,7 @@ impl<'a> Builder<'a> {
             owner,
             states,
             default_steps,
-        })
+        }
     }
 
     fn machine_points(&self, vtype: VertexType) -> Vec<usize> {
@@ -2269,38 +1956,27 @@ impl<'a> Builder<'a> {
             .collect()
     }
 
-    fn entry_point(&mut self, v: usize) -> Result<CodeEntryPoint, CodeGenError> {
+    fn entry_point(&mut self, v: usize) -> CodeEntryPoint {
         let vx = self.ix.v(v);
-        let outs = self.ix.outgoing(&vx.id);
+        let outs = &self.checked.vertices[v].outgoing;
+        let checked = self.checked;
         let mut alts = one(Vec::new());
-        for t in &outs {
-            // The machine is not active yet: a transition into another top-level region than the point's enters
-            // only that region (as a segment, it would exit every top-level region and enter them all).
-            let target = self.vertex(&t.target)?;
-            let ways = if self.common_region(&[v, target])?.is_none() {
-                let first = self.chain(target)?[0];
-                let effect = self.effect(t)?;
-                seq(one(effect), self.enter_region(first, &[target])?)
-            } else {
-                self.segment(v, t)?
-            };
+        for &t in outs {
+            let ways = self.segment(t);
             alts = seq(alts, ways);
         }
-        let mut entered = HashSet::new();
-        for t in &outs {
-            let target = self.vertex(&t.target)?;
-            if let Some(first) = self.chain(target)?.first() {
-                entered.insert(*first);
-            }
-        }
+        // The machine is not active yet: each transition enters only the top-level region holding its target; the others
+        // start by default.
+        let entered: HashSet<&str> =
+            outs.iter().flat_map(|&t| checked.transitions[t].route.enters.iter().map(|(r, _)| r.as_str())).collect();
         let name = ident(&vx.name, "entry");
-        let mut steps = self.alts_to_steps(alts, &format!("entry point {name}"), &vx.parent)?;
+        let mut steps = self.alts_to_steps(alts, &format!("entry point {name}"), &vx.parent);
         for r in self.top_region_ids.clone() {
             if !entered.contains(r) {
-                steps.push(self.enter_region_step(r)?);
+                steps.push(self.enter_region_step(r));
             }
         }
-        Ok(CodeEntryPoint { name, id: vx.id.clone(), steps })
+        CodeEntryPoint { name, id: vx.id.clone(), steps }
     }
 }
 
