@@ -585,6 +585,29 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                         let msg = format!("Submachine state {} cannot also own regions.", c.name(Some(vi)));
                         c.add(&v.id, Error, msg);
                     }
+                    // Leaving through an exit point the state doesn't reference would leave it active with nothing
+                    // running in it. A reference of the wrong kind has its own error.
+                    if let Some(info) = c.submachines.get(sub).filter(|i| i.found) {
+                        let refs: Vec<&str> =
+                            c.ix.connection_points(vi)
+                                .into_iter()
+                                .map(|r| c.ix.v(r))
+                                .filter(|r| r.vtype == VertexType::ConnectionPointRef)
+                                .map(|r| r.point_ref.as_str())
+                                .collect();
+                        for p in info.points.iter().filter(|p| p.kind == PointKind::Exit) {
+                            if !refs.contains(&p.id.as_str()) {
+                                let msg = format!(
+                                    "Submachine state {} has no exit reference for '{}' of {}: the submachine leaving through it would leave {} with nothing active.",
+                                    c.name(Some(vi)),
+                                    p.name,
+                                    c.machine_name(sub),
+                                    c.name(Some(vi))
+                                );
+                                c.add(&v.id, Error, msg);
+                            }
+                        }
+                    }
                 }
                 if protocol && (!v.entry.is_empty() || !v.exit.is_empty() || !v.do_activity.is_empty()) {
                     let msg = format!(

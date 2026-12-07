@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "ExitReferences",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: an exit reference for each\nexit point of the submachine.",
+      "anchors": [
+        "Job"
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML doesn't require one. An error\nhere: leaving through done would\nleave Task with nothing active.",
+      "anchors": [
+        "Task"
+      ]
+    },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "start", "target": "Job" },
+        { "type": "external", "trigger": "begin", "target": "Task" }
+      ]
+    },
+    {
+      "name": "Job",
+      "type": "state",
+      "submachine": "RunAlone.fsm",
+      "points": [
+        {
+          "name": "done",
+          "type": "exitPoint",
+          "transitions": [
+            { "type": "external", "target": "Idle" }
+          ]
+        }
+      ]
+    },
+    { "name": "Task", "type": "state", "submachine": "RunAlone.fsm" }
+  ]
+}

@@ -134,6 +134,12 @@ UML allows a state that can never be entered, an entry point of the machine with
 
 Example: [Unreachable.png](conformance/Unreachable.png) (machine: [Unreachable.fsm](conformance/Unreachable.fsm))
 
+### Exit references (14.2.3.4.7, 14.2.3.5)
+
+UML says that a submachine leaving through one of its exit points leaves its submachine state through the matching exit reference, but doesn't require the submachine state to have one. Here a submachine state needs an exit reference for each exit point of its submachine: without one, the submachine leaving through that point would leave the submachine state active with nothing running in it.
+
+Example: [ExitReferences.png](conformance/ExitReferences.png) (machine: [ExitReferences.fsm](conformance/ExitReferences.fsm))
+
 ### Context (14.2.3.1)
 
 UML's context is a classifier of the model, whose operations and receptions define the machine's triggers, or none, for a stand-alone machine. Here it is only a name: there are no classes or operations behind it, and triggers are event names. A protocol state machine needs one.

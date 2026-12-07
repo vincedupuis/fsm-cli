@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "initial": { "x": 16, "y": 190 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 600,
+      "y": 60,
+      "width": 260,
+      "height": 50,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 600,
+      "y": 260,
+      "width": 260,
+      "height": 64,
+      "color": "#e5484d"
+    },
+    {
+      "name": "Idle",
+      "x": 60,
+      "y": 170,
+      "width": 120,
+      "height": 60
+    },
+    {
+      "name": "Job",
+      "x": 320,
+      "y": 40,
+      "width": 180,
+      "height": 80,
+      "color": "#30a46c",
+      "points": [
+        {
+          "name": "done",
+          "x": 82,
+          "y": -8,
+          "transitions": [
+            {
+              "target": "Idle",
+              "bends": [
+                { "x": 410, "y": 10 },
+                { "x": 120, "y": 10 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Task",
+      "x": 320,
+      "y": 260,
+      "width": 180,
+      "height": 80,
+      "color": "#e5484d"
+    }
+  ]
+}
