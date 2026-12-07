@@ -10,6 +10,7 @@ use std::rc::Rc;
 use crate::checked::Checked;
 use crate::codemodel::{CodeModel, Options, to_code_model};
 use crate::format::{is_old_format, read_machine};
+use crate::layout::read_layout;
 use crate::model::{FsmModel, MachineAtOnce, SubmachineInfo, VertexType, has_default_entry, machine_connection_points};
 use crate::paths::{display, resolve};
 use crate::render::{Renderer, TemplateError};
@@ -86,6 +87,9 @@ struct Loader<'r> {
     recursive: HashSet<(PathBuf, PathBuf)>,
     /// An old-format file was refused, which stops everything: its error isn't one submachine's problem.
     refused_old: bool,
+    /// Whether each machine's layout file (`<path>.layout`), when there is one, is read too: its problems are
+    /// warnings.
+    layouts: bool,
 }
 
 impl Loader<'_> {
@@ -206,7 +210,29 @@ impl Loader<'_> {
                 message: i.message,
             });
         }
+        if self.layouts {
+            self.check_layout(path);
+        }
         Ok(true)
+    }
+
+    /// The problems of the layout file of the machine in `path`, when it has one, as warnings.
+    fn check_layout(&mut self, path: &Path) {
+        let mut layout_path = path.as_os_str().to_owned();
+        layout_path.push(".layout");
+        let layout_path = PathBuf::from(layout_path);
+        let Some(text) = (self.read)(&layout_path) else { return };
+        let model = &self.loaded[path].as_ref().unwrap().model;
+        let layout = read_layout(model, Some(&text));
+        for p in layout.problems.into_iter().chain(layout.warnings) {
+            self.issues.push(FileIssue {
+                file: display(&layout_path),
+                line: p.line,
+                id: String::new(),
+                severity: Severity::Warning,
+                message: p.message,
+            });
+        }
     }
 
     /// An error about the element `id` of the machine in `path`.
@@ -295,6 +321,7 @@ pub fn generate(
         loading: Vec::new(),
         recursive: HashSet::new(),
         refused_old: false,
+        layouts: false,
     };
     for s in sources {
         loader.load(s)?;
@@ -362,8 +389,13 @@ pub struct CheckResult {
 }
 
 /// Reads and validates `sources` (absolute paths) and the machines they use, without generating anything: the
-/// problems `fsm write` would report, or why it would stop before validating (a missing file, an old one).
-pub fn check(sources: &[PathBuf], read: &dyn Fn(&Path) -> Option<String>) -> Result<CheckResult, String> {
+/// problems `fsm write` would report, or why it would stop before validating (a missing file, an old one). With
+/// `layouts`, each machine's layout file is read too, when it has one: its problems are warnings.
+pub fn check(
+    sources: &[PathBuf],
+    read: &dyn Fn(&Path) -> Option<String>,
+    layouts: bool,
+) -> Result<CheckResult, String> {
     let mut loader = Loader {
         read,
         loaded: HashMap::new(),
@@ -372,6 +404,7 @@ pub fn check(sources: &[PathBuf], read: &dyn Fn(&Path) -> Option<String>) -> Res
         loading: Vec::new(),
         recursive: HashSet::new(),
         refused_old: false,
+        layouts,
     };
     for s in sources {
         match loader.load(s) {

@@ -1,15 +1,18 @@
 //! The test cases of the format (`tests/cases`): `.fsm` files with the problems `fsm` reports for them, in
 //! `expected.json` beside them, which `fsm` itself writes: `FSM_UPDATE_CASES=1 cargo test --test cases`.
 //!
-//! Each folder is checked as a whole, as `fsm write` would read its files (submachines resolved within it), and the
-//! JSON Schemas (`schemas/`) must agree with the reader: every file the reader takes passes `fsm.schema.json`, every
-//! file whose text or shape it refuses fails it. (A field given twice is the exception: JSON Schema can't see it.)
+//! Each folder is checked as a whole, as `fsm check` would read its files (submachines resolved within it, each
+//! machine's layout file beside it), and the JSON Schemas (`schemas/`) must agree with the readers: every file the
+//! reader takes passes `fsm.schema.json`, every file whose text or shape it refuses fails it (a field given twice is
+//! the exception: JSON Schema can't see it), and the same for the layout files and `fsm-layout.schema.json`.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use fsm_cli::format::read_machine;
 use fsm_cli::generate::check;
+use fsm_cli::json;
+use fsm_cli::layout;
 use serde_json::{Value, json};
 
 fn cases() -> PathBuf {
@@ -39,7 +42,7 @@ fn problems(dir: &Path) -> Value {
     let read = |p: &Path| std::fs::read_to_string(p).ok();
     // Paths displayed relative to the folder.
     fsm_cli::paths::set_cwd(Some(dir.to_path_buf()));
-    let issues = check(&sources, &read).unwrap().issues;
+    let issues = check(&sources, &read, true).unwrap().issues;
     fsm_cli::paths::set_cwd(None);
     let mut out: BTreeMap<String, Vec<Value>> = BTreeMap::new();
     for s in &sources {
@@ -134,6 +137,31 @@ fn the_model_schema_agrees_with_the_reader() {
     assert!(counts.0 >= 10 && counts.1 >= 10, "{counts:?}");
 }
 
+#[test]
+fn the_layout_schema_agrees_with_the_reader() {
+    let schema = Schema::new("fsm-layout.schema.json");
+    let mut counts = (0, 0);
+    for dir in folders() {
+        for f in files(&dir, ".fsm.layout") {
+            let text = std::fs::read_to_string(&f).unwrap();
+            let readable = json::parse(&text).is_ok_and(|root| layout::shape_problems(&root).is_empty());
+            assert_eq!(
+                schema.accepts(&text),
+                readable,
+                "{}: the reader {}",
+                f.display(),
+                if readable { "takes it" } else { "refuses it" }
+            );
+            if readable {
+                counts.0 += 1;
+            } else {
+                counts.1 += 1;
+            }
+        }
+    }
+    assert!(counts.0 >= 5 && counts.1 >= 10, "{counts:?}");
+}
+
 /// `tests/uml-constraints.md`: every constraint says how `fsm` keeps it, and the problems it names are errors that
 /// `expected.json` gives those files.
 #[test]
@@ -202,4 +230,24 @@ fn uml_constraints() {
     }
     assert_eq!(items.iter().filter(|i| i.section == 1).count(), 47, "the OCL constraints of 14.5");
     assert!(problems.is_empty(), "tests/uml-constraints.md:\n{}", problems.join("\n"));
+}
+
+/// Every machine of the cases that can be read is drawn (`svg::draw`), with its layout file and without: broken
+/// meanings, references that name nothing and layouts that match nothing included.
+#[test]
+fn every_case_draws() {
+    let mut drawn = 0;
+    for dir in folders() {
+        for f in files(&dir, ".fsm") {
+            let model = std::fs::read_to_string(&f).unwrap();
+            let layout = std::fs::read_to_string(format!("{}.layout", f.display())).ok();
+            for l in [layout.as_deref(), None] {
+                if let Ok(svg) = fsm_cli::svg::draw(&model, l) {
+                    assert!(svg.ends_with("</svg>\n"), "{}", f.display());
+                    drawn += 1;
+                }
+            }
+        }
+    }
+    assert!(drawn >= 100, "{drawn}");
 }

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "initial": { "x": 40, "y": 60 },
+  "elements": [
+    { "name": "note1*", "x": 40, "y": 160, "width": 200, "height": 120 },
+    { "name": "空闲", "x": 100, "y": 40, "width": 120, "height": 60 },
+    { "name": "재생_中", "x": 320, "y": 40, "width": 120, "height": 60 }
+  ]
+}

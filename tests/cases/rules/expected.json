@@ -862,7 +862,7 @@
     {
       "id": "",
       "line": 1,
-      "message": "Context of the state machine: 'Door 1' is not a valid name: use letters, digits and _ only, not starting with a digit.",
+      "message": "Context of the state machine: 'Door 1' is not a valid name: use letters a-z or A-Z, digits and _ only, not starting with a digit.",
       "severity": "error"
     },
     {
@@ -892,13 +892,13 @@
     {
       "id": "A",
       "line": 11,
-      "message": "Stereotype of 'A': 'Bad Name' is not a valid name: use letters, digits and _ only, not starting with a digit.",
+      "message": "Stereotype of 'A': 'Bad Name' is not a valid name: use letters a-z or A-Z, digits and _ only, not starting with a digit.",
       "severity": "error"
     },
     {
       "id": "A",
       "line": 11,
-      "message": "Deferrable event of 'A': '2bad' is not a valid event name (letters, digits and _ only).",
+      "message": "Deferrable event of 'A': '2bad' is not a valid event name (letters a-z or A-Z, digits and _ only).",
       "severity": "error"
     },
     {
@@ -910,7 +910,7 @@
     {
       "id": "A#1",
       "line": 15,
-      "message": "Trigger: 'go now' is not a valid event name (letters, digits and _ only).",
+      "message": "Trigger: 'go now' is not a valid event name (letters a-z or A-Z, digits and _ only).",
       "severity": "error"
     },
     {

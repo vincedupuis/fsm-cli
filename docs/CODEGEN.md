@@ -152,7 +152,7 @@ References to other elements are `{ name, index }` objects, or a `…Index` numb
 
 | Field | |
 | --- | --- |
-| `index`, `id`, `name`, `displayName` | `id` is the state's id in the file: its name. `name` is unique (an identifier made from the name). Generated names (ending with `*`) count as no name: final states without a name of their own are named `Final`. |
+| `index`, `id`, `name`, `displayName` | `id` is the state's id in the file: its name. `name` is unique (an identifier made from the name: its letters a-z and A-Z, digits and `_`, any other run of characters becoming `_`; `State` for a name with none of them, as `空闲`; `_2`, `_3`… added when taken). Generated names (ending with `*`) count as no name: final states without a name of their own are named `Final`. |
 | `kind`, `isFinal` | `simple`, `composite`, `submachine`, `final` |
 | `region`/`regionIndex`, `parent`/`parentIndex`, `depth`, `regions` | Position in the hierarchy. |
 | `entry`, `exit` | Steps of the state's own entry: the entry behavior, then starting do activities and timers. Steps of its own exit: stopping the submachine, timers and activities, then the exit behavior. |

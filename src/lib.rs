@@ -12,12 +12,15 @@ mod combinations;
 pub mod expressions;
 pub mod format;
 pub mod generate;
+pub mod geometry;
 pub mod json;
 mod languages;
+pub mod layout;
 pub mod model;
 pub mod paths;
 pub mod render;
 mod sha256;
+pub mod svg;
 mod tables;
 pub mod validation;
 

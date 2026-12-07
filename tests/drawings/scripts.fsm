@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Scripts",
+  "type": "behavioral",
+  "initial": { "target": "空闲" },
+  "elements": [
+    {
+      "name": "note1*",
+      "type": "comment",
+      "text": "宽字符的宽度是拉丁字母的两倍，所以注释会更早换行。Ελληνικά και кириллица. ภาษาไทยที่มีวรรณยุกต์ مَرْحَبًا بِالْعَالَمِ",
+      "anchors": ["空闲"]
+    },
+    {
+      "name": "空闲",
+      "type": "state",
+      "entry": "prepare()",
+      "transitions": [
+        { "type": "external", "trigger": "start", "action": "begin()", "target": "재생_中" }
+      ]
+    },
+    {
+      "name": "재생_中",
+      "type": "state",
+      "do": "play()"
+    }
+  ]
+}

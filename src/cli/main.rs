@@ -1,6 +1,7 @@
 //! `fsm`, a command-line tool for UML state machines: `fsm <command> [options]`. One module per command.
 
 mod check;
+mod export;
 mod write;
 
 use std::path::PathBuf;
@@ -16,6 +17,7 @@ A command-line tool for UML state machines (.fsm files).
 Commands:
   check    Validates state machines.
   write    Generates code from state machines with a Jinja template.
+  export   Draws a state machine as an SVG or PNG image.
 
 Run 'fsm <command> --help' for the options of a command.
 
@@ -26,7 +28,8 @@ Options:
 /// Why the program stops.
 #[derive(Debug, PartialEq)]
 pub enum Failure {
-    /// Bad usage: exit code 2. `command` names the help that explains it (`write`, `check`, or "" for `fsm --help`).
+    /// Bad usage: exit code 2. `command` names the help that explains it (`write`, `check`, `export`, or "" for
+    /// `fsm --help`).
     Usage { message: String, command: &'static str },
     /// Exit code 1.
     Error(String),
@@ -70,6 +73,7 @@ fn run(argv: &[String]) -> Result<(), Failure> {
     match command.as_str() {
         "check" => check::main(args),
         "write" => write::main(args),
+        "export" => export::main(args),
         "-h" | "--help" => {
             println!("{USAGE}");
             Ok(())

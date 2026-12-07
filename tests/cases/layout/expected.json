@@ -1,0 +1,209 @@
+{
+  "BadBend.fsm": [],
+  "BadBend.fsm.layout": [
+    {
+      "id": "",
+      "line": 9,
+      "message": "Missing field 'y' in a bend point.",
+      "severity": "warning"
+    }
+  ],
+  "BadColor.fsm": [],
+  "BadColor.fsm.layout": [
+    {
+      "id": "",
+      "line": 6,
+      "message": "Field 'color' must be a color (#rrggbb).",
+      "severity": "warning"
+    }
+  ],
+  "BadItemColor.fsm": [],
+  "BadItemColor.fsm.layout": [
+    {
+      "id": "",
+      "line": 7,
+      "message": "Unknown field 'effect' in 'itemColors'.",
+      "severity": "warning"
+    }
+  ],
+  "BadLayout.fsm": [],
+  "BadLayout.fsm.layout": [
+    {
+      "id": "",
+      "line": 6,
+      "message": "Field 'regionLayout' must be \"horizontal\" or \"vertical\".",
+      "severity": "warning"
+    }
+  ],
+  "FormatName.fsm": [],
+  "Full.fsm": [],
+  "Minimal.fsm": [],
+  "Mismatch.fsm": [],
+  "Mismatch.fsm.layout": [
+    {
+      "id": "",
+      "line": 5,
+      "message": "'Mismatch' has no point 'q' in the model.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 6,
+      "message": "Point 'p' is given twice.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 8,
+      "message": "'Mismatch' has no shallow history in the model.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 16,
+      "message": "'A' has no transition 'go' to 'B' left in the model.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 17,
+      "message": "'A' has no transition 'go' to 'Nowhere' left in the model.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 18,
+      "message": "'A' has no transition to 'B' without a trigger left in the model.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 19,
+      "message": "'A' has no internal transition 'tock' left in the model.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 20,
+      "message": "'A' has no internal transition without a trigger left in the model.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 23,
+      "message": "'r1' has no deep history in the model.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 23,
+      "message": "'r1' has no element 'Y' in the model.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 24,
+      "message": "'A' has no region 'r9' in the model.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 25,
+      "message": "Region 'r1' is given twice.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 28,
+      "message": "Element 'A' is given twice.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 29,
+      "message": "'B' has no regions in the model: 'elements' matches nothing.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 30,
+      "message": "'c' has no point 'e' in the model.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 31,
+      "message": "'D' has 2 regions in the model: give 'elements' in 'regions'.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 32,
+      "message": "'Mismatch' has no element 'Ghost' in the model.",
+      "severity": "warning"
+    }
+  ],
+  "NoName.fsm": [],
+  "NoName.fsm.layout": [
+    {
+      "id": "",
+      "line": 4,
+      "message": "Missing field 'name' in an element.",
+      "severity": "warning"
+    }
+  ],
+  "NoVersion.fsm": [],
+  "NoVersion.fsm.layout": [
+    {
+      "id": "",
+      "line": 1,
+      "message": "Missing field 'version' in the layout.",
+      "severity": "warning"
+    }
+  ],
+  "NotJson.fsm": [],
+  "NotJson.fsm.layout": [
+    {
+      "id": "",
+      "line": 1,
+      "message": "Unexpected character '}'.",
+      "severity": "warning"
+    }
+  ],
+  "RegionsAndFields.fsm": [],
+  "RegionsAndFields.fsm.layout": [
+    {
+      "id": "",
+      "line": 7,
+      "message": "Field 'elements' cannot be used with 'regions'.",
+      "severity": "warning"
+    }
+  ],
+  "TextNumber.fsm": [],
+  "TextNumber.fsm.layout": [
+    {
+      "id": "",
+      "line": 6,
+      "message": "Field 'x' must be a number.",
+      "severity": "warning"
+    }
+  ],
+  "Unknown.fsm": [],
+  "Unknown.fsm.layout": [
+    {
+      "id": "",
+      "line": 6,
+      "message": "Unknown field 'z' in an element.",
+      "severity": "warning"
+    }
+  ],
+  "Version2.fsm": [],
+  "Version2.fsm.layout": [
+    {
+      "id": "",
+      "line": 2,
+      "message": "Field 'version' must be 1.",
+      "severity": "warning"
+    }
+  ]
+}

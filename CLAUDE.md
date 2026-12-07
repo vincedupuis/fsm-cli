@@ -1,20 +1,23 @@
 # fsm-cli
 
-`fsm`, a command-line tool in Rust for UML state machines (`*.fsm` files, JSON). It has two commands, `fsm check`, the validator, and `fsm write`, a code generator with Jinja templates rendered by MiniJinja, and is also a library without a file system (JSON in and out). It owns the file format: its description (README.md, "The .fsm file format"), the JSON Schemas (`schemas/`), the reader and the validator, and the test cases (`tests/cases`). User docs: `README.md` and `docs/CODEGEN.md` (the bundled templates, the code model, the semantics of the generated code).
+`fsm`, a command-line tool in Rust for UML state machines (`*.fsm` files, JSON). It has three commands, `fsm check`, the validator, `fsm write`, a code generator with Jinja templates rendered by MiniJinja, and `fsm export`, which draws a machine as SVG or PNG, and is also a library without a file system (JSON in and out). It owns the file format: its description (README.md, "The .fsm file format"), the JSON Schemas (`schemas/`), the reader and the validator, and the test cases (`tests/cases`); and the layout file's, `<Name>.fsm.layout`, which holds a machine's drawing (README.md, "The .fsm.layout file format", `schemas/fsm-layout.schema.json`, `layout.rs`, `tests/cases/layout`). User docs: `README.md` and `docs/CODEGEN.md` (the bundled templates, the code model, the semantics of the generated code).
 
 ## Commands
 
 ```sh
 cargo build                 # target/debug/fsm; `-t ts` finds templates/ through ../../templates
 cargo build --release       # target/release/fsm
-cargo build --lib --target wasm32-unknown-unknown   # the library builds without a file system or a process
+cargo build --lib --no-default-features --target wasm32-unknown-unknown   # the library builds without a file system or a process
+                            # (the `png` feature, resvg: `svg::png`, which the program requires)
 cargo test                  # unit tests (the JSON reader, grammar, front matter, case filters, globs, paths, the
                             # library's requests, arguments), src/combinations.rs (every machine the validator
                             # accepts builds its code model: tests/combinations/Base.fsm with one or two transitions
                             # more, of every kind, between all its vertices; about 20 s, the test profile is optimized), tests/cases.rs (the
                             # test cases, the schemas, and tests/uml-constraints.md: each UML constraint and the
-                            # cases showing it) and tests/cli.rs (the program as a process)
+                            # cases showing it), tests/drawings.rs (tests/drawings: machines and their SVG, byte for byte) and
+                            # tests/cli.rs (the program as a process)
 FSM_UPDATE_CASES=1 cargo test --test cases   # writes tests/cases/*/expected.json: check the change first
+FSM_UPDATE_DRAWINGS=1 cargo test --test drawings   # writes tests/drawings/*.svg: check the drawings first
 cargo clippy --all-targets
 cargo fmt                   # rustfmt.toml: 120 columns
 cargo run -- write "tests/cases/examples/*.fsm" -t sml -o <dir>
@@ -27,10 +30,14 @@ The library (`src/`) holds the pipeline; the program (`src/cli/`) holds the comm
 | Module | |
 | --- | --- |
 | `cli/main.rs` | `fsm <command>`: dispatch, `-h`, `-v`, usage errors (exit 2), glob expansion, the problems' format. One module per command. |
-| `cli/check.rs` | `fsm check`: arguments, validating without generating. |
+| `cli/check.rs` | `fsm check`: arguments, validating without generating (and reading the layout files). |
+| `cli/export.rs` | `fsm export`: arguments, the layout file's warnings, the image. |
 | `cli/write.rs` | `fsm write`: arguments, template lookup (a bare name: `templates/<name>.jinja` next to the executable), writing the files, `--check`. |
 | `lib.rs` | The pipeline without a file system: a JSON request (the `.fsm` texts, the template's text) → a JSON response (files, issues, exit code): `run`, `run_json`. Documented in `README.md`, "Library". |
-| `generate.rs` | Loading the machines and their submachines through a reader callback (the refusal of old XMI files), validating, rendering; `check`, the problems without generating (`fsm check`, the test cases). |
+| `generate.rs` | Loading the machines and their submachines through a reader callback (the refusal of old XMI files), validating, rendering; `check`, the problems without generating, and the layout files' as warnings (`fsm check`, the test cases). |
+| `layout.rs` | Reading `.fsm.layout` files: the shape (every problem with its line), matching the entries to the model (warnings for those that match nothing), automatic places, every vertex's absolute place and every transition's route (`read_layout`). |
+| `geometry.rs` | The drawing's geometry, from the model and `read_layout`'s places: a state's compartments and regions, the shapes' outlines, transition routes and label places, comment anchors, the drawing's bounds. Text width is estimated (`estimate_width`), so drawings don't depend on fonts. |
+| `svg.rs` | The drawing as a standalone SVG document (`draw`: a machine's two texts → SVG), and as PNG (`png`, feature `png`: resvg, twice the size, every text in the bundled font, `fonts/`). |
 | `json.rs` | A strict JSON reader keeping the line of every value and field, the minimal escapes, the canonical form the model hash is computed from. |
 | `format.rs` | Reading `.fsm` files: the shape (every problem with its line), the flat model with ids derived from the names, the lines of the elements, the model hash. |
 | `model.rs` | `FsmModel`; `ModelIndex` designates vertices by index in `model.vertices`. A reference that names nothing is a target starting with `UNRESOLVED`. |
@@ -46,7 +53,8 @@ The library (`src/`) holds the pipeline; the program (`src/cli/`) holds the comm
 
 - **Independent:** fsm-cli knows no editor or other tool that uses it. No mention of them, their files or their behavior in the code, messages, templates, schemas, docs, tests or workflows, and nothing read from outside this repo. Tools using fsm-cli follow it (its format description, schemas, test cases and release assets), never the reverse: changing them for those tools' sake is their concern, and their docs say so, not these.
 - **No run-time surprises:** a model that passes validation never makes the generated code throw, crash, get stuck, or depend on an arbitrary choice at run time. Any case that could lead there is a validation error, never a warning; where UML allows such a case, the validator restricts it. A throw in generated code is only a safety net for cases validation already rules out.
-- **The format:** fsm-cli owns reading `.fsm` files (`json.rs`, `format.rs`: the problems, their messages and lines, the derived ids) and validation (`validation.rs`). Change the README's format description, the schemas and the test cases with the reader: `tests/cases.rs` checks that the schemas accept every file the reader takes and refuse every file it refuses. `expected.json` is written by `fsm` (`FSM_UPDATE_CASES=1`), never by hand.
+- **The format:** fsm-cli owns reading `.fsm` files (`json.rs`, `format.rs`: the problems, their messages and lines, the derived ids), validation (`validation.rs`) and reading `.fsm.layout` files (`layout.rs`). Change the README's format descriptions, the schemas and the test cases with the readers: `tests/cases.rs` checks that the schemas accept every file the readers take and refuse every file they refuse. `expected.json` is written by `fsm` (`FSM_UPDATE_CASES=1`), never by hand.
+- **The drawing:** `geometry.rs` and `svg.rs` draw a machine; `tests/drawings` holds machines and their SVG, which other programs that draw them check themselves against. A change of the drawing rewrites them (`FSM_UPDATE_DRAWINGS=1`): check every changed SVG.
 - **The code model** is documented in `docs/CODEGEN.md` ("Code model reference"); keep it in step with `codemodel.rs` and `tables.rs`, and the sections on the bundled templates in step with `templates/`.
 - **The library gives what the program gives:** it must give the program's files and messages, byte for byte (`tests/cli.rs` checks one case). What `lib.rs::run` calls must not touch the file system or the process: it reads through `generate`'s callback and gets the current folder from `paths::set_cwd` (`paths::expand_glob` is the program's only).
 - **Ids** are derived from the names as README.md, "Ids", describes: problems, the code model and generated code's traces use them.

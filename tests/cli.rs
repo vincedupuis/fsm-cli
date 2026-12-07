@@ -1,5 +1,5 @@
 //! The `fsm` program as a process: commands, exit codes, `fsm write` giving the files the library gives, the refusal
-//! of old files, problems reported with their file and line, `fsm check`, and the model hash.
+//! of old files, problems reported with their file and line, `fsm check`, `fsm export`, and the model hash.
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -55,7 +55,15 @@ fn commands() {
     assert_eq!(o.status.code(), Some(2));
     assert_eq!(stderr(&o), "fsm: Unknown command 'Lamp.fsm'.\nRun 'fsm --help' for usage.\n");
 
-    for args in [&["-h"][..], &["write", "--help"], &["write"], &["check", "--help"], &["check"]] {
+    for args in [
+        &["-h"][..],
+        &["write", "--help"],
+        &["write"],
+        &["check", "--help"],
+        &["check"],
+        &["export", "--help"],
+        &["export"],
+    ] {
         let o = fsm(&dir, args);
         assert_eq!(o.status.code(), Some(0));
         assert!(String::from_utf8_lossy(&o.stdout).starts_with("Usage: fsm "));
@@ -214,5 +222,40 @@ fn check_validates_without_writing() {
     assert_eq!(o.status.code(), Some(1));
     assert_eq!(stderr(&o), "fsm: Old.fsm is in the old XMI format: fsm reads the JSON format only.\n");
     assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 3);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn export_draws_svg_and_png() {
+    let dir = folder("export");
+    std::fs::write(dir.join("Lamp.fsm"), MACHINE).unwrap();
+    let layout = "{\n  \"version\": 1,\n  \"elements\": [\n    { \"name\": \"Off\", \"x\": 80, \"y\": 20 },\n    { \"name\": \"Ghost\" }\n  ]\n}\n";
+    std::fs::write(dir.join("Lamp.fsm.layout"), layout).unwrap();
+    let o = fsm(&dir, &["export", "Lamp.fsm", "-o", "Lamp.svg"]);
+    assert_eq!(o.status.code(), Some(0), "{}", stderr(&o));
+    assert_eq!(String::from_utf8_lossy(&o.stdout), "wrote Lamp.svg\n");
+    assert_eq!(stderr(&o), "Lamp.fsm.layout:5: warning: 'Lamp' has no element 'Ghost' in the model.\n");
+    let svg = std::fs::read_to_string(dir.join("Lamp.svg")).unwrap();
+    assert_eq!(svg, fsm_cli::svg::draw(MACHINE, Some(layout)).unwrap());
+    let o = fsm(&dir, &["export", "Lamp.fsm", "--out", "Lamp.png"]);
+    assert_eq!(o.status.code(), Some(0), "{}", stderr(&o));
+    let png = std::fs::read(dir.join("Lamp.png")).unwrap();
+    assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"));
+    // Twice the SVG's size.
+    let size = |at: usize| u32::from_be_bytes(png[at..at + 4].try_into().unwrap());
+    let width: f64 = svg.split("width=\"").nth(1).unwrap().split('"').next().unwrap().parse().unwrap();
+    assert_eq!(size(16) as f64, width * 2.0);
+
+    std::fs::write(dir.join("Bad.fsm"), "{ \"version\": 1 }\n").unwrap();
+    let o = fsm(&dir, &["export", "Bad.fsm", "-o", "Bad.svg"]);
+    assert_eq!(o.status.code(), Some(1));
+    assert!(stderr(&o).ends_with("fsm: Bad.fsm can't be read; nothing was written.\n"), "{}", stderr(&o));
+    let o = fsm(&dir, &["export", "Lamp.fsm", "-o", "Lamp.pdf"]);
+    assert_eq!(o.status.code(), Some(2));
+    assert_eq!(
+        stderr(&o),
+        "fsm: The image must be a .svg or .png file: Lamp.pdf.\nRun 'fsm export --help' for usage.\n"
+    );
+    assert!(!dir.join("Bad.svg").exists());
     let _ = std::fs::remove_dir_all(&dir);
 }

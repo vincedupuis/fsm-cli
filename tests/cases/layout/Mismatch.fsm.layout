@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "points": [
+    { "name": "p", "x": -8, "y": 40 },
+    { "name": "q", "x": -8, "y": 80 },
+    { "name": "p", "x": -8, "y": 120 }
+  ],
+  "history": { "x": 1, "y": 1 },
+  "elements": [
+    {
+      "name": "A",
+      "x": 40,
+      "y": 40,
+      "transitions": [
+        { "trigger": "go", "target": "B", "label": { "x": 0, "y": -10 } },
+        { "trigger": "go", "target": "B" },
+        { "trigger": "go", "target": "Nowhere" },
+        { "target": "B" },
+        { "trigger": "tock" },
+        {}
+      ],
+      "regions": [
+        { "name": "r1", "deepHistory": { "x": 1, "y": 1 }, "elements": [ { "name": "Y" } ] },
+        { "name": "r9" },
+        { "name": "r1" }
+      ]
+    },
+    { "name": "A", "x": 400, "y": 40 },
+    { "name": "B", "x": 300, "y": 40, "elements": [ { "name": "Z" } ] },
+    { "name": "c", "x": 200, "y": 200, "points": [ { "name": "e" } ] },
+    { "name": "D", "x": 40, "y": 300, "elements": [ { "name": "Y" } ] },
+    { "name": "Ghost", "x": 10, "y": 10 }
+  ]
+}

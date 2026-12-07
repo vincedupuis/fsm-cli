@@ -340,18 +340,18 @@ pub fn check_event(text: &str) -> Result<(), String> {
         return Err(format!("Events are plain names without (): write {}.", before_paren(s)));
     }
     if !is_name(s) {
-        return Err(format!("'{s}' is not a valid event name (letters, digits and _ only)."));
+        return Err(format!("'{s}' is not a valid event name (letters a-z or A-Z, digits and _ only)."));
     }
     Ok(())
 }
 
-/// A plain name (letters, digits and _), e.g. a stereotype.
+/// A plain name (letters a-z or A-Z, digits and _), e.g. a stereotype.
 pub fn check_name(text: &str) -> Result<(), String> {
     let s = js_trim(text);
     if s.is_empty() || is_name(s) {
         return Ok(());
     }
-    Err(format!("'{s}' is not a valid name: use letters, digits and _ only, not starting with a digit."))
+    Err(format!("'{s}' is not a valid name: use letters a-z or A-Z, digits and _ only, not starting with a digit."))
 }
 
 /// `after(<number><unit>)`: the number's text and the unit.
@@ -408,7 +408,7 @@ pub fn check_trigger(text: &str) -> Result<(), String> {
         ));
     }
     if !is_name(s) {
-        return Err(format!("'{s}' is not a valid event name (letters, digits and _ only)."));
+        return Err(format!("'{s}' is not a valid event name (letters a-z or A-Z, digits and _ only)."));
     }
     Ok(())
 }

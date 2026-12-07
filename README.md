@@ -1,12 +1,13 @@
 # fsm-cli
 
-`fsm`, a command-line tool for UML 2.5.1 state machines (`.fsm` files, JSON: see [The .fsm file format](#the-fsm-file-format)). `fsm check` validates them; `fsm write` generates code from them with [Jinja](https://jinja.palletsprojects.com/) templates, rendered by [MiniJinja](https://github.com/mitsuhiko/minijinja). One template can write any number of files, in any language.
+`fsm`, a command-line tool for UML 2.5.1 state machines (`.fsm` files, JSON: see [The .fsm file format](#the-fsm-file-format)). `fsm check` validates them; `fsm write` generates code from them with [Jinja](https://jinja.palletsprojects.com/) templates, rendered by [MiniJinja](https://github.com/mitsuhiko/minijinja). One template can write any number of files, in any language. `fsm export` draws them as SVG or PNG images.
 
-It validates the machines, then builds the code model, the language-neutral description of a machine that templates print ([docs/CODEGEN.md](docs/CODEGEN.md)). The same pipeline is a [library](#library), without a file system, for any host that passes it the files' texts. The file format is defined here: its description below, its JSON Schemas (`schemas/`) and its test cases (`tests/cases`, the files with the problems `fsm` reports for them), which other readers of the format can check themselves against.
+It validates the machines, then builds the code model, the language-neutral description of a machine that templates print ([docs/CODEGEN.md](docs/CODEGEN.md)). The same pipeline is a [library](#library), without a file system, for any host that passes it the files' texts. The file format, and the layout file's that holds a machine's drawing, are defined here: their description below, their JSON Schemas (`schemas/`) and their test cases (`tests/cases`, the files with the problems `fsm` reports for them), which other readers of the format can check themselves against.
 
 - [Building](#building)
 - [Usage](#usage)
 - [The .fsm file format](#the-fsm-file-format)
+- [The .fsm.layout file format](#the-fsmlayout-file-format)
 - [Bundled templates](#bundled-templates)
 - [Writing a template](#writing-a-template)
 - [Library](#library)
@@ -19,7 +20,7 @@ cargo build --release      # target/release/fsm
 cargo test
 ```
 
-The program is a single executable without dependencies. Templates are files, not built into it: ship it with the `templates/` folder next to it, where `-t <name>` finds them.
+The program is a single executable without dependencies. A library user that doesn't draw PNG images (`svg::png`) can leave out the `png` feature (`default-features = false`), which the program needs. Templates are files, not built into it: ship it with the `templates/` folder next to it, where `-t <name>` finds them.
 
 Prebuilt executables for Linux and macOS (x64, arm64) and Windows (x64), each with its `templates/` folder, are on the [Releases](https://github.com/vincedupuis/fsm-cli/releases) page (`fsm-<version>-<platform>.tar.gz`, `.zip` on Windows), with the templates alone (`fsm-templates-<version>.tar.gz`), the JSON Schemas (`fsm-schemas-<version>.tar.gz`) and the test cases of the format (`fsm-cases-<version>.tar.gz`).
 
@@ -37,10 +38,10 @@ A missing or unknown command is bad usage (exit code `2`).
 ### fsm check
 
 ```sh
-fsm check <files...>
+fsm check <files...> [--no-layout]
 ```
 
-Validates the machines and the machines their submachine states use, without generating anything: it reports the problems `fsm write` would report, in the same format, and the files it would refuse (missing, or in the old format), and writes nothing. Files can be glob patterns, as for `fsm write`.
+Validates the machines and the machines their submachine states use, without generating anything: it reports the problems `fsm write` would report, in the same format, and the files it would refuse (missing, or in the old format), and writes nothing. It also reads each machine's [layout file](#the-fsmlayout-file-format), when it has one, and reports its problems as warnings, unless `--no-layout` is given. Files can be glob patterns, as for `fsm write`.
 
 ```sh
 fsm check "models/**/*.fsm"
@@ -48,6 +49,24 @@ fsm check "models/**/*.fsm"
 
 - Exit codes: `0` no errors (warnings are reported too), `1` errors in the machines, `2` bad usage.
 - A machine `fsm check` accepts is one `fsm write` generates code for, with any template that can express it.
+
+### fsm export
+
+```sh
+fsm export <file> --out <image>
+```
+
+Draws a machine as an image, in UML's notation, with the places of its [layout file](#the-fsmlayout-file-format) when it has one: elements without a place are placed automatically, and the layout file's problems are reported as warnings. The machine needn't be valid: a transition whose target names nothing ends in a marker.
+
+```sh
+fsm export models/Order.fsm -o docs/Order.svg
+fsm export models/Order.fsm -o docs/Order.png
+```
+
+- `-o, --out <image>`: the image to write, `.svg` or `.png`. A PNG is drawn at twice the SVG's size (at most 16384 pixels a side), its text in the font bundled with `fsm` ([fonts/](fonts/README.md), Arial's widths), so that it is the same on every computer (characters that font lacks, such as Chinese, come from the system's fonts); the SVG names its fonts (`-apple-system, "Segoe UI", Helvetica, Arial, sans-serif`) and its viewer draws them.
+- Text is measured with an estimate, the same on every system, so the drawing doesn't depend on the fonts installed.
+- `tests/drawings` holds machines and the SVG `fsm export` draws for them, which other programs that draw them can check themselves against.
+- Exit codes: `0` written, `1` the file can't be read (missing, not JSON, the wrong shape, or in the old format) or the image can't be written, `2` bad usage.
 
 ### fsm write
 
@@ -126,7 +145,8 @@ Fields are listed in the order they are written. `version`, `name` and `type` ar
 - `entry`, `exit`, `do`, `action`: argument-less calls separated by `; ` (`"start(); log()"`).
 - `guard`, `invariant`, `precondition`, `postcondition`: calls and state tests combined with `!`, `&&`, `||` and parentheses; `else` on the branches of a choice, junction, exit point or exit reference (their `guard`, or in a protocol machine their `precondition`). A state test `in(<state>)` names a state of the machine and holds while that state is active (`"in(Busy) && !isLate()"`).
 - `submachine`: the path of the other `.fsm` file, relative to this one (one machine per file).
-- `stereotype`, `context`: a name. `documentation` and a comment's `text`: free text.
+- `stereotype`, `context`: a name. `documentation` and a comment's `text`: free text, in any language.
+- The names in these texts (events, calls, stereotypes, the context) are letters a-z or A-Z, digits and `_`, not starting with a digit: generated code uses them as they are.
 
 A comment's **`anchors`** are what it is attached to: a list of references (texts: an element, a region, a point, an initial or history pseudostate, or the machine by its name), or, for a transition, `{ "source": <reference>, "trigger": <text>, "target": <reference> }` (`trigger` and `target` left out when the transition has none; an initial or history pseudostate's transition by its `source`). A comment without `anchors` is valid, and so is an anchor that matches nothing.
 
@@ -134,7 +154,7 @@ A comment's **`anchors`** are what it is attached to: a list of references (text
 
 - Every element, region of `regions` and point has a name, never empty. A region written as its owner's fields has none.
 - Names are unique in the file among the machine, every region and every element of every type. Point names are unique on their owner, and a point can't be named `initial`, `history` or `deepHistory`.
-- A name never contains spaces (ids and trace lines are space-separated words) or `.`, and contains `*` only as its last character. **A name ending with `*` is a generated name**, for an element that needs a name to be referenced but has none of its own (`choice1*`, `final1*`, `comment1*`, `region1*`, `entry1*`, …): generated code names such elements as it names unnamed ones.
+- A name can be in any language (`空闲`): generated code makes an identifier of it ([docs/CODEGEN.md](docs/CODEGEN.md)). It never contains spaces (ids and trace lines are space-separated words) or `.`, and contains `*` only as its last character. **A name ending with `*` is a generated name**, for an element that needs a name to be referenced but has none of its own (`choice1*`, `final1*`, `comment1*`, `region1*`, `entry1*`, …): generated code names such elements as it names unnamed ones.
 - A **reference** (`target`, a comment's anchors) is the name of an element; `<owner>.<point>`, a point of a state or of the machine (the owner being the machine's name); or `<owner>.initial` / `<owner>.history` / `<owner>.deepHistory`, the owner being the region when it is named (an item of `regions`), else the state, or the machine's name at the top level. There are no paths: `A.B.C` is never a reference.
 - Transitions, `initial`, `history` and `deepHistory` have no name. Where a transition must be found again (in a comment's anchor), it is found under its source by its `trigger` and `target`, then by order among identical ones.
 
@@ -343,6 +363,29 @@ An id already taken (a name used twice, which is an error) gets `~2`, `~3`, … 
 ### The old format
 
 Before version 1 of the JSON format, a `.fsm` file was XMI 2.5.1. `fsm` refuses such files. What changed: names replace ids (a conversion gives unnamed elements generated names, a number to names used twice, and `_` for spaces in names); `effect` is now `action`; a submachine is a file path (no `#id`), and its points are referenced by name; the model hash is computed from the model's content, not the file's text, so reformatting a file doesn't change it.
+
+## The .fsm.layout file format
+
+A machine's drawing is a `<Name>.fsm.layout` file beside its `<Name>.fsm`, in JSON, formatted the same way. It is optional: `fsm write` doesn't read it, and `fsm check` reports its problems as warnings. Its JSON Schema is [`schemas/fsm-layout.schema.json`](schemas/fsm-layout.schema.json).
+
+It mirrors the model file, with the same nesting, names and order:
+
+| Object | Fields |
+| --- | --- |
+| top level | `version` (`1`, required, first; earlier files name it `format`), `points`, then the region fields or `regions` |
+| region fields | `initial`, `history`, `deepHistory` (each `x`, `y`, `group`, and for its transition `bends`, `label`, `color`, `itemColors`), `elements` |
+| item of `regions` | `name`, `size` (in a state: the region's extent along the state's region layout), then the region fields |
+| element | `name`, `x`, `y`, `width`, `height`, `color`, `itemColors`, `group`, `regionLayout` (a state's: `"horizontal"` or `"vertical"`), `transitions`, `points`, then the region fields or `regions` |
+| point | `name`, `x`, `y`, `color`, `itemColors`, `group`, `transitions` |
+| transition, under its source | `trigger` and `target` (as in the model file: they identify it), `bends` (list of `{ "x", "y" }`), `label` (`{ "x", "y" }`, from the middle of the line), `color`, `itemColors` |
+
+- `x` and `y` are the top-left corner, relative to the top-left corner of the owning state (the origin at the top level); a point's are relative to its state. Bend points are relative to the innermost state containing both ends of the transition (the state itself for a transition between a state and what it contains, or a self-transition; the origin at the top level). Numbers are rounded to 0.1.
+- `width` and `height` are kept for states, comments, forks and joins; the other kinds have a fixed size. The default sizes: state 140 × 60, comment 160 × 64, fork and join 90 × 8, choice 28, junction 14, initial pseudostate and terminate 20, final state and history pseudostates 26, points 16.
+- Colors are `#rrggbb`, lowercase. `itemColors` gives items their own colors, keyed by the model file's field names: `background` (a composite state's regions), `entry`, `exit`, `do`, `defer`, `invariant`, `trigger`, `guard`, `action`, `precondition`, `postcondition`. An initial or history pseudostate's color is its transition's.
+- `group`: elements of a region sharing a group are one unit in the drawing (they move together).
+- A transition's entry is found under its source by its trigger and target (the events it names, however the trigger is spaced; no `target` for an internal transition), then by order among identical ones. A transition needs no entry.
+
+**Reading it.** A layout file that isn't valid JSON, or has the wrong shape, is left out entirely: every element is placed automatically. In a file of the right shape, an entry that matches nothing in the model (an element, point or region it doesn't have, a second entry for the same one, a transition its source doesn't have) is left out, with a warning. An element without an entry, or without `x` and `y`, is placed automatically, the same way on every read: its default size, at the right of the elements already placed in its region (40 apart, at the top of the highest), or at (30, 50) in an empty region of a state (80 lower for each region before it), (40, 40) at the top level; a state grows to hold what was placed in it (20 beyond it). Points without a place are on their state's border, entry points on its left side, exit points on its right, 24 apart from the top.
 
 ## Bundled templates
 

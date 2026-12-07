@@ -91,7 +91,7 @@ jobs:
 
       # The library touches neither files nor the process (README.md, "Library"): it builds for a target without them.
       - name: Check the library builds for WebAssembly
-        run: cargo build --lib --release --target wasm32-unknown-unknown --locked
+        run: cargo build --lib --release --target wasm32-unknown-unknown --locked --no-default-features
 
       - name: Package the templates, the schemas and the test cases
         run: |

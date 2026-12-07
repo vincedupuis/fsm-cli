@@ -575,7 +575,7 @@ fn seq(a: Vec<Alt>, b: Vec<Alt>) -> Vec<Alt> {
     out
 }
 
-/// Identifier made of letters, digits and `_`, not starting with a digit.
+/// Identifier made of letters a-z and A-Z, digits and `_` (any other run of characters as `_`), not starting with a digit.
 pub fn ident(text: &str, fallback: &str) -> String {
     let mut s = String::new();
     let mut in_run = false;
