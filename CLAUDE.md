@@ -7,6 +7,8 @@
 ```sh
 cargo build                 # target/debug/fsm; `-t ts` finds templates/ through ../../templates
 cargo build --release       # target/release/fsm
+cargo xtask install         # builds fsm (release) and copies it, with templates/, into $CARGO_HOME/bin (~/.cargo/bin, on the PATH):
+                            # xtask/, the repo's tasks, a workspace member run through the alias in .cargo/config.toml
 cargo build --lib --no-default-features --target wasm32-unknown-unknown   # the library builds without a file system or a process
                             # (the `png` feature, resvg: `svg::png`, which the program requires)
 cargo test                  # unit tests (the JSON reader, grammar, front matter, case filters, globs, paths, the
@@ -18,7 +20,7 @@ cargo test                  # unit tests (the JSON reader, grammar, front matter
                             # tests/cli.rs (the program as a process)
 FSM_UPDATE_CASES=1 cargo test --test cases   # writes tests/cases/*/expected.json: check the change first
 FSM_UPDATE_DRAWINGS=1 cargo test --test drawings   # writes tests/drawings/*.svg: check the drawings first
-cargo clippy --all-targets
+cargo clippy --workspace --all-targets
 cargo fmt                   # rustfmt.toml: 120 columns
 cargo run -- write "tests/cases/examples/*.fsm" -t sml -o <dir>
 ```

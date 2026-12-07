@@ -10,6 +10,10 @@ keywords = ["uml", "state-machine", "code-generator", "jinja", "statechart"]
 categories = ["command-line-utilities", "development-tools"]
 publish = false
 
+# xtask: the repo's tasks (`cargo xtask install`).
+[workspace]
+members = ["xtask"]
+
 # The library: the program's pipeline, and the same pipeline without a file system (see lib.rs).
 [lib]
 name = "fsm_cli"

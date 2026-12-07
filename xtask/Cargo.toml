@@ -1,0 +1,9 @@
+[package]
+name = "xtask"
+version = "0.0.0"
+edition = "2024"
+description = "The repo's tasks: `cargo xtask install`"
+license = "MIT"
+publish = false
+
+[dependencies]

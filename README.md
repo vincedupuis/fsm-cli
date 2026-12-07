@@ -18,6 +18,7 @@ It validates the machines, then builds the code model, the language-neutral desc
 ```sh
 cargo build --release      # target/release/fsm
 cargo test
+cargo xtask install        # builds fsm and installs it, with templates/ next to it, in Cargo's bin folder (~/.cargo/bin)
 ```
 
 The program is a single executable without dependencies. A library user that doesn't draw PNG images (`svg::png`) can leave out the `png` feature (`default-features = false`), which the program needs. Templates are files, not built into it: ship it with the `templates/` folder next to it, where `-t <name>` finds them.
