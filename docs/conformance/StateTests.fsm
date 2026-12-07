@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "name": "StateTests",
+  "type": "behavioral",
+  "initial": { "target": "House" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: in(S) tests a state of this\nmachine, by its name (unique in\nthe machine).",
+      "anchors": [
+        { "source": "Off", "trigger": "arm", "target": "On" }
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML also allows a qualified path,\nthe states of another object, or of\na submachine. An error here.",
+      "anchors": [
+        { "source": "Off", "trigger": "force", "target": "On" }
+      ]
+    },
+    {
+      "name": "House",
+      "type": "state",
+      "regions": [
+        {
+          "name": "door",
+          "initial": { "target": "Closed" },
+          "elements": [
+            {
+              "name": "Closed",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "open", "target": "Open" }
+              ]
+            },
+            {
+              "name": "Open",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "close", "target": "Closed" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "alarm",
+          "initial": { "target": "Off" },
+          "elements": [
+            {
+              "name": "Off",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "arm", "guard": "in(Closed)", "target": "On" },
+                { "type": "external", "trigger": "force", "guard": "in(House.door.Open)", "target": "On" }
+              ]
+            },
+            {
+              "name": "On",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "disarm", "target": "Off" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

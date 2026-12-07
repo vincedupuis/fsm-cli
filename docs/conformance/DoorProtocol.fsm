@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "DoorProtocol",
+  "type": "protocol",
+  "context": "Door",
+  "initial": { "target": "Closed" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: the context is only a name, Door;\nthe triggers are event names. A protocol\nstate machine needs one.",
+      "anchors": [
+        "Closed"
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML: a class Door, whose operations\nopen() and close() define the triggers.\nNot available here.",
+      "anchors": [
+        "Opened"
+      ]
+    },
+    {
+      "name": "Closed",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "open", "precondition": "isUnlocked()", "target": "Opened" }
+      ]
+    },
+    {
+      "name": "Opened",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "close", "target": "Closed" }
+      ]
+    }
+  ]
+}

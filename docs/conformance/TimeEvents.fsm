@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "TimeEvents",
+  "type": "behavioral",
+  "initial": { "target": "Waiting" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: after(<number><ms|s|m|h>),\nrelative, on a transition leaving\na state.",
+      "anchors": [
+        { "source": "Waiting", "trigger": "after(500ms)", "target": "Late" }
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML allows any time expression:\nabsolute times, computed delays.\nAn error here.",
+      "anchors": [
+        { "source": "Waiting", "trigger": "at(12:00)", "target": "Noon" }
+      ]
+    },
+    {
+      "name": "Waiting",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "after(500ms)", "target": "Late" },
+        { "type": "external", "trigger": "at(12:00)", "target": "Noon" },
+        { "type": "external", "trigger": "after(delay())", "target": "Late" }
+      ]
+    },
+    { "name": "Late", "type": "state" },
+    { "name": "Noon", "type": "state" }
+  ]
+}

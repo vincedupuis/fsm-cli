@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "name": "RegionOrder",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here, on go: eP(), then eA(), then eB(),\ntop to bottom. On stop: xA(), xB(), xP().\nOn split, the entry point's transitions are\ntaken as a fork's, in region order too." },
+    { "name": "uml*", "type": "comment", "text": "UML doesn't order the regions." },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "P" },
+        { "type": "external", "trigger": "split", "target": "P.in" }
+      ]
+    },
+    {
+      "name": "P",
+      "type": "state",
+      "entry": "eP()",
+      "exit": "xP()",
+      "transitions": [
+        { "type": "external", "trigger": "stop", "target": "Idle" }
+      ],
+      "points": [
+        {
+          "name": "in",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "target": "A2" },
+            { "type": "local", "target": "B2" }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "name": "top",
+          "initial": { "target": "A" },
+          "elements": [
+            { "name": "A", "type": "state", "entry": "eA()", "exit": "xA()" },
+            { "name": "A2", "type": "state" }
+          ]
+        },
+        {
+          "name": "bottom",
+          "initial": { "target": "B" },
+          "elements": [
+            { "name": "B", "type": "state", "entry": "eB()", "exit": "xB()" },
+            { "name": "B2", "type": "state" }
+          ]
+        }
+      ]
+    }
+  ]
+}

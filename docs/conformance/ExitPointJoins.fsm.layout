@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 180 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 40,
+      "y": 370,
+      "width": 330,
+      "height": 78,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 440,
+      "y": 370,
+      "width": 290,
+      "height": 78,
+      "color": "#8b8d98"
+    },
+    {
+      "name": "S",
+      "x": 60,
+      "y": 30,
+      "width": 400,
+      "height": 300,
+      "regionLayout": "vertical",
+      "points": [
+        {
+          "name": "out",
+          "x": 400,
+          "y": 150,
+          "transitions": [
+            {
+              "target": "Done",
+              "color": "#30a46c"
+            }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "name": "top",
+          "size": 170,
+          "initial": { "x": 20, "y": 98 },
+          "elements": [
+            {
+              "name": "A1",
+              "x": 60,
+              "y": 85,
+              "width": 100,
+              "height": 46
+            },
+            {
+              "name": "A2",
+              "x": 220,
+              "y": 50,
+              "width": 100,
+              "height": 46
+            },
+            {
+              "name": "A3",
+              "x": 220,
+              "y": 120,
+              "width": 100,
+              "height": 46,
+              "transitions": [
+                {
+                  "target": "S.out",
+                  "color": "#30a46c"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bottom",
+          "size": 130,
+          "initial": { "x": 20, "y": 258 },
+          "elements": [
+            {
+              "name": "B1",
+              "x": 60,
+              "y": 245,
+              "width": 100,
+              "height": 46
+            },
+            {
+              "name": "B2",
+              "x": 220,
+              "y": 245,
+              "width": 100,
+              "height": 46,
+              "transitions": [
+                {
+                  "target": "S.out",
+                  "color": "#30a46c"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Done",
+      "x": 560,
+      "y": 155,
+      "width": 110,
+      "height": 60
+    }
+  ]
+}

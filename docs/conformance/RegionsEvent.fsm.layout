@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 50 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 680,
+      "y": 30,
+      "width": 330,
+      "height": 92,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 680,
+      "y": 230,
+      "width": 330,
+      "height": 64,
+      "color": "#e5484d"
+    },
+    {
+      "name": "P",
+      "x": 60,
+      "y": 30,
+      "width": 300,
+      "height": 340,
+      "regionLayout": "vertical",
+      "regions": [
+        {
+          "name": "top",
+          "size": 170,
+          "initial": { "x": 20, "y": 55 },
+          "elements": [
+            {
+              "name": "A1",
+              "x": 60,
+              "y": 40,
+              "width": 110,
+              "height": 50,
+              "transitions": [
+                {
+                  "trigger": "t",
+                  "target": "A2",
+                  "color": "#30a46c"
+                },
+                {
+                  "trigger": "e",
+                  "target": "Out",
+                  "color": "#30a46c"
+                },
+                {
+                  "trigger": "f",
+                  "target": "Out",
+                  "bends": [
+                    { "x": 450, "y": 150 }
+                  ],
+                  "color": "#e5484d"
+                }
+              ]
+            },
+            {
+              "name": "A2",
+              "x": 60,
+              "y": 110,
+              "width": 110,
+              "height": 46
+            }
+          ]
+        },
+        {
+          "name": "bottom",
+          "size": 170,
+          "initial": { "x": 20, "y": 215 },
+          "elements": [
+            {
+              "name": "B1",
+              "x": 60,
+              "y": 200,
+              "width": 110,
+              "height": 50,
+              "transitions": [
+                {
+                  "trigger": "t, e",
+                  "target": "B2",
+                  "color": "#30a46c"
+                },
+                {
+                  "trigger": "f",
+                  "target": "B2",
+                  "bends": [
+                    { "x": 190, "y": 262 }
+                  ],
+                  "color": "#e5484d"
+                }
+              ]
+            },
+            {
+              "name": "B2",
+              "x": 60,
+              "y": 275,
+              "width": 110,
+              "height": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Out",
+      "x": 520,
+      "y": 60,
+      "width": 110,
+      "height": 60
+    }
+  ]
+}

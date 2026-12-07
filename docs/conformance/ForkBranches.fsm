@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "ForkBranches",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here, on go: low() then up(), in the\nfork's file order. Then P is entered, then\nUpper, then Lower: region order.\neP(), eUp(), eLow()." },
+    { "name": "uml*", "type": "comment", "text": "UML runs the branches concurrently,\nat least conceptually." },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "fork1*" }
+      ]
+    },
+    {
+      "name": "fork1*",
+      "type": "fork",
+      "transitions": [
+        { "type": "external", "action": "low()", "target": "Lower" },
+        { "type": "external", "action": "up()", "target": "Upper" }
+      ]
+    },
+    {
+      "name": "P",
+      "type": "state",
+      "entry": "eP()",
+      "regions": [
+        {
+          "name": "top",
+          "initial": { "target": "U0" },
+          "elements": [
+            { "name": "U0", "type": "state" },
+            { "name": "Upper", "type": "state", "entry": "eUp()" }
+          ]
+        },
+        {
+          "name": "bottom",
+          "initial": { "target": "L0" },
+          "elements": [
+            { "name": "L0", "type": "state" },
+            { "name": "Lower", "type": "state", "entry": "eLow()" }
+          ]
+        }
+      ]
+    }
+  ]
+}

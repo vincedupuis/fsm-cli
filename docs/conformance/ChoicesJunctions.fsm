@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "ChoicesJunctions",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here: after a choice the state was\nleft, so its branches need [else]." },
+    { "name": "uml*", "type": "comment", "text": "UML takes a branch without a guard\nas always true. An error here when\nthere are other branches." },
+    { "name": "same*", "type": "comment", "text": "As in UML: a junction leaving a state\nwithout [else]: when no guard is true,\nthe transition doesn't fire." },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "choice1*" },
+        { "type": "external", "trigger": "try", "target": "choice2*" },
+        { "type": "external", "trigger": "check", "target": "junction1*" }
+      ]
+    },
+    {
+      "name": "choice1*",
+      "type": "choice",
+      "transitions": [
+        { "type": "external", "guard": "ok()", "target": "A1" },
+        { "type": "external", "guard": "else", "target": "B1" }
+      ]
+    },
+    {
+      "name": "choice2*",
+      "type": "choice",
+      "transitions": [
+        { "type": "external", "guard": "ok()", "target": "A2" },
+        { "type": "external", "target": "B2" }
+      ]
+    },
+    {
+      "name": "junction1*",
+      "type": "junction",
+      "transitions": [
+        { "type": "external", "guard": "ready()", "target": "A3" }
+      ]
+    },
+    { "name": "A1", "type": "state" },
+    { "name": "B1", "type": "state" },
+    { "name": "A2", "type": "state" },
+    { "name": "B2", "type": "state" },
+    { "name": "A3", "type": "state" }
+  ]
+}

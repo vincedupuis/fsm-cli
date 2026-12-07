@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "RunAlone",
+  "type": "behavioral",
+  "points": [
+    {
+      "name": "quick",
+      "type": "entryPoint",
+      "transitions": [
+        { "type": "local", "target": "Running" }
+      ]
+    },
+    { "name": "done", "type": "exitPoint" }
+  ],
+  "initial": { "target": "Idle" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here, run by itself, it can start at Idle,\nor at Running through quick. On stop it\nleaves through done, and reports which\npoint it left through." },
+    { "name": "uml*", "type": "comment", "text": "UML defines entry and exit points\nthrough the submachine states only." },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "Running" }
+      ]
+    },
+    {
+      "name": "Running",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "stop", "target": "RunAlone.done" }
+      ]
+    }
+  ]
+}

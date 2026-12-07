@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "initial": { "x": 16, "y": 200 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 640,
+      "y": 260,
+      "width": 330,
+      "height": 64,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 640,
+      "y": 40,
+      "width": 330,
+      "height": 64,
+      "color": "#e5484d"
+    },
+    {
+      "name": "Idle",
+      "x": 60,
+      "y": 180,
+      "width": 120,
+      "height": 60,
+      "transitions": [
+        {
+          "trigger": "start",
+          "target": "Player",
+          "color": "#e5484d"
+        },
+        {
+          "trigger": "play",
+          "target": "Play",
+          "bends": [
+            { "x": 240, "y": 125 }
+          ]
+        },
+        {
+          "trigger": "tune",
+          "target": "Fm",
+          "color": "#30a46c"
+        }
+      ]
+    },
+    {
+      "name": "Player",
+      "x": 300,
+      "y": 40,
+      "width": 300,
+      "height": 150,
+      "color": "#e5484d",
+      "transitions": [
+        {
+          "trigger": "stop",
+          "target": "Idle",
+          "bends": [
+            { "x": 120, "y": 60 }
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "name": "Play",
+          "x": 30,
+          "y": 60,
+          "width": 100,
+          "height": 50
+        },
+        {
+          "name": "Pause",
+          "x": 170,
+          "y": 60,
+          "width": 100,
+          "height": 50,
+          "transitions": [
+            {
+              "trigger": "resume",
+              "target": "Play",
+              "bends": [
+                { "x": 150, "y": 135 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Radio",
+      "x": 300,
+      "y": 260,
+      "width": 300,
+      "height": 150,
+      "color": "#30a46c",
+      "transitions": [
+        {
+          "trigger": "off",
+          "target": "Idle",
+          "bends": [
+            { "x": 240, "y": 330 }
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "name": "Fm",
+          "x": 30,
+          "y": 60,
+          "width": 100,
+          "height": 50
+        },
+        {
+          "name": "Am",
+          "x": 170,
+          "y": 60,
+          "width": 100,
+          "height": 50,
+          "transitions": [
+            {
+              "trigger": "band",
+              "target": "Fm",
+              "bends": [
+                { "x": 150, "y": 135 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

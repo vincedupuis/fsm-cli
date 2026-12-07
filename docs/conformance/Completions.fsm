@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "name": "Completions",
+  "type": "behavioral",
+  "initial": { "target": "Load" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: a completion transition (no\ntrigger) leaves a state that completed.",
+      "anchors": [
+        { "source": "Load", "target": "Ready" }
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML allows a cycle of completion\ntransitions: the machine would go\naround it forever. An error here,\nguarded or not.",
+      "anchors": [
+        "Ping"
+      ]
+    },
+    {
+      "name": "Load",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "target": "Ready" }
+      ]
+    },
+    {
+      "name": "Ready",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "reload", "target": "Load" },
+        { "type": "external", "trigger": "test", "target": "Ping" }
+      ]
+    },
+    {
+      "name": "Ping",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "target": "Pong" }
+      ]
+    },
+    {
+      "name": "Pong",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "guard": "again()", "target": "Ping" },
+        { "type": "external", "trigger": "stop", "target": "Ready" }
+      ]
+    }
+  ]
+}

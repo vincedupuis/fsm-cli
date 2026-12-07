@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 100 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 40,
+      "y": 250,
+      "width": 330,
+      "height": 50,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 420,
+      "y": 250,
+      "width": 330,
+      "height": 92,
+      "color": "#e5484d"
+    },
+    {
+      "name": "Idle",
+      "x": 80,
+      "y": 80,
+      "width": 140,
+      "height": 60
+    },
+    {
+      "name": "Motor",
+      "x": 380,
+      "y": 70,
+      "width": 160,
+      "height": 80,
+      "color": "#30a46c",
+      "transitions": [
+        {
+          "trigger": "stop",
+          "target": "Idle",
+          "bends": [
+            { "x": 460, "y": 200 },
+            { "x": 150, "y": 200 }
+          ]
+        }
+      ]
+    }
+  ]
+}

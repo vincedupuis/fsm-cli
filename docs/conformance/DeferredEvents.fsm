@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "DeferredEvents",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: only named events can be\ndeferred.",
+      "anchors": [
+        "Busy"
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML allows any event to be deferred:\na time event, all… An error here.",
+      "anchors": [
+        "Printing"
+      ]
+    },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "start", "target": "Busy" }
+      ]
+    },
+    {
+      "name": "Busy",
+      "type": "state",
+      "defer": "save",
+      "transitions": [
+        { "type": "external", "trigger": "print", "target": "Printing" }
+      ]
+    },
+    {
+      "name": "Printing",
+      "type": "state",
+      "defer": "after(1s), all",
+      "transitions": [
+        { "type": "external", "trigger": "done", "target": "Idle" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 110 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 40,
+      "y": 250,
+      "width": 330,
+      "height": 78,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 460,
+      "y": 250,
+      "width": 330,
+      "height": 50,
+      "color": "#8b8d98"
+    },
+    {
+      "name": "P",
+      "x": 60,
+      "y": 40,
+      "width": 380,
+      "height": 160,
+      "transitions": [
+        {
+          "trigger": "e",
+          "target": "Out",
+          "color": "#8b8d98"
+        }
+      ],
+      "initial": { "x": 24, "y": 95 },
+      "elements": [
+        {
+          "name": "Busy",
+          "x": 70,
+          "y": 60,
+          "width": 140,
+          "height": 70,
+          "color": "#30a46c"
+        },
+        {
+          "name": "Idle",
+          "x": 250,
+          "y": 70,
+          "width": 110,
+          "height": 50
+        }
+      ]
+    },
+    {
+      "name": "Out",
+      "x": 560,
+      "y": 90,
+      "width": 110,
+      "height": 60
+    }
+  ]
+}

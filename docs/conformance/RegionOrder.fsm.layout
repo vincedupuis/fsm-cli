@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "initial": { "x": 16, "y": 170 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 720,
+      "y": 30,
+      "width": 330,
+      "height": 78,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 720,
+      "y": 220,
+      "width": 330,
+      "height": 36,
+      "color": "#8b8d98"
+    },
+    {
+      "name": "Idle",
+      "x": 60,
+      "y": 150,
+      "width": 120,
+      "height": 60,
+      "transitions": [
+        {
+          "trigger": "go",
+          "target": "P",
+          "color": "#30a46c"
+        },
+        {
+          "trigger": "split",
+          "target": "P.in",
+          "bends": [
+            { "x": 120, "y": 470 },
+            { "x": 710, "y": 470 },
+            { "x": 710, "y": 238 }
+          ],
+          "color": "#30a46c"
+        }
+      ]
+    },
+    {
+      "name": "P",
+      "x": 320,
+      "y": 30,
+      "width": 340,
+      "height": 400,
+      "regionLayout": "vertical",
+      "transitions": [
+        {
+          "trigger": "stop",
+          "target": "Idle",
+          "bends": [
+            { "x": 250, "y": 300 }
+          ],
+          "color": "#30a46c"
+        }
+      ],
+      "points": [
+        {
+          "name": "in",
+          "x": 332,
+          "y": 200
+        }
+      ],
+      "regions": [
+        {
+          "name": "top",
+          "size": 170,
+          "initial": { "x": 20, "y": 105 },
+          "elements": [
+            {
+              "name": "A",
+              "x": 60,
+              "y": 80,
+              "width": 140,
+              "height": 70
+            },
+            {
+              "name": "A2",
+              "x": 230,
+              "y": 90,
+              "width": 90,
+              "height": 46
+            }
+          ]
+        },
+        {
+          "name": "bottom",
+          "size": 150,
+          "initial": { "x": 20, "y": 285 },
+          "elements": [
+            {
+              "name": "B",
+              "x": 60,
+              "y": 260,
+              "width": 140,
+              "height": 70
+            },
+            {
+              "name": "B2",
+              "x": 230,
+              "y": 270,
+              "width": 90,
+              "height": 46
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

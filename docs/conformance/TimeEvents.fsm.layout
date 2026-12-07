@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 160 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 250,
+      "y": 220,
+      "width": 330,
+      "height": 64,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 40,
+      "y": 380,
+      "width": 330,
+      "height": 64,
+      "color": "#e5484d"
+    },
+    {
+      "name": "Waiting",
+      "x": 80,
+      "y": 140,
+      "width": 160,
+      "height": 60,
+      "transitions": [
+        {
+          "trigger": "after(500ms)",
+          "target": "Late",
+          "color": "#30a46c"
+        },
+        {
+          "trigger": "at(12:00)",
+          "target": "Noon",
+          "bends": [
+            { "x": 160, "y": 330 }
+          ],
+          "color": "#e5484d"
+        },
+        {
+          "trigger": "after(delay())",
+          "target": "Late",
+          "bends": [
+            { "x": 160, "y": 70 },
+            { "x": 600, "y": 70 }
+          ],
+          "color": "#e5484d"
+        }
+      ]
+    },
+    {
+      "name": "Late",
+      "x": 520,
+      "y": 140,
+      "width": 160,
+      "height": 60
+    },
+    {
+      "name": "Noon",
+      "x": 520,
+      "y": 300,
+      "width": 160,
+      "height": 60
+    }
+  ]
+}

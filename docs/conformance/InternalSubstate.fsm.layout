@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 20 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 40,
+      "y": 340,
+      "width": 330,
+      "height": 92,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 440,
+      "y": 340,
+      "width": 330,
+      "height": 64,
+      "color": "#8b8d98"
+    },
+    {
+      "name": "P",
+      "x": 60,
+      "y": 40,
+      "width": 330,
+      "height": 180,
+      "initial": { "x": 20, "y": 105 },
+      "elements": [
+        {
+          "name": "A",
+          "x": 60,
+          "y": 90,
+          "width": 100,
+          "height": 50,
+          "transitions": [
+            {
+              "trigger": "e",
+              "target": "B",
+              "color": "#30a46c"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "x": 200,
+          "y": 90,
+          "width": 100,
+          "height": 50
+        }
+      ]
+    },
+    {
+      "name": "Q",
+      "x": 460,
+      "y": 40,
+      "width": 320,
+      "height": 260,
+      "regionLayout": "vertical",
+      "transitions": [
+        {
+          "trigger": "f",
+          "target": "C2",
+          "color": "#8b8d98"
+        }
+      ],
+      "regions": [
+        {
+          "name": "top",
+          "size": 130,
+          "initial": { "x": 20, "y": 63 },
+          "elements": [
+            {
+              "name": "C1",
+              "x": 60,
+              "y": 50,
+              "width": 100,
+              "height": 46
+            },
+            {
+              "name": "C2",
+              "x": 190,
+              "y": 50,
+              "width": 100,
+              "height": 46
+            }
+          ]
+        },
+        {
+          "name": "bottom",
+          "size": 130,
+          "initial": { "x": 20, "y": 193 },
+          "elements": [
+            {
+              "name": "D1",
+              "x": 60,
+              "y": 180,
+              "width": 100,
+              "height": 46,
+              "transitions": [
+                {
+                  "trigger": "f",
+                  "target": "D2",
+                  "color": "#30a46c"
+                }
+              ]
+            },
+            {
+              "name": "D2",
+              "x": 190,
+              "y": 180,
+              "width": 100,
+              "height": 46
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

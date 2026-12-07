@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "name": "InitialHistory",
+  "type": "behavioral",
+  "initial": { "target": "Off" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: initial and history pseudostates\nhave no name; the initial transition has\nno event; a history's default transition\nhas no guard.",
+      "anchors": [
+        "Player"
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML allows a named initial pseudostate,\nan initial transition labeled 'create', a\nguard on the history's default transition,\na transition to an initial pseudostate, an\ninitial pseudostate without transition.\nNot available here.",
+      "anchors": [
+        "Off"
+      ]
+    },
+    {
+      "name": "Off",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "resume", "target": "Player.history" },
+        { "type": "external", "trigger": "start", "target": "Player" }
+      ]
+    },
+    {
+      "name": "Player",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "off", "target": "Off" }
+      ],
+      "initial": { "target": "Low" },
+      "history": { "target": "Low" },
+      "elements": [
+        {
+          "name": "Low",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "up", "target": "High" }
+          ]
+        },
+        {
+          "name": "High",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "down", "target": "Low" }
+          ]
+        }
+      ]
+    }
+  ]
+}

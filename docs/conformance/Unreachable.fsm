@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "Unreachable",
+  "type": "behavioral",
+  "points": [
+    { "name": "start", "type": "entryPoint" }
+  ],
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML allows a state that is never\nentered, and an entry point of the\nmachine without transition.\nErrors here.",
+      "anchors": [
+        "Lost",
+        "Unreachable.start"
+      ]
+    },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "Busy" }
+      ]
+    },
+    {
+      "name": "Busy",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "done", "target": "Idle" }
+      ]
+    },
+    {
+      "name": "Lost",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "Idle" }
+      ]
+    }
+  ]
+}

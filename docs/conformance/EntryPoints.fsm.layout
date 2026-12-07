@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "initial": { "x": 16, "y": 220 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 690,
+      "y": 40,
+      "width": 330,
+      "height": 64,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 690,
+      "y": 330,
+      "width": 330,
+      "height": 50,
+      "color": "#e5484d"
+    },
+    {
+      "name": "Idle",
+      "x": 60,
+      "y": 200,
+      "width": 120,
+      "height": 60
+    },
+    {
+      "name": "Both",
+      "x": 320,
+      "y": 30,
+      "width": 320,
+      "height": 230,
+      "color": "#30a46c",
+      "regionLayout": "vertical",
+      "transitions": [
+        {
+          "trigger": "stop",
+          "target": "Idle",
+          "bends": [
+            { "x": 480, "y": 8 },
+            { "x": 120, "y": 8 }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "name": "in",
+          "x": -8,
+          "y": 92
+        }
+      ],
+      "regions": [
+        {
+          "name": "left",
+          "size": 110,
+          "elements": [
+            {
+              "name": "A",
+              "x": 150,
+              "y": 50,
+              "width": 120,
+              "height": 46
+            }
+          ]
+        },
+        {
+          "name": "right",
+          "size": 120,
+          "elements": [
+            {
+              "name": "B",
+              "x": 150,
+              "y": 160,
+              "width": 120,
+              "height": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Check",
+      "x": 320,
+      "y": 320,
+      "width": 320,
+      "height": 120,
+      "color": "#e5484d",
+      "transitions": [
+        {
+          "trigger": "stop",
+          "target": "Idle",
+          "bends": [
+            { "x": 480, "y": 480 },
+            { "x": 120, "y": 480 }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "name": "go",
+          "x": -8,
+          "y": 60
+        }
+      ],
+      "elements": [
+        {
+          "name": "C",
+          "x": 150,
+          "y": 45,
+          "width": 120,
+          "height": 46
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "points": [
+    {
+      "name": "begin",
+      "x": 60,
+      "y": 97
+    },
+    {
+      "name": "end",
+      "x": 440,
+      "y": 97
+    }
+  ],
+  "initial": { "x": 250, "y": 10 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 20,
+      "y": 190,
+      "width": 330,
+      "height": 50,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 380,
+      "y": 190,
+      "width": 330,
+      "height": 64,
+      "color": "#e5484d"
+    },
+    {
+      "name": "Running",
+      "x": 180,
+      "y": 70,
+      "width": 160,
+      "height": 70,
+      "color": "#30a46c"
+    }
+  ]
+}

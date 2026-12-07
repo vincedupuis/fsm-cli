@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "Guards",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: argument-less calls combined\nwith !, &&, || and parentheses,\nwithout side effects.",
+      "anchors": [
+        { "source": "Idle", "trigger": "start", "target": "Busy" }
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML allows any Boolean expression:\ncomparisons, variables, arguments…\nAn error here.",
+      "anchors": [
+        { "source": "Busy", "trigger": "stop", "target": "Idle" }
+      ]
+    },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "start", "guard": "ready() && !busy()", "target": "Busy" }
+      ]
+    },
+    {
+      "name": "Busy",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "stop", "guard": "count > 3", "target": "Idle" },
+        { "type": "external", "trigger": "drop", "guard": "isFull(queue)", "target": "Idle" }
+      ]
+    }
+  ]
+}

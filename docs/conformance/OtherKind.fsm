@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "OtherKind",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here: a behavioral machine using the\nprotocol DoorProtocol. Its behaviors run;\nDoorProtocol reports the events and\npreconditions it doesn't allow." },
+    { "name": "uml*", "type": "comment", "text": "UML doesn't say whether one kind can\nbe the submachine of the other." },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "use", "action": "greet()", "target": "Door" }
+      ]
+    },
+    {
+      "name": "Door",
+      "type": "state",
+      "submachine": "DoorProtocol.fsm",
+      "transitions": [
+        { "type": "external", "trigger": "leave", "target": "Idle" }
+      ]
+    }
+  ]
+}

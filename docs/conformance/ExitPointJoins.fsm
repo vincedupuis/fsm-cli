@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "name": "ExitPointJoins",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here, on c then b: A3 and B2 have completed,\nand S is left through out to Done. A2 or A3\nis joined with B2: never both, as they are in\none region." },
+    { "name": "uml*", "type": "comment", "text": "UML makes an exit point reached from\northogonal regions act as a join, and\nleaves undefined what becomes of two\nsources in one region." },
+    {
+      "name": "S",
+      "type": "state",
+      "points": [
+        {
+          "name": "out",
+          "type": "exitPoint",
+          "transitions": [
+            { "type": "external", "target": "Done" }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "name": "top",
+          "initial": { "target": "A1" },
+          "elements": [
+            {
+              "name": "A1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "a", "target": "A2" },
+                { "type": "external", "trigger": "c", "target": "A3" }
+              ]
+            },
+            {
+              "name": "A2",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "target": "S.out" }
+              ]
+            },
+            {
+              "name": "A3",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "target": "S.out" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bottom",
+          "initial": { "target": "B1" },
+          "elements": [
+            {
+              "name": "B1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "b", "target": "B2" }
+              ]
+            },
+            {
+              "name": "B2",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "target": "S.out" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    { "name": "Done", "type": "state" }
+  ]
+}

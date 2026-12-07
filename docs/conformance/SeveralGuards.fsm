@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "SeveralGuards",
+  "type": "behavioral",
+  "initial": { "target": "Home" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here: when fast() and cheap() are both\ntrue, the first branch in the file wins:\nTrain. [else] is always taken last." },
+    { "name": "uml*", "type": "comment", "text": "UML: when several guards are true,\nany of them may be taken." },
+    {
+      "name": "Home",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "choice1*" }
+      ]
+    },
+    {
+      "name": "choice1*",
+      "type": "choice",
+      "transitions": [
+        { "type": "external", "guard": "fast()", "target": "Train" },
+        { "type": "external", "guard": "cheap()", "target": "Bus" },
+        { "type": "external", "guard": "else", "target": "Walk" }
+      ]
+    },
+    { "name": "Train", "type": "state" },
+    { "name": "Bus", "type": "state" },
+    { "name": "Walk", "type": "state" }
+  ]
+}

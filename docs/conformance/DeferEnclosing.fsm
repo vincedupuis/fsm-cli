@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "DeferEnclosing",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: in Busy, e is deferred, as Busy\nis a substate: P→Out doesn't fire. After\ndone, in Idle, e is dispatched again and\nP→Out fires.",
+      "anchors": [
+        "Busy"
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML gives two readings: deferred, or\ntaken by P→Out at once.",
+      "anchors": [
+        { "source": "P", "trigger": "e", "target": "Out" }
+      ]
+    },
+    {
+      "name": "P",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "e", "target": "Out" }
+      ],
+      "initial": { "target": "Busy" },
+      "elements": [
+        {
+          "name": "Busy",
+          "type": "state",
+          "defer": "e",
+          "transitions": [
+            { "type": "external", "trigger": "done", "target": "Idle" }
+          ]
+        },
+        { "name": "Idle", "type": "state" }
+      ]
+    },
+    { "name": "Out", "type": "state" }
+  ]
+}

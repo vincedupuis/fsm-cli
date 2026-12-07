@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 100 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 40,
+      "y": 250,
+      "width": 330,
+      "height": 64,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 420,
+      "y": 250,
+      "width": 330,
+      "height": 64,
+      "color": "#e5484d"
+    },
+    {
+      "name": "Idle",
+      "x": 80,
+      "y": 80,
+      "width": 160,
+      "height": 60,
+      "transitions": [
+        {
+          "trigger": "start",
+          "target": "Busy",
+          "color": "#30a46c"
+        }
+      ]
+    },
+    {
+      "name": "Busy",
+      "x": 480,
+      "y": 80,
+      "width": 160,
+      "height": 60,
+      "transitions": [
+        {
+          "trigger": "stop",
+          "target": "Idle",
+          "bends": [
+            { "x": 560, "y": 200 },
+            { "x": 160, "y": 200 }
+          ],
+          "color": "#e5484d"
+        },
+        {
+          "trigger": "drop",
+          "target": "Idle",
+          "bends": [
+            { "x": 560, "y": 30 },
+            { "x": 160, "y": 30 }
+          ],
+          "color": "#e5484d"
+        }
+      ]
+    }
+  ]
+}

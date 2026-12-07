@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "points": [
+    {
+      "name": "quick",
+      "x": 422,
+      "y": 190
+    },
+    {
+      "name": "done",
+      "x": 600,
+      "y": 92
+    }
+  ],
+  "initial": { "x": 40, "y": 90 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 20,
+      "y": 260,
+      "width": 330,
+      "height": 78,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 400,
+      "y": 260,
+      "width": 330,
+      "height": 50,
+      "color": "#8b8d98"
+    },
+    {
+      "name": "Idle",
+      "x": 120,
+      "y": 70,
+      "width": 120,
+      "height": 60
+    },
+    {
+      "name": "Running",
+      "x": 360,
+      "y": 70,
+      "width": 140,
+      "height": 60,
+      "transitions": [
+        {
+          "trigger": "stop",
+          "target": "RunAlone.done",
+          "color": "#30a46c"
+        }
+      ]
+    }
+  ]
+}

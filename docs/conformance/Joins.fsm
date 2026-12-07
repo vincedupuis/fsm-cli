@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "name": "Joins",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here, on a: A2 completes and waits at the\njoin. On b: B2 completes too, and the\njoin fires to Done." },
+    { "name": "uml*", "type": "comment", "text": "UML leaves undefined what becomes of\nA2's completion while B2 hasn't completed." },
+    {
+      "name": "P",
+      "type": "state",
+      "regions": [
+        {
+          "name": "top",
+          "initial": { "target": "A1" },
+          "elements": [
+            {
+              "name": "A1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "a", "target": "A2" }
+              ]
+            },
+            {
+              "name": "A2",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "target": "join1*" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bottom",
+          "initial": { "target": "B1" },
+          "elements": [
+            {
+              "name": "B1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "b", "target": "B2" }
+              ]
+            },
+            {
+              "name": "B2",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "target": "join1*" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "join1*",
+      "type": "join",
+      "transitions": [
+        { "type": "external", "target": "Done" }
+      ]
+    },
+    { "name": "Done", "type": "state" }
+  ]
+}

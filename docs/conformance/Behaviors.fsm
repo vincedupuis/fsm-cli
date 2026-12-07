@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "Behaviors",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: argument-less calls\nseparated by ';'.",
+      "anchors": [
+        "Idle"
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML allows any behavior, in any\nlanguage: assignments, arguments…\nAn error here.",
+      "anchors": [
+        { "source": "Busy", "trigger": "stop", "target": "Idle" }
+      ]
+    },
+    {
+      "name": "Idle",
+      "type": "state",
+      "entry": "open(); log()",
+      "transitions": [
+        { "type": "external", "trigger": "start", "action": "reset(); go()", "target": "Busy" }
+      ]
+    },
+    {
+      "name": "Busy",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "stop", "action": "count = count + 1", "target": "Idle" },
+        { "type": "external", "trigger": "pause", "action": "send(msg, 3)", "target": "Idle" }
+      ]
+    }
+  ]
+}

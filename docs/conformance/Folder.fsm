@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Folder",
+  "type": "behavioral",
+  "initial": { "target": "Closed" },
+  "elements": [
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML inserts a submachine like a macro:\nFolder using Folder would never end.\nAn error here, directly or through\nother machines.",
+      "anchors": [
+        "Child"
+      ]
+    },
+    {
+      "name": "Closed",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "open", "target": "Child" }
+      ]
+    },
+    {
+      "name": "Child",
+      "type": "state",
+      "submachine": "Folder.fsm",
+      "transitions": [
+        { "type": "external", "trigger": "close", "target": "Closed" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "Conflicts",
+  "type": "behavioral",
+  "initial": { "target": "Home" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here: when fast() and cheap() are both\ntrue, the first transition in the file\nfires: Train." },
+    { "name": "uml*", "type": "comment", "text": "UML: either may fire. Here two transitions\non one event without guards are an error,\nas are two completion transitions without\nguards." },
+    {
+      "name": "Home",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "guard": "fast()", "target": "Train" },
+        { "type": "external", "trigger": "go", "guard": "cheap()", "target": "Bus" },
+        { "type": "external", "trigger": "run", "target": "Train" },
+        { "type": "external", "trigger": "run", "target": "Bus" }
+      ]
+    },
+    {
+      "name": "Train",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "Home" }
+      ]
+    },
+    {
+      "name": "Bus",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "Home" }
+      ]
+    }
+  ]
+}

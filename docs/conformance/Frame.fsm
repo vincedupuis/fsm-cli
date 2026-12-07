@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "Frame",
+  "type": "behavioral",
+  "points": [
+    {
+      "name": "begin",
+      "type": "entryPoint",
+      "transitions": [
+        { "type": "local", "target": "Running" }
+      ]
+    },
+    { "name": "end", "type": "exitPoint" }
+  ],
+  "initial": { "target": "Running" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: no frame; the machine's entry\nand exit points are in the state graph.",
+      "anchors": [
+        "Frame.begin"
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML: a frame headed 'sm Frame' around\nthe machine, its entry and exit points\non the frame's border. Not available here.",
+      "anchors": [
+        "Running"
+      ]
+    },
+    {
+      "name": "Running",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "stop", "target": "Frame.end" }
+      ]
+    }
+  ]
+}

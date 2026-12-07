@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "FalseConditions",
+  "type": "protocol",
+  "context": "Door",
+  "initial": { "target": "Closed" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here: after open, isOpen() is checked; if\nfalse, a constraint violation is reported\nand the machine stays in Opened. The\ninvariants are checked after every step." },
+    { "name": "uml*", "type": "comment", "text": "UML leaves undefined what happens\nwhen they are false." },
+    {
+      "name": "Closed",
+      "type": "state",
+      "invariant": "!isOpen()",
+      "transitions": [
+        { "type": "external", "trigger": "open", "postcondition": "isOpen()", "target": "Opened" }
+      ]
+    },
+    {
+      "name": "Opened",
+      "type": "state",
+      "invariant": "isOpen()",
+      "transitions": [
+        { "type": "external", "trigger": "close", "postcondition": "!isOpen()", "target": "Closed" }
+      ]
+    }
+  ]
+}

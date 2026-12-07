@@ -2,7 +2,7 @@
 
 `fsm`, a command-line tool for UML 2.5.1 state machines (`.fsm` files, JSON: see [The .fsm file format](#the-fsm-file-format)). `fsm check` validates them; `fsm write` generates code from them with [Jinja](https://jinja.palletsprojects.com/) templates, rendered by [MiniJinja](https://github.com/mitsuhiko/minijinja). One template can write any number of files, in any language. `fsm export` draws them as SVG or PNG images.
 
-It validates the machines, then builds the code model, the language-neutral description of a machine that templates print ([docs/CODEGEN.md](docs/CODEGEN.md)). The same pipeline is a [library](#library), without a file system, for any host that passes it the files' texts. The file format, and the layout file's that holds a machine's drawing, are defined here: their description below, their JSON Schemas (`schemas/`) and their test cases (`tests/cases`, the files with the problems `fsm` reports for them), which other readers of the format can check themselves against.
+It validates the machines, then builds the code model, the language-neutral description of a machine that templates print ([docs/CODEGEN.md](docs/CODEGEN.md)). The same pipeline is a [library](#library), without a file system, for any host that passes it the files' texts. The file format, and the layout file's that holds a machine's drawing, are defined here: their description below, their JSON Schemas (`schemas/`) and their test cases (`tests/cases`, the files with the problems `fsm` reports for them), which other readers of the format can check themselves against. What it supports of UML 2.5.1, where it differs, and what it does where UML leaves the choice open: [docs/UML-CONFORMANCE.md](docs/UML-CONFORMANCE.md).
 
 - [Building](#building)
 - [Usage](#usage)

@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 150 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 520,
+      "y": 20,
+      "width": 330,
+      "height": 78,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 520,
+      "y": 180,
+      "width": 330,
+      "height": 50,
+      "color": "#8b8d98"
+    },
+    {
+      "name": "P",
+      "x": 60,
+      "y": 30,
+      "width": 420,
+      "height": 320,
+      "regionLayout": "vertical",
+      "transitions": [
+        {
+          "trigger": "e",
+          "target": "A2",
+          "color": "#30a46c"
+        }
+      ],
+      "regions": [
+        {
+          "name": "top",
+          "size": 140,
+          "initial": { "x": 20, "y": 98 },
+          "elements": [
+            {
+              "name": "A1",
+              "x": 60,
+              "y": 80,
+              "width": 120,
+              "height": 56
+            },
+            {
+              "name": "A2",
+              "x": 260,
+              "y": 80,
+              "width": 120,
+              "height": 56
+            }
+          ]
+        },
+        {
+          "name": "bottom",
+          "size": 120,
+          "initial": { "x": 20, "y": 243 },
+          "elements": [
+            {
+              "name": "B1",
+              "x": 60,
+              "y": 225,
+              "width": 120,
+              "height": 56,
+              "color": "#30a46c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

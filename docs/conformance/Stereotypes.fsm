@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "Stereotypes",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: a state has one stereotype,\nwhich is only a name.",
+      "anchors": [
+        "Motor"
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML: stereotypes come from profiles,\napply to any element (a transition, a\nregion…), several per element, with\nproperties: «device» {power = 5 W}.\nNot available here.",
+      "anchors": [
+        "Motor"
+      ]
+    },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "start", "target": "Motor" }
+      ]
+    },
+    {
+      "name": "Motor",
+      "type": "state",
+      "stereotype": "device",
+      "transitions": [
+        { "type": "external", "trigger": "stop", "target": "Idle" }
+      ]
+    }
+  ]
+}

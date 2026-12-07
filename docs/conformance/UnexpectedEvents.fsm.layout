@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 140 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 680,
+      "y": 20,
+      "width": 330,
+      "height": 92,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 680,
+      "y": 200,
+      "width": 330,
+      "height": 50,
+      "color": "#8b8d98"
+    },
+    {
+      "name": "Closed",
+      "x": 80,
+      "y": 120,
+      "width": 160,
+      "height": 60
+    },
+    {
+      "name": "Opened",
+      "x": 460,
+      "y": 40,
+      "width": 160,
+      "height": 70,
+      "color": "#30a46c",
+      "transitions": [
+        {
+          "trigger": "close",
+          "target": "Closed",
+          "bends": [
+            { "x": 540, "y": 12 },
+            { "x": 160, "y": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Locked",
+      "x": 460,
+      "y": 220,
+      "width": 160,
+      "height": 60,
+      "transitions": [
+        {
+          "trigger": "unlock",
+          "target": "Closed",
+          "bends": [
+            { "x": 540, "y": 320 },
+            { "x": 160, "y": 320 }
+          ]
+        }
+      ]
+    }
+  ]
+}

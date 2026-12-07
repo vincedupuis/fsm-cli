@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "name": "DefaultEntry",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here: Radio has no initial pseudostate,\nbut is only entered at Fm, explicitly.\nValid." },
+    { "name": "uml*", "type": "comment", "text": "UML: Player entered on its border, with no\ninitial pseudostate, is undefined. An error\nhere." },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "start", "target": "Player" },
+        { "type": "external", "trigger": "play", "target": "Play" },
+        { "type": "external", "trigger": "tune", "target": "Fm" }
+      ]
+    },
+    {
+      "name": "Player",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "stop", "target": "Idle" }
+      ],
+      "elements": [
+        {
+          "name": "Play",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "pause", "target": "Pause" }
+          ]
+        },
+        {
+          "name": "Pause",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "resume", "target": "Play" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Radio",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "off", "target": "Idle" }
+      ],
+      "elements": [
+        {
+          "name": "Fm",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "band", "target": "Am" }
+          ]
+        },
+        {
+          "name": "Am",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "band", "target": "Fm" }
+          ]
+        }
+      ]
+    }
+  ]
+}

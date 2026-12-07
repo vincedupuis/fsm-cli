@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "Events",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: events are names. 'ping'\nmatches only a trigger named 'ping'.",
+      "anchors": [
+        { "source": "Idle", "trigger": "ping", "target": "Busy" }
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML distinguishes signal events (a Ping\nsignal, also matching its subtypes such\nas UrgentPing) and call events (ping(level),\nwith parameters). An error here.",
+      "anchors": [
+        { "source": "Busy", "trigger": "ping(level)", "target": "Idle" }
+      ]
+    },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "ping", "target": "Busy" }
+      ]
+    },
+    {
+      "name": "Busy",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "ping(level)", "target": "Idle" },
+        { "type": "external", "trigger": "done", "target": "Idle" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "initial": { "x": 16, "y": 210 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 630,
+      "y": 20,
+      "width": 330,
+      "height": 50,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 630,
+      "y": 160,
+      "width": 330,
+      "height": 64,
+      "color": "#e5484d"
+    },
+    {
+      "name": "same*",
+      "x": 630,
+      "y": 310,
+      "width": 330,
+      "height": 64,
+      "color": "#0090ff"
+    },
+    {
+      "name": "Idle",
+      "x": 60,
+      "y": 190,
+      "width": 120,
+      "height": 60
+    },
+    {
+      "name": "choice1*",
+      "x": 300,
+      "y": 76,
+      "color": "#30a46c",
+      "transitions": [
+        {
+          "target": "A1",
+          "color": "#30a46c"
+        },
+        {
+          "target": "B1",
+          "color": "#30a46c"
+        }
+      ]
+    },
+    {
+      "name": "choice2*",
+      "x": 300,
+      "y": 206,
+      "color": "#e5484d",
+      "transitions": [
+        {
+          "target": "B2",
+          "color": "#e5484d"
+        }
+      ]
+    },
+    {
+      "name": "junction1*",
+      "x": 304,
+      "y": 344,
+      "color": "#30a46c",
+      "transitions": [
+        {
+          "target": "A3",
+          "color": "#30a46c"
+        }
+      ]
+    },
+    {
+      "name": "A1",
+      "x": 460,
+      "y": 30,
+      "width": 110,
+      "height": 46
+    },
+    {
+      "name": "B1",
+      "x": 460,
+      "y": 110,
+      "width": 110,
+      "height": 46
+    },
+    {
+      "name": "A2",
+      "x": 460,
+      "y": 170,
+      "width": 110,
+      "height": 46
+    },
+    {
+      "name": "B2",
+      "x": 460,
+      "y": 250,
+      "width": 110,
+      "height": 46
+    },
+    {
+      "name": "A3",
+      "x": 460,
+      "y": 330,
+      "width": 110,
+      "height": 46
+    }
+  ]
+}

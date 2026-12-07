@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "name": "InternalSubstate",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here, on e in A: only A→B fires, as a\nsubstate's transition has priority; P's\ninternal e / log() doesn't run.\nSame in Q on f in D1: D1→D2 fires, not\nQ's local transition to C2.",
+      "anchors": [
+        "P",
+        "Q"
+      ]
+    },
+    { "name": "uml*", "type": "comment", "text": "UML: an internal transition conflicts\nonly with transitions leaving P, so both\nwould fire." },
+    {
+      "name": "P",
+      "type": "state",
+      "transitions": [
+        { "type": "internal", "trigger": "e", "action": "log()" },
+        { "type": "external", "trigger": "next", "target": "Q" }
+      ],
+      "initial": { "target": "A" },
+      "elements": [
+        {
+          "name": "A",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "e", "target": "B" }
+          ]
+        },
+        { "name": "B", "type": "state" }
+      ]
+    },
+    {
+      "name": "Q",
+      "type": "state",
+      "transitions": [
+        { "type": "local", "trigger": "f", "target": "C2" }
+      ],
+      "regions": [
+        {
+          "name": "top",
+          "initial": { "target": "C1" },
+          "elements": [
+            { "name": "C1", "type": "state" },
+            { "name": "C2", "type": "state" }
+          ]
+        },
+        {
+          "name": "bottom",
+          "initial": { "target": "D1" },
+          "elements": [
+            {
+              "name": "D1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "f", "target": "D2" }
+              ]
+            },
+            { "name": "D2", "type": "state" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "name": "EntryPoints",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: every transition leaving an\nentry point is taken, as a fork's;\nthey have no guard.",
+      "anchors": [
+        "Both"
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML allows guards on them, which\nmust be true. An error here.",
+      "anchors": [
+        "Check"
+      ]
+    },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "start", "target": "Both.in" },
+        { "type": "external", "trigger": "begin", "target": "Check.go" }
+      ]
+    },
+    {
+      "name": "Both",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "stop", "target": "Idle" }
+      ],
+      "points": [
+        {
+          "name": "in",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "target": "A" },
+            { "type": "local", "target": "B" }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "name": "left",
+          "elements": [
+            { "name": "A", "type": "state" }
+          ]
+        },
+        {
+          "name": "right",
+          "elements": [
+            { "name": "B", "type": "state" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Check",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "stop", "target": "Idle" }
+      ],
+      "points": [
+        {
+          "name": "go",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "guard": "ok()", "target": "C" }
+          ]
+        }
+      ],
+      "elements": [
+        { "name": "C", "type": "state" }
+      ]
+    }
+  ]
+}

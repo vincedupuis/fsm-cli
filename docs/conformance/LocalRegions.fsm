@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "LocalRegions",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here, on e in A1 and B1: only the top\nregion is left and entered again: xA1(),\nloc(), eA2(). B1 stays active. P's own\nentry and exit don't run." },
+    { "name": "uml*", "type": "comment", "text": "UML doesn't say which regions a local\ntransition leaves." },
+    {
+      "name": "P",
+      "type": "state",
+      "entry": "eP()",
+      "exit": "xP()",
+      "transitions": [
+        { "type": "local", "trigger": "e", "action": "loc()", "target": "A2" }
+      ],
+      "regions": [
+        {
+          "name": "top",
+          "initial": { "target": "A1" },
+          "elements": [
+            { "name": "A1", "type": "state", "exit": "xA1()" },
+            { "name": "A2", "type": "state", "entry": "eA2()" }
+          ]
+        },
+        {
+          "name": "bottom",
+          "initial": { "target": "B1" },
+          "elements": [
+            { "name": "B1", "type": "state", "exit": "xB1()" }
+          ]
+        }
+      ]
+    }
+  ]
+}

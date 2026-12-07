@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 30 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 40,
+      "y": 420,
+      "width": 330,
+      "height": 64,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 420,
+      "y": 420,
+      "width": 330,
+      "height": 64,
+      "color": "#e5484d"
+    },
+    {
+      "name": "House",
+      "x": 80,
+      "y": 40,
+      "width": 640,
+      "height": 340,
+      "regionLayout": "vertical",
+      "regions": [
+        {
+          "name": "door",
+          "size": 130,
+          "initial": { "x": 20, "y": 70 },
+          "elements": [
+            {
+              "name": "Closed",
+              "x": 60,
+              "y": 55,
+              "width": 120,
+              "height": 50
+            },
+            {
+              "name": "Open",
+              "x": 440,
+              "y": 55,
+              "width": 120,
+              "height": 50,
+              "transitions": [
+                {
+                  "trigger": "close",
+                  "target": "Closed",
+                  "bends": [
+                    { "x": 500, "y": 128 },
+                    { "x": 120, "y": 128 }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "alarm",
+          "size": 210,
+          "initial": { "x": 20, "y": 225 },
+          "elements": [
+            {
+              "name": "Off",
+              "x": 60,
+              "y": 210,
+              "width": 120,
+              "height": 50,
+              "transitions": [
+                {
+                  "trigger": "arm",
+                  "target": "On",
+                  "color": "#30a46c"
+                },
+                {
+                  "trigger": "force",
+                  "target": "On",
+                  "bends": [
+                    { "x": 120, "y": 300 },
+                    { "x": 500, "y": 300 }
+                  ],
+                  "color": "#e5484d"
+                }
+              ]
+            },
+            {
+              "name": "On",
+              "x": 440,
+              "y": 210,
+              "width": 120,
+              "height": 50,
+              "transitions": [
+                {
+                  "trigger": "disarm",
+                  "target": "Off",
+                  "bends": [
+                    { "x": 500, "y": 175 },
+                    { "x": 120, "y": 175 }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "name": "Names",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: names unique in the whole\nmachine; the regions of a state with\nseveral regions are named; points\nare unique on their state (in, twice).",
+      "anchors": [
+        "Run"
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML allows unnamed states, two states\nnamed Slow in different composite states,\nnames with spaces or dots, named\ntransitions. Not available here.",
+      "anchors": [
+        "Idle"
+      ]
+    },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "start", "target": "Run.in" },
+        { "type": "external", "trigger": "test", "target": "Test.in" }
+      ]
+    },
+    {
+      "name": "Run",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "stop", "target": "Idle" }
+      ],
+      "points": [
+        {
+          "name": "in",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "target": "Spin" },
+            { "type": "local", "target": "Blow" }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "name": "motor",
+          "elements": [
+            { "name": "Spin", "type": "state" }
+          ]
+        },
+        {
+          "name": "fan",
+          "elements": [
+            { "name": "Blow", "type": "state" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Test",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "stop", "target": "Idle" }
+      ],
+      "points": [
+        {
+          "name": "in",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "target": "Probe" }
+          ]
+        }
+      ],
+      "elements": [
+        { "name": "Probe", "type": "state" }
+      ]
+    }
+  ]
+}

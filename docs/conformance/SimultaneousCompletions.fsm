@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "name": "SimultaneousCompletions",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here, on go: T1 is entered, then U1 (region\norder). Both complete at once: T1→T2 fires\nfirst, as T1 completed first, then U1→U2.\nBoth before the next event." },
+    { "name": "uml*", "type": "comment", "text": "UML: the order of completion events\nin orthogonal regions is undefined." },
+    {
+      "name": "P",
+      "type": "state",
+      "regions": [
+        {
+          "name": "top",
+          "initial": { "target": "W1" },
+          "elements": [
+            {
+              "name": "W1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "go", "target": "T1" }
+              ]
+            },
+            {
+              "name": "T1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "target": "T2" }
+              ]
+            },
+            { "name": "T2", "type": "state" }
+          ]
+        },
+        {
+          "name": "bottom",
+          "initial": { "target": "W2" },
+          "elements": [
+            {
+              "name": "W2",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "go", "target": "U1" }
+              ]
+            },
+            {
+              "name": "U1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "target": "U2" }
+              ]
+            },
+            { "name": "U2", "type": "state" }
+          ]
+        }
+      ]
+    }
+  ]
+}

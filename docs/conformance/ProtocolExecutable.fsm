@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "ProtocolExecutable",
+  "type": "protocol",
+  "context": "Door",
+  "initial": { "target": "Closed" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here, executable: the machine receives\nopen and close. close in Closed isn't\nallowed: reported as a violation." },
+    { "name": "uml*", "type": "comment", "text": "UML also allows a declarative reading:\na contract for the callers, run by nothing." },
+    {
+      "name": "Closed",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "open", "target": "Opened" }
+      ]
+    },
+    {
+      "name": "Opened",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "close", "target": "Closed" }
+      ]
+    }
+  ]
+}

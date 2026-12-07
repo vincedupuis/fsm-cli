@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "ProtocolTriggers",
+  "type": "protocol",
+  "context": "Door",
+  "initial": { "target": "Closed" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here: after(30s) and the completion\ntransition behave as in a behavioral\nmachine, never a violation." },
+    { "name": "uml*", "type": "comment", "text": "UML leaves undefined triggers that\naren't operation calls." },
+    {
+      "name": "Closed",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "open", "target": "Opened" }
+      ]
+    },
+    {
+      "name": "Opened",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "after(30s)", "target": "Closing" },
+        { "type": "external", "trigger": "close", "target": "Closing" }
+      ]
+    },
+    {
+      "name": "Closing",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "target": "Closed" }
+      ]
+    }
+  ]
+}

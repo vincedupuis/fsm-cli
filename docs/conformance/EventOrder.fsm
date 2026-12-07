@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "EventOrder",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here, first in, first out. Queue: a, b.\na fires; its action post() sends c, which\ngoes after b: queue b, c. b fires (A→B),\nthen c (B→Done)." },
+    { "name": "uml*", "type": "comment", "text": "UML: dispatch order undefined; c could\ngo first, and A→C fire instead." },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "a", "action": "post()", "target": "A" }
+      ]
+    },
+    {
+      "name": "A",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "b", "target": "B" },
+        { "type": "external", "trigger": "c", "target": "C" }
+      ]
+    },
+    {
+      "name": "B",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "c", "target": "Done" }
+      ]
+    },
+    { "name": "C", "type": "state" },
+    { "name": "Done", "type": "state" }
+  ]
+}

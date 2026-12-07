@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "UnexpectedEvents",
+  "type": "protocol",
+  "context": "Door",
+  "initial": { "target": "Closed" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here, in Closed: close, or open with\nisUnlocked() false: a precondition violation.\nlock in Opened: deferred, no violation.\nring, named by no transition: allowed\neverywhere." },
+    { "name": "uml*", "type": "comment", "text": "UML calls it a precondition violation,\nbut leaves undefined what happens." },
+    {
+      "name": "Closed",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "open", "precondition": "isUnlocked()", "target": "Opened" },
+        { "type": "external", "trigger": "lock", "target": "Locked" }
+      ]
+    },
+    {
+      "name": "Opened",
+      "type": "state",
+      "defer": "lock",
+      "transitions": [
+        { "type": "external", "trigger": "close", "target": "Closed" }
+      ]
+    },
+    {
+      "name": "Locked",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "unlock", "target": "Closed" }
+      ]
+    }
+  ]
+}
