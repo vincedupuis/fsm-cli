@@ -61,7 +61,7 @@ const PNG_FONT_FAMILY: &str = "Fsm Sans";
 /// computer; a character the font lacks comes from the system's fonts (none in WebAssembly). Feature `png`.
 #[cfg(feature = "png")]
 pub fn png(svg: &str) -> Result<Vec<u8>, String> {
-    use resvg::usvg::{FontStyle, fontdb};
+    use resvg::usvg::{FontFamily, FontStyle, fontdb};
     let mut options = resvg::usvg::Options::default();
     let db = options.fontdb_mut();
     for font in PNG_FONTS {
@@ -69,28 +69,32 @@ pub fn png(svg: &str) -> Result<Vec<u8>, String> {
     }
     #[cfg(not(target_arch = "wasm32"))]
     db.load_system_fonts();
+    // A text's characters the font lacks are in `tspan`s naming the system's font that has them
+    // (`with_fallback_fonts`), not left to resvg: it would draw the whole text in that font when that font has all
+    // of its characters (a Chinese or emoji font has Latin letters too).
+    let svg = with_fallback_fonts(svg, db);
     options.font_resolver.select_font = Box::new(|font, db| {
-        db.query(&fontdb::Query {
-            families: &[fontdb::Family::Name(PNG_FONT_FAMILY)],
-            weight: fontdb::Weight(font.weight()),
-            stretch: fontdb::Stretch::Normal,
-            style: if font.style() == FontStyle::Normal { fontdb::Style::Normal } else { fontdb::Style::Italic },
-        })
-    });
-    // A character the font lacks: the system's first font that has it, but not macOS's LastResort, whose glyphs are
-    // boxes showing the character's block (picking it breaks the whole text).
-    let fallback = resvg::usvg::FontResolver::default_fallback_selector();
-    options.font_resolver.select_fallback = Box::new(move |c, exclude, db| {
-        let mut exclude = exclude.to_vec();
-        loop {
-            let id = fallback(c, &exclude, db)?;
-            if db.face(id).is_some_and(|f| f.post_script_name != "LastResort") {
-                return Some(id);
-            }
-            exclude.push(id);
+        let weight = fontdb::Weight(font.weight());
+        let style = if font.style() == FontStyle::Normal { fontdb::Style::Normal } else { fontdb::Style::Italic };
+        let query = |family: &str| {
+            db.query(&fontdb::Query {
+                families: &[fontdb::Family::Name(family)],
+                weight,
+                stretch: fontdb::Stretch::Normal,
+                style,
+            })
+        };
+        let fallback = match font.families().first() {
+            Some(FontFamily::Named(name)) => name.strip_prefix(FALLBACK_FAMILY).and_then(|i| i.parse::<usize>().ok()),
+            _ => None,
+        };
+        match fallback.and_then(|i| db.faces().nth(i)) {
+            Some(face) => query(&face.families[0].0).or(Some(face.id)),
+            None => query(PNG_FONT_FAMILY),
         }
     });
-    let tree = resvg::usvg::Tree::from_str(svg, &options).map_err(|e| e.to_string())?;
+    options.font_resolver.select_fallback = Box::new(|_, _, _| None);
+    let tree = resvg::usvg::Tree::from_str(&svg, &options).map_err(|e| e.to_string())?;
     let size = tree.size();
     let scale = (PNG_MAX_SIDE / size.width().max(size.height())).min(2.0);
     let w = ((size.width() * scale).round() as u32).max(1);
@@ -99,6 +103,100 @@ pub fn png(svg: &str) -> Result<Vec<u8>, String> {
     let transform = resvg::tiny_skia::Transform::from_scale(w as f32 / size.width(), h as f32 / size.height());
     resvg::render(&tree, transform, &mut pixmap.as_mut());
     pixmap.encode_png().map_err(|e| e.to_string())
+}
+
+/// The font family naming, in `with_fallback_fonts`' `tspan`s, the font database's face of the number after it.
+#[cfg(feature = "png")]
+const FALLBACK_FAMILY: &str = "fsm-fallback-";
+
+/// The SVG document with each run of a text's characters the bundled font lacks in a `tspan` naming the first of the
+/// system's fonts that has them (by `FALLBACK_FAMILY`), a run going on in its font while that font has the next
+/// character the bundled font lacks (marks, joiners, variation selectors); a character no font has stays in the
+/// bundled font. Not macOS's LastResort, whose glyphs are boxes showing the character's block.
+#[cfg(feature = "png")]
+fn with_fallback_fonts(svg: &str, db: &resvg::usvg::fontdb::Database) -> String {
+    use resvg::usvg::fontdb;
+    use std::collections::HashMap;
+    let has = |id: fontdb::ID, c: char| {
+        db.with_face_data(id, |data, index| {
+            let font = skrifa::FontRef::from_index(data, index).ok()?;
+            skrifa::MetadataProvider::charmap(&font).map(c)
+        })
+        .flatten()
+        .is_some()
+    };
+    let Some(own) =
+        db.query(&fontdb::Query { families: &[fontdb::Family::Name(PNG_FONT_FAMILY)], ..Default::default() })
+    else {
+        return svg.to_string();
+    };
+    let others: Vec<(usize, fontdb::ID)> = db
+        .faces()
+        .enumerate()
+        .filter(|(_, f)| f.post_script_name != "LastResort" && f.families.iter().all(|(n, _)| n != PNG_FONT_FAMILY))
+        .map(|(i, f)| (i, f.id))
+        .collect();
+    let mut own_has: HashMap<char, bool> = HashMap::new();
+    let mut first_with: HashMap<char, Option<usize>> = HashMap::new();
+    // The face (its number) a character is drawn with, after one drawn with `current` (None: the bundled font).
+    let mut font_of = |c: char, current: Option<usize>| -> Option<usize> {
+        if *own_has.entry(c).or_insert_with(|| has(own, c)) {
+            return None;
+        }
+        if let Some(i) = current
+            && others.iter().any(|&(j, id)| j == i && has(id, c))
+        {
+            return Some(i);
+        }
+        *first_with.entry(c).or_insert_with(|| others.iter().find(|&&(_, id)| has(id, c)).map(|&(i, _)| i))
+    };
+    let mut out = String::with_capacity(svg.len());
+    let mut texts = 0;
+    let mut rest = svg;
+    while let Some(lt) = rest.find('<') {
+        let data = &rest[..lt];
+        if texts == 0 {
+            out += data;
+        } else {
+            let mut current = None;
+            let mut chars = data.char_indices().peekable();
+            while let Some((start, c)) = chars.next() {
+                // An entity (`&amp;`) is ASCII: the bundled font's.
+                let (end, font) = if c == '&' {
+                    let end = data[start..].find(';').map_or(data.len(), |e| start + e + 1);
+                    while chars.next_if(|&(i, _)| i < end).is_some() {}
+                    (end, None)
+                } else {
+                    (start + c.len_utf8(), font_of(c, current))
+                };
+                if font != current {
+                    if current.is_some() {
+                        out += "</tspan>";
+                    }
+                    if let Some(i) = font {
+                        out += &format!("<tspan style=\"font-family:'{FALLBACK_FAMILY}{i}'\">");
+                    }
+                    current = font;
+                }
+                out += &data[start..end];
+            }
+            if current.is_some() {
+                out += "</tspan>";
+            }
+        }
+        let gt = rest[lt..].find('>').map_or(rest.len(), |g| lt + g + 1);
+        let tag = &rest[lt..gt];
+        let name = tag[1..].split(|c: char| c.is_whitespace() || c == '>' || c == '/').next().unwrap_or("");
+        if name == "text" && !tag.ends_with("/>") {
+            texts += 1;
+        } else if tag.starts_with("</text") && texts > 0 {
+            texts -= 1;
+        }
+        out += tag;
+        rest = &rest[gt..];
+    }
+    out += rest;
+    out
 }
 
 /// The SVG document of a machine with its layout.
@@ -563,7 +661,8 @@ mod tests {
         assert!(dark(40, 80) > 50, "the second line drawn");
     }
 
-    /// A character neither the bundled font nor maybe the system has (an emoji) leaves the rest of the text as it is.
+    /// A character the bundled font lacks leaves the rest of the text in it, even when the system's font that has the
+    /// character has the others too (an emoji font, a Chinese font).
     #[test]
     fn png_falls_back_for_one_character_only() {
         let pixels = |text: &str| {
@@ -576,6 +675,8 @@ mod tests {
                 .map(|(x, y)| image.pixel(x, y).unwrap())
                 .collect::<Vec<_>>()
         };
-        assert!(pixels("\u{1F642}") == pixels(""), "\"Idle\" drawn alike, with an emoji after it or not");
+        for text in ["\u{1F642}", "空闲", "空闲 Idle"] {
+            assert!(pixels(text) == pixels(""), "\"Idle\" drawn alike, with {text} after it or not");
+        }
     }
 }
