@@ -69,7 +69,7 @@ The library (`src/`) holds the pipeline; the program (`src/cli/`) holds the comm
 
 ## Releasing
 
-From the umbrella repo, on a clean, pushed main: `./release.sh cli <version>`. It sets the version in `Cargo.toml` and `Cargo.lock` (`-v` prints `CARGO_PKG_VERSION`), commits "Release <version>", tags `v<version>` and pushes. The tag starts `.github/workflows/release.yml`: `cargo test`, then attached to the GitHub Release:
+On a clean, pushed main: set the version in `Cargo.toml` and `Cargo.lock` (`-v` prints `CARGO_PKG_VERSION`), commit "Release <version>", tag `v<version>` and push main and the tag. The tag starts `.github/workflows/release.yml`: `cargo test`, then attached to the GitHub Release:
 
 - a release build per platform (`linux-x64`, `linux-arm64`, `darwin-x64`, `darwin-arm64`, `windows-x64`), each archived as `fsm-<version>-<platform>.tar.gz` (`.zip` on Windows) holding `fsm` (`fsm.exe`) and `templates/` next to it;
 - `fsm-templates-<version>.tar.gz` (`templates/`), `fsm-schemas-<version>.tar.gz` (`schemas/`) and `fsm-cases-<version>.tar.gz` (`cases/`, from `tests/cases`).
