@@ -9,6 +9,7 @@ cargo build                 # target/debug/fsm; `-t ts` finds templates/ through
 cargo build --release       # target/release/fsm
 cargo xtask install         # builds fsm (release) and copies it, with templates/, into $CARGO_HOME/bin (~/.cargo/bin, on the PATH):
                             # xtask/, the repo's tasks, a workspace member run through the alias in .cargo/config.toml
+cargo xtask uninstall       # removes fsm and the repo's templates from there, then templates/ if nothing else is left in it
 cargo build --lib --no-default-features --target wasm32-unknown-unknown   # the library builds without a file system or a process
                             # (the `png` feature, resvg: `svg::png`, which the program requires)
 cargo test                  # unit tests (the JSON reader, grammar, front matter, case filters, globs, paths, the
