@@ -41,6 +41,10 @@ resvg = { version = "0.50.0", optional = true, default-features = false, feature
 lto = true
 codegen-units = 1
 strip = true
+# Smaller, not slower here (PNG export takes the same time). A panic, an fsm-cli bug, stops the program at once (exit
+# code 134 on Unix, not Rust's 101), with the same message.
+opt-level = "s"
+panic = "abort"
 
 # The combination test (src/combinations.rs) validates some 340,000 machines: three times faster optimized.
 [profile.test]
