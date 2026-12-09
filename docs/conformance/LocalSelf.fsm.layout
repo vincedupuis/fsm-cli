@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "initial": { "x": 100, "y": 70 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 40,
+      "y": 380,
+      "width": 320,
+      "height": 78,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 400,
+      "y": 380,
+      "width": 300,
+      "height": 78,
+      "color": "#8b8d98"
+    },
+    {
+      "name": "Off",
+      "x": 60,
+      "y": 140,
+      "width": 100,
+      "height": 50,
+      "transitions": [
+        {
+          "trigger": "skip",
+          "target": "C.skip",
+          "bends": [
+            { "x": 110, "y": 300 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C",
+      "x": 260,
+      "y": 40,
+      "width": 420,
+      "height": 260,
+      "points": [
+        {
+          "name": "in",
+          "x": -8,
+          "y": 117,
+          "transitions": [
+            {
+              "target": "C",
+              "color": "#30a46c",
+              "bends": [
+                { "x": 50, "y": 125 },
+                { "x": 50, "y": 180 }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "skip",
+          "x": 52,
+          "y": 252,
+          "transitions": [
+            {
+              "target": "C.out",
+              "color": "#30a46c",
+              "bends": [
+                { "x": 60, "y": 222 },
+                { "x": 340, "y": 222 }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "out",
+          "x": 332,
+          "y": 252,
+          "transitions": [
+            {
+              "target": "Off",
+              "bends": [
+                { "x": 600, "y": 340 },
+                { "x": 30, "y": 340 },
+                { "x": 30, "y": 165 }
+              ]
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "trigger": "reset",
+          "target": "C",
+          "color": "#30a46c",
+          "bends": [
+            { "x": 390, "y": 160 },
+            { "x": 390, "y": 210 }
+          ]
+        }
+      ],
+      "initial": { "x": 130, "y": 64 },
+      "elements": [
+        {
+          "name": "A1",
+          "x": 90,
+          "y": 100,
+          "width": 100,
+          "height": 46
+        },
+        {
+          "name": "A2",
+          "x": 260,
+          "y": 100,
+          "width": 100,
+          "height": 46
+        }
+      ]
+    }
+  ]
+}

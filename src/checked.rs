@@ -35,10 +35,6 @@ pub struct CheckedVertex {
     /// entry point, its `enters` only, the regions of its state, entered after the state and the transitions' effects).
     /// Empty for other vertices.
     pub route: Route,
-    /// For an exit point acting as a join (UML 14.2.3.7): each combination of the transitions entering it, one from a
-    /// state in each region holding sources (two sources in one region are never active together), in their order.
-    /// Empty for other vertices.
-    pub joins: Vec<Vec<usize>>,
 }
 
 pub struct CheckedTransition {
@@ -222,9 +218,27 @@ impl<'m> Router<'_, 'm> {
             return Ok(Route { domain: Some(top.to_string()), enters, ..Route::default() });
         }
         let owner = |v: usize| self.ix.owner_state(v);
+        // From an entry point of a state, its transitions are taken together (`entry_point`); to the state itself or one
+        // of its exit points, they stay on its border.
+        if sv.vtype == VertexType::EntryPoint
+            && let Some(o) = owner(s).filter(|_| self.ix.is_border(s))
+            && (g == o || (gv.vtype == VertexType::ExitPoint && owner(g) == Some(o)))
+        {
+            return Ok(Route { domain: Some(self.region_of(o).to_string()), ..Route::default() });
+        }
         // A local transition stays in the region of its source holding its target; to its source's own exit point, it
-        // leaves the source there, as from inside it.
+        // leaves the source there, as from inside it; to the source itself, it leaves every region of the source and
+        // enters them again by default, without leaving the source.
         let local = tx.kind == TransitionKind::Local;
+        if local && g == s && self.is_state(s) && !sv.regions.is_empty() {
+            let regions: Vec<String> = sv.regions.iter().map(|r| r.id.clone()).collect();
+            return Ok(Route {
+                domain: regions.first().cloned(),
+                exits: Exits::Regions(regions.clone()),
+                exits_after: None,
+                enters: regions.into_iter().map(|r| (r, Entered::Default)).collect(),
+            });
+        }
         let own_exit_point = local && gv.vtype == VertexType::ExitPoint && owner(g) == Some(s);
         if local && self.is_state(s) && !sv.regions.is_empty() && self.ix.is_inside(g, &sv.id) && !own_exit_point {
             let chain = self.chain(g);
@@ -271,9 +285,17 @@ impl<'m> Router<'_, 'm> {
         })
     }
 
-    /// An entry point `v` of a state going on to `targets` together: the regions of its state.
+    /// An entry point `v` of a state going on to `targets` together: the regions of its state. A target that is the
+    /// state itself enters none of them (they start by default); one of its exit points leaves it at once, entering
+    /// none (it is then the only target).
     pub fn entry_point(&self, v: usize, targets: &[usize]) -> Result<Route, ()> {
         let owner = self.ix.owner_state(v).ok_or(())?;
+        let domain = Some(self.region_of(owner).to_string());
+        if targets.iter().any(|&t| self.ix.v(t).vtype == VertexType::ExitPoint && self.ix.owner_state(t) == Some(owner))
+        {
+            return if targets.len() == 1 { Ok(Route { domain, ..Route::default() }) } else { Err(()) };
+        }
+        let targets: Vec<usize> = targets.iter().copied().filter(|&t| t != owner).collect();
         let mut placed = 0;
         let mut enters = Vec::new();
         for r in &self.ix.v(owner).regions {
@@ -285,7 +307,7 @@ impl<'m> Router<'_, 'm> {
         if placed != targets.len() {
             return Err(());
         }
-        Ok(Route { domain: Some(self.region_of(owner).to_string()), enters, ..Route::default() })
+        Ok(Route { domain, enters, ..Route::default() })
     }
 
     /// A join `v` from the states `sources` to `target`: each source's state directly in the region holding them all

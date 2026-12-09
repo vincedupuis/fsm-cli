@@ -693,20 +693,47 @@ struct Context {
         return false;
     }
 
-    /// Whether two picks leave a same state (UML 14.2.3.9.3); a submachine's leave states inside its state only.
+    /// A pick's source state: a transition's, or s for what the submachine of state s picked (-2 - s), which leaves
+    /// states inside s only, as an internal transition of s does.
+    static int sourceOf(int x) { return x >= 0 ? SOURCE_OF[x] : -2 - x; }
+
+    /// Whether pick `x` exits the active state of region `r`, and everything inside it.
+    static bool exitsRegion(int x, int r) { return x >= 0 && EXITS[x] >= 0 && within(r, EXITS[x]); }
+
+    /// Whether two picks both leave the innermost state around their sources (UML 14.2.3.9.3): only the first in
+    /// region order fires. When one leaves it and the other stays inside, both fire (see order()).
     static bool conflicts(int a, int b) {
-        auto scope = [](int x) { return x >= 0 ? EXITS[x] : -1; };
-        auto inside = [](int x) { return x >= 0 ? (EXITS[x] < 0 ? SOURCE_OF[x] : -1) : -2 - x; };
-        const int sa = scope(a);
-        const int sb = scope(b);
-        if (sa >= 0 && sb >= 0) return within(sa, sb) || within(sb, sa);
-        if (sa >= 0) return inside(b) >= 0 && within(REGION_OF[inside(b)], sa);
-        if (sb >= 0) return inside(a) >= 0 && within(REGION_OF[inside(a)], sb);
+        for (int p = OWNER_OF[REGION_OF[sourceOf(a)]]; p >= 0; p = OWNER_OF[REGION_OF[p]]) {
+            for (int q = OWNER_OF[REGION_OF[sourceOf(b)]]; q >= 0; q = OWNER_OF[REGION_OF[q]]) {
+                if (p == q) return exitsRegion(a, REGION_OF[p]) && exitsRegion(b, REGION_OF[p]);
+            }
+        }
         return false;
     }
 
+    /// The picks in the order they fire: region order, except that a pick waits for the picks whose source state it
+    /// exits (those staying inside fire first, then those leaving more and more).
+    static std::vector<int> order(std::vector<int> rest) {
+        std::vector<int> out;
+        while (!rest.empty()) {
+            std::size_t i = 0;
+            for (; i < rest.size(); ++i) {
+                bool waits = false;
+                for (std::size_t j = 0; j < rest.size(); ++j) {
+                    waits = waits || (j != i && exitsRegion(rest[i], REGION_OF[sourceOf(rest[j])]));
+                }
+                if (!waits) break;
+            }
+            if (i == rest.size()) i = 0;
+            out.push_back(rest[i]);
+            rest.erase(rest.begin() + static_cast<std::ptrdiff_t>(i));
+        }
+        return out;
+    }
+
     /// Picks what `signal` fires: nested states first, a state's own transitions only when no substate (or its
-    /// submachine) takes the event, in priority order; then drops a pick leaving a state an earlier one leaves.
+    /// submachine) takes the event, in priority order; then drops a pick leaving the state around it and an earlier
+    /// one, which that one leaves too, and puts a pick after those whose source it exits.
     /// Returns whether the event is taken or deferred.
     bool preselect(int signal) {
         guards.fill(0);
@@ -722,7 +749,7 @@ struct Context {
             for (int k : kept) clash = clash || conflicts(k, x);
             if (!clash) kept.push_back(x);
         }
-        picks = kept;
+        picks = order(kept);
         return used;
     }
 

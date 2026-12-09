@@ -412,12 +412,82 @@ impl<'a> Diagram<'a> {
         self.vertex(&t.source).is_some() && self.vertex(&t.target).is_none() && t.kind != TransitionKind::Internal
     }
 
-    /// An external or local self-transition of a state: a loop with three right angles over one of its corners.
+    /// An external or local self-transition of a state: a loop with three right angles over one of its corners, but a
+    /// composite state's local one, drawn inside it (`inside_route`).
     pub fn is_loop(&self, t: &Transition) -> bool {
         if t.source != t.target || t.kind == TransitionKind::Internal {
             return false;
         }
-        self.vertex(&t.source).is_some_and(|s| self.model.vertices[s].vtype == VertexType::State)
+        self.vertex(&t.source).is_some_and(|s| {
+            let v = &self.model.vertices[s];
+            v.vtype == VertexType::State && !(t.kind == TransitionKind::Local && !v.regions.is_empty())
+        })
+    }
+
+    /// A transition drawn inside a state along its border, as UML's figure of local transitions draws them (14.2.4.9):
+    /// a composite state's local transition to itself, from one of its entry points to the state itself, or a local one
+    /// from the state to one of its exit points. Its bend points are its corners; without any, it goes in from the
+    /// border (or the point), along it, and back out: along the bottom edge for the state to itself, towards the
+    /// middle of the point's edge for a point.
+    fn inside_route(&self, t: &Transition, si: usize, gi: usize, pts: &[Xy]) -> Option<Vec<Xy>> {
+        let (sv, gv) = (&self.model.vertices[si], &self.model.vertices[gi]);
+        let composite = |v: &Vertex| v.vtype == VertexType::State && !v.regions.is_empty();
+        let local = t.kind == TransitionKind::Local;
+        let self_local = si == gi && local && composite(sv);
+        let from_point = sv.vtype == VertexType::EntryPoint && self.is_border(sv) && sv.parent == gv.id;
+        let to_point = local && gv.vtype == VertexType::ExitPoint && self.is_border(gv) && gv.parent == sv.id;
+        if !(self_local || from_point || to_point) {
+            return None;
+        }
+        let state = if from_point { gi } else { si };
+        let s = self.rect(state);
+        let point = if from_point {
+            Some(si)
+        } else if to_point {
+            Some(gi)
+        } else {
+            None
+        };
+        // The point's end, towards `towards`; the state's end, on its border nearest `near`.
+        let point_end = |p: usize, towards: Xy| clip(shape_of(self.model.vertices[p].vtype), self.rect(p), towards);
+        if let (Some(&first), Some(&last)) = (pts.first(), pts.last()) {
+            let start = if from_point { point_end(si, first) } else { border_point(s, first) };
+            let end = if to_point { point_end(gi, last) } else { border_point(s, last) };
+            let mut out = vec![start];
+            out.extend(pts.iter().copied());
+            out.push(end);
+            return Some(out);
+        }
+        let depth = 24.0f64.min(s.h / 3.0).min(s.w / 3.0);
+        let Some(p) = point else {
+            let y = s.y + s.h;
+            let (a, b) = (s.x + s.w * 0.3, s.x + s.w * 0.55);
+            return Some(vec![Xy { x: a, y }, Xy { x: a, y: y - depth }, Xy { x: b, y: y - depth }, Xy { x: b, y }]);
+        };
+        // The point's edge, the way into the state from it, and the way along it, towards the edge's middle.
+        let c = self.rect(p).center();
+        let on = border_point(s, c);
+        let vertical = on.x == s.x || on.x == s.x + s.w;
+        let (nx, ny) = if vertical {
+            (if on.x == s.x { 1.0 } else { -1.0 }, 0.0)
+        } else {
+            (0.0, if on.y == s.y { 1.0 } else { -1.0 })
+        };
+        let middle = s.center();
+        let length = 48.0f64.min(if vertical { s.h } else { s.w } / 3.0);
+        let (ux, uy) = if vertical {
+            (0.0, if middle.y >= on.y { length } else { -length })
+        } else {
+            (if middle.x >= on.x { length } else { -length }, 0.0)
+        };
+        let inner = Xy { x: on.x + nx * depth, y: on.y + ny * depth };
+        let along = Xy { x: inner.x + ux, y: inner.y + uy };
+        let back = Xy { x: on.x + ux, y: on.y + uy };
+        Some(if from_point {
+            vec![point_end(p, inner), inner, along, back]
+        } else {
+            vec![back, along, inner, point_end(p, inner)]
+        })
     }
 
     fn bends(&self, ti: usize) -> &[Xy] {
@@ -443,6 +513,9 @@ impl<'a> Diagram<'a> {
             out.push(tip);
             return Some(out);
         };
+        if let Some(route) = self.inside_route(t, si, gi, pts) {
+            return Some(route);
+        }
         if self.is_loop(t) {
             return Some(loop_route(pts, s));
         }

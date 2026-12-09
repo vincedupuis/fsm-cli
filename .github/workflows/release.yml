@@ -3,8 +3,9 @@
 # - per platform, fsm-<version>-<platform>.tar.gz (.zip on Windows): the `fsm`
 #   executable with the templates/ folder next to it, where `-t <name>` finds them;
 # - fsm-templates-<version>.tar.gz (templates/), fsm-schemas-<version>.tar.gz
-#   (schemas/) and fsm-cases-<version>.tar.gz (cases/, from tests/cases: the test
-#   cases of the format).
+#   (schemas/), fsm-cases-<version>.tar.gz (cases/, from tests/cases: the test
+#   cases of the format) and fsm-docs-<version>.tar.gz (docs/UML-CONFORMANCE.md
+#   and docs/conformance/, its examples).
 name: Release
 
 on:
@@ -93,13 +94,14 @@ jobs:
       - name: Check the library builds for WebAssembly
         run: cargo build --lib --release --target wasm32-unknown-unknown --locked --no-default-features
 
-      - name: Package the templates, the schemas and the test cases
+      - name: Package the templates, the schemas, the test cases and the UML conformance
         run: |
           version=${GITHUB_REF_NAME#v}
           mkdir -p "$RUNNER_TEMP/dist"
           tar czf "$RUNNER_TEMP/dist/fsm-templates-$version.tar.gz" templates
           tar czf "$RUNNER_TEMP/dist/fsm-schemas-$version.tar.gz" schemas
           tar czf "$RUNNER_TEMP/dist/fsm-cases-$version.tar.gz" -C tests cases
+          tar czf "$RUNNER_TEMP/dist/fsm-docs-$version.tar.gz" docs/UML-CONFORMANCE.md docs/conformance
 
       - uses: actions/upload-artifact@v7
         with:

@@ -55,13 +55,13 @@
     {
       "id": "Q#1",
       "line": 42,
-      "message": "'P' and 'Q' are in orthogonal regions of 'O' and both leave it on 'e' without guards.",
+      "message": "'P' and 'Q' both leave 'O' on 'e': add a guard to one.",
       "severity": "error"
     },
     {
       "id": "U#1",
       "line": 93,
-      "message": "'R' and 'U' are in orthogonal regions of 'T' and both leave it on 'all' without guards.",
+      "message": "'R' and 'U' both leave 'T' on 'all': add a guard to one.",
       "severity": "error"
     }
   ],
@@ -140,7 +140,7 @@
     {
       "id": "Q#1",
       "line": 113,
-      "message": "'P' and 'Q' are in orthogonal regions of 'O' and both leave it on 'leave' without guards.",
+      "message": "'P' and 'Q' both leave 'O' on 'leave': add a guard to one.",
       "severity": "error"
     },
     {
@@ -208,12 +208,6 @@
       "severity": "error"
     },
     {
-      "id": "L#1",
-      "line": 168,
-      "message": "A local transition must go from a composite state to a vertex it contains.",
-      "severity": "error"
-    },
-    {
       "id": "Z1",
       "line": 104,
       "message": "State 'Z1' can never be entered.",
@@ -256,6 +250,14 @@
       "severity": "error"
     }
   ],
+  "ExitPoints.fsm": [
+    {
+      "id": "O#1",
+      "line": 71,
+      "message": "Transitions entering exit point 'out' must come from inside 'P'.",
+      "severity": "error"
+    }
+  ],
   "Forks.fsm": [
     {
       "id": "cousinsFork",
@@ -280,27 +282,61 @@
     {
       "id": "P.history#1",
       "line": 31,
-      "message": "The default transition of a history pseudostate must target a vertex inside its region.",
+      "message": "The default transition of a history pseudostate must end inside its region.",
+      "severity": "error"
+    }
+  ],
+  "InitialLeaves.fsm": [
+    {
+      "id": "C.initial#1",
+      "line": 11,
+      "message": "The transition leaving an initial pseudostate must end inside its region.",
+      "severity": "error"
+    },
+    {
+      "id": "D.initial#1",
+      "line": 22,
+      "message": "The transition leaving an initial pseudostate must end inside its region.",
+      "severity": "error"
+    },
+    {
+      "id": "E.history#1",
+      "line": 40,
+      "message": "The default transition of a history pseudostate must end inside its region.",
+      "severity": "error"
+    },
+    {
+      "id": "C1",
+      "line": 13,
+      "message": "State 'C1' can never be entered.",
       "severity": "error"
     }
   ],
   "LeavingConflicts.fsm": [
     {
-      "id": "B#1",
-      "line": 54,
-      "message": "'A' and 'B' are in orthogonal regions of 'O' and take 'e' without guards, but 'A' leaves it: only one can fire.",
+      "id": "B#7",
+      "line": 63,
+      "message": "'A' and 'B' both leave 'O' on 'n': add a guard to one.",
       "severity": "error"
     },
     {
-      "id": "B#2",
-      "line": 55,
-      "message": "'A' and 'B' are in orthogonal regions of 'O' and take 'f' without guards, but 'A' leaves it: only one can fire.",
+      "id": "B#8",
+      "line": 64,
+      "message": "'A' and 'B' both leave 'O' on 'p': add a guard to one.",
+      "severity": "error"
+    }
+  ],
+  "LocalSelf.fsm": [
+    {
+      "id": "D1",
+      "line": 52,
+      "message": "State 'D1' can never be entered.",
       "severity": "error"
     },
     {
-      "id": "B#3",
-      "line": 56,
-      "message": "'A' and 'B' are in orthogonal regions of 'O' and take 'g' without guards, but 'A' leaves it: only one can fire.",
+      "id": "D",
+      "line": 48,
+      "message": "'D' is entered by default but its region has no initial pseudostate.",
       "severity": "error"
     }
   ],
@@ -422,14 +458,14 @@
       "severity": "error"
     },
     {
-      "id": "C.in#1",
-      "line": 62,
-      "message": "Transitions leaving entry point 'in' must target a vertex inside 'C'.",
+      "id": "C.in#3",
+      "line": 70,
+      "message": "Entry point 'in' leads to an exit point of 'C', which leaves it at once: it can have no other transition.",
       "severity": "error"
     },
     {
-      "id": "C.in#3",
-      "line": 70,
+      "id": "C.in#1",
+      "line": 62,
       "message": "Transitions leaving entry point 'in' must target a vertex inside 'C'.",
       "severity": "error"
     },
@@ -735,6 +771,20 @@
       "id": "C",
       "line": 75,
       "message": "State 'C' can never be entered.",
+      "severity": "error"
+    }
+  ],
+  "RegionNames.fsm": [
+    {
+      "id": "Q~2",
+      "line": 24,
+      "message": "Name 'Q' is used more than once in the state machine.",
+      "severity": "error"
+    },
+    {
+      "id": "b c",
+      "line": 28,
+      "message": "Name 'b c' cannot contain spaces.",
       "severity": "error"
     }
   ],

@@ -275,8 +275,16 @@ Checked:
 
 ### The default history transition stays in its region (14.2.3.4.4)
 The default history Transition terminates on a specific Vertex of the Region containing the history Pseudostate.
-Checked:
-- `rules/HistoryDefault.fsm`: The default transition of a history pseudostate must target a vertex inside its region.
+Checked: on every branch, through junctions and choices.
+- `rules/HistoryDefault.fsm`: The default transition of a history pseudostate must end inside its region.
+- `rules/InitialLeaves.fsm`: The default transition of a history pseudostate must end inside its region.
+
+### The initial transition stays in its region (14.2.3.7)
+An initial Pseudostate represents a starting point for a Region; that is, it is the point from which execution of its
+contained behavior commences when the Region is entered via default activation.
+Checked: on every branch, through junctions and choices; leaving its region, the transition would start the region
+again and again.
+- `rules/InitialLeaves.fsm`: The transition leaving an initial pseudostate must end inside its region.
 
 ### At most one else branch (14.2.3.7)
 It is possible to associate a predefined guard denoted as "else" with at most one outgoing Transition.
@@ -315,8 +323,10 @@ Checked:
 
 ### An entry point's transitions go inside its state (14.2.3.4.6)
 Entry points are origination points for Transitions that terminate on some internal Vertex of the composite State.
-Checked:
+Checked: inside, or, as UML's figure of local transitions draws them (14.2.4.9), its state's own border or one of its
+exit points, which is then its only transition.
 - `rules/Points.fsm`: Transitions leaving entry point 'in' must target a vertex inside 'C'.
+- `rules/Points.fsm`: Entry point 'in' leads to an exit point of 'C', which leaves it at once: it can have no other transition.
 
 ### An exit point's transitions continue outside its state (14.2.3.4.6)
 In a well-formed model, a Transition terminating on an exit point should have a corresponding external Transition
@@ -324,6 +334,11 @@ outgoing from the same exit point.
 Checked:
 - `rules/Entries.fsm`: Exit point 'out' has no outgoing transition: leaving 'L' through it would enter no state.
 - `rules/Points.fsm`: Transitions leaving exit point 'out' must target a vertex outside 'C', 'C' itself or one of its entry points.
+
+### An exit point's incoming transitions come from inside its state (14.2.3.4.6, 14.2.3.7)
+Transitions originating from a Vertex within the composite State can terminate on the exit point.
+Checked: from inside (one of its entry points included) or from the state itself.
+- `rules/ExitPoints.fsm`: Transitions entering exit point 'out' must come from inside 'P'.
 
 ### A machine's entry point is entered from a submachine state (14.2.3.4.7)
 A submachine StateMachine can be entered via its default (initial) Pseudostate or via any of its entry points.
@@ -335,7 +350,9 @@ submachine state using it, never by a transition inside the machine.
 For local Transitions the target Vertex must be different from its source Vertex. A local Transition can only exist
 within a composite State. Transitions of this kind can only terminate on the border of the composite State, or one of
 its exit points, or on a Vertex within the composite State.
-Checked: a local transition from a state can't end on one of the state's own entry points.
+Checked: a local transition from a state can't end on one of the state's own entry points. It may end on the state
+itself, its border, as UML's figure of local transitions draws it (14.2.4.9), though 14.2.3.8.1 says its target differs
+from its source.
 - `rules/Transitions.fsm`: A local transition must go from a composite state to a vertex it contains.
 
 ### No transition between orthogonal regions (14.2.3.9.6)

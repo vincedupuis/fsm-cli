@@ -21,7 +21,6 @@
 - Junction pseudostates (14.2.3.7)
 - Fork pseudostates (14.2.3.7)
 - Join pseudostates (14.2.3.7)
-- Exit points reached from several orthogonal regions act as a join (14.2.3.7)
 - Terminate pseudostates (14.2.3.7)
 - Entry, exit and doActivity behaviors (14.2.3.4.3)
 - Deferrable events (14.2.3.4.4, 14.2.4.8.6)
@@ -94,19 +93,19 @@ UML's names are optional, and the members of a namespace must be distinguishable
 - the regions of a state with several regions have a name; a single region may have one or not;
 - transitions have no name.
 
-Names are unique in the whole machine, except entry and exit points, whose names are unique on their state (or on the machine). Names can't contain spaces or dots; a point can't be named `initial`, `history` or `deepHistory`. An element left unnamed gets a generated name.
+Names are unique in the whole machine, except entry and exit points, whose names are unique on their state (or on the machine). Names can't contain spaces or dots; a point can't be named `initial`, `history` or `deepHistory`. An element left unnamed gets a generated name, ending with `*` (`choice1*`); a name contains `*` nowhere else.
 
 Example: [Names.png](conformance/Names.png) (machine: [Names.fsm](conformance/Names.fsm))
 
 ### Initial and history pseudostates (14.2.3.7, 14.2.4.6)
 
-UML allows them to be named, and, in a classifier behavior, the initial transition to be labeled with the event that creates the object. Here they have no name, the initial transition isn't labeled with an event, a history's default transition has no guard, and a transition can't target an initial pseudostate. UML allows an initial pseudostate without a transition; here it needs exactly one.
+UML allows them to be named, and, in a classifier behavior, the initial transition to be labeled with the event that creates the object. Here they have no name, the initial transition isn't labeled with an event, a history's default transition has no guard, and a transition can't target an initial pseudostate. UML allows an initial pseudostate without a transition; here it needs exactly one: without it, the region would have no state to start in, and with a guard that is false, a history would have none to restore into.
 
 Example: [InitialHistory.png](conformance/InitialHistory.png) (machine: [InitialHistory.fsm](conformance/InitialHistory.fsm))
 
 ### Choices and junctions (14.2.3.7, 14.2.3.8.3)
 
-UML treats a branch without a guard as always true, and makes a choice ill formed when no guard is true, only recommending an `else` branch. Here a branch without a guard is an error when there are other branches. Branches tested where the transition can't stay put need an `[else]`, unless one has no guard: after a choice and after an exit reference (the source state was left), and after an initial pseudostate, a history pseudostate's default transition, one of the machine's entry points and a join (there is no source state to stay in). Elsewhere, when no guard is true, the transition doesn't fire, as in UML. In a protocol state machine, preconditions take the place of guards.
+UML treats a branch without a guard as always true, and makes a choice ill formed when no guard is true, only recommending an `else` branch. Here a branch without a guard is an error when there are other branches. Branches tested where the transition can't stay put need an `[else]`, unless one has no guard: after a choice and after an exit reference (the source state was left), and after an initial pseudostate, a history pseudostate's default transition, one of the machine's entry points and a join (there is no source state to stay in). Elsewhere, when no guard is true, the transition doesn't fire, as in UML. In a protocol state machine, preconditions take the place of guards. Without these rules, the machine could stop in the middle of a transition, with no branch to take, or take a branch without a guard where another was meant.
 
 Example: [ChoicesJunctions.png](conformance/ChoicesJunctions.png) (machine: [ChoicesJunctions.fsm](conformance/ChoicesJunctions.fsm))
 
@@ -124,13 +123,13 @@ Example: [Folder.png](conformance/Folder.png) (machine: [Folder.fsm](conformance
 
 ### Transitions leaving an entry point (14.2.3.4.7, 14.2.3.7)
 
-UML lets them have guards, which must evaluate to true for the model to be well formed. Here they are all taken, as a fork's are: they have no guard (no precondition, in a protocol state machine).
+UML lets them have guards, which must evaluate to true for the model to be well formed. Here they are all taken, as a fork's are: they have no guard (no precondition, in a protocol state machine). A false guard would leave a region of the state entered with no state active in it.
 
 Example: [EntryPoints.png](conformance/EntryPoints.png) (machine: [EntryPoints.fsm](conformance/EntryPoints.fsm))
 
 ### Unreachable elements (14.2.3.4.5, 14.2.3.5)
 
-UML allows a state that can never be entered, an entry point of the machine without an outgoing transition, and an entry reference without an incoming transition. Here they are errors.
+UML allows a state that can never be entered, an entry point of the machine without an outgoing transition, and an exit reference without an outgoing transition. Here they are errors: entered through such an entry point, or left through such an exit reference, the machine would have nowhere to go.
 
 Example: [Unreachable.png](conformance/Unreachable.png) (machine: [Unreachable.fsm](conformance/Unreachable.fsm))
 
@@ -139,6 +138,18 @@ Example: [Unreachable.png](conformance/Unreachable.png) (machine: [Unreachable.f
 UML says that a submachine leaving through one of its exit points leaves its submachine state through the matching exit reference, but doesn't require the submachine state to have one. Here a submachine state needs an exit reference for each exit point of its submachine: without one, the submachine leaving through that point would leave the submachine state active with nothing running in it.
 
 Example: [ExitReferences.png](conformance/ExitReferences.png) (machine: [ExitReferences.fsm](conformance/ExitReferences.fsm))
+
+### Exit points reached from several orthogonal regions (14.2.3.7)
+
+UML makes an exit point reached from several orthogonal regions act as a join: the state is left once each of these regions has reached it. Here the first region to reach it leaves the state, and the other regions are left with it, as when a transition of one region leaves the state. The transitions reaching it can have triggers and guards.
+
+Example: [ExitPointRegions.png](conformance/ExitPointRegions.png) (machine: [ExitPointRegions.fsm](conformance/ExitPointRegions.fsm))
+
+### Transitions of orthogonal regions leaving their state (14.2.3.9.3, 14.2.3.9.5)
+
+UML says that two transitions conflict when they exit a same state, and that only one of them fires: so do, on one event, a transition leaving the state that holds the regions and one staying inside its own region, as leaving the state exits the other's source too. Here both fire: the transitions staying inside first, in region order, then the one leaving the state, which leaves what they entered; nested, those leaving less fire first. Two leaving the same state on one event, without guards and to different targets or with different actions, are an error: only the first in region order would fire, and the other never.
+
+Example: [RegionsLeaving.png](conformance/RegionsLeaving.png) (machine: [RegionsLeaving.fsm](conformance/RegionsLeaving.fsm))
 
 ### Context (14.2.3.1)
 
@@ -158,7 +169,7 @@ Each point links to an example, as above. In them, green is what happens here; g
 
 ### Default entry without an initial pseudostate (14.2.3.2, 14.2.3.4.5)
 
-UML leaves undefined what happens when a region is entered by default and has no initial pseudostate: the model may be ill formed, or the composite state treated as a simple state. Here it is an error wherever a region can be entered by default: its state targeted on its border, another region of its state entered explicitly, a fork or an entry point that doesn't reach it, a history with nothing to restore and no default transition, and the machine's top-level regions when it starts.
+UML leaves undefined what happens when a region is entered by default and has no initial pseudostate: the model may be ill formed, or the composite state treated as a simple state. Here it is an error wherever a region can be entered by default: its state targeted on its border, another region of its state entered explicitly, a fork or an entry point that doesn't reach it, a history with nothing to restore and no default transition, and the machine's top-level regions when it starts. The region would have no state to start in.
 
 Example: [DefaultEntry.png](conformance/DefaultEntry.png) (machine: [DefaultEntry.fsm](conformance/DefaultEntry.fsm))
 
@@ -170,13 +181,13 @@ Example: [SeveralGuards.png](conformance/SeveralGuards.png) (machine: [SeveralGu
 
 ### Conflicting transitions (14.2.3.9.3, 14.2.3.9.4)
 
-UML leaves undefined which of two conflicting transitions of the same state fires when both are enabled. Here, when several transitions of a state are enabled, the first in file order fires. Two transitions leaving the same state with the same trigger and no guard are an error, and so are several completion transitions without guards.
+UML leaves undefined which of two conflicting transitions of the same state fires when both are enabled. Here, when several transitions of a state are enabled, the first in file order fires. Two transitions leaving the same state with the same trigger and no guard are an error, and so are several completion transitions without guards: the second would never fire.
 
 Example: [Conflicts.png](conformance/Conflicts.png) (machine: [Conflicts.fsm](conformance/Conflicts.fsm))
 
 ### One event in several orthogonal regions (14.2.3.9.1)
 
-UML leaves undefined the order of the transitions an event fires in orthogonal regions, and which of two conflicting ones fires when neither has priority. Here they fire in the order of their regions: top to bottom, or left to right, a submachine's transitions at its submachine state's place. Their guards are all evaluated before any of them fires, a submachine's included. When two of them leave a same state, for instance one leaving the state that holds the regions while the other stays inside its own region, only the first in that order fires. Two without guards, one of them at least leaving the state holding the regions, are an error.
+UML leaves undefined the order of the transitions an event fires in orthogonal regions. Here they fire in the order of their regions: top to bottom, or left to right, a submachine's transitions at its submachine state's place, except that a transition leaving the state that holds the regions fires after those staying inside (see [Transitions of orthogonal regions leaving their state](#transitions-of-orthogonal-regions-leaving-their-state-142393-142395)). Their guards are all evaluated before any of them fires, a submachine's included.
 
 Example: [RegionsEvent.png](conformance/RegionsEvent.png) (machine: [RegionsEvent.fsm](conformance/RegionsEvent.fsm))
 
@@ -222,6 +233,12 @@ UML says that a local transition runs the exit behaviors of the source's active 
 
 Example: [LocalRegions.png](conformance/LocalRegions.png) (machine: [LocalRegions.fsm](conformance/LocalRegions.fsm))
 
+### Local transitions to their own state's border (14.2.3.8.1, 14.2.4.9)
+
+UML's figure of local transitions draws one from a composite state's border to its border, inside it, but UML says that a local transition's target differs from its source, and doesn't say what it does; nor what a transition from an entry point to its own state's border, or to one of the state's exit points, does. Here a local transition from a state to itself leaves the state's active substates and enters its regions again by default; the state's own exit and entry behaviors don't run. From one of its entry points, a transition to the state's border enters its regions by default, after its effect; one to one of its exit points leaves the state at once: its entry, the effect, its exit, and it is then the entry point's only transition. They are drawn inside the state, as UML draws them.
+
+Example: [LocalSelf.png](conformance/LocalSelf.png) (machine: [LocalSelf.fsm](conformance/LocalSelf.fsm))
+
 ### Fork branches (14.2.3.8.4)
 
 UML executes the effects of a fork's branches, at least conceptually, concurrently. Here they run in the order of the fork's outgoing transitions in the file, then the targets are entered in the order of their regions: top to bottom, or left to right.
@@ -233,12 +250,6 @@ Example: [ForkBranches.png](conformance/ForkBranches.png) (machine: [ForkBranche
 UML forbids triggers on the transitions entering a join, so they are completion transitions, and leaves undefined what becomes of a source state's completion while the others have not completed. Here it waits: the join fires once all its source states have completed.
 
 Example: [Joins.png](conformance/Joins.png) (machine: [Joins.fsm](conformance/Joins.fsm))
-
-### Exit points reached from several sources of one region (14.2.3.7)
-
-UML makes an exit point reached from orthogonal regions act as a join, and leaves undefined what becomes of two sources in one region, which are never active together. Here the exit point waits for one source of each region that has sources: it fires once one of them in each of these regions has completed.
-
-Example: [ExitPointJoins.png](conformance/ExitPointJoins.png) (machine: [ExitPointJoins.fsm](conformance/ExitPointJoins.fsm))
 
 ### A state machine run by itself (14.2.3.5)
 

@@ -24,7 +24,7 @@ cargo xtask uninstall      # removes them (only the repo's templates; templates/
 
 The program is a single executable without dependencies. A library user that doesn't draw PNG images (`svg::png`) can leave out the `png` feature (`default-features = false`), which the program needs. Templates are files, not built into it: ship it with the `templates/` folder next to it, where `-t <name>` finds them.
 
-Prebuilt executables for Linux and macOS (x64, arm64) and Windows (x64), each with its `templates/` folder, are on the [Releases](https://github.com/vincedupuis/fsm-cli/releases) page (`fsm-<version>-<platform>.tar.gz`, `.zip` on Windows), with the templates alone (`fsm-templates-<version>.tar.gz`), the JSON Schemas (`fsm-schemas-<version>.tar.gz`) and the test cases of the format (`fsm-cases-<version>.tar.gz`).
+Prebuilt executables for Linux and macOS (x64, arm64) and Windows (x64), each with its `templates/` folder, are on the [Releases](https://github.com/vincedupuis/fsm-cli/releases) page (`fsm-<version>-<platform>.tar.gz`, `.zip` on Windows), with the templates alone (`fsm-templates-<version>.tar.gz`), the JSON Schemas (`fsm-schemas-<version>.tar.gz`), the test cases of the format (`fsm-cases-<version>.tar.gz`) and the UML conformance with its examples (`fsm-docs-<version>.tar.gz`: `docs/UML-CONFORMANCE.md`, `docs/conformance/`).
 
 ## Usage
 

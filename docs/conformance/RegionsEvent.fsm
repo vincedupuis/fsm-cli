@@ -4,8 +4,8 @@
   "type": "behavioral",
   "initial": { "target": "P" },
   "elements": [
-    { "name": "here*", "type": "comment", "text": "Here, on t: A1→A2 fires, then B1→B2:\nregion order, top to bottom.\nOn e: g() is called once, first. True: only\nA1→Out fires, as it leaves P, which holds B1.\nFalse: only B1→B2 fires." },
-    { "name": "uml*", "type": "comment", "text": "UML: order undefined, and which of two\nconflicting ones fires. Here two without\nguards, one leaving P, are an error (on f)." },
+    { "name": "here*", "type": "comment", "text": "Here, on t: A1→A2 fires, then B1→B2:\nregion order, top to bottom. On e: g() is\nevaluated first, then A1→A2 runs a(),\nthen B1→B2 fires if g() was true." },
+    { "name": "uml*", "type": "comment", "text": "UML leaves undefined the order of the\ntransitions one event fires in orthogonal\nregions." },
     {
       "name": "P",
       "type": "state",
@@ -19,8 +19,7 @@
               "type": "state",
               "transitions": [
                 { "type": "external", "trigger": "t", "target": "A2" },
-                { "type": "external", "trigger": "e", "guard": "g()", "target": "Out" },
-                { "type": "external", "trigger": "f", "target": "Out" }
+                { "type": "external", "trigger": "e", "action": "a()", "target": "A2" }
               ]
             },
             { "name": "A2", "type": "state" }
@@ -34,15 +33,14 @@
               "name": "B1",
               "type": "state",
               "transitions": [
-                { "type": "external", "trigger": "t, e", "target": "B2" },
-                { "type": "external", "trigger": "f", "target": "B2" }
+                { "type": "external", "trigger": "t", "target": "B2" },
+                { "type": "external", "trigger": "e", "guard": "g()", "target": "B2" }
               ]
             },
             { "name": "B2", "type": "state" }
           ]
         }
       ]
-    },
-    { "name": "Out", "type": "state" }
+    }
   ]
 }

@@ -107,12 +107,6 @@
       "severity": "error"
     },
     {
-      "id": "Run.quit",
-      "line": 76,
-      "message": "Entry reference 'quit' has no incoming transition.",
-      "severity": "error"
-    },
-    {
       "id": "Run.",
       "line": 80,
       "message": "The connection point reference does not refer to an entry or exit point of the submachine.",

@@ -14,9 +14,9 @@
       "name": "uml*",
       "x": 440,
       "y": 370,
-      "width": 290,
+      "width": 310,
       "height": 78,
-      "color": "#8b8d98"
+      "color": "#e5484d"
     },
     {
       "name": "S",
@@ -28,7 +28,7 @@
       "points": [
         {
           "name": "out",
-          "x": 400,
+          "x": 392,
           "y": 150,
           "transitions": [
             {
@@ -49,23 +49,10 @@
               "x": 60,
               "y": 85,
               "width": 100,
-              "height": 46
-            },
-            {
-              "name": "A2",
-              "x": 220,
-              "y": 50,
-              "width": 100,
-              "height": 46
-            },
-            {
-              "name": "A3",
-              "x": 220,
-              "y": 120,
-              "width": 100,
               "height": 46,
               "transitions": [
                 {
+                  "trigger": "stop",
                   "target": "S.out",
                   "color": "#30a46c"
                 }

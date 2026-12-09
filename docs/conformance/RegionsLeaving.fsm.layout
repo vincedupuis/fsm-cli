@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 150 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 40,
+      "y": 390,
+      "width": 300,
+      "height": 64,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 380,
+      "y": 390,
+      "width": 310,
+      "height": 78,
+      "color": "#e5484d"
+    },
+    {
+      "name": "P",
+      "x": 60,
+      "y": 30,
+      "width": 400,
+      "height": 300,
+      "regionLayout": "vertical",
+      "regions": [
+        {
+          "name": "top",
+          "size": 150,
+          "initial": { "x": 20, "y": 98 },
+          "elements": [
+            {
+              "name": "A1",
+              "x": 60,
+              "y": 85,
+              "width": 100,
+              "height": 46,
+              "color": "#30a46c",
+              "transitions": [
+                {
+                  "trigger": "e",
+                  "target": "A2",
+                  "color": "#30a46c"
+                },
+                {
+                  "trigger": "f",
+                  "target": "Out",
+                  "color": "#e5484d",
+                  "bends": [
+                    { "x": 170, "y": 80 },
+                    { "x": 595, "y": 80 }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "A2",
+              "x": 260,
+              "y": 85,
+              "width": 100,
+              "height": 46,
+              "color": "#30a46c"
+            }
+          ]
+        },
+        {
+          "name": "bottom",
+          "size": 150,
+          "initial": { "x": 20, "y": 248 },
+          "elements": [
+            {
+              "name": "B1",
+              "x": 60,
+              "y": 235,
+              "width": 100,
+              "height": 46,
+              "transitions": [
+                {
+                  "trigger": "e",
+                  "target": "Out",
+                  "color": "#30a46c",
+                  "bends": [
+                    { "x": 595, "y": 278 }
+                  ]
+                },
+                {
+                  "trigger": "f",
+                  "target": "Gone",
+                  "color": "#e5484d"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Out",
+      "x": 540,
+      "y": 100,
+      "width": 110,
+      "height": 50,
+      "color": "#30a46c"
+    },
+    {
+      "name": "Gone",
+      "x": 540,
+      "y": 300,
+      "width": 110,
+      "height": 50
+    }
+  ]
+}

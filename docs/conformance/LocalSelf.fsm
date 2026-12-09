@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "name": "LocalSelf",
+  "type": "behavioral",
+  "initial": { "target": "Off" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here, on reset: A1 or A2 is left, then A1 is\nentered again; eC() and xC() don't run.\nThrough in: eC(), start(), then A1.\nThrough skip: eC(), pass(), xC(), then Off." },
+    { "name": "uml*", "type": "comment", "text": "UML draws them inside the state, but says\nthat a local transition's target differs\nfrom its source, and doesn't say what\nthey do." },
+    {
+      "name": "Off",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "on", "target": "C.in" },
+        { "type": "external", "trigger": "skip", "target": "C.skip" }
+      ]
+    },
+    {
+      "name": "C",
+      "type": "state",
+      "entry": "eC()",
+      "exit": "xC()",
+      "points": [
+        {
+          "name": "in",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "action": "start()", "target": "C" }
+          ]
+        },
+        {
+          "name": "skip",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "action": "pass()", "target": "C.out" }
+          ]
+        },
+        {
+          "name": "out",
+          "type": "exitPoint",
+          "transitions": [
+            { "type": "external", "target": "Off" }
+          ]
+        }
+      ],
+      "initial": { "target": "A1" },
+      "elements": [
+        {
+          "name": "A1",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "a", "target": "A2" }
+          ]
+        },
+        { "name": "A2", "type": "state" }
+      ],
+      "transitions": [
+        { "type": "local", "trigger": "reset", "target": "C" }
+      ]
+    }
+  ]
+}

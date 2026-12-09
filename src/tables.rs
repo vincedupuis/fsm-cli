@@ -409,6 +409,12 @@ fn is_call(st: &Step) -> bool {
     matches!(st, Step::Call { .. } | Step::Transition { .. })
 }
 
+/// Where state `s`, entered at `steps[i]`, is left again with only calls between: the index of its exit.
+fn left_at_once(steps: &[Step], i: usize, s: usize) -> Option<usize> {
+    let j = i + 1 + steps[i + 1..].iter().position(|x| !is_call(x))?;
+    matches!(steps[j], Step::Exit { state_index, .. } if state_index == s).then_some(j)
+}
+
 /// `steps` as JSON without their `transition` steps, to compare what they do.
 fn untraced(steps: &[Step]) -> String {
     fn strip(v: &mut serde_json::Value) {
@@ -1158,6 +1164,17 @@ impl<'a> Lowering<'a> {
         let mut i = 0;
         while i < steps.len() {
             let st = &steps[i];
+            // A state entered and left at once (through one of its entry points, to one of its exit points): its entry
+            // and exit run here, the effects between them, without the table moving into it.
+            if let Step::Enter { state_index, .. } = st
+                && let Some(j) = left_at_once(steps, i, *state_index)
+            {
+                actions.push(TableAction::StateEntry { state: cm.states[*state_index].clone() });
+                actions.extend(call_actions(&steps[i + 1..j]));
+                actions.push(TableAction::StateExit { state: cm.states[*state_index].clone() });
+                i = j + 1;
+                continue;
+            }
             match st {
                 Step::Call { .. } | Step::Transition { .. } => {
                     actions.extend(call_actions(std::slice::from_ref(st)));

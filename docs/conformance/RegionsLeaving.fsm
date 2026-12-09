@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "RegionsLeaving",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    { "name": "here*", "type": "comment", "text": "Here, on e: A1→A2 fires first, stay(),\nthen B1→Out leaves P, leave(), whatever\nthe order of the regions." },
+    { "name": "uml*", "type": "comment", "text": "UML: they conflict, as leaving P exits A1\ntoo, and only one fires. Here two leaving P\nwithout guards, to other targets, are an\nerror (on f)." },
+    {
+      "name": "P",
+      "type": "state",
+      "regions": [
+        {
+          "name": "top",
+          "initial": { "target": "A1" },
+          "elements": [
+            {
+              "name": "A1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "e", "action": "stay()", "target": "A2" },
+                { "type": "external", "trigger": "f", "target": "Out" }
+              ]
+            },
+            { "name": "A2", "type": "state" }
+          ]
+        },
+        {
+          "name": "bottom",
+          "initial": { "target": "B1" },
+          "elements": [
+            {
+              "name": "B1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "e", "action": "leave()", "target": "Out" },
+                { "type": "external", "trigger": "f", "target": "Gone" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    { "name": "Out", "type": "state" },
+    { "name": "Gone", "type": "state" }
+  ]
+}

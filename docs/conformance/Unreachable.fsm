@@ -10,9 +10,10 @@
     {
       "name": "uml*",
       "type": "comment",
-      "text": "UML allows a state that is never\nentered, and an entry point of the\nmachine without transition.\nErrors here.",
+      "text": "UML allows a state that is never\nentered, an entry point of the\nmachine without transition, and an\nexit reference without one.\nErrors here.",
       "anchors": [
         "Lost",
+        "Job.done",
         "Unreachable.start"
       ]
     },
@@ -27,7 +28,8 @@
       "name": "Busy",
       "type": "state",
       "transitions": [
-        { "type": "external", "trigger": "done", "target": "Idle" }
+        { "type": "external", "trigger": "stop", "target": "Idle" },
+        { "type": "external", "trigger": "run", "target": "Job" }
       ]
     },
     {
@@ -35,6 +37,14 @@
       "type": "state",
       "transitions": [
         { "type": "external", "trigger": "back", "target": "Idle" }
+      ]
+    },
+    {
+      "name": "Job",
+      "type": "state",
+      "submachine": "RunAlone.fsm",
+      "points": [
+        { "name": "done", "type": "exitPoint" }
       ]
     }
   ]

@@ -281,18 +281,45 @@ function within(region: number, scope: number): boolean {
 }
 
 /**
- * Whether two picks of one event leave a same state (UML 14.2.3.9.3): a pick is a transition (its index) or what the
- * submachine of state s picked (-2 - s), which leaves states inside s only, as an internal transition of s does.
+ * A pick is a transition (its index) or what the submachine of state s picked (-2 - s), which leaves states inside s
+ * only, as an internal transition of s does. Its source state: s for a submachine's.
+ */
+function sourceOf(x: number): number {
+  return x >= 0 ? SOURCE_OF[x] : -2 - x;
+}
+
+/** Whether pick `x` exits the active state of region `r`, and everything inside it. */
+function exitsRegion(x: number, r: number): boolean {
+  return x >= 0 && EXITS[x] >= 0 && within(r, EXITS[x]);
+}
+
+/**
+ * Whether two picks of one event both leave the innermost state around their sources (UML 14.2.3.9.3): only the first
+ * in region order fires. When one leaves it and the other stays inside, both fire (see order()).
  */
 function conflicts(a: number, b: number): boolean {
-  const scope = (x: number) => (x >= 0 ? EXITS[x] : -1);
-  const inside = (x: number) => (x >= 0 ? (EXITS[x] < 0 ? SOURCE_OF[x] : -1) : -2 - x);
-  const sa = scope(a);
-  const sb = scope(b);
-  if (sa >= 0 && sb >= 0) return within(sa, sb) || within(sb, sa);
-  if (sa >= 0) return inside(b) >= 0 && within(REGION_OF[inside(b)], sa);
-  if (sb >= 0) return inside(a) >= 0 && within(REGION_OF[inside(a)], sb);
-  return false;
+  const around = (s: number) => {
+    const out: number[] = [];
+    for (let o = OWNER_OF[REGION_OF[s]]; o >= 0; o = OWNER_OF[REGION_OF[o]]) out.push(o);
+    return out;
+  };
+  const aroundB = around(sourceOf(b));
+  const p = around(sourceOf(a)).find((o) => aroundB.includes(o));
+  return p !== undefined && exitsRegion(a, REGION_OF[p]) && exitsRegion(b, REGION_OF[p]);
+}
+
+/**
+ * The picks in the order they fire: region order, except that a pick waits for the picks whose source state it exits
+ * (those staying inside fire first, then those leaving more and more).
+ */
+function order(picks: number[]): number[] {
+  const rest = picks.slice();
+  const out: number[] = [];
+  while (rest.length) {
+    const i = rest.findIndex((x) => !rest.some((y) => y !== x && exitsRegion(x, REGION_OF[sourceOf(y)])));
+    out.push(...rest.splice(Math.max(i, 0), 1));
+  }
+  return out;
 }
 
 /** The transitions an event fires, picked before any of them fires. */
@@ -563,7 +590,8 @@ export class {{ machine.name }} {
 
   /**
    * Picks the enabled transitions, in region order (nested states first), every guard evaluated before any fires;
-   * drops a pick that leaves a state an earlier one leaves.
+   * drops a pick that leaves the state around it and an earlier one, which that one leaves too; then puts a pick after
+   * those whose source it exits.
    */
   private pick(signal: number): Picked {
     this.trace('event', SIGNAL_NAMES[signal], SIGNAL_NAMES[signal]);
@@ -575,7 +603,7 @@ export class {{ machine.name }} {
     for (const region of TOP_REGIONS) result = Math.max(result, this.selectRegion(region, signal, chosen));
     const kept: number[] = [];
     for (const x of chosen) if (!kept.some((k) => conflicts(k, x))) kept.push(x);
-    return { signal, result, chosen: kept };
+    return { signal, result, chosen: order(kept) };
   }
 
   /** Fires the picks in order: a transition, or what a submachine picked (-2 - its state). */

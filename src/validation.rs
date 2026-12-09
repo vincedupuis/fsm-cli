@@ -236,6 +236,11 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                             "The transition leaving an initial pseudostate cannot have a guard.".into(),
                         );
                     }
+                    // It starts its region (UML 14.2.3.7): leaving it, the region would start again and again.
+                    if !ends_inside(&c.ix, t, &v.parent) {
+                        let msg = "The transition leaving an initial pseudostate must end inside its region.";
+                        c.add(&t.id, Error, msg.into());
+                    }
                 }
             }
             VertexType::Final => {
@@ -264,14 +269,9 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                 }
                 // Its default transition goes to a vertex of its region (UML 14.2.3.4.4).
                 for t in &out {
-                    let Some(g) = c.ix.vertex(&t.target) else { continue };
-                    if !std::iter::once(g).chain(c.ix.ancestors(g)).any(|w| c.ix.v(w).parent == v.parent) {
-                        c.add(
-                            &t.id,
-                            Error,
-                            "The default transition of a history pseudostate must target a vertex inside its region."
-                                .into(),
-                        );
+                    if !ends_inside(&c.ix, t, &v.parent) {
+                        let msg = "The default transition of a history pseudostate must end inside its region.";
+                        c.add(&t.id, Error, msg.into());
                     }
                 }
             }
@@ -385,10 +385,32 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                         c.add(&t.id, Error, msg);
                     }
                 }
-                // Inside: in one of its regions, not on its border (an "internal Vertex", 14.2.3.4.6).
+                // Inside: in one of its regions, not on its border (an "internal Vertex", 14.2.3.4.6); or, drawn inside
+                // as UML's figure of local transitions has them (14.2.4.9), its state's own border (its regions start
+                // by default) or one of its exit points (the state is left at once), which is then its only transition.
                 if let Some(o) = owner {
-                    for t in &out {
+                    let oid = c.ix.v(o).id.clone();
+                    let own_exit: Vec<bool> = out
+                        .iter()
+                        .map(|t| {
+                            c.ix.vertex(&t.target)
+                                .is_some_and(|g| c.ix.v(g).vtype == VertexType::ExitPoint && c.ix.v(g).parent == oid)
+                        })
+                        .collect();
+                    if out.len() > 1
+                        && let Some(i) = own_exit.iter().position(|&x| x)
+                    {
+                        let msg = format!(
+                            "Entry point {} leads to an exit point of {}, which leaves it at once: it can have no other transition.",
+                            c.name(Some(vi)),
+                            c.name(Some(o))
+                        );
+                        c.add(&out[i].id, Error, msg);
+                    }
+                    for (t, own_exit) in out.iter().zip(own_exit) {
                         if let Some(target) = c.ix.vertex(&t.target)
+                            && target != o
+                            && !own_exit
                             && c.ix.region_within(target, Some(o)).is_none()
                         {
                             let msg = format!(
@@ -403,22 +425,17 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
             }
             VertexType::ExitPoint => {
                 let owner = c.ix.vertex(&v.parent);
-                if acts_as_join(&c.ix, vi) {
+                // Its owner is left through it (UML 14.2.3.4.6): from inside (its points included) or from the owner
+                // itself. From outside, the owner may not be active.
+                if let Some(o) = owner {
+                    let oid = &c.ix.v(o).id;
                     for t in &inc {
-                        if !t.guard.is_empty() || !t.triggers.is_empty() || (protocol && !t.precondition.is_empty()) {
-                            let what = if protocol { "preconditions" } else { "guards" };
+                        let Some(s) = c.ix.vertex(&t.source) else { continue };
+                        if s != o && !c.ix.is_inside(s, oid) {
                             let msg = format!(
-                                "Exit point {} is reached from several orthogonal regions, so it acts as a join: the transitions entering it cannot have {what} or triggers.",
-                                c.name(Some(vi))
-                            );
-                            c.add(&t.id, Error, msg);
-                        }
-                        if let Some(s) = c.ix.vertex(&t.source)
-                            && c.ix.v(s).vtype != VertexType::State
-                        {
-                            let msg = format!(
-                                "Exit point {} is reached from several orthogonal regions, so it acts as a join: the transitions entering it must come from a state.",
-                                c.name(Some(vi))
+                                "Transitions entering exit point {} must come from inside {}.",
+                                c.name(Some(vi)),
+                                c.name(Some(o))
                             );
                             c.add(&t.id, Error, msg);
                         }
@@ -515,9 +532,6 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
                 if kind == PointKind::Entry {
                     if !out.is_empty() {
                         c.add(&v.id, Error, format!("Entry reference {label} cannot have outgoing transitions; execution continues at the entry point inside the submachine."));
-                    }
-                    if inc.is_empty() {
-                        c.add(&v.id, Error, format!("Entry reference {label} has no incoming transition."));
                     }
                     for t in &inc {
                         if let (Some(src), Some(o)) = (c.ix.vertex(&t.source), owner) {
@@ -659,12 +673,12 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
         if t.kind == TransitionKind::Local {
             let composite = sv.vtype == VertexType::State && !sv.regions.is_empty();
             let container = if sv.vtype == VertexType::EntryPoint { &sv.parent } else { &sv.id };
-            // On its border, the state's own entry points aren't inside it: a local transition ends on the border,
-            // an exit point or a vertex inside (14.2.4.9).
+            // On its border, the state's own entry points aren't inside it: a local transition ends on the border (the
+            // state itself, as UML's figure of local transitions draws it, 14.2.4.9), an exit point or a vertex inside.
             let own_entry_point = gv.vtype == VertexType::EntryPoint && gv.parent == sv.id;
             // An entry point's targets are checked with the entry point (inside its state; anywhere in the machine).
             if !(composite || sv.vtype == VertexType::EntryPoint)
-                || !(sv.vtype == VertexType::EntryPoint || (c.ix.is_inside(g, container) && !own_entry_point))
+                || !(sv.vtype == VertexType::EntryPoint || s == g || (c.ix.is_inside(g, container) && !own_entry_point))
             {
                 c.add(
                     &t.id,
@@ -778,35 +792,9 @@ fn checked(c: &Checker) -> Result<Checked, String> {
             activities: texts.activities.clone(),
             invariant: resolve(model, &texts.invariant),
             route: route.map_err(|_| x.id.clone())?,
-            joins: if acts_as_join(ix, v) { exit_point_joins(ix, &router, v) } else { Vec::new() },
         });
     }
     Ok(Checked { model: model.clone(), vertices, transitions })
-}
-
-/// The joins of exit point `ep`, which acts as one (`CheckedVertex::joins`).
-fn exit_point_joins(ix: &ModelIndex, router: &Router, ep: usize) -> Vec<Vec<usize>> {
-    let incoming = entering(ix, ep);
-    let mut groups: Vec<(&str, Vec<usize>)> = Vec::new();
-    for &t in &incoming {
-        let Some(s) = ix.vertex(&ix.model.transitions[t].source) else { continue };
-        if !router.is_state(s) {
-            continue;
-        }
-        let Some(r) = ix.region_within(s, ix.owner_state(ep)) else { continue };
-        match groups.iter_mut().find(|(g, _)| *g == r) {
-            Some((_, ts)) => ts.push(t),
-            None => groups.push((r, vec![t])),
-        }
-    }
-    let mut combos: Vec<Vec<usize>> = vec![Vec::new()];
-    for (_, ts) in &groups {
-        combos = combos.iter().flat_map(|c| ts.iter().map(move |&t| [c.as_slice(), &[t]].concat())).collect();
-    }
-    for c in &mut combos {
-        c.sort_by_key(|t| incoming.iter().position(|o| o == t));
-    }
-    combos
 }
 
 /// The state or final state named `name`, which a state test names (the first one, if names repeat).
@@ -870,6 +858,15 @@ fn targets(ix: &ModelIndex, t: Vec<usize>) -> Vec<usize> {
 /// The vertices the transitions leaving `v` go to, internal transitions aside.
 fn next_vertices(ix: &ModelIndex, v: usize) -> Vec<usize> {
     targets(ix, leaving(ix, v))
+}
+
+/// Whether the compound transition starting with `t` (from an initial or history pseudostate of `region`) ends inside
+/// the region on every branch: its target and every vertex it goes on through are in the region or inside one of its
+/// states. An unknown target has its own error.
+fn ends_inside(ix: &ModelIndex, t: &Transition, region: &str) -> bool {
+    let Some(g) = ix.vertex(&t.target) else { return true };
+    let inside = |w: usize| std::iter::once(w).chain(ix.ancestors(w)).any(|a| ix.v(a).parent == region);
+    walk(ix, [g], |_| false).order.into_iter().all(inside)
 }
 
 /// The vertices a walk reached, breadth first, each with the vertex it was first reached from (None for the first
@@ -1378,8 +1375,8 @@ fn pairwise_orthogonal(c: &Checker, vertices: &[usize]) -> bool {
 }
 
 /// Names are the identity of elements in the file: the rules of a name (no spaces, as ids and trace lines are
-/// space-separated words), names unique in the machine (the machine's,
-/// the regions' when their owner has several, the elements'), point names unique on their owner.
+/// space-separated words), names unique in the machine (the machine's, the regions', the elements'), point names
+/// unique on their owner. A state's only region may have no name.
 fn check_names(c: &mut Checker) {
     use Severity::Error;
     let model = c.model;
@@ -1415,10 +1412,10 @@ fn check_names(c: &mut Checker) {
     }
     let region_names =
         |c: &mut Checker, regions: &[crate::model::Region], unique: &mut dyn FnMut(&mut Checker, &str, &str)| {
-            if regions.len() < 2 {
-                return;
-            }
             for r in regions {
+                if regions.len() < 2 && r.name.is_empty() {
+                    continue;
+                }
                 if rules(c, &r.id, &r.name, "region") {
                     unique(c, &r.id, &r.name);
                 }
@@ -1605,27 +1602,6 @@ fn reached_after_leaving<'m>(c: &Checker<'m>) -> HashMap<&'m str, &'static str> 
     found
 }
 
-/// The regions of exit point `ep`'s owner (of the machine, for the machine's own) holding the sources of the
-/// transitions entering it, in their order. From several of them, the point acts as a join (UML 14.2.3.7): its owner is
-/// left once a source in each of these regions has completed.
-fn joined_regions<'m>(ix: &ModelIndex<'m>, ep: usize) -> Vec<&'m str> {
-    let mut regions = Vec::new();
-    for t in entering(ix, ep) {
-        let source = ix.vertex(&ix.model.transitions[t].source);
-        if let Some(r) = source.and_then(|s| ix.region_within(s, ix.owner_state(ep)))
-            && !regions.contains(&r)
-        {
-            regions.push(r);
-        }
-    }
-    regions
-}
-
-/// Whether exit point `ep` acts as a join (`joined_regions`).
-fn acts_as_join(ix: &ModelIndex, ep: usize) -> bool {
-    ix.v(ep).vtype == VertexType::ExitPoint && joined_regions(ix, ep).len() > 1
-}
-
 /// The containers of `v`, innermost first: regions and states, by id (a point on a state's border is in the state,
 /// in none of its regions).
 fn containers(c: &Checker, v: usize) -> Vec<String> {
@@ -1702,8 +1678,9 @@ fn check_orthogonal_regions(c: &mut Checker) {
 }
 
 /// Transitions that could fire together without a guard to choose between them: two leaving the same state on the
-/// same trigger (or several completion transitions), and two in orthogonal regions of a state on the same event, one
-/// of them at least leaving that state (UML 14.2.3.9.3: they conflict, only the first in region order fires).
+/// same trigger (or several completion transitions), and two in orthogonal regions of a state on the same event, both
+/// leaving that state, with different outcomes (only the first in region order fires, and the other would never fire).
+/// When one leaves the state and the other stays inside, both fire, the one staying first.
 fn check_unguarded_conflicts(c: &mut Checker) {
     let model = c.model;
     let protocol = model.kind == MachineKind::Protocol;
@@ -1747,8 +1724,9 @@ fn check_unguarded_conflicts(c: &mut Checker) {
             }
         }
     }
-    // Orthogonal regions: two transitions on the same event, without guards, one of them at least leaving the state
-    // owning the regions (only one can fire). An internal transition stays in its state.
+    // Orthogonal regions: two transitions on the same event, without guards, both leaving the state owning the
+    // regions, to different targets or with different actions (only the first fires). An internal transition stays in
+    // its state.
     // Each with its signal and call events, and `all`, which shares every one of them.
     let candidates: Vec<(&Transition, usize, usize, Vec<&str>)> = model
         .transitions
@@ -1774,8 +1752,8 @@ fn check_unguarded_conflicts(c: &mut Checker) {
     let mut reported: HashSet<&str> = HashSet::new();
     for (i, (t2, s2, g2, e2)) in candidates.iter().enumerate() {
         let (t2, s2, g2) = (*t2, *s2, *g2);
-        for (_, s1, g1, e1) in &candidates[..i] {
-            let (s1, g1) = (*s1, *g1);
+        for (t1, s1, g1, e1) in &candidates[..i] {
+            let (t1, s1, g1) = (*t1, *s1, *g1);
             if s1 == s2 || reported.contains(t2.id.as_str()) {
                 continue;
             }
@@ -1794,22 +1772,18 @@ fn check_unguarded_conflicts(c: &mut Checker) {
                 &v.parent == aid && matches!(v.vtype, VertexType::EntryPoint | VertexType::ExitPoint)
             };
             let leaves = |g: usize| g == a || border(g) || !c.ix.is_inside(g, aid);
-            let msg = match (leaves(g1), leaves(g2)) {
-                (true, true) => format!(
-                    "{} and {} are in orthogonal regions of {} and both leave it on '{event}' without {what}.",
-                    c.name(Some(s1)),
-                    c.name(Some(s2)),
-                    c.name(Some(a))
-                ),
-                (false, false) => continue,
-                (l1, _) => format!(
-                    "{} and {} are in orthogonal regions of {} and take '{event}' without {what}, but {} leaves it: only one can fire.",
-                    c.name(Some(s1)),
-                    c.name(Some(s2)),
-                    c.name(Some(a)),
-                    c.name(Some(if l1 { s1 } else { s2 }))
-                ),
-            };
+            // Whichever fires, the same happens: the state is left, the same action runs, the same target is entered.
+            let same = t1.target == t2.target && js_trim(&t1.action) == js_trim(&t2.action);
+            if !leaves(g1) || !leaves(g2) || same {
+                continue;
+            }
+            let one = if protocol { "a precondition" } else { "a guard" };
+            let msg = format!(
+                "{} and {} both leave {} on '{event}': add {one} to one.",
+                c.name(Some(s1)),
+                c.name(Some(s2)),
+                c.name(Some(a))
+            );
             reported.insert(t2.id.as_str());
             found.push((t2.id.clone(), msg));
         }
@@ -1852,27 +1826,30 @@ fn check_default_entries(c: &mut Checker) {
         }
     }
     // The targets of each entering step, from its source: a fork's are taken together, and so are an entry point's.
-    let mut groups: Vec<(usize, Vec<usize>, bool)> = Vec::new();
+    let mut groups: Vec<(usize, Vec<usize>)> = Vec::new();
     for t in &model.transitions {
         let (Some(s), Some(g)) = (c.ix.vertex(&t.source), c.ix.vertex(&t.target)) else { continue };
         if t.kind == TransitionKind::Internal || matches!(c.ix.v(s).vtype, VertexType::Fork | VertexType::EntryPoint) {
             continue;
         }
-        let local_self = t.kind == TransitionKind::Local && s == g;
         if c.ix.v(g).vtype == VertexType::Fork {
             let targets = c.ix.outgoing(&c.ix.v(g).id).iter().filter_map(|o| c.ix.vertex(&o.target)).collect();
-            groups.push((s, targets, false));
+            groups.push((s, targets));
         } else {
-            groups.push((s, vec![g], local_self));
+            groups.push((s, vec![g]));
         }
     }
     for (vi, v) in model.vertices.iter().enumerate() {
         if v.vtype == VertexType::EntryPoint {
-            let targets = c.ix.outgoing(&v.id).iter().filter_map(|o| c.ix.vertex(&o.target)).collect();
-            groups.push((vi, targets, false));
+            // To its state's own exit point, the state is left at once: none of its regions is entered.
+            let targets: Vec<usize> = c.ix.outgoing(&v.id).iter().filter_map(|o| c.ix.vertex(&o.target)).collect();
+            if targets.iter().any(|&g| c.ix.v(g).vtype == VertexType::ExitPoint && c.ix.v(g).parent == v.parent) {
+                continue;
+            }
+            groups.push((vi, targets));
         }
     }
-    for (s, targets, local_self) in groups {
+    for (s, targets) in groups {
         let sid = c.ix.v(s).id.clone();
         // The states entered, with the regions a target is in.
         let mut entered: Vec<(usize, HashSet<&str>)> = Vec::new();
@@ -1896,9 +1873,11 @@ fn check_default_entries(c: &mut Checker) {
                     entered[i].1.insert(r);
                 }
             }
-            // A composite state targeted on its border is entered by default.
+            // A composite state targeted on its border is entered by default (by its own local transition too); from
+            // one of its entry points, the regions the point's transitions don't enter are, below.
             let xv = c.ix.v(x);
-            if xv.vtype == VertexType::State && !local_self {
+            let own_entry = c.ix.v(s).vtype == VertexType::EntryPoint && c.ix.v(s).parent == xv.id;
+            if xv.vtype == VertexType::State && !own_entry {
                 for r in &xv.regions {
                     flag(Some(x), r);
                 }

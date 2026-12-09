@@ -1,22 +1,25 @@
 {
   "version": 1,
-  "initial": { "x": 20, "y": 50 },
+  "initial": {
+    "x": 20,
+    "y": 50
+  },
   "elements": [
     {
       "name": "here*",
-      "x": 680,
+      "x": 420,
       "y": 30,
       "width": 330,
-      "height": 92,
+      "height": 78,
       "color": "#0090ff"
     },
     {
       "name": "uml*",
-      "x": 680,
-      "y": 230,
+      "x": 420,
+      "y": 180,
       "width": 330,
       "height": 64,
-      "color": "#e5484d"
+      "color": "#8b8d98"
     },
     {
       "name": "P",
@@ -29,7 +32,10 @@
         {
           "name": "top",
           "size": 170,
-          "initial": { "x": 20, "y": 55 },
+          "initial": {
+            "x": 20,
+            "y": 55
+          },
           "elements": [
             {
               "name": "A1",
@@ -45,16 +51,18 @@
                 },
                 {
                   "trigger": "e",
-                  "target": "Out",
-                  "color": "#30a46c"
-                },
-                {
-                  "trigger": "f",
-                  "target": "Out",
+                  "target": "A2",
+                  "color": "#30a46c",
                   "bends": [
-                    { "x": 450, "y": 150 }
-                  ],
-                  "color": "#e5484d"
+                    {
+                      "x": 220,
+                      "y": 65
+                    },
+                    {
+                      "x": 220,
+                      "y": 133
+                    }
+                  ]
                 }
               ]
             },
@@ -70,7 +78,10 @@
         {
           "name": "bottom",
           "size": 170,
-          "initial": { "x": 20, "y": 215 },
+          "initial": {
+            "x": 20,
+            "y": 215
+          },
           "elements": [
             {
               "name": "B1",
@@ -80,17 +91,24 @@
               "height": 50,
               "transitions": [
                 {
-                  "trigger": "t, e",
+                  "trigger": "t",
                   "target": "B2",
                   "color": "#30a46c"
                 },
                 {
-                  "trigger": "f",
+                  "trigger": "e",
                   "target": "B2",
+                  "color": "#30a46c",
                   "bends": [
-                    { "x": 190, "y": 262 }
-                  ],
-                  "color": "#e5484d"
+                    {
+                      "x": 220,
+                      "y": 225
+                    },
+                    {
+                      "x": 220,
+                      "y": 298
+                    }
+                  ]
                 }
               ]
             },
@@ -104,13 +122,6 @@
           ]
         }
       ]
-    },
-    {
-      "name": "Out",
-      "x": 520,
-      "y": 60,
-      "width": 110,
-      "height": 60
     }
   ]
 }

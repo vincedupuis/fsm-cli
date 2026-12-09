@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 120 },
+  "elements": [
+    {
+      "name": "C",
+      "x": 80,
+      "y": 40,
+      "width": 360,
+      "height": 220,
+      "points": [
+        {
+          "name": "in",
+          "x": 60,
+          "y": -8,
+          "transitions": [
+            {
+              "target": "C",
+              "bends": [
+                { "x": 60, "y": 40 },
+                { "x": 20, "y": 40 },
+                { "x": 20, "y": 70 }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "in2",
+          "x": 220,
+          "y": -8
+        },
+        {
+          "name": "out",
+          "x": 300,
+          "y": 212
+        }
+      ],
+      "regions": [
+        {
+          "name": "r*",
+          "initial": { "x": 30, "y": 100 },
+          "elements": [
+            {
+              "name": "A",
+              "x": 120,
+              "y": 80,
+              "width": 100,
+              "height": 50
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "trigger": "again",
+          "target": "C",
+          "bends": [
+            { "x": 320, "y": 80 },
+            { "x": 320, "y": 150 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Done",
+      "x": 540,
+      "y": 120,
+      "width": 100,
+      "height": 50
+    }
+  ]
+}

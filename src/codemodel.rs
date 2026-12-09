@@ -1319,10 +1319,21 @@ impl<'a> Builder<'a> {
                 let Some(owner) = self.owner(v) else {
                     return one(Vec::new()); // the machine's own entry point: see entry_point()
                 };
-                // Its state is entered, its transitions are taken, then its state's regions are entered.
+                // Its state is entered, its transitions are taken, then its state's regions are entered. To one of the
+                // state's exit points (its only transition), the state is left at once, and the way goes on from there.
                 let mut steps = vec![self.enter_step(owner)];
                 for &t in next {
                     steps.extend(self.effect(t));
+                }
+                let exit_point = next
+                    .iter()
+                    .map(|&t| self.target(t))
+                    .find(|&g| self.ix.v(g).vtype == VertexType::ExitPoint && self.owner(g) == Some(owner));
+                if let Some(ep) = exit_point {
+                    steps.push(self.exit_step(owner));
+                    let own = [self.via_of(ep)];
+                    let ways = seq(one(steps), self.branches(ep));
+                    return ways.into_iter().map(|a| Alt { via: join_via(&own, &a.via), ..a }).collect();
                 }
                 seq(one(steps), self.enters(&self.checked.vertices[v].route.enters))
             }
@@ -1550,94 +1561,6 @@ impl<'a> Builder<'a> {
             .collect()
     }
 
-    /// An exit point acting as a join, from `from` (one of its incoming transitions): one join per combination holding
-    /// `from` (`exit_point_combinations`), each firing from the completion of any of its sources once all have
-    /// completed. The combination's actions run in order, the owner is exited, then the point's own transitions are
-    /// taken like a junction's. For the machine's own exit point, the machine is left before the actions.
-    fn exit_point_join(&mut self, ep: usize, from: usize) -> Vec<CodeCandidate> {
-        self.features.joins = true;
-        let mut out = Vec::new();
-        let checked = self.checked;
-        for (i, combo) in checked.vertices[ep].joins.iter().enumerate() {
-            if combo.contains(&from) {
-                out.extend(self.exit_point_combination(ep, i, combo));
-            }
-        }
-        out
-    }
-
-    /// The join of combination `i` of an exit point (`exit_point_join`).
-    fn exit_point_combination(&mut self, ep: usize, i: usize, incoming: &[usize]) -> Vec<CodeCandidate> {
-        let ev = self.ix.v(ep);
-        let requires: Vec<Ref> = incoming.iter().map(|&t| self.state_ref(self.source(t))).collect();
-        let names: Vec<&str> = requires.iter().map(|r| r.name.as_str()).collect();
-        let label = format!("join {} -> {}", names.join(" + "), self.label(ep));
-        let key = format!("join|{}|{i}", ev.id);
-        let fireables = match self.fire_cache.get(&key) {
-            Some(cached) => cached.clone(),
-            None => {
-                let owner = self.owner(ep);
-                // A state's exit point: the incoming actions run, then the owner is exited (UML 14.2.3.4.6). The
-                // machine's own: every state is exited, then the incoming actions run.
-                let mut steps = Vec::new();
-                if owner.is_none() {
-                    for r in self.top_region_ids.clone() {
-                        steps.push(self.exit_region_step(r));
-                    }
-                }
-                for &t in incoming {
-                    steps.extend(self.effect(t));
-                }
-                if let Some(o) = owner {
-                    steps.push(self.exit_step(o));
-                }
-                let alts = match owner {
-                    Some(_) => seq(one(steps), self.branches(ep)),
-                    None => {
-                        steps.push(Step::ExitMachine { point: ident(&ev.name, "exit") });
-                        one(steps)
-                    }
-                };
-                let source = requires[0].clone();
-                let base = ident(&format!("join_{}", names.join("_")), "x");
-                let count = alts.len();
-                let mut list = Vec::new();
-                for (i, a) in alts.into_iter().enumerate() {
-                    let name =
-                        self.transition_names.take(&if count > 1 { format!("{base}_{}", i + 1) } else { base.clone() });
-                    let via = join_via(&[self.via_of(ep)], &a.via);
-                    let index = self.transitions.len();
-                    self.transitions.push(CodeTransition {
-                        index,
-                        id: ev.id.clone(),
-                        name,
-                        label: label.clone(),
-                        via,
-                        kind: "join",
-                        source_index: source.index,
-                        exits_index: -1,
-                        source: source.clone(),
-                        steps: a.steps,
-                    });
-                    list.push((index, a.guard));
-                }
-                self.fire_cache.insert(key, list.clone());
-                list
-            }
-        };
-        fireables
-            .into_iter()
-            .map(|(tr, guard)| CodeCandidate {
-                transition: self.transitions[tr].name.clone(),
-                transition_index: tr,
-                guard,
-                precondition: None,
-                requires: requires.clone(),
-                label: label.clone(),
-            })
-            .collect()
-    }
-
     /// A join: fires from the completion of any source once all sources have completed.
     fn join(&mut self, j: usize) -> Vec<CodeCandidate> {
         self.features.joins = true;
@@ -1761,8 +1684,6 @@ impl<'a> Builder<'a> {
             if triggers.is_empty() {
                 if self.ix.v(target).vtype == VertexType::Join {
                     completion.extend(self.join(target));
-                } else if !self.checked.vertices[target].joins.is_empty() {
-                    completion.extend(self.exit_point_join(target, t));
                 } else {
                     completion.extend(self.candidates(t, v, Vec::new(), None));
                 }

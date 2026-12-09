@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "name": "Inside",
+  "type": "behavioral",
+  "initial": { "target": "C" },
+  "elements": [
+    {
+      "name": "C",
+      "type": "state",
+      "points": [
+        {
+          "name": "in",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "target": "C" }
+          ]
+        },
+        {
+          "name": "in2",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "target": "C.out" }
+          ]
+        },
+        {
+          "name": "out",
+          "type": "exitPoint",
+          "transitions": [
+            { "type": "external", "target": "Done" }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "name": "r*",
+          "initial": { "target": "A" },
+          "elements": [
+            { "name": "A", "type": "state" }
+          ]
+        }
+      ],
+      "transitions": [
+        { "type": "local", "trigger": "reset", "target": "C" },
+        { "type": "local", "trigger": "quit", "target": "C.out" },
+        { "type": "local", "trigger": "again", "target": "C" }
+      ]
+    },
+    {
+      "name": "Done",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "a", "target": "C.in" },
+        { "type": "external", "trigger": "b", "target": "C.in2" }
+      ]
+    }
+  ]
+}

@@ -392,6 +392,8 @@ struct Builder<'a> {
     taken: HashSet<String>,
     /// Name → id of the first element (or region of `regions`) with that name.
     by_name: HashMap<String, String>,
+    /// Element name → id (the first element with the name).
+    elements: HashMap<String, String>,
     /// Region or state or machine name → its regions' initial and history pseudostates (`owner.history` → id).
     pseudo: HashMap<String, String>,
     /// Point references (`owner.point`) → id.
@@ -446,6 +448,7 @@ impl<'a> Builder<'a> {
     fn element(&mut self, e: &'a Node, parent: &str) {
         let name = text(e, "name");
         let id = self.named(&name);
+        self.elements.entry(name.clone()).or_insert_with(|| id.clone());
         self.lines.insert(id.clone(), e.line);
         let ty = text(e, "type");
         let vtype = match ty.as_str() {
@@ -538,6 +541,15 @@ impl<'a> Builder<'a> {
         }
     }
 
+    /// The id a transition's target names, or UNRESOLVED followed by it: an element before a region of the same name
+    /// (the validator reports the name used twice).
+    fn resolve_target(&self, reference: &str) -> String {
+        match self.elements.get(reference) {
+            Some(id) => id.clone(),
+            None => self.resolve(reference),
+        }
+    }
+
     /// The id a reference names, or UNRESOLVED followed by the reference.
     fn resolve(&self, reference: &str) -> String {
         let found = match reference.split_once('.') {
@@ -576,6 +588,7 @@ pub fn read_machine(text: &str) -> Result<ReadMachine, Vec<Problem>> {
         lines: HashMap::new(),
         taken: HashSet::new(),
         by_name: HashMap::new(),
+        elements: HashMap::new(),
         pseudo: HashMap::new(),
         points: HashMap::new(),
         pending: Vec::new(),
@@ -614,7 +627,7 @@ pub fn read_machine(text: &str) -> Result<ReadMachine, Vec<Problem>> {
             _ => TransitionKind::External,
         };
         let target = match node.get("target").and_then(|f| f.value.str()) {
-            Some(r) => b.resolve(r),
+            Some(r) => b.resolve_target(r),
             None if kind == TransitionKind::Internal && !default => source.clone(),
             None => UNRESOLVED.to_string(),
         };
