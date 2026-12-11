@@ -36,6 +36,8 @@ pub struct GeneratedFile {
     pub source: String,
     /// Its model hash (`ReadMachine::hash` in format.rs).
     pub model_hash: String,
+    /// The hash of fsm's version and the template (`generator.hash`), for `--check`.
+    pub generator_hash: String,
 }
 
 pub struct GenerateResult {
@@ -369,6 +371,7 @@ pub fn generate(
                 content: f.content,
                 source: display(path),
                 model_hash: loader.loaded[path].as_ref().unwrap().hash.clone(),
+                generator_hash: renderer.generator_hash().to_string(),
             });
         }
     }

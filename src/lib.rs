@@ -60,6 +60,8 @@ pub struct OutFile {
     pub source: String,
     /// The model hash of that file, for `--check`.
     pub model_hash: String,
+    /// The hash of fsm's version and the template (`generator.hash`), for `--check`.
+    pub generator_hash: String,
 }
 
 #[derive(Serialize)]
@@ -154,7 +156,13 @@ pub fn run(req: Request) -> Response {
             files: result
                 .files
                 .into_iter()
-                .map(|f| OutFile { path: f.path, content: f.content, source: f.source, model_hash: f.model_hash })
+                .map(|f| OutFile {
+                    path: f.path,
+                    content: f.content,
+                    source: f.source,
+                    model_hash: f.model_hash,
+                    generator_hash: f.generator_hash,
+                })
                 .collect(),
             issues: issues(result.issues),
             error: None,
@@ -234,6 +242,10 @@ mod tests {
         assert_eq!(r["files"][0]["content"], "Main: 1\n");
         assert_eq!(r["files"][0]["source"], "Main.fsm");
         assert_eq!(r["files"][0]["modelHash"].as_str().unwrap().len(), 16);
+        assert_eq!(
+            r["files"][0]["generatorHash"].as_str().unwrap(),
+            render::generator_hash(&sha256::sha256(TEMPLATE)[..16])
+        );
         assert_eq!(r["issues"], json!([]));
     }
 

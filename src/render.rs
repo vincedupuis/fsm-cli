@@ -27,6 +27,7 @@ use serde::{Serialize, Serializer};
 
 use crate::codemodel::CodeModel;
 use crate::languages::{LanguageConfig, language_config};
+use crate::sha256::sha256;
 use crate::validation::Severity;
 
 // ------------------------------------------------------------------ templates
@@ -38,6 +39,8 @@ pub struct Template {
     pub body: String,
     /// Line of the body's first line in the template file (for error messages).
     pub body_line: usize,
+    /// The hash of the template's text (line ends normalized, as the template is read): `generator.templateHash`.
+    pub hash: String,
 }
 
 /// A template that can't be read or rendered. `line` is a line of the template file.
@@ -72,7 +75,8 @@ pub fn parse_template(text: &str) -> Result<Template, TemplateError> {
         }
         None => (Vec::new(), src.as_str(), 1),
     };
-    Ok(Template { lang: language_config(&config), config, body: body.to_string(), body_line })
+    let hash = sha256(&src)[..16].to_string();
+    Ok(Template { lang: language_config(&config), config, body: body.to_string(), body_line, hash })
 }
 
 /// The front matter (`/^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/`): what is between the `---` lines, and where the
@@ -340,6 +344,14 @@ struct Sink {
     issues: Vec<TemplateIssue>,
 }
 
+/// The version of fsm, which generated files can name (`generator.version`).
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+/// `generator.hash`: the hash of fsm's version and the template's text (its hash), so that it changes when either does.
+pub fn generator_hash(template_hash: &str) -> String {
+    sha256(&format!("fsm {VERSION}\n{template_hash}"))[..16].to_string()
+}
+
 /// A template ready to render code models, one after the other.
 pub struct Renderer {
     env: Environment<'static>,
@@ -347,6 +359,7 @@ pub struct Renderer {
     body_line: usize,
     extra: Value,
     sink: Arc<Mutex<Sink>>,
+    generator_hash: String,
 }
 
 impl Renderer {
@@ -366,9 +379,23 @@ impl Renderer {
             _ => Value::from(std::collections::BTreeMap::<String, Value>::new()),
         };
         let config = Value::from(Serde(&FrontValue::Map(template.config.clone())));
-        let extra =
-            minijinja::context! { lang => Value::from(Serde(&template.lang)), options => options, config => config };
-        Ok(Renderer { env, name: name.to_string(), body_line: template.body_line, extra, sink })
+        let generator_hash = generator_hash(&template.hash);
+        let generator = minijinja::context! {
+            name => "fsm",
+            version => VERSION,
+            template => name,
+            templateHash => template.hash.clone(),
+            hash => generator_hash.clone(),
+        };
+        let extra = minijinja::context! {
+            lang => Value::from(Serde(&template.lang)), options => options, config => config, generator => generator
+        };
+        Ok(Renderer { env, name: name.to_string(), body_line: template.body_line, extra, sink, generator_hash })
+    }
+
+    /// `generator.hash`: what `--check` looks for, besides the model hash, in the files that hold it.
+    pub fn generator_hash(&self) -> &str {
+        &self.generator_hash
     }
 
     /// Renders `model` and returns the files declared by the template's file blocks, and what the template reported
