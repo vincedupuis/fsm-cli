@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "Worker",
+  "type": "behavioral",
+  "documentation": "Behaviour tests: a terminate pseudostate reached inside a composite state with do activities and a time event.",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "Busy" }
+      ]
+    },
+    {
+      "name": "Busy",
+      "type": "state",
+      "entry": "begin()",
+      "do": "monitor()",
+      "exit": "end()",
+      "transitions": [
+        { "type": "external", "trigger": "after(1s)", "target": "Idle" }
+      ],
+      "initial": { "target": "Step" },
+      "elements": [
+        {
+          "name": "Step",
+          "type": "state",
+          "do": "work()",
+          "transitions": [
+            { "type": "external", "trigger": "abort", "action": "panic()", "target": "terminate1*" }
+          ]
+        },
+        { "name": "terminate1*", "type": "terminate" }
+      ]
+    }
+  ]
+}

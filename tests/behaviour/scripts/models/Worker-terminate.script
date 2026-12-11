@@ -1,0 +1,12 @@
+# Worker, written by hand (tests/behaviour/expected/models/Worker-terminate.txt).
+start
+# Idle -> Busy: begin(), Busy's do activity monitor starts, then Step's, work. The 1-second time event is armed.
+send go
+# Half a second: nothing.
+advance 500
+# Step -> terminate: Step is left (work stops), panic(), then the machine terminates: the do activities of the states
+# still active (Busy's monitor) are aborted, without exit behaviors (no end()), and onTerminate() is called.
+send abort
+# Terminated: the time event doesn't fire, and events are ignored.
+advance 1000
+send go

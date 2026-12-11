@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "Inner",
+  "type": "behavioral",
+  "documentation": "Behaviour tests: a submachine that can terminate, used by Outer.",
+  "initial": { "target": "Run" },
+  "elements": [
+    {
+      "name": "Run",
+      "type": "state",
+      "do": "spin()",
+      "transitions": [
+        { "type": "external", "trigger": "kill", "target": "terminate1*" },
+        { "type": "external", "trigger": "complete", "target": "final1*" }
+      ]
+    },
+    { "name": "terminate1*", "type": "terminate" },
+    { "name": "final1*", "type": "final" }
+  ]
+}
