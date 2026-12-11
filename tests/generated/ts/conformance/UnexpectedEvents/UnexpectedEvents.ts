@@ -125,6 +125,8 @@ interface Submachine {
   fireOffered(): void;
   /** Missing when the machine has no do activities, itself or through its submachines. */
   activityDone?(activity: string): void;
+  /** The outermost machine terminated: aborts the do activities of the states still active, without exits. */
+  abortActivities(): void;
 }
 
 /**
