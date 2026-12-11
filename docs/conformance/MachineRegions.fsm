@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "name": "MachineRegions",
+  "type": "behavioral",
+  "initial": { "target": "Playing" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here: a state machine has one region.\nSeveral go in a composite state.",
+      "anchors": [
+        "Playing"
+      ]
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML allows 'audio' and 'video' to be the\nstate machine's own regions, without the\nstate around them. An error here."
+    },
+    {
+      "name": "Playing",
+      "type": "state",
+      "regions": [
+        {
+          "name": "audio",
+          "initial": { "target": "Stereo" },
+          "elements": [
+            {
+              "name": "Stereo",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "toggleAudio", "target": "Mono" }
+              ]
+            },
+            { "name": "Mono", "type": "state" }
+          ]
+        },
+        {
+          "name": "video",
+          "initial": { "target": "HD" },
+          "elements": [
+            {
+              "name": "HD",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "lowBandwidth", "target": "SD" }
+              ]
+            },
+            { "name": "SD", "type": "state" }
+          ]
+        }
+      ]
+    }
+  ]
+}

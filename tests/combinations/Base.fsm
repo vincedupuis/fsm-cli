@@ -7,8 +7,7 @@
       "name": "men",
       "type": "entryPoint",
       "transitions": [
-        { "type": "local", "target": "A" },
-        { "type": "local", "target": "Q" }
+        { "type": "local", "target": "A" }
       ]
     },
     { "name": "mex", "type": "exitPoint" }
@@ -247,13 +246,6 @@
         },
         { "name": "T", "type": "terminate" },
         { "name": "Fin", "type": "final" }
-      ]
-    },
-    {
-      "name": "R2",
-      "initial": { "target": "Q" },
-      "elements": [
-        { "name": "Q", "type": "state" }
       ]
     }
   ]

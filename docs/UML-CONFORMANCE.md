@@ -10,7 +10,6 @@
 ## Supported features
 
 - Simple, composite and orthogonal states (14.2.3.4.1)
-- State machines with several top-level regions (14.2.3.2)
 - Submachine states and connection point references (14.2.3.4.7, 14.2.3.5)
 - Entry and exit points, of composite states and of the state machine (14.2.3.7, 14.5.9.8)
 - Final states (14.2.3.6)
@@ -156,6 +155,12 @@ Example: [RegionsLeaving.png](conformance/RegionsLeaving.png) (machine: [Regions
 UML's context is a classifier of the model, whose operations and receptions define the machine's triggers, or none, for a stand-alone machine. Here it is only a name: there are no classes or operations behind it, and triggers are event names. A protocol state machine needs one.
 
 Example: [DoorProtocol.png](conformance/DoorProtocol.png) (machine: [DoorProtocol.fsm](conformance/DoorProtocol.fsm))
+
+### Regions of a state machine (14.2.3.1, 14.2.3.2)
+
+UML's state machine has one or more regions. Here it has one, and several are an error: nothing is drawn around a state machine, so no line would show which region an element is in. Several regions go in a composite state, which means the same.
+
+Example: [MachineRegions.png](conformance/MachineRegions.png) (machine: [MachineRegions.fsm](conformance/MachineRegions.fsm))
 
 ### Diagram frame (Annex A, 14.2.4.4.2)
 

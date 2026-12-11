@@ -126,7 +126,7 @@ Fields are listed in the order they are written. `version`, `name` and `type` ar
 | `deepHistory` | A deep history pseudostate, the same way. |
 | `elements` | The region's elements (list). A composite state whose only region is empty writes `"elements": []`, so that it stays composite. |
 
-**`regions`**: a list of regions, each `{ "name": <text>, …region fields }`, `name` required: two or more (orthogonal regions), or a single named region. A state or machine with one unnamed region writes its region fields directly instead. `regions` and the region fields can't be used together.
+**`regions`**: a list of regions, each `{ "name": <text>, …region fields }`, `name` required: two or more (orthogonal regions, of a state: a machine has one region), or a single named region. A state or machine with one unnamed region writes its region fields directly instead. `regions` and the region fields can't be used together.
 
 **Elements** (items of `elements`): `name` and `type` (required), then by type:
 

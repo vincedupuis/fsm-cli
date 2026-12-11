@@ -183,6 +183,9 @@ pub fn validate(model: &FsmModel, submachines: &HashMap<String, SubmachineInfo>)
     }
 
     // Regions
+    if let Some(second) = model.regions.get(1) {
+        c.add(&second.id, Error, "A state machine has one region: put several in a composite state.".into());
+    }
     for r in all_regions {
         let kids: Vec<&crate::model::Vertex> = c.ix.children_of(&r.id).into_iter().map(|k| c.ix.v(k)).collect();
         let count = |t: VertexType| kids.iter().filter(|k| k.vtype == t).map(|k| k.id.as_str()).collect::<Vec<_>>();

@@ -172,6 +172,12 @@
   ],
   "Crossing.fsm": [
     {
+      "id": "right",
+      "line": 25,
+      "message": "A state machine has one region: put several in a composite state.",
+      "severity": "error"
+    },
+    {
       "id": "A#1",
       "line": 16,
       "message": "A transition cannot go from one orthogonal region of the state machine to another.",
@@ -799,6 +805,12 @@
       "id": "left~2",
       "line": 36,
       "message": "Name 'left' is used more than once in the state machine.",
+      "severity": "error"
+    },
+    {
+      "id": "~",
+      "line": 49,
+      "message": "A state machine has one region: put several in a composite state.",
       "severity": "error"
     },
     {

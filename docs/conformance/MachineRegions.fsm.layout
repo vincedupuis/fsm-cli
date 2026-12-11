@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "initial": { "x": 20, "y": 160 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 640,
+      "y": 40,
+      "width": 290,
+      "height": 54,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 640,
+      "y": 180,
+      "width": 290,
+      "height": 68,
+      "color": "#e5484d"
+    },
+    {
+      "name": "Playing",
+      "x": 100,
+      "y": 40,
+      "width": 480,
+      "height": 260,
+      "color": "#30a46c",
+      "regions": [
+        {
+          "name": "audio",
+          "size": 118,
+          "initial": { "x": 30, "y": 75 },
+          "elements": [
+            {
+              "name": "Stereo",
+              "x": 100,
+              "y": 60,
+              "width": 120,
+              "height": 50
+            },
+            {
+              "name": "Mono",
+              "x": 330,
+              "y": 60,
+              "width": 120,
+              "height": 50
+            }
+          ]
+        },
+        {
+          "name": "video",
+          "initial": { "x": 30, "y": 193 },
+          "elements": [
+            {
+              "name": "HD",
+              "x": 100,
+              "y": 178,
+              "width": 120,
+              "height": 50
+            },
+            {
+              "name": "SD",
+              "x": 330,
+              "y": 178,
+              "width": 120,
+              "height": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

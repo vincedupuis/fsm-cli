@@ -209,6 +209,12 @@
   ],
   "Points.fsm": [
     {
+      "id": "r2",
+      "line": 27,
+      "message": "A state machine has one region: put several in a composite state.",
+      "severity": "error"
+    },
+    {
       "id": "B",
       "line": 30,
       "message": "State 'B' can never be entered.",
