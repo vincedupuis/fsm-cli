@@ -10,6 +10,8 @@ cargo build --release       # target/release/fsm
 cargo xtask install         # builds fsm (release) and copies it, with templates/, into $CARGO_HOME/bin (~/.cargo/bin, on the PATH):
                             # xtask/, the repo's tasks, a workspace member run through the alias in .cargo/config.toml
 cargo xtask uninstall       # removes fsm and the repo's templates from there, then templates/ if nothing else is left in it
+cargo xtask verify <fsm>    # checks a built fsm, templates/ next to it: its version, and that it writes tests/generated
+cargo xtask deps            # the crates fsm is built from, as Markdown (a release asset)
 cargo build --lib --no-default-features --target wasm32-unknown-unknown   # the library builds without a file system or a process
                             # (the `png` feature, resvg: `svg::png`, which the program requires)
 cargo test                  # unit tests (the JSON reader, grammar, front matter, case filters, globs, paths, the
@@ -80,9 +82,19 @@ The library (`src/`) holds the pipeline; the program (`src/cli/`) holds the comm
 
 ## Releasing
 
-On a clean, pushed main: set the version in `Cargo.toml` and `Cargo.lock` (`-v` prints `CARGO_PKG_VERSION`), commit "Release <version>", tag `v<version>` and push main and the tag. The tag starts `.github/workflows/release.yml`: `cargo test`, then attached to the GitHub Release:
+On a clean, pushed main: set the version in `Cargo.toml` and `Cargo.lock` (`-v` prints `CARGO_PKG_VERSION`), give
+CHANGELOG.md's "Unreleased" section the version and the date (`## 0.18.0 (2026-12-11)`), with its changes of behavior
+and its known issues, commit "Release <version>", tag `v<version>` and push main and the tag. The tag starts
+`.github/workflows/release.yml`: it checks that the tag is the version and that CHANGELOG.md has its section, runs
+`cargo test` on Linux, macOS and Windows, builds each platform's executable on that platform and checks it there as it
+is shipped (`cargo xtask verify <fsm>`: its version, and what it generates against `tests/generated`), then attaches to
+the GitHub Release, with the version's CHANGELOG.md section as its notes:
 
 - a release build per platform (`linux-x64`, `linux-arm64`, `darwin-x64`, `darwin-arm64`, `windows-x64`), each archived as `fsm-<version>-<platform>.tar.gz` (`.zip` on Windows) holding `fsm` (`fsm.exe`) and `templates/` next to it;
-- `fsm-templates-<version>.tar.gz` (`templates/`), `fsm-schemas-<version>.tar.gz` (`schemas/`), `fsm-cases-<version>.tar.gz` (`cases/`, from `tests/cases`) and `fsm-docs-<version>.tar.gz` (`docs/UML-CONFORMANCE.md` and `docs/conformance/`).
+- `fsm-templates-<version>.tar.gz` (`templates/`), `fsm-schemas-<version>.tar.gz` (`schemas/`), `fsm-cases-<version>.tar.gz` (`cases/`, from `tests/cases`), `fsm-docs-<version>.tar.gz` (`docs/UML-CONFORMANCE.md` and `docs/conformance/`) and `fsm-dependencies-<version>.md` (`cargo xtask deps`);
+- `SHA256SUMS`, and a build provenance attestation of every file (`gh attestation verify <file> -R vincedupuis/fsm-cli`).
 
 A tag can't be reused: if the workflow fails, fix, push and release the next patch version. Check the run with `gh run list -R vincedupuis/fsm-cli`.
+
+Rust (`rust-toolchain.toml`), the runners, the actions (by commit), Boost.SML and TypeScript (CI's behaviour job) are
+pinned: update them on purpose, in their own commit, and say so in CHANGELOG.md.

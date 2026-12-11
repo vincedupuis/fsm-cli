@@ -1,5 +1,9 @@
 # Tests fsm on every push and pull request, on Linux, macOS and Windows: paths behave differently on Windows (drives,
-# separators), and the release workflow tests on Linux only.
+# separators). Then the behaviour of the generated code (tests/behaviour.rs): the C++ compiled with GCC and Clang,
+# with the address and undefined behavior sanitizers, and the TypeScript, run on the same scripts.
+#
+# Runners, actions, Rust, Boost.SML and TypeScript are pinned (actions by commit), so that a run depends on the
+# commit alone; update them on purpose.
 name: CI
 
 on:
@@ -7,22 +11,64 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-24.04, macos-26, windows-2025]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@807c3e19403fc1e274490ad35856ac39b69c19a1 # 1.97.0, as rust-toolchain.toml
         with:
-          components: clippy
+          components: clippy, rustfmt
+
+      - name: Check the toolchain is rust-toolchain.toml's
+        shell: bash
+        run: |
+          channel=$(sed -nE 's/^channel *= *"(.*)"/\1/p' rust-toolchain.toml)
+          rustc --version | grep -q "^rustc $channel " || { echo "rustc $(rustc --version) isn't rust-toolchain.toml's $channel" >&2; exit 1; }
+
+      - name: Format
+        run: cargo fmt --all --check
 
       - name: Test
         run: cargo test --locked
 
       - name: Clippy
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  behaviour:
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: dtolnay/rust-toolchain@807c3e19403fc1e274490ad35856ac39b69c19a1 # 1.97.0, as rust-toolchain.toml
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: TypeScript
+        run: npm install --global typescript@7.0.2
+
+      - name: Boost.SML 1.2.0
+        run: |
+          git clone --quiet --depth 1 --branch v1.2.0 https://github.com/boost-ext/sml "$RUNNER_TEMP/sml"
+          test "$(git -C "$RUNNER_TEMP/sml" rev-parse HEAD)" = 2d8485da6661519a7697b5f800c7165c543fa499
+
+      - name: Behaviour of the generated code
+        run: cargo test --locked --test behaviour -- --ignored
+        env:
+          CXX: ${{ matrix.cxx }}
+          FSM_SML_INCLUDE: ${{ runner.temp }}/sml/include
+          FSM_BEHAVIOUR_SANITIZE: 1

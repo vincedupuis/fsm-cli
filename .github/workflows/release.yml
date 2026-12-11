@@ -1,32 +1,47 @@
-# On a version tag (v0.1.0), tests fsm-cli, builds it and attaches the builds to the
-# GitHub Release of that tag:
-# - per platform, fsm-<version>-<platform>.tar.gz (.zip on Windows): the `fsm`
-#   executable with the templates/ folder next to it, where `-t <name>` finds them;
-# - fsm-templates-<version>.tar.gz (templates/), fsm-schemas-<version>.tar.gz
-#   (schemas/), fsm-cases-<version>.tar.gz (cases/, from tests/cases: the test
-#   cases of the format) and fsm-docs-<version>.tar.gz (docs/UML-CONFORMANCE.md
-#   and docs/conformance/, its examples).
+# On a version tag (v0.1.0), tests fsm-cli on Linux, macOS and Windows, builds it on each platform, checks each
+# executable there as it is shipped (cargo xtask verify: the version it prints, and what it generates, against
+# tests/generated), and attaches to the GitHub Release of that tag:
+# - per platform, fsm-<version>-<platform>.tar.gz (.zip on Windows): the `fsm` executable with the templates/ folder
+#   next to it, where `-t <name>` finds them;
+# - fsm-templates-<version>.tar.gz (templates/), fsm-schemas-<version>.tar.gz (schemas/), fsm-cases-<version>.tar.gz
+#   (cases/, from tests/cases: the test cases of the format), fsm-docs-<version>.tar.gz (docs/UML-CONFORMANCE.md and
+#   docs/conformance/, its examples) and fsm-dependencies-<version>.md (the crates fsm is built from);
+# - SHA256SUMS, the SHA-256 of every file, and a build provenance attestation of each (gh attestation verify).
+# The release notes are the version's section of CHANGELOG.md.
+#
+# Runners, actions and Rust are pinned (actions by commit), so that a release depends on the tagged commit alone.
 name: Release
 
 on:
   push:
     tags: ['v*']
 
+permissions:
+  contents: read
+
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, macos-26, windows-2025]
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Check the tag matches the package version
+      - name: Check the tag matches the package version, and CHANGELOG.md has its section
+        shell: bash
         run: |
           version=$(sed -nE 's/^version *= *"(.*)"/\1/p' Cargo.toml | head -n 1)
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
             echo "Tag $GITHUB_REF_NAME doesn't match the package version $version" >&2
             exit 1
           fi
+          if ! grep -q "^## $version " CHANGELOG.md; then
+            echo "CHANGELOG.md has no section for $version (## $version (<date>))" >&2
+            exit 1
+          fi
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@807c3e19403fc1e274490ad35856ac39b69c19a1 # 1.97.0, as rust-toolchain.toml
 
       - name: Test
         run: cargo test --locked
@@ -35,22 +50,22 @@ jobs:
     needs: test
     strategy:
       matrix:
-        # The Linux executables link against the runner's glibc: pinned to Ubuntu 24.04
-        # (x64 and arm64 alike) so that a newer image can't raise the glibc users need.
+        # Each executable is built and checked on its own platform. The Linux executables link against the runner's
+        # glibc: pinned to Ubuntu 24.04 (x64 and arm64 alike) so that a newer image can't raise the glibc users need.
         include:
           - { platform: linux-x64, runner: ubuntu-24.04, target: x86_64-unknown-linux-gnu }
           - { platform: linux-arm64, runner: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu }
-          - { platform: darwin-x64, runner: macos-latest, target: x86_64-apple-darwin }
-          - { platform: darwin-arm64, runner: macos-latest, target: aarch64-apple-darwin }
-          - { platform: windows-x64, runner: windows-latest, target: x86_64-pc-windows-msvc }
+          - { platform: darwin-x64, runner: macos-26-intel, target: x86_64-apple-darwin }
+          - { platform: darwin-arm64, runner: macos-26, target: aarch64-apple-darwin }
+          - { platform: windows-x64, runner: windows-2025, target: x86_64-pc-windows-msvc }
     runs-on: ${{ matrix.runner }}
     env:
       # Links the C runtime statically, so the Windows executable doesn't need the VC++ redistributable.
       CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@807c3e19403fc1e274490ad35856ac39b69c19a1 # 1.97.0, as rust-toolchain.toml
         with:
           targets: ${{ matrix.target }}
 
@@ -64,17 +79,32 @@ jobs:
           release="target/${{ matrix.target }}/release"
           mkdir -p "$RUNNER_TEMP/$dir" "$RUNNER_TEMP/dist"
           cp -R templates "$RUNNER_TEMP/$dir"
-          cd "$RUNNER_TEMP"
           case "$dir" in
-            *-windows-*)
-              cp "$GITHUB_WORKSPACE/$release/fsm.exe" "$dir"
-              7z a -tzip "dist/$dir.zip" "$dir" > /dev/null ;;
-            *)
-              cp "$GITHUB_WORKSPACE/$release/fsm" "$dir"
-              tar czf "dist/$dir.tar.gz" "$dir" ;;
+            *-windows-*) cp "$release/fsm.exe" "$RUNNER_TEMP/$dir" ;;
+            *) cp "$release/fsm" "$RUNNER_TEMP/$dir" ;;
+          esac
+          echo "PACKAGE=$RUNNER_TEMP/$dir" >> "$GITHUB_ENV"
+
+      # The executable as shipped, with the templates next to it: its version, and what it generates.
+      - name: Check the packaged executable
+        shell: bash
+        run: |
+          case "${{ matrix.platform }}" in
+            windows-*) cargo xtask verify "$PACKAGE/fsm.exe" ;;
+            *) cargo xtask verify "$PACKAGE/fsm" ;;
           esac
 
-      - uses: actions/upload-artifact@v7
+      - name: Archive
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          dir=$(basename "$PACKAGE")
+          case "$dir" in
+            *-windows-*) 7z a -tzip "dist/$dir.zip" "$dir" > /dev/null ;;
+            *) tar czf "dist/$dir.tar.gz" "$dir" ;;
+          esac
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.platform }}
           path: ${{ runner.temp }}/dist/*
@@ -82,11 +112,11 @@ jobs:
 
   assets:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@807c3e19403fc1e274490ad35856ac39b69c19a1 # 1.97.0, as rust-toolchain.toml
         with:
           targets: wasm32-unknown-unknown
 
@@ -94,7 +124,7 @@ jobs:
       - name: Check the library builds for WebAssembly
         run: cargo build --lib --release --target wasm32-unknown-unknown --locked --no-default-features
 
-      - name: Package the templates, the schemas, the test cases and the UML conformance
+      - name: Package the templates, the schemas, the test cases, the UML conformance and the dependencies
         run: |
           version=${GITHUB_REF_NAME#v}
           mkdir -p "$RUNNER_TEMP/dist"
@@ -102,23 +132,49 @@ jobs:
           tar czf "$RUNNER_TEMP/dist/fsm-schemas-$version.tar.gz" schemas
           tar czf "$RUNNER_TEMP/dist/fsm-cases-$version.tar.gz" -C tests cases
           tar czf "$RUNNER_TEMP/dist/fsm-docs-$version.tar.gz" docs/UML-CONFORMANCE.md docs/conformance
+          cargo xtask deps > "$RUNNER_TEMP/dist/fsm-dependencies-$version.md"
 
-      - uses: actions/upload-artifact@v7
+      - name: The release notes, from CHANGELOG.md
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          awk -v v="$version" '/^## / { on = index($0, "## " v " ") == 1; next } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: assets
           path: ${{ runner.temp }}/dist/*
           if-no-files-found: error
 
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notes
+          path: ${{ runner.temp }}/notes.md
+          if-no-files-found: error
+
   release:
     needs: [build, assets]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: ${{ runner.temp }}/dist
           merge-multiple: true
+
+      - name: SHA256SUMS
+        run: |
+          mv "$RUNNER_TEMP/dist/notes.md" "$RUNNER_TEMP/notes.md"
+          cd "$RUNNER_TEMP/dist"
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/dist/*
 
       - name: Attach the builds to the release
         env:
@@ -129,6 +185,7 @@ jobs:
           assets=("$RUNNER_TEMP"/dist/*)
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "${assets[@]}" --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
           else
-            gh release create "$GITHUB_REF_NAME" "${assets[@]}" --title "fsm-cli $version" --generate-notes
+            gh release create "$GITHUB_REF_NAME" "${assets[@]}" --title "fsm-cli $version" --notes-file "$RUNNER_TEMP/notes.md"
           fi

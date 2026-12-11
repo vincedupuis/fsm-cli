@@ -1,0 +1,5 @@
+# The Rust release fsm is built and tested with, so that a release doesn't depend on when it was built. The
+# workflows install the same one: change it there too (.github/workflows, dtolnay/rust-toolchain's branch).
+[toolchain]
+channel = "1.97.0"
+components = ["clippy", "rustfmt"]
