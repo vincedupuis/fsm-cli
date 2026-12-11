@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "BadTopState",
+  "x": "40",
+  "width": null,
+  "group": "g",
+  "size": 10,
+  "regionLayout": "rows",
+  "transitions": {},
+  "elements": []
+}

@@ -11,7 +11,9 @@ use crate::checked::Checked;
 use crate::codemodel::{CodeModel, Options, to_code_model};
 use crate::format::{is_old_format, read_machine};
 use crate::layout::read_layout;
-use crate::model::{FsmModel, MachineAtOnce, SubmachineInfo, VertexType, has_default_entry, machine_connection_points};
+use crate::model::{
+    FsmModel, MachineAtOnce, ModelIndex, SubmachineInfo, VertexType, has_default_entry, machine_connection_points,
+};
 use crate::paths::{display, resolve};
 use crate::render::{Renderer, TemplateError};
 use crate::validation::{Severity, at_once, validate};
@@ -181,7 +183,7 @@ impl Loader<'_> {
                 let sub = &loaded.model;
                 let found = SubmachineInfo {
                     found: true,
-                    name: sub.name.clone(),
+                    name: sub.name().to_string(),
                     points: machine_connection_points(sub),
                     default_entry: has_default_entry(sub),
                     at_once: loaded.at_once.clone(),
@@ -290,13 +292,12 @@ impl Loader<'_> {
 }
 
 /// The ids of a machine's own points by their names in the file (the first of a name used twice), which connection
-/// point references name: not rebuilt from the names, as an id already taken (a point named `initial`, beside the
-/// machine's initial pseudostate) gets `~2`.
+/// point references name: not rebuilt from the names, as an id already taken gets `~2`.
 pub(crate) fn machine_points(model: &FsmModel) -> HashMap<String, String> {
-    let top: HashSet<&str> = model.regions.iter().map(|r| r.id.as_str()).collect();
+    let ix = ModelIndex::new(model);
     let mut out = HashMap::new();
-    for v in &model.vertices {
-        if matches!(v.vtype, VertexType::EntryPoint | VertexType::ExitPoint) && top.contains(v.parent.as_str()) {
+    for (i, v) in model.vertices.iter().enumerate() {
+        if ix.is_machine_point(i) {
             out.entry(v.name.clone()).or_insert_with(|| v.id.clone());
         }
     }

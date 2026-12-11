@@ -1,14 +1,26 @@
 {
   "version": 1,
+  "x": 0,
+  "y": 0,
+  "width": 740,
+  "height": 350,
   "points": [
     {
       "name": "quick",
-      "x": 422,
-      "y": 190
+      "x": -8,
+      "y": 172,
+      "transitions": [
+        {
+          "target": "Running",
+          "bends": [
+            { "x": 430, "y": 180 }
+          ]
+        }
+      ]
     },
     {
       "name": "done",
-      "x": 600,
+      "x": 732,
       "y": 92
     }
   ],
@@ -17,15 +29,15 @@
     {
       "name": "here*",
       "x": 20,
-      "y": 260,
+      "y": 250,
       "width": 330,
       "height": 78,
       "color": "#0090ff"
     },
     {
       "name": "uml*",
-      "x": 400,
-      "y": 260,
+      "x": 390,
+      "y": 250,
       "width": 330,
       "height": 50,
       "color": "#8b8d98"

@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "x": 40,
+  "y": 60,
+  "width": 720,
+  "height": 460,
+  "color": "#0090ff",
+  "itemColors": {
+    "background": "#30a46c",
+    "exit": "#e5484d"
+  },
+  "transitions": [
+    {
+      "trigger": "reset",
+      "target": "Player",
+      "bends": [
+        {
+          "x": 640,
+          "y": -40
+        }
+      ]
+    },
+    {
+      "trigger": "restart",
+      "target": "Player"
+    },
+    {
+      "trigger": "home",
+      "target": "Idle",
+      "bends": [
+        {
+          "x": 250,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "trigger": "again",
+      "target": "Player.resume",
+      "bends": [
+        {
+          "x": -40,
+          "y": 240
+        },
+        {
+          "x": -40,
+          "y": 388
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "name": "resume",
+      "x": -8,
+      "y": 380
+    },
+    {
+      "name": "failed",
+      "x": 712,
+      "y": 380,
+      "color": "#e5484d"
+    }
+  ],
+  "regions": [
+    {
+      "name": "audio",
+      "size": 150,
+      "initial": {
+        "x": 50,
+        "y": 160
+      },
+      "elements": [
+        {
+          "name": "Mute",
+          "x": 150,
+          "y": 142,
+          "width": 120,
+          "height": 56
+        },
+        {
+          "name": "Sound",
+          "x": 430,
+          "y": 142,
+          "width": 120,
+          "height": 56
+        },
+        {
+          "name": "final1*",
+          "x": 625,
+          "y": 157
+        }
+      ]
+    },
+    {
+      "name": "video",
+      "initial": {
+        "x": 50,
+        "y": 308
+      },
+      "history": {
+        "x": 197,
+        "y": 375
+      },
+      "elements": [
+        {
+          "name": "Idle",
+          "x": 150,
+          "y": 290,
+          "width": 120,
+          "height": 56
+        },
+        {
+          "name": "Playing",
+          "x": 430,
+          "y": 290,
+          "width": 120,
+          "height": 56,
+          "transitions": [
+            {
+              "trigger": "error",
+              "target": "Player.failed",
+              "bends": [
+                {
+                  "x": 490,
+                  "y": 388
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ use crate::format::split_events;
 use crate::json;
 use crate::layout::{Layout, RegionLayout, VertexLayout, Xy, is_color};
 use crate::model::{
-    FsmModel, MachineKind, PointKind, Transition, TransitionKind, UNRESOLVED, Vertex, VertexType, js_trim,
+    FsmModel, MachineKind, PointKind, TOP, Transition, TransitionKind, UNRESOLVED, Vertex, VertexType, js_trim,
 };
 
 pub const NAME_HEIGHT: f64 = 24.0;
@@ -32,6 +32,33 @@ pub struct Rect {
 impl Rect {
     pub fn center(&self) -> Xy {
         Xy { x: self.x + self.w / 2.0, y: self.y + self.h / 2.0 }
+    }
+}
+
+/// The bounds of the points added.
+struct Bounds {
+    x1: f64,
+    y1: f64,
+    x2: f64,
+    y2: f64,
+}
+
+impl Default for Bounds {
+    fn default() -> Bounds {
+        Bounds { x1: f64::INFINITY, y1: f64::INFINITY, x2: f64::NEG_INFINITY, y2: f64::NEG_INFINITY }
+    }
+}
+
+impl Bounds {
+    fn add(&mut self, x: f64, y: f64) {
+        self.x1 = self.x1.min(x);
+        self.y1 = self.y1.min(y);
+        self.x2 = self.x2.max(x);
+        self.y2 = self.y2.max(y);
+    }
+
+    fn rect(&self) -> Rect {
+        Rect { x: self.x1, y: self.y1, w: self.x2 - self.x1, h: self.y2 - self.y1 }
     }
 }
 
@@ -73,8 +100,8 @@ pub struct Diagram<'a> {
     pub model: &'a FsmModel,
     pub layout: &'a Layout,
     vertices: HashMap<&'a str, usize>,
-    /// Region id → its state and its index there (None: the machine's).
-    region_owner: HashMap<&'a str, Option<(usize, usize)>>,
+    /// Region id → its state and its index there.
+    region_owner: HashMap<&'a str, (usize, usize)>,
 }
 
 /// `Math.round`-like rounding to 0.1, as the drawing writes numbers.
@@ -130,6 +157,12 @@ fn is_wide(c: char) -> bool {
     matches!(c as u32,
         0x1100..=0x115F | 0x2E80..=0x303E | 0x3041..=0x33FF | 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0xA000..=0xA4CF
         | 0xAC00..=0xD7A3 | 0xF900..=0xFAFF | 0xFE30..=0xFE4F | 0xFF00..=0xFF60 | 0xFFE0..=0xFFE6)
+}
+
+/// What a submachine state shows after its name: the machine's name, which is its file's.
+fn machine_label(href: &str) -> &str {
+    let file = href.rsplit('/').next().unwrap_or(href);
+    file.strip_suffix(".fsm").unwrap_or(file)
 }
 
 /// A name as the drawing shows it: nothing for a generated one (ending with `*`).
@@ -216,13 +249,10 @@ pub fn transition_label_items(model: &FsmModel, t: &Transition) -> Vec<(&'static
 impl<'a> Diagram<'a> {
     pub fn new(model: &'a FsmModel, layout: &'a Layout) -> Diagram<'a> {
         let mut d = Diagram { model, layout, vertices: HashMap::new(), region_owner: HashMap::new() };
-        for r in &model.regions {
-            d.region_owner.insert(&r.id, None);
-        }
         for (i, v) in model.vertices.iter().enumerate() {
             d.vertices.insert(&v.id, i);
             for (k, r) in v.regions.iter().enumerate() {
-                d.region_owner.insert(&r.id, Some((i, k)));
+                d.region_owner.insert(&r.id, (i, k));
             }
         }
         d
@@ -251,11 +281,7 @@ impl<'a> Diagram<'a> {
     /// The state that directly contains a vertex (through a region, or on its border).
     pub fn owner_state(&self, vi: usize) -> Option<usize> {
         let v = &self.model.vertices[vi];
-        if self.is_border(v) {
-            self.vertex(&v.parent)
-        } else {
-            self.region_owner.get(&*v.parent).copied().flatten().map(|(o, _)| o)
-        }
+        if self.is_border(v) { self.vertex(&v.parent) } else { self.region_owner.get(&*v.parent).map(|&(o, _)| o) }
     }
 
     /// The states containing a vertex, innermost first.
@@ -336,6 +362,18 @@ impl<'a> Diagram<'a> {
             .into_iter()
             .flat_map(|(line, color)| comment_lines(&line, w - 16.0).into_iter().map(move |l| (l, color.clone())))
             .collect()
+    }
+
+    /// A state's name as its name compartment shows it: the machine's top state's says that the machine is a protocol
+    /// one (UML 14.4.4.1), and a submachine state's names its machine.
+    pub fn title(&self, vi: usize) -> String {
+        let v = &self.model.vertices[vi];
+        let name = shown(&v.name);
+        match v.submachine.as_deref().filter(|s| !s.is_empty()) {
+            Some(s) => format!("{name} : {}", machine_label(s)),
+            None if vi == TOP && self.model.kind == MachineKind::Protocol => format!("{name} «protocol»"),
+            None => name.to_string(),
+        }
     }
 
     /// Whether a state's invariant is shown under its name, in square brackets (a protocol state's, UML 14.4.4.1);
@@ -563,25 +601,43 @@ impl<'a> Diagram<'a> {
 
     /// Bounds of everything drawn, including captions and transition labels.
     pub fn content_bounds(&self) -> Rect {
-        let model = self.model;
-        if model.vertices.is_empty() {
-            return Rect { x: 0.0, y: 0.0, w: 400.0, h: 300.0 };
-        }
-        let (mut x1, mut y1, mut x2, mut y2) = (f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY);
-        let mut add = |x: f64, y: f64| {
-            x1 = x1.min(x);
-            y1 = y1.min(y);
-            x2 = x2.max(x);
-            y2 = y2.max(y);
+        let mut bounds = Bounds::default();
+        self.add_drawn(|_| true, &mut |x, y| bounds.add(x, y));
+        bounds.rect()
+    }
+
+    /// Bounds of what is drawn inside the machine's top state, in finite places: everything but itself, its points, and
+    /// the transitions from and to them, whose bend points only count. None when there is nothing.
+    pub fn inside_bounds(&self) -> Option<Rect> {
+        let top = self.model.top();
+        let inside = |i: usize| {
+            i != TOP && !(self.is_border(&self.model.vertices[i]) && self.model.vertices[i].parent == top.id)
         };
-        for (i, v) in model.vertices.iter().enumerate() {
+        let mut bounds = Bounds::default();
+        let mut add = |x: f64, y: f64| {
+            if x.is_finite() && y.is_finite() {
+                bounds.add(x, y);
+            }
+        };
+        self.add_drawn(inside, &mut add);
+        for p in (0..self.model.transitions.len()).flat_map(|ti| self.bends(ti)) {
+            add(p.x, p.y);
+        }
+        (bounds.x1 <= bounds.x2).then(|| bounds.rect())
+    }
+
+    /// Gives `add` the corners of what is drawn of the vertices `drawn`, and of the transitions between them.
+    fn add_drawn(&self, drawn: impl Fn(usize) -> bool, add: &mut impl FnMut(f64, f64)) {
+        let model = self.model;
+        for (i, v) in model.vertices.iter().enumerate().filter(|&(i, _)| drawn(i)) {
             let b = self.rect(i);
             add(b.x, b.y);
             let caption = (!v.invariant.is_empty() && !self.invariant_inside(i))
                 || (!shown(&v.name).is_empty() && v.vtype != VertexType::State);
             add(b.x + b.w, b.y + b.h + if caption { 16.0 } else { 0.0 });
         }
-        for (ti, t) in model.transitions.iter().enumerate() {
+        let end = |id: &str| self.vertex(id).is_none_or(&drawn);
+        for (ti, t) in model.transitions.iter().enumerate().filter(|(_, t)| end(&t.source) && end(&t.target)) {
             let Some(pts) = self.route(ti) else { continue };
             for p in &pts {
                 add(p.x, p.y);
@@ -599,7 +655,6 @@ impl<'a> Diagram<'a> {
                 add(x0 + w, label_line_y(lp, lines.len() - 1, lines.len()) + 4.0);
             }
         }
-        Rect { x: x1, y: y1, w: x2 - x1, h: y2 - y1 }
     }
 
     /// Vertices in drawing order: outer ones first, border points above their state.
@@ -614,7 +669,8 @@ impl<'a> Diagram<'a> {
         order.into_iter().map(|(i, _)| i).collect()
     }
 
-    /// What a comment's anchors are attached to (those that name nothing, or the machine, left out), in order.
+    /// What a comment's anchors are attached to (those that name nothing, or the machine's top state, around every
+    /// comment, left out), in order.
     pub fn attached(&self, vi: usize) -> Vec<Attached> {
         let model = self.model;
         let mut used = HashSet::new();
@@ -643,7 +699,7 @@ impl<'a> Diagram<'a> {
                 }
                 continue;
             }
-            if *a == model.name {
+            if a == model.name() {
                 continue;
             }
             if let Some(v) = self.resolve(a) {
@@ -665,8 +721,7 @@ impl<'a> Diagram<'a> {
         (0..model.vertices.len()).find(|&i| {
             let v = &model.vertices[i];
             (matches!(v.vtype, VertexType::Initial | VertexType::ShallowHistory | VertexType::DeepHistory)
-                || self.is_border(v)
-                || self.is_machine_point(v))
+                || self.is_border(v))
                 && self.reference(i) == reference
         })
     }
@@ -678,11 +733,6 @@ impl<'a> Diagram<'a> {
             Some(v) => self.model.vertices[v].id.clone(),
             None => format!("{UNRESOLVED}{reference}"),
         }
-    }
-
-    fn is_machine_point(&self, v: &Vertex) -> bool {
-        matches!(v.vtype, VertexType::EntryPoint | VertexType::ExitPoint)
-            && self.region_owner.get(&*v.parent).is_some_and(|o| o.is_none())
     }
 
     /// A region of a state by its name.
@@ -701,34 +751,20 @@ impl<'a> Diagram<'a> {
             VertexType::Initial => "initial",
             VertexType::ShallowHistory => "history",
             VertexType::DeepHistory => "deepHistory",
-            _ if self.is_border(v) => {
+            _ => {
                 let owner = self.vertex(&v.parent).map(|p| self.model.vertices[p].name.as_str()).unwrap_or("");
                 let name = if v.vtype == VertexType::ConnectionPointRef { &v.point_ref } else { &v.name };
                 return format!("{owner}.{name}");
             }
-            _ => return format!("{}.{}", self.model.name, v.name),
         };
         // The owner of a region's pseudostates: the region when it is named (always, when there are several), else
-        // its state, or the machine.
-        let owner = match self.region_owner.get(&*v.parent).copied().flatten() {
-            Some((s, k)) => {
-                let st = &self.model.vertices[s];
-                if st.regions.len() > 1 || !st.regions[k].name.is_empty() {
-                    st.regions[k].name.clone()
-                } else {
-                    st.name.clone()
-                }
-            }
-            None => {
-                let r = self.model.regions.iter().find(|r| r.id == v.parent);
-                if self.model.regions.len() > 1 || r.is_some_and(|r| !r.name.is_empty()) {
-                    r.map(|r| r.name.clone()).unwrap_or_default()
-                } else {
-                    self.model.name.clone()
-                }
-            }
-        };
-        format!("{owner}.{key}")
+        // its state.
+        let owner = self.region_owner.get(&*v.parent).map(|&(s, k)| {
+            let st = &self.model.vertices[s];
+            let named = st.regions.len() > 1 || !st.regions[k].name.is_empty();
+            if named { st.regions[k].name.as_str() } else { st.name.as_str() }
+        });
+        format!("{}.{key}", owner.unwrap_or(""))
     }
 
     /// The dashed lines (from, to) linking a comment to what it is attached to.

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "TopState",
+  "type": "behavioral",
+  "entry": "powerUp()",
+  "exit": "powerDown()",
+  "transitions": [
+    { "type": "internal", "trigger": "volume", "action": "setVolume()" },
+    { "type": "external", "trigger": "reset", "target": "TopState" }
+  ],
+  "points": [
+    {
+      "name": "resume",
+      "type": "entryPoint",
+      "transitions": [
+        { "type": "local", "target": "TopState.history" }
+      ]
+    },
+    { "name": "failed", "type": "exitPoint" }
+  ],
+  "initial": { "target": "Idle" },
+  "history": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "here*",
+      "type": "comment",
+      "text": "Here the machine is a composite state,\nits top state: it has behaviors and\ntransitions, and the machine's entry\nand exit points are on its border."
+    },
+    {
+      "name": "uml*",
+      "type": "comment",
+      "text": "UML: a machine isn't a state. The same\nmachine has only this composite state\nin it, entered when it starts."
+    },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "play", "target": "Playing" }
+      ]
+    },
+    {
+      "name": "Playing",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "error", "target": "TopState.failed" }
+      ]
+    }
+  ]
+}

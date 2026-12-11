@@ -10,6 +10,8 @@
 //!   entry of the other regions. Choices become `choice` steps evaluated at run
 //!   time. Junctions are static: they are expanded into one transition per
 //!   path, with the guards combined.
+//! - The machine's top state is a state of the code only when it does something (`top_state_acts`); otherwise its
+//!   regions are the machine's top-level regions.
 //! - Joins become a transition that needs all its source states completed.
 //! - Guards are trees (`Condition`), never text in some target language.
 
@@ -18,9 +20,9 @@ use std::rc::Rc;
 
 use serde::{Serialize, Serializer};
 
-use crate::checked::{Checked, Entered, Exits};
+use crate::checked::{Checked, CheckedTransition, Entered, Exits};
 use crate::expressions::{self as expr, Condition};
-use crate::model::{FsmModel, MachineKind, ModelIndex, PointKind, TransitionKind, VertexType, js_trim};
+use crate::model::{FsmModel, MachineKind, ModelIndex, OUTSIDE, PointKind, TOP, TransitionKind, VertexType, js_trim};
 use crate::tables::{CodeTables, to_tables};
 
 // ------------------------------------------------------------------ code model
@@ -153,6 +155,8 @@ pub struct CodeState {
     pub parent_index: i64,
     pub depth: usize,
     pub regions: Vec<Ref>,
+    /// It is the machine's top state, which is here only when it does something.
+    pub top: bool,
     /// Own entry: entry behavior, starting do activities and timers.
     pub entry: Vec<Step>,
     /// Own exit: stopping the submachine, timers and do activities, then the exit behavior.
@@ -213,6 +217,13 @@ pub struct CodeCandidate {
     pub label: String,
 }
 
+impl CodeCandidate {
+    /// Nothing can disable it: the candidates after it are never taken.
+    fn unconditional(&self) -> bool {
+        self.guard.is_none() && self.precondition.is_none() && self.requires.is_empty()
+    }
+}
+
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CodeTransition {
@@ -225,7 +236,8 @@ pub struct CodeTransition {
     /// Pseudostates the transition goes through, in the order reached: those of its own way through junctions, and
     /// those of every branch of its choices.
     pub via: Vec<CodeVia>,
-    /// `external`, `internal`, `local`, `join` or `exitPoint`.
+    /// `external`, `internal`, `local`, `join`, `exitPoint`, or `finish` (the top state completing finishes the
+    /// machine).
     pub kind: &'static str,
     /// Main source state; the transition is skipped when it is no longer active.
     pub source: Ref,
@@ -343,6 +355,8 @@ pub struct CodeFeatures {
     /// The machine can be started by default: every top-level region has an initial pseudostate. Without it, it is
     /// entered through its entry points only.
     pub default_entry: bool,
+    /// The machine's top state is one of the states.
+    pub top_state: bool,
     pub timers: bool,
     /// A submachine uses time events, itself or through its own submachines.
     pub submachine_timers: bool,
@@ -384,6 +398,7 @@ pub enum Step {
     StartSubmachine { state: String, state_index: usize, point: Option<String> },
     StopSubmachine { state: String, state_index: usize },
     ExitMachine { point: String },
+    FinishMachine,
     Terminate,
     Check { constraint: &'static str, element: String, condition: Condition },
     Transition { id: String, label: String },
@@ -406,6 +421,7 @@ impl Step {
             Step::StartSubmachine { .. } => "startSubmachine",
             Step::StopSubmachine { .. } => "stopSubmachine",
             Step::ExitMachine { .. } => "exitMachine",
+            Step::FinishMachine => "finishMachine",
             Step::Terminate => "terminate",
             Step::Check { .. } => "check",
             Step::Transition { .. } => "transition",
@@ -460,12 +476,35 @@ fn without_generated_names(model: &FsmModel) -> FsmModel {
             }
         }
     }
-    for r in &mut m.regions {
-        if r.name.ends_with('*') {
-            r.name.clear();
-        }
-    }
+    m.vertices[TOP].name = model.name().to_string();
     m
+}
+
+/// Whether the machine's top state does something, so that the code needs it as a state: behaviors, deferred events, an
+/// invariant, transitions of its own, or into it other than when the machine starts, a state test of it; or it has
+/// several regions and is left from inside, through one of its exit points (the transitions of the other regions fire
+/// first). Otherwise it is active exactly when the machine runs, and says nothing.
+fn top_state_acts(checked: &Checked) -> bool {
+    let model = &checked.model;
+    let ix = ModelIndex::new(model);
+    let top = &checked.vertices[TOP];
+    let point = |v: usize, t: VertexType| ix.is_machine_point(v) && ix.v(v).vtype == t;
+    let entered = |t: &CheckedTransition| {
+        (t.target == TOP || point(t.target, VertexType::EntryPoint)) && !point(t.source, VertexType::EntryPoint)
+    };
+    let left = |t: &CheckedTransition| model.top().regions.len() > 1 && point(t.target, VertexType::ExitPoint);
+    let tests = |c: &Option<Condition>| c.as_ref().is_some_and(|c| c.state_tests().iter().any(|s| s == model.name()));
+    !top.entry.is_empty()
+        || !top.exit.is_empty()
+        || !top.activities.is_empty()
+        || !model.top().deferrable.is_empty()
+        || !top.outgoing.is_empty()
+        || checked
+            .transitions
+            .iter()
+            .any(|t| entered(t) || left(t) || tests(&t.selector) || tests(&t.precondition) || tests(&t.postcondition))
+        || top.invariant.is_some()
+        || checked.vertices.iter().any(|v| tests(&v.invariant))
 }
 
 // ------------------------------------------------------------------ helpers
@@ -688,6 +727,9 @@ struct Builder<'a> {
     checked: &'a Checked,
     options: &'a Options,
     ix: ModelIndex<'a>,
+    /// The machine's top state is a state of the code (`top_state_acts`).
+    top: bool,
+    /// The outermost regions of the code: the one around the top state, or the top state's.
     top_region_ids: Vec<&'a str>,
     state_list: Vec<usize>,
     region_list: Vec<RegionEntry<'a>>,
@@ -714,12 +756,18 @@ struct Builder<'a> {
 
 impl<'a> Builder<'a> {
     fn new(model: &'a FsmModel, checked: &'a Checked, options: &'a Options) -> Builder<'a> {
+        let top = top_state_acts(checked);
         Builder {
             model,
             checked,
             options,
             ix: ModelIndex::new(model),
-            top_region_ids: model.regions.iter().map(|r| r.id.as_str()).collect(),
+            top,
+            top_region_ids: if top {
+                vec![OUTSIDE]
+            } else {
+                model.top().regions.iter().map(|r| r.id.as_str()).collect()
+            },
             state_list: Vec::new(),
             region_list: Vec::new(),
             state_index: vec![None; model.vertices.len()],
@@ -760,9 +808,14 @@ impl<'a> Builder<'a> {
     fn build(mut self) -> CodeModel {
         let m = self.model;
         // Structure, depth first.
-        for (i, r) in m.regions.iter().enumerate() {
-            self.walk(&r.id, &r.name, None, i);
+        if self.top {
+            self.walk(OUTSIDE, "", None, 0);
+        } else {
+            for (i, r) in m.top().regions.iter().enumerate() {
+                self.walk(&r.id, &r.name, None, i);
+            }
         }
+        self.features.top_state = self.top;
         self.name_states();
         self.name_regions();
 
@@ -905,8 +958,8 @@ impl<'a> Builder<'a> {
         }
         let mut code = CodeModel {
             machine: CodeMachine {
-                name: ident(&m.name, "StateMachine"),
-                display_name: m.name.clone(),
+                name: ident(m.name(), "StateMachine"),
+                display_name: m.name().to_string(),
                 kind: m.kind.as_str(),
                 protocol: m.kind == MachineKind::Protocol,
                 context: m.context.clone(),
@@ -954,8 +1007,8 @@ impl<'a> Builder<'a> {
             let mut name = base(v);
             if count[&name] > 1 {
                 // Qualify duplicates with their enclosing states: On_Final, Playing_Idle.
-                let mut path: Vec<String> =
-                    self.ix.ancestors(v).iter().rev().map(|&a| ident(&self.ix.v(a).name, "State")).collect();
+                let around = self.ix.ancestors(v).into_iter().rev().filter(|&a| a != TOP);
+                let mut path: Vec<String> = around.map(|a| ident(&self.ix.v(a).name, "State")).collect();
                 if !path.is_empty() {
                     path.push(name);
                     name = path.join("_");
@@ -970,7 +1023,7 @@ impl<'a> Builder<'a> {
         for r in &self.region_list {
             let name = match r.owner {
                 None => {
-                    if self.model.regions.len() == 1 {
+                    if self.top_region_ids.len() == 1 {
                         "Root".to_string()
                     } else {
                         format!("Root_{}", ident(r.name, &format!("region{}", r.pos + 1)))
@@ -1277,17 +1330,17 @@ impl<'a> Builder<'a> {
         let route = &checked.transitions[t].route;
         let mut steps = self.exits(&route.exits);
         steps.extend(self.effect(t));
-        steps.extend(route.exits_after.map(|o| self.exit_step(o)));
+        // Left through one of its own exit points, the machine is left as a whole (`exitMachine`).
+        steps.extend(route.exits_after.filter(|&o| self.top || o != TOP).map(|o| self.exit_step(o)));
         seq(one(steps), self.enters(&route.enters))
     }
 
     /// Arriving at `v`, which sits directly in `region`: every way on from it goes through it.
     fn reach(&mut self, v: usize, region: &str) -> Vec<Alt> {
         let vx = self.ix.v(v);
-        let machine_point =
-            matches!(vx.vtype, VertexType::EntryPoint | VertexType::ExitPoint) && self.owner(v).is_none();
+        let leaves = vx.vtype == VertexType::ExitPoint && self.ix.is_machine_point(v);
         if matches!(vx.vtype, VertexType::State | VertexType::Final | VertexType::Initial | VertexType::Terminate)
-            || machine_point
+            || leaves
         {
             return self.arrive(v, region);
         }
@@ -1316,12 +1369,11 @@ impl<'a> Builder<'a> {
             }
             VertexType::Final => one(vec![self.enter_step(v)]),
             VertexType::EntryPoint => {
-                let Some(owner) = self.owner(v) else {
-                    return one(Vec::new()); // the machine's own entry point: see entry_point()
-                };
+                let owner = self.owner(v).expect("an entry point is on a state");
                 // Its state is entered, its transitions are taken, then its state's regions are entered. To one of the
                 // state's exit points (its only transition), the state is left at once, and the way goes on from there.
-                let mut steps = vec![self.enter_step(owner)];
+                let here = self.top || owner != TOP;
+                let mut steps = if here { vec![self.enter_step(owner)] } else { Vec::new() };
                 for &t in next {
                     steps.extend(self.effect(t));
                 }
@@ -1330,10 +1382,11 @@ impl<'a> Builder<'a> {
                     .map(|&t| self.target(t))
                     .find(|&g| self.ix.v(g).vtype == VertexType::ExitPoint && self.owner(g) == Some(owner));
                 if let Some(ep) = exit_point {
-                    steps.push(self.exit_step(owner));
-                    let own = [self.via_of(ep)];
-                    let ways = seq(one(steps), self.branches(ep));
-                    return ways.into_iter().map(|a| Alt { via: join_via(&own, &a.via), ..a }).collect();
+                    if here {
+                        steps.push(self.exit_step(owner));
+                    }
+                    let onward = self.reach(ep, region);
+                    return seq(one(steps), onward);
                 }
                 seq(one(steps), self.enters(&self.checked.vertices[v].route.enters))
             }
@@ -1346,7 +1399,7 @@ impl<'a> Builder<'a> {
                 one(vec![self.enter_step(owner), self.start_submachine(owner, Some(point))])
             }
             VertexType::ExitPoint => {
-                if self.owner(v).is_none() {
+                if self.ix.is_machine_point(v) {
                     return one(vec![Step::ExitMachine { point: ident(&vx.name, "exit") }]);
                 }
                 // The owner was exited on the way here; continue with the transitions leaving the point.
@@ -1589,11 +1642,10 @@ impl<'a> Builder<'a> {
                     steps.extend(self.effect(o));
                 }
                 let alts = seq(one(steps), self.enters(&route.enters));
-                let domain = route.domain.as_deref();
                 let via = join_via(&[self.via_of(j)], &union_via(alts.iter().map(|a| &a.via)));
                 let source = requires[0].clone();
                 let name = self.transition_names.take(&ident(&format!("join_{}", names.join("_")), "x"));
-                let steps = self.alts_to_steps(alts, &label, domain.unwrap_or(self.top_region_ids[0]));
+                let steps = self.alts_to_steps(alts, &label, &route.domain);
                 let index = self.transitions.len();
                 self.transitions.push(CodeTransition {
                     index,
@@ -1621,6 +1673,34 @@ impl<'a> Builder<'a> {
         }]
     }
 
+    /// The machine finishing: its top state is left.
+    fn finish(&mut self) -> CodeCandidate {
+        let source = self.state_ref(TOP);
+        let name = self.transition_names.take(&format!("{}_finish", source.name));
+        let label = format!("{} finishes", self.model.name());
+        let index = self.transitions.len();
+        self.transitions.push(CodeTransition {
+            index,
+            id: self.model.top().id.clone(),
+            name: name.clone(),
+            label: label.clone(),
+            via: Vec::new(),
+            kind: "finish",
+            source_index: source.index,
+            exits_index: -1,
+            source,
+            steps: vec![self.exit_step(TOP), Step::FinishMachine],
+        });
+        CodeCandidate {
+            transition: name,
+            transition_index: index,
+            guard: None,
+            precondition: None,
+            requires: Vec::new(),
+            label,
+        }
+    }
+
     // -------------------------------------------------------------- states and regions
 
     fn state(&mut self, v: usize, index: usize) -> CodeState {
@@ -1628,7 +1708,7 @@ impl<'a> Builder<'a> {
         let cv = &self.checked.vertices[v];
         let name = self.state_names[index].clone();
         let is_final = vx.vtype == VertexType::Final;
-        let owner = self.ix.region_owner(&vx.parent).flatten();
+        let owner = self.ix.owner_state(v).filter(|&o| self.top || o != TOP);
         let regions: Vec<Ref> = vx.regions.iter().map(|r| self.region_ref(&r.id)).collect();
         let activities = if is_final {
             Vec::new()
@@ -1712,6 +1792,10 @@ impl<'a> Builder<'a> {
                 handlers[h].candidates.extend(cands.iter().cloned());
             }
         }
+        // Its top state completed, with no transition of its own to take, the machine finishes.
+        if v == TOP && !completion.last().is_some_and(CodeCandidate::unconditional) {
+            completion.push(self.finish());
+        }
         if !any_receive.is_empty() {
             // Events the state defers stay deferred: `all` names none of them.
             let deferred: Vec<&str> = vx.deferrable.iter().map(|d| js_trim(d)).collect();
@@ -1730,10 +1814,7 @@ impl<'a> Builder<'a> {
             }
         }
         for h in &mut handlers {
-            h.exhaustive = h
-                .candidates
-                .last()
-                .is_some_and(|l| l.guard.is_none() && l.precondition.is_none() && l.requires.is_empty());
+            h.exhaustive = h.candidates.last().is_some_and(CodeCandidate::unconditional);
         }
 
         // Submachine states: transitions leaving its exit point references.
@@ -1804,8 +1885,9 @@ impl<'a> Builder<'a> {
             region,
             parent_index: parent.as_ref().map_or(-1, |p| p.index as i64),
             parent,
-            depth: self.ix.ancestors(v).len(),
+            depth: self.ix.ancestors(v).len() - usize::from(!self.top),
             regions,
+            top: v == TOP,
             entry,
             exit,
             activities,
@@ -1847,6 +1929,11 @@ impl<'a> Builder<'a> {
                 let segment = self.segment(out);
                 self.alts_to_steps(segment, &format!("initial of {name}"), id)
             }
+            // The region around the top state.
+            None if id == OUTSIDE && crate::model::has_default_entry(self.model) => {
+                let ways = self.arrive(TOP, id);
+                self.alts_to_steps(ways, &format!("initial of {name}"), id)
+            }
             None => Vec::new(),
         };
         let states = self
@@ -1870,33 +1957,16 @@ impl<'a> Builder<'a> {
 
     fn machine_points(&self, vtype: VertexType) -> Vec<usize> {
         (0..self.model.vertices.len())
-            .filter(|&i| {
-                let v = &self.model.vertices[i];
-                v.vtype == vtype && self.top_region_ids.contains(&v.parent.as_str())
-            })
+            .filter(|&i| self.model.vertices[i].vtype == vtype && self.ix.is_machine_point(i))
             .collect()
     }
 
     fn entry_point(&mut self, v: usize) -> CodeEntryPoint {
         let vx = self.ix.v(v);
-        let outs = &self.checked.vertices[v].outgoing;
-        let checked = self.checked;
-        let mut alts = one(Vec::new());
-        for &t in outs {
-            let ways = self.segment(t);
-            alts = seq(alts, ways);
-        }
-        // The machine is not active yet: each transition enters only the top-level region holding its target; the others
-        // start by default.
-        let entered: HashSet<&str> =
-            outs.iter().flat_map(|&t| checked.transitions[t].route.enters.iter().map(|(r, _)| r.as_str())).collect();
         let name = ident(&vx.name, "entry");
-        let mut steps = self.alts_to_steps(alts, &format!("entry point {name}"), &vx.parent);
-        for r in self.top_region_ids.clone() {
-            if !entered.contains(r) {
-                steps.push(self.enter_region_step(r));
-            }
-        }
+        let outermost = self.top_region_ids[0];
+        let ways = self.arrive(v, outermost);
+        let steps = self.alts_to_steps(ways, &format!("entry point {name}"), outermost);
         CodeEntryPoint { name, id: vx.id.clone(), steps }
     }
 }

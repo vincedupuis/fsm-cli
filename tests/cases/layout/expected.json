@@ -35,6 +35,51 @@
       "severity": "warning"
     }
   ],
+  "BadTopState.fsm": [],
+  "BadTopState.fsm.layout": [
+    {
+      "id": "",
+      "line": 3,
+      "message": "Unknown field 'name' in the layout.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 4,
+      "message": "Field 'x' must be a number.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 5,
+      "message": "Field 'width' must be a number.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 6,
+      "message": "Unknown field 'group' in the layout.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 7,
+      "message": "Unknown field 'size' in the layout.",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 8,
+      "message": "Field 'regionLayout' must be \"horizontal\" or \"vertical\".",
+      "severity": "warning"
+    },
+    {
+      "id": "",
+      "line": 9,
+      "message": "Field 'transitions' must be a list.",
+      "severity": "warning"
+    }
+  ],
   "FormatName.fsm": [],
   "Full.fsm": [],
   "Minimal.fsm": [],
@@ -185,6 +230,15 @@
       "id": "",
       "line": 6,
       "message": "Field 'x' must be a number.",
+      "severity": "warning"
+    }
+  ],
+  "TopState.fsm": [],
+  "TopState.fsm.layout": [
+    {
+      "id": "",
+      "line": 36,
+      "message": "'TopState' has no transition 'gone' to 'A' left in the model.",
       "severity": "warning"
     }
   ],

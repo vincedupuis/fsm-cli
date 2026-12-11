@@ -252,8 +252,7 @@ mod tests {
 
     #[test]
     fn a_submachine_point_named_like_its_initial_pseudostate() {
-        // Sub's point `initial` has the id `Sub.initial~2` (its initial pseudostate took `Sub.initial`), and is refused:
-        // `<owner>.initial` is a reference to the initial pseudostate.
+        // Refused: `<owner>.initial` is a reference to the initial pseudostate.
         let main = r#"{ "version": 1, "name": "Main", "type": "behavioral", "initial": { "target": "A" },
   "elements": [
     { "name": "A", "type": "state", "transitions": [{ "type": "external", "trigger": "go", "target": "U.initial" }] },
@@ -267,7 +266,7 @@ mod tests {
         let messages: Vec<&str> =
             r["issues"].as_array().unwrap().iter().map(|i| i["message"].as_str().unwrap()).collect();
         assert!(messages.contains(&"A point cannot be named 'initial'."), "{r}");
-        assert!(r["issues"].as_array().unwrap().iter().any(|i| i["id"] == "Sub.initial~2"), "{r}");
+        assert!(r["issues"].as_array().unwrap().iter().any(|i| i["id"] == "Sub.initial"), "{r}");
     }
 
     #[test]

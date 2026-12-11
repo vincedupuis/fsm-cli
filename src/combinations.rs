@@ -69,7 +69,7 @@ impl Machines {
             "Sub.fsm".to_string(),
             SubmachineInfo {
                 found: true,
-                name: sub.name.clone(),
+                name: sub.name().to_string(),
                 points: machine_connection_points(&sub),
                 default_entry: has_default_entry(&sub),
                 at_once: at_once(&sub, &HashMap::new()),

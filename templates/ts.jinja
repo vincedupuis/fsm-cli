@@ -69,6 +69,8 @@ this.submachines[{{ s.stateIndex }}].start?.(); // {{ s.state }}
 this.submachines[{{ s.stateIndex }}].stop(); // {{ s.state }}
 {% elif s.kind == "exitMachine" %}
 this.exitMachine({{ s.point | quote }});
+{% elif s.kind == "finishMachine" %}
+this.finishMachine();
 {% elif s.kind == "terminate" %}
 this.terminate();
 {% elif s.kind == "check" %}
@@ -125,7 +127,7 @@ import type { {{ sub.name }}Actions } from './{{ sub.name }}Actions';
 export type {{ machine.name }}Event = {{ events | map(attribute="name") | map("quote") | join(" | ") or "never" }};
 
 /** States of {{ machine.displayName }}. */
-export type {{ machine.name }}State = {{ states | map(attribute="name") | map("quote") | join(" | ") or "never" }};
+export type {{ machine.name }}State = {{ states | rejectattr("top") | map(attribute="name") | map("quote") | join(" | ") or "never" }};
 
 /** Do activities, the submachines' named by the submachine state leading to them; report their end with activityDone(). */
 export type {{ machine.name }}Activity = {{ (activities | map("quote") | list + submachineActivities | map(attribute="name") | map("quote") | list) | join(" | ") or "never" }};
@@ -242,7 +244,7 @@ const FIRED = 2;
 const COMPLETION = 0;
 const EXIT_POINT = 1;
 
-const STATE_NAMES: readonly {{ machine.name }}State[] = [{{ states | map(attribute="name") | map("quote") | join(", ") }}];
+const STATE_NAMES: readonly {{ "string" if features.topState else machine.name ~ "State" }}[] = [{{ states | map(attribute="name") | map("quote") | join(", ") }}];
 /** Id of each state in the .fsm file, for tracing. */
 const STATE_IDS: readonly string[] = [{{ states | map(attribute="id") | map("quote") | join(", ") }}];
 /** Region containing each state. */
@@ -255,6 +257,10 @@ const TOP_REGIONS: readonly number[] = [{{ topRegions | map(attribute="index") |
 const IS_FINAL: readonly boolean[] = [{{ states | map(attribute="isFinal") | map("lower") | join(", ") }}];
 /** When each state completes. */
 const COMPLETES: readonly string[] = [{{ states | map(attribute="completes") | map("quote") | join(", ") }}];
+{% if features.topState %}
+/** The machine's top state. */
+const TOP_STATE = {{ (states | selectattr("top") | first).index }};
+{% endif %}
 {% if features.activities %}
 const STATE_ACTIVITIES: readonly (readonly string[])[] = [{% for s in states %}{{ ", " if not loop.first }}[{{ s.activities | map("quote") | join(", ") }}]{% endfor %}];
 {% endif %}
@@ -497,7 +503,12 @@ export class {{ machine.name }} {
   }
 
   get activeStates(): {{ machine.name }}State[] {
+{% if features.topState %}
+    // The machine's top state, active as long as it runs, isn't listed.
+    return STATE_NAMES.filter((_, s) => s !== TOP_STATE && this.isActive(s)) as {{ machine.name }}State[];
+{% else %}
     return STATE_NAMES.filter((_, s) => this.isActive(s));
+{% endif %}
   }
 
   /** Every top-level region reached a final state. */
@@ -849,6 +860,14 @@ export class {{ machine.name }} {
     for (const region of TOP_REGIONS) this.exitRegion(region);
     this.options.onExitPoint?.(point);
   }
+{% if features.topState %}
+
+  /** The machine's top state has completed. */
+  private finishMachine(): void {
+    this.finished = true;
+    this.options.onFinished?.();
+  }
+{% endif %}
 {% if features.terminate %}
 
   private terminate(): void {

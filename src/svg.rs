@@ -216,7 +216,7 @@ pub fn svg(model: &FsmModel, layout: &Layout) -> String {
         f((b.w + pad * 2.0).ceil()),
         f((b.h + pad * 2.0).ceil())
     );
-    let title = if model.name.is_empty() { "State machine" } else { &model.name };
+    let title = if model.name().is_empty() { "State machine" } else { model.name() };
     out += &format!("<title>{}</title>\n", esc(title));
     out += &format!("<style>{CSS}</style>\n");
     out += &format!("<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"#fff\"/>\n", f(x), f(y), f(w), f(h));
@@ -295,12 +295,6 @@ fn tint(c: &str) -> String {
     format!("#{}{}{}", mix(1), mix(3), mix(5))
 }
 
-/// What a submachine state shows after its name: the machine's name, which is its file's.
-fn machine_label(href: &str) -> &str {
-    let file = href.rsplit('/').next().unwrap_or(href);
-    file.strip_suffix(".fsm").unwrap_or(file)
-}
-
 fn vertex(out: &mut String, d: &Diagram, vi: usize, fills: &mut usize) {
     let model = d.model;
     let v = &model.vertices[vi];
@@ -353,10 +347,7 @@ fn vertex(out: &mut String, d: &Diagram, vi: usize, fills: &mut usize) {
                 f(h)
             ));
             let submachine = v.submachine.as_deref().filter(|s| !s.is_empty());
-            let title = match submachine {
-                Some(s) => format!("{} : {}", shown(&v.name), machine_label(s)),
-                None => shown(&v.name).to_string(),
-            };
+            let title = d.title(vi);
             let centered = regions.is_empty() && lines.is_empty();
             let inv = d.invariant_inside(vi);
             let inv_text = if inv { format!("[{}]", v.invariant) } else { String::new() };

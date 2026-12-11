@@ -105,7 +105,7 @@ Its JSON Schema is [`schemas/fsm.schema.json`](schemas/fsm.schema.json) (draft-0
 
 Fields are listed in the order they are written. `version`, `name` and `type` are always written; the other fields only when they have content (an empty text or list is never written, with one exception below).
 
-**The machine** (the top-level object):
+**The machine** (the top-level object) is also a state, its **top state**: a composite state named as the machine, which holds everything else. The fields of a state are fields of the machine:
 
 | Field | |
 | --- | --- |
@@ -114,10 +114,13 @@ Fields are listed in the order they are written. `version`, `name` and `type` ar
 | `type` | `"behavioral"` or `"protocol"`. Required. |
 | `context` | The name of the classifier (a class, a component…) the machine belongs to: not an interface. |
 | `documentation` | Text. |
-| `points` | The machine's own entry and exit points, which the states using it as a submachine connect to (list of points). |
-| the region fields, or `regions` | Its content (below). |
+| `stereotype`, `entry`, `do`, `exit`, `defer`, `invariant`, `transitions` | Its top state's, as any state's (below). |
+| `points` | Its top state's entry and exit points, the machine's own: the states using the machine as a submachine connect to them (list of points). |
+| the region fields, or `regions` | Its top state's content (below). |
 
-**Region fields**, used by the machine or a state with one unnamed region, and by each item of `regions`:
+The top state is entered when the machine starts. Nothing is around it: its transitions go to itself, to its points or to what it holds. When it completes, and none of its own completion transitions is taken, it is left and the machine finishes.
+
+**Region fields**, used by a state (the machine, for its top state) with one unnamed region, and by each item of `regions`:
 
 | Field | |
 | --- | --- |
@@ -126,7 +129,7 @@ Fields are listed in the order they are written. `version`, `name` and `type` ar
 | `deepHistory` | A deep history pseudostate, the same way. |
 | `elements` | The region's elements (list). A composite state whose only region is empty writes `"elements": []`, so that it stays composite. |
 
-**`regions`**: a list of regions, each `{ "name": <text>, …region fields }`, `name` required: two or more (orthogonal regions), or a single named region. A state or machine with one unnamed region writes its region fields directly instead. `regions` and the region fields can't be used together.
+**`regions`**: a list of regions, each `{ "name": <text>, …region fields }`, `name` required: two or more (orthogonal regions), or a single named region. A state with one unnamed region writes its region fields directly instead. `regions` and the region fields can't be used together.
 
 **Elements** (items of `elements`): `name` and `type` (required), then by type:
 
@@ -137,7 +140,7 @@ Fields are listed in the order they are written. `version`, `name` and `type` ar
 | `"final"`, `"terminate"` | none |
 | `"comment"` | `text`, `anchors` |
 
-**Points** (items of `points`): `name` and `type` (`"entryPoint"` or `"exitPoint"`), both required, and `transitions`. On a state: its entry and exit points. On a submachine state: the points of the submachine it uses (connection point references), by the names they have in the other file. On the machine: its own connection points.
+**Points** (items of `points`): `name` and `type` (`"entryPoint"` or `"exitPoint"`), both required, and `transitions`. On a state: its entry and exit points. On a submachine state: the points of the submachine it uses (connection point references), by the names they have in the other file. On the machine: its own, which nothing leaves (an exit point has no transitions: the machine is left there).
 
 **Transitions** (items of `transitions`, inside their source, in priority order): `type` (`"external"`, `"internal"` or `"local"`, required; a transition leaving an entry point is `"local"`), `trigger`, `guard`, `action`, `precondition`, `postcondition`, `target`. `target` is required, except for an internal transition, which has none.
 
@@ -145,19 +148,19 @@ Fields are listed in the order they are written. `version`, `name` and `type` ar
 
 - `trigger`: the triggers, separated by `, ` (`"play, resume"`, `"after(5m)"`): event names; `after(<number><ms|s|m|h>)`, a time event (`after(0s)` is taken at once); or `all`, any event the state's other transitions don't name. One object per arrow. `defer`, the deferred events, is written the same way, with event names only.
 - `entry`, `exit`, `do`, `action`: argument-less calls separated by `; ` (`"start(); log()"`).
-- `guard`, `invariant`, `precondition`, `postcondition`: calls and state tests combined with `!`, `&&`, `||` and parentheses; `else` on the branches of a choice, junction, exit point or exit reference (their `guard`, or in a protocol machine their `precondition`). A state test `in(<state>)` names a state of the machine and holds while that state is active (`"in(Busy) && !isLate()"`).
+- `guard`, `invariant`, `precondition`, `postcondition`: calls and state tests combined with `!`, `&&`, `||` and parentheses; `else` on the branches of a choice, junction, exit point or exit reference (their `guard`, or in a protocol machine their `precondition`). A state test `in(<state>)` names a state of the machine (its top state by the machine's name) and holds while that state is active (`"in(Busy) && !isLate()"`).
 - `submachine`: the path of the other `.fsm` file, relative to this one (one machine per file).
 - `stereotype`, `context`: a name. `documentation` and a comment's `text`: free text, in any language.
 - The names in these texts (events, calls, stereotypes, the context) are letters a-z or A-Z, digits and `_`, not starting with a digit: generated code uses them as they are.
 
-A comment's **`anchors`** are what it is attached to: a list of references (texts: an element, a region, a point, an initial or history pseudostate, or the machine by its name), or, for a transition, `{ "source": <reference>, "trigger": <text>, "target": <reference> }` (`trigger` and `target` left out when the transition has none; an initial or history pseudostate's transition by its `source`). A comment without `anchors` is valid, and so is an anchor that matches nothing.
+A comment's **`anchors`** are what it is attached to: a list of references (texts: an element, a region, a point, an initial or history pseudostate, or the machine's top state), or, for a transition, `{ "source": <reference>, "trigger": <text>, "target": <reference> }` (`trigger` and `target` left out when the transition has none; an initial or history pseudostate's transition by its `source`). A comment without `anchors` is valid, and so is an anchor that matches nothing.
 
 ### Names and references
 
 - Every element, region of `regions` and point has a name, never empty. A region written as its owner's fields has none.
-- Names are unique in the file among the machine, every region and every element of every type. Point names are unique on their owner, and a point can't be named `initial`, `history` or `deepHistory`.
+- Names are unique in the file among the machine (its top state), every region and every element of every type. Point names are unique on their owner, and a point can't be named `initial`, `history` or `deepHistory`.
 - A name can be in any language (`空闲`): generated code makes an identifier of it ([docs/CODEGEN.md](docs/CODEGEN.md)). It never contains spaces (ids and trace lines are space-separated words) or `.`, and contains `*` only as its last character. **A name ending with `*` is a generated name**, for an element that needs a name to be referenced but has none of its own (`choice1*`, `final1*`, `comment1*`, `region1*`, `entry1*`, …): generated code names such elements as it names unnamed ones.
-- A **reference** (`target`, a comment's anchors) is the name of an element; `<owner>.<point>`, a point of a state or of the machine (the owner being the machine's name); or `<owner>.initial` / `<owner>.history` / `<owner>.deepHistory`, the owner being the region when it is named (an item of `regions`), else the state, or the machine's name at the top level. There are no paths: `A.B.C` is never a reference.
+- A **reference** (`target`, a comment's anchors) is the name of an element (the machine's name, for its top state); `<owner>.<point>`, a point of a state; or `<owner>.initial` / `<owner>.history` / `<owner>.deepHistory`, the owner being the region when it is named (an item of `regions`), else the state. There are no paths: `A.B.C` is never a reference.
 - Transitions, `initial`, `history` and `deepHistory` have no name. Where a transition must be found again (in a comment's anchor), it is found under its source by its `trigger` and `target`, then by order among identical ones.
 
 ### Formatting
@@ -354,10 +357,10 @@ The model has no ids, but they are derived from the names: they name elements in
 
 | Element | Id |
 | --- | --- |
-| an element, a region of `regions` | its name |
-| a point | `<state>.<point>`, or `<machine>.<point>` for the machine's own |
+| an element, a region of `regions` | its name; the machine's, for its top state |
+| a point | `<state>.<point>` |
 | an initial, history or deep history pseudostate | `<owner>.initial`, `<owner>.history`, `<owner>.deepHistory` (the owner as in references) |
-| the unnamed region of a state, of the machine | `<state>.`, `<machine>.` |
+| the unnamed region of a state | `<state>.` |
 | a transition | `<source>#<n>`, n counting the source's transitions from 1: `Paused#3`, `On.fault#1`, `MediaPlayer.initial#1` |
 
 An id already taken (a name used twice, which is an error) gets `~2`, `~3`, … appended; an element without a name gets `~`.
@@ -374,20 +377,22 @@ It mirrors the model file, with the same nesting, names and order:
 
 | Object | Fields |
 | --- | --- |
-| top level | `version` (`1`, required, first; earlier files name it `format`), `points`, then the region fields or `regions` |
+| top level | `version` (`1`, required, first; earlier files name it `format`), then the machine's top state: `x`, `y`, `width`, `height`, `color`, `itemColors`, `regionLayout`, `transitions`, `points`, then the region fields or `regions` |
 | region fields | `initial`, `history`, `deepHistory` (each `x`, `y`, `group`, and for its transition `bends`, `label`, `color`, `itemColors`), `elements` |
-| item of `regions` | `name`, `size` (in a state: the region's extent along the state's region layout), then the region fields |
+| item of `regions` | `name`, `size` (the region's extent along its state's region layout), then the region fields |
 | element | `name`, `x`, `y`, `width`, `height`, `color`, `itemColors`, `group`, `regionLayout` (a state's: `"horizontal"` or `"vertical"`), `transitions`, `points`, then the region fields or `regions` |
 | point | `name`, `x`, `y`, `color`, `itemColors`, `group`, `transitions` |
 | transition, under its source | `trigger` and `target` (as in the model file: they identify it), `bends` (list of `{ "x", "y" }`), `label` (`{ "x", "y" }`, from the middle of the line), `color`, `itemColors` |
 
-- `x` and `y` are the top-left corner, relative to the top-left corner of the owning state (the origin at the top level); a point's are relative to its state. Bend points are relative to the innermost state containing both ends of the transition (the state itself for a transition between a state and what it contains, or a self-transition; the origin at the top level). Numbers are rounded to 0.1.
+- `x` and `y` are the top-left corner, relative to the top-left corner of the owning state; a point's are relative to its state, and the top state's are its place in the drawing. Bend points are relative to the innermost state containing both ends of the transition (the state itself for a transition between a state and what it contains, or a self-transition). Numbers are rounded to 0.1.
 - `width` and `height` are kept for states, comments, forks and joins; the other kinds have a fixed size. The default sizes: state 140 × 60, comment 160 × 64, fork and join 90 × 8, choice 28, junction 14, initial pseudostate and terminate 20, final state and history pseudostates 26, points 16.
 - Colors are `#rrggbb`, lowercase. `itemColors` gives items their own colors, keyed by the model file's field names: `background` (a composite state's regions), `entry`, `exit`, `do`, `defer`, `invariant`, `trigger`, `guard`, `action`, `precondition`, `postcondition`. An initial or history pseudostate's color is its transition's.
 - `group`: elements of a region sharing a group are one unit in the drawing (they move together).
 - A transition's entry is found under its source by its trigger and target (the events it names, however the trigger is spaced; no `target` for an internal transition), then by order among identical ones. A transition needs no entry.
 
-**Reading it.** A layout file that isn't valid JSON, or has the wrong shape, is left out entirely: every element is placed automatically. In a file of the right shape, an entry that matches nothing in the model (an element, point or region it doesn't have, a second entry for the same one, a transition its source doesn't have) is left out, with a warning. An element without an entry, or without `x` and `y`, is placed automatically, the same way on every read: its default size, at the right of the elements already placed in its region (40 apart, at the top of the highest), or at (30, 50) in an empty region of a state (80 lower for each region before it), (40, 40) at the top level; a state grows to hold what was placed in it (20 beyond it). Points without a place are on their state's border, entry points on its left side, exit points on its right, 24 apart from the top.
+**Reading it.** A layout file that isn't valid JSON, or has the wrong shape, is left out entirely: every element is placed automatically. In a file of the right shape, an entry that matches nothing in the model (an element, point or region it doesn't have, a second entry for the same one, a transition its source doesn't have) is left out, with a warning. An element without an entry, or without `x` and `y`, is placed automatically, the same way on every read: its default size, at the right of the elements already placed in its region (40 apart, at the top of the highest), or at (30, 50) in an empty region (80 lower for each region before it); a state grows to hold what was placed in it (20 beyond it). Points without a place are on their state's border, entry points on its left side, exit points on its right, 24 apart from the top.
+
+A top state without `x` and `y` (an earlier file's, whose places are from the drawing's origin) is placed around what is drawn inside it, 20 beyond it, and around the origin; its points move to its border, where it is nearest, and its regions are arranged around their elements (one under the other, or side by side).
 
 ## Bundled templates
 

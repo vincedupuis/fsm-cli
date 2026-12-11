@@ -270,8 +270,8 @@ Format: `regions` holds one region or more.
 
 ### A history pseudostate only in a composite state (14.2.3.7)
 A deepHistory (shallowHistory) Pseudostate can only be defined for composite States.
-Checked:
-- `rules/Pseudostates.fsm`: A history pseudostate can only be inside a composite state.
+Format: `history` and `deepHistory` are fields of a region, which a composite state owns: at the top level, the
+machine's top state.
 
 ### The default history transition stays in its region (14.2.3.4.4)
 The default history Transition terminates on a specific Vertex of the Region containing the history Pseudostate.
@@ -340,11 +340,10 @@ Transitions originating from a Vertex within the composite State can terminate o
 Checked: from inside (one of its entry points included) or from the state itself.
 - `rules/ExitPoints.fsm`: Transitions entering exit point 'out' must come from inside 'P'.
 
-### A machine's entry point is entered from a submachine state (14.2.3.4.7)
+### A machine's entry point leads into it (14.2.3.4.7)
 A submachine StateMachine can be entered via its default (initial) Pseudostate or via any of its entry points.
-Checked: the machine's own entry point is entered from outside the machine, through a connection point reference of a
-submachine state using it, never by a transition inside the machine.
-- `rules/Points.fsm`: Entry point 'start' of the state machine cannot have incoming transitions; it is entered from a referencing submachine state's connection point reference.
+Checked: the machine's own entry point has an outgoing transition.
+- `rules/Points.fsm`: Entry point 'start' of the state machine has no outgoing transition.
 
 ### A local transition stays inside its composite state (14.2.3.8.1, 14.2.4.9)
 For local Transitions the target Vertex must be different from its source Vertex. A local Transition can only exist

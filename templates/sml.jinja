@@ -68,6 +68,7 @@ options:
 {%- elif a.kind == "postcondition" %} c.postcondition({{ a.index }});
 {%- elif a.kind == "terminate" %} c.terminate();
 {%- elif a.kind == "exitMachine" %} c.exitMachine({{ machine.name }}ExitPoint::{{ a.point | id }});
+{%- elif a.kind == "finishMachine" %} c.finishMachine();
 {%- elif a.kind == "continue" %} c.next({{ a.event.index }});
 {%- elif a.kind == "route" %} c.route({{ a.region }}, {{ a.route }}, {{ a.history }});
 {%- elif a.kind == "submachineAt" %} c.startAt({{ a.state.index }}, {{ a.pointIndex }});
@@ -132,6 +133,10 @@ options:
         );
     }
 {%- endmacro %}
+
+{# The first of the states that the State enum lists: the machine's top state, when it is one of the states, is the
+   first of them, and isn't listed. #}
+{% set firstState = 1 if features.topState else 0 %}
 
 {# ================================================================ checks #}
 
@@ -328,7 +333,7 @@ public:
 
 /// States of {{ machine.displayName }}.
 enum class {{ machine.name }}State {
-{% for s in states %}
+{% for s in states if not s.top %}
     {{ s.name | id }},
 {% endfor %}
 };
@@ -619,6 +624,10 @@ struct Context {
 {% endif %}
 {% if features.preconditions %}
     const char* preconditionFailed = nullptr;
+{% endif %}
+{% if features.topState %}
+    /// The machine's top state has completed, in the step being run.
+    bool finishing = false;
 {% endif %}
 {% if exitPoints %}
     int exitPoint = -1;
@@ -1038,6 +1047,11 @@ struct Context {
         next(STOP);
     }
 {% endif %}
+{% if features.topState %}
+
+    /// The machine's top state has completed: the listener is told once it is left.
+    void finishMachine() { finishing = true; }
+{% endif %}
 {% if features.terminate %}
 
     [[noreturn]] void terminate() {
@@ -1268,6 +1282,13 @@ struct Runtime final : Context {
             if (listener) listener->onExitPoint(point);
         }
 {% endif %}
+{% if features.topState %}
+        if (finishing) {
+            finishing = false;
+            finished = true;
+            if (listener) listener->onFinished();
+        }
+{% endif %}
         return handled;
     }
 
@@ -1414,12 +1435,15 @@ void {{ machine.name }}::activityDone({{ machine.name }}Activity activity) {
 }
 {% endif %}
 
-bool {{ machine.name }}::isIn({{ machine.name }}State state) const { return runtime_->isActive(static_cast<int>(state)); }
+bool {{ machine.name }}::isIn({{ machine.name }}State state) const { return runtime_->isActive(static_cast<int>(state){{ " + " ~ firstState if firstState }}); }
 
 std::vector<{{ machine.name }}State> {{ machine.name }}::activeStates() const {
     std::vector<{{ machine.name }}State> states;
-    for (int s = 0; s < {{ machine.name }}_sml::STATE_COUNT; ++s) {
-        if (runtime_->isActive(s)) states.push_back(static_cast<{{ machine.name }}State>(s));
+{% if firstState %}
+    // The machine's top state, active as long as it runs, isn't listed.
+{% endif %}
+    for (int s = {{ firstState }}; s < {{ machine.name }}_sml::STATE_COUNT; ++s) {
+        if (runtime_->isActive(s)) states.push_back(static_cast<{{ machine.name }}State>(s{{ " - " ~ firstState if firstState }}));
     }
     return states;
 }

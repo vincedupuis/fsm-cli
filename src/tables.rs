@@ -205,6 +205,7 @@ pub enum TableAction {
     ExitMachine {
         point: String,
     },
+    FinishMachine,
     /// Post a continuation, taken before anything else.
     Continue {
         event: Ref,
@@ -1234,10 +1235,13 @@ impl<'a> Lowering<'a> {
                     }
                     i += 1;
                 }
-                Step::ExitMachine { point } => {
-                    actions.push(TableAction::ExitMachine { point: point.clone() });
+                Step::ExitMachine { .. } | Step::FinishMachine => {
+                    actions.push(match st {
+                        Step::ExitMachine { point } => TableAction::ExitMachine { point: point.clone() },
+                        _ => TableAction::FinishMachine,
+                    });
                     let top = exited_region.map(|r| &cm.regions[r]).filter(|r| r.top);
-                    let Some(region) = top else { return fail(self, "exitMachine") };
+                    let Some(region) = top else { return fail(self, st.kind()) };
                     let index = region.index;
                     target = self.draft(-1).table.regions.iter().find(|r| r.index == index).and_then(|r| r.off.clone());
                     i += 1;

@@ -6,12 +6,13 @@
 //! wrong kind, an unknown type), gives problems with their lines and no machine. A document with the right shape gives
 //! the machine, whatever it means: names used twice and references that name nothing are the validator's to report.
 //!
-//! The model is flat (model.rs), and its ids are derived from the names:
+//! The model is flat (model.rs), and its ids are derived from the names (the machine's top state is named as the
+//! machine):
 //! - an element: its name; a region of `regions` (named): its name;
-//! - the unnamed region of a state: `<state>.`; the machine's unnamed region: `<machine>.`;
+//! - the unnamed region of a state: `<state>.`;
 //! - an initial, history or deep history pseudostate: `<owner>.initial`, `<owner>.history`, `<owner>.deepHistory`,
-//!   the owner being its region when the region is named, else the state, or the machine;
-//! - a point: `<state>.<point>`, or `<machine>.<point>` for the machine's own;
+//!   the owner being its region when the region is named, else the state;
+//! - a point: `<state>.<point>`;
 //! - a transition: `<source>#<n>`, n counting the source's transitions from 1;
 //! - an id already taken (a name used twice) gets `~2`, `~3`, ... appended; an empty name gives `~`.
 
@@ -19,7 +20,8 @@ use std::collections::{HashMap, HashSet};
 
 use crate::json::{self, Field, Json, Node};
 use crate::model::{
-    FsmModel, MachineKind, PointKind, Region, Transition, TransitionKind, UNRESOLVED, Vertex, VertexType, js_trim,
+    FsmModel, MachineKind, OUTSIDE, PointKind, Region, Transition, TransitionKind, UNRESOLVED, Vertex, VertexType,
+    js_trim,
 };
 use crate::sha256::sha256;
 
@@ -33,7 +35,7 @@ pub struct Problem {
 /// A machine read from its file.
 pub struct ReadMachine {
     pub model: FsmModel,
-    /// Line of each element, region, point and transition, by id (the machine itself is on line 1).
+    /// Line of each element, region, point and transition, by id (the machine itself, and its top state, are on line 1).
     pub lines: HashMap<String, usize>,
     /// The model hash: the first 16 hex digits of the SHA-256 of the document's content (`json::canonical`), without
     /// `$schema`.
@@ -49,6 +51,10 @@ pub fn is_old_format(text: &str) -> bool {
 
 const ELEMENT_TYPES: [&str; 8] = ["state", "choice", "junction", "fork", "join", "final", "terminate", "comment"];
 const REGION_FIELDS: [&str; 4] = ["initial", "history", "deepHistory", "elements"];
+
+/// The machine's fields that are its top state's, besides the region fields.
+const TOP_FIELDS: [&str; 9] =
+    ["stereotype", "entry", "do", "exit", "defer", "invariant", "transitions", "points", "regions"];
 
 /// `"a", "b" or "c"`.
 fn one_of(values: &[&str]) -> String {
@@ -149,8 +155,8 @@ impl Shape {
             self.add(node.line, "The file must hold a JSON object.".to_string());
             return;
         };
-        let mut allowed =
-            vec!["$schema", "version", "format", "name", "type", "context", "documentation", "points", "regions"];
+        let mut allowed = vec!["$schema", "version", "format", "name", "type", "context", "documentation"];
+        allowed.extend(TOP_FIELDS);
         allowed.extend(REGION_FIELDS);
         self.object(
             node,
@@ -173,11 +179,10 @@ impl Shape {
                 "type" => {
                     s.enumeration(f, &["behavioral", "protocol"]);
                 }
-                "points" => s.list(f, &mut |s, x| s.point(x)),
                 "$schema" | "name" | "context" | "documentation" => {
                     s.kind(f, Kind::Text);
                 }
-                _ => s.region_field(f),
+                _ => s.state_field(f),
             },
         );
         self.regions_alone(fields);
@@ -228,6 +233,18 @@ impl Shape {
                         }
                     });
                 }
+            }
+        }
+    }
+
+    /// A field of a state, or of the machine's top state.
+    fn state_field(&mut self, f: &Field) {
+        match f.key.as_str() {
+            "transitions" => self.list(f, &mut |s, x| s.transition(x)),
+            "points" => self.list(f, &mut |s, x| s.point(x)),
+            "initial" | "history" | "deepHistory" | "elements" | "regions" => self.region_field(f),
+            _ => {
+                self.kind(f, Kind::Text);
             }
         }
     }
@@ -287,8 +304,6 @@ impl Shape {
         allowed.extend(extra);
         self.object(node, what, &allowed, &["name", "type"], &mut |s, f| match f.key.as_str() {
             "type" => {}
-            "transitions" => s.list(f, &mut |s, x| s.transition(x)),
-            "points" => s.list(f, &mut |s, x| s.point(x)),
             "anchors" => {
                 if s.kind(f, Kind::List) {
                     for x in f.value.items().unwrap_or(&[]) {
@@ -308,10 +323,7 @@ impl Shape {
                     }
                 }
             }
-            "initial" | "history" | "deepHistory" | "elements" | "regions" => s.region_field(f),
-            _ => {
-                s.kind(f, Kind::Text);
-            }
+            _ => s.state_field(f),
         });
         if ty == "state" {
             self.regions_alone(node.fields().unwrap_or(&[]));
@@ -378,7 +390,7 @@ pub fn split_events(s: &str) -> Vec<String> {
     s.split(',').map(|x| js_trim(x).to_string()).filter(|x| !x.is_empty()).collect()
 }
 
-/// A region's fields, where they come from: the machine, a state, or an item of `regions`.
+/// A region's fields, where they come from: a state (the machine for its top state), or an item of `regions`.
 struct RegionSource<'a> {
     node: &'a Node,
     id: String,
@@ -394,7 +406,7 @@ struct Builder<'a> {
     by_name: HashMap<String, String>,
     /// Element name → id (the first element with the name).
     elements: HashMap<String, String>,
-    /// Region or state or machine name → its regions' initial and history pseudostates (`owner.history` → id).
+    /// Region or state name → its regions' initial and history pseudostates (`owner.history` → id).
     pseudo: HashMap<String, String>,
     /// Point references (`owner.point`) → id.
     points: HashMap<String, String>,
@@ -482,19 +494,37 @@ impl<'a> Builder<'a> {
             }
             return;
         }
+        v.submachine = e.get("submachine").and_then(|f| f.value.str()).map(str::to_string);
+        let composite = REGION_FIELDS.iter().any(|k| e.get(k).is_some());
+        self.state(v, e, composite);
+    }
+
+    /// The machine's top state, `root` holding its fields beside the machine's own. It is always composite.
+    fn top(&mut self, root: &'a Node) {
+        let name = text(root, "name");
+        let id = self.named(&name);
+        self.elements.insert(name.clone(), id.clone());
+        self.lines.insert(id.clone(), root.line);
+        self.state(Vertex::new(&id, VertexType::State, &name, OUTSIDE), root, true);
+    }
+
+    /// The state `v`, with the fields of `e`: its behaviors, transitions and points, then its regions' content.
+    /// `composite`: without `regions`, it has one unnamed region, whose fields are its own.
+    fn state(&mut self, mut v: Vertex, e: &'a Node, composite: bool) {
+        let (id, name) = (v.id.clone(), v.name.clone());
         v.stereotype = text(e, "stereotype");
         v.entry = text(e, "entry");
         v.exit = text(e, "exit");
         v.do_activity = text(e, "do");
         v.invariant = text(e, "invariant");
         v.deferrable = split_events(&text(e, "defer"));
-        v.submachine = e.get("submachine").and_then(|f| f.value.str()).map(str::to_string);
+        let refs = v.submachine.is_some();
         let index = self.model.vertices.len();
         self.model.vertices.push(v);
         for t in list(e, "transitions") {
             self.pending.push((id.clone(), t, false));
         }
-        self.points(e, &id, &name, &id, true);
+        self.points(e, &id, &name, refs);
         // Regions
         let mut sources = Vec::new();
         if let Some(f) = e.get("regions") {
@@ -504,7 +534,7 @@ impl<'a> Builder<'a> {
                 self.lines.insert(rid.clone(), r.line);
                 sources.push((Region::new(&rid, &rname), RegionSource { node: r, id: rid, owner: rname }));
             }
-        } else if REGION_FIELDS.iter().any(|k| e.get(k).is_some()) {
+        } else if composite {
             let rid = self.alloc(&format!("{name}."));
             self.lines.insert(rid.clone(), e.line);
             sources.push((Region::new(&rid, ""), RegionSource { node: e, id: rid, owner: name.clone() }));
@@ -515,10 +545,8 @@ impl<'a> Builder<'a> {
         }
     }
 
-    /// The points of a state (or of the machine): entry and exit points, or connection point references for a
-    /// submachine state.
-    fn points(&mut self, node: &'a Node, owner_id: &str, owner_name: &str, parent: &str, state: bool) {
-        let refs = state && node.get("submachine").is_some();
+    /// The points of a state: entry and exit points, or (`refs`) connection point references for a submachine state.
+    fn points(&mut self, node: &'a Node, owner_id: &str, owner_name: &str, refs: bool) {
         for p in list(node, "points") {
             let name = text(p, "name");
             let entry = text(p, "type") == "entryPoint";
@@ -532,7 +560,7 @@ impl<'a> Builder<'a> {
                 v.point_kind = if entry { PointKind::Entry } else { PointKind::Exit };
                 v
             } else {
-                Vertex::new(&id, if entry { VertexType::EntryPoint } else { VertexType::ExitPoint }, &name, parent)
+                Vertex::new(&id, if entry { VertexType::EntryPoint } else { VertexType::ExitPoint }, &name, owner_id)
             };
             self.model.vertices.push(v);
             for t in list(p, "transitions") {
@@ -573,15 +601,12 @@ pub fn read_machine(text: &str) -> Result<ReadMachine, Vec<Problem>> {
     if !problems.is_empty() {
         return Err(problems);
     }
-    let name = self::text(&root, "name");
     let kind = if self::text(&root, "type") == "protocol" { MachineKind::Protocol } else { MachineKind::Behavioral };
     let mut b = Builder {
         model: FsmModel {
-            name: name.clone(),
             kind,
             context: self::text(&root, "context"),
             documentation: self::text(&root, "documentation"),
-            regions: Vec::new(),
             vertices: Vec::new(),
             transitions: Vec::new(),
         },
@@ -593,25 +618,7 @@ pub fn read_machine(text: &str) -> Result<ReadMachine, Vec<Problem>> {
         points: HashMap::new(),
         pending: Vec::new(),
     };
-    let mut sources = Vec::new();
-    if let Some(f) = root.get("regions") {
-        for r in f.value.items().unwrap_or(&[]) {
-            let rname = self::text(r, "name");
-            let rid = b.named(&rname);
-            b.lines.insert(rid.clone(), r.line);
-            b.model.regions.push(Region::new(&rid, &rname));
-            sources.push(RegionSource { node: r, id: rid, owner: rname });
-        }
-    } else {
-        let rid = b.alloc(&format!("{name}."));
-        b.model.regions.push(Region::new(&rid, ""));
-        sources.push(RegionSource { node: &root, id: rid, owner: name.clone() });
-    }
-    for src in sources {
-        b.region(src);
-    }
-    let top = b.model.regions[0].id.clone();
-    b.points(&root, "", &name, &top, false);
+    b.top(&root);
 
     // Transitions, now that every vertex is known.
     let mut count: HashMap<String, usize> = HashMap::new();

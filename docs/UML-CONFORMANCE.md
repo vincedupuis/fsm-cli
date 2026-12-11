@@ -157,11 +157,11 @@ UML's context is a classifier of the model, whose operations and receptions defi
 
 Example: [DoorProtocol.png](conformance/DoorProtocol.png) (machine: [DoorProtocol.fsm](conformance/DoorProtocol.fsm))
 
-### Diagram frame (Annex A, 14.2.4.4.2)
+### Top state (14.2.3.1, 14.2.3.2, 14.2.4.4.2)
 
-UML lets a diagram have a frame with a heading, or none, implied by the border of the tool's diagram area, and a machine's entry and exit points be on the frame or within the state graph. Here there is no frame, and the machine's entry and exit points are within the state graph.
+UML's state machine isn't a state: it holds regions, and is drawn as a frame, or without one, with its entry and exit points on the frame or within the state graph. Here a state machine is also a state, its top state: a composite state named as the machine, which holds everything else, with the machine's entry and exit points on its border. It can have what a composite state can: behaviors, deferred events, an invariant, internal transitions, transitions to itself, to its entry points and to what it holds, and histories in its regions. It means what a UML machine holding this composite state alone means: the machine starts by entering it, and finishes, leaving it, when it completes and none of its own completion transitions is taken. Nothing is around it, so its transitions don't leave the machine but through its exit points.
 
-Example: [Frame.png](conformance/Frame.png) (machine: [Frame.fsm](conformance/Frame.fsm))
+Example: [TopState.png](conformance/TopState.png) (machine: [TopState.fsm](conformance/TopState.fsm))
 
 ## Not defined by UML
 
@@ -169,7 +169,7 @@ Each point links to an example, as above. In them, green is what happens here; g
 
 ### Default entry without an initial pseudostate (14.2.3.2, 14.2.3.4.5)
 
-UML leaves undefined what happens when a region is entered by default and has no initial pseudostate: the model may be ill formed, or the composite state treated as a simple state. Here it is an error wherever a region can be entered by default: its state targeted on its border, another region of its state entered explicitly, a fork or an entry point that doesn't reach it, a history with nothing to restore and no default transition, and the machine's top-level regions when it starts. The region would have no state to start in.
+UML leaves undefined what happens when a region is entered by default and has no initial pseudostate: the model may be ill formed, or the composite state treated as a simple state. Here it is an error wherever a region can be entered by default: its state targeted on its border, another region of its state entered explicitly, a fork or an entry point that doesn't reach it, a history with nothing to restore and no default transition, and the machine's top state when it starts. The region would have no state to start in.
 
 Example: [DefaultEntry.png](conformance/DefaultEntry.png) (machine: [DefaultEntry.fsm](conformance/DefaultEntry.fsm))
 

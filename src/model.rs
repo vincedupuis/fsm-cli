@@ -1,14 +1,22 @@
 //! In-memory UML state machine model, as read from a `.fsm` file (see format.rs).
 //!
 //! The hierarchy is flat: every vertex points to its owner through `parent`,
-//! which is either a region id (root region of the machine or a region of a
-//! composite state) or, for connection points, the id of the owning state.
+//! which is either the id of a region of a composite state or, for connection
+//! points, the id of the owning state.
 //!
-//! Entry/exit points whose parent is a top-level region are connection points
-//! of the state machine itself; a submachine state that references this machine
-//! exposes them through `ConnectionPointRef` vertices placed on its border.
+//! The first vertex is the machine's top state (`TOP`), a composite state named
+//! as the machine, which holds everything else; it is alone in the outermost
+//! region (`OUTSIDE`). Its entry and exit points are the machine's; a submachine
+//! state that references this machine exposes them through `ConnectionPointRef`
+//! vertices placed on its border.
 
 use std::collections::HashMap;
+
+/// The machine's top state, in `FsmModel::vertices`.
+pub const TOP: usize = 0;
+
+/// The id of the region around the machine, which holds its top state alone.
+pub const OUTSIDE: &str = "";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum VertexType {
@@ -226,14 +234,25 @@ impl Transition {
 
 #[derive(Debug, Clone)]
 pub struct FsmModel {
-    pub name: String,
     pub kind: MachineKind,
     /// The name of the classifier the machine belongs to ('' when none).
     pub context: String,
     pub documentation: String,
-    pub regions: Vec<Region>,
+    /// The top state first (`TOP`).
     pub vertices: Vec<Vertex>,
     pub transitions: Vec<Transition>,
+}
+
+impl FsmModel {
+    /// The machine's top state.
+    pub fn top(&self) -> &Vertex {
+        &self.vertices[TOP]
+    }
+
+    /// The machine's name: its top state's.
+    pub fn name(&self) -> &str {
+        &self.top().name
+    }
 }
 
 /// An entry or exit point of a machine, as seen by the machines using it as a submachine.
@@ -245,15 +264,12 @@ pub struct ConnectionPointInfo {
     pub kind: PointKind,
 }
 
-/// Entry/exit points owned by the state machine itself (placed in a top-level region).
+/// The machine's entry and exit points: its top state's.
 pub fn machine_connection_points(model: &FsmModel) -> Vec<ConnectionPointInfo> {
     model
         .vertices
         .iter()
-        .filter(|v| {
-            matches!(v.vtype, VertexType::EntryPoint | VertexType::ExitPoint)
-                && model.regions.iter().any(|r| r.id == v.parent)
-        })
+        .filter(|v| matches!(v.vtype, VertexType::EntryPoint | VertexType::ExitPoint) && v.parent == model.top().id)
         .map(|v| ConnectionPointInfo {
             id: v.name.clone(),
             name: v.name.clone(),
@@ -262,10 +278,10 @@ pub fn machine_connection_points(model: &FsmModel) -> Vec<ConnectionPointInfo> {
         .collect()
 }
 
-/// Whether the machine can be started by default: every top-level region holding states has an initial pseudostate.
-/// A machine that can't is entered through its entry points only.
+/// Whether the machine can be started by default: every region of its top state holding states has an initial
+/// pseudostate. A machine that can't is entered through its entry points only.
 pub fn has_default_entry(model: &FsmModel) -> bool {
-    model.regions.iter().all(|r| {
+    model.top().regions.iter().all(|r| {
         model.vertices.iter().any(|v| v.parent == r.id && v.vtype == VertexType::Initial)
             || !model
                 .vertices
@@ -292,7 +308,7 @@ pub struct SubmachineInfo {
 /// What entering a machine leads to at once, through completion transitions alone, without waiting for an event.
 #[derive(Debug, Clone, Default)]
 pub struct AtOnce {
-    /// It may finish: every top-level region reaches a final state.
+    /// It may finish: every region of its top state reaches a final state.
     pub finishes: bool,
     /// The names of its exit points it may leave through.
     pub exits: Vec<String>,
@@ -310,16 +326,13 @@ pub struct ModelIndex<'a> {
     pub model: &'a FsmModel,
     /// Vertex id → index (the last vertex with that id).
     vertices: HashMap<&'a str, usize>,
-    /// Region id → owning state (None for top-level regions).
+    /// Region id → owning state (None for `OUTSIDE`).
     region_owner: HashMap<&'a str, Option<usize>>,
 }
 
 impl<'a> ModelIndex<'a> {
     pub fn new(model: &'a FsmModel) -> ModelIndex<'a> {
-        let mut region_owner = HashMap::new();
-        for r in &model.regions {
-            region_owner.insert(r.id.as_str(), None);
-        }
+        let mut region_owner = HashMap::from([(OUTSIDE, None)]);
         let mut vertices = HashMap::new();
         for (i, v) in model.vertices.iter().enumerate() {
             vertices.insert(v.id.as_str(), i);
@@ -342,7 +355,7 @@ impl<'a> ModelIndex<'a> {
         self.vertices.contains_key(id)
     }
 
-    /// Whether `id` is a known region; `Some(owner)` then, the owner being None for top-level regions.
+    /// Whether `id` is a known region; `Some(owner)` then, the owner being None for `OUTSIDE`.
     pub fn region_owner(&self, id: &str) -> Option<Option<usize>> {
         self.region_owner.get(id).copied()
     }
@@ -405,13 +418,18 @@ impl<'a> ModelIndex<'a> {
         out
     }
 
-    /// The region of `owner` (None: the machine's top-level regions) holding vertex `v`, itself or through the states
-    /// around it.
-    pub fn region_within(&self, v: usize, owner: Option<usize>) -> Option<&'a str> {
+    /// The region of state `owner` holding vertex `v`, itself or through the states around it.
+    pub fn region_within(&self, v: usize, owner: usize) -> Option<&'a str> {
         std::iter::once(v).chain(self.ancestors(v)).find_map(|w| {
             let parent = self.model.vertices[w].parent.as_str();
-            (self.region_owner(parent) == Some(owner)).then_some(parent)
+            (self.region_owner(parent) == Some(Some(owner))).then_some(parent)
         })
+    }
+
+    /// Whether `v` is one of the machine's own entry and exit points, on the border of its top state.
+    pub fn is_machine_point(&self, v: usize) -> bool {
+        let v = &self.model.vertices[v];
+        matches!(v.vtype, VertexType::EntryPoint | VertexType::ExitPoint) && v.parent == self.model.top().id
     }
 
     pub fn is_inside(&self, v: usize, state_id: &str) -> bool {

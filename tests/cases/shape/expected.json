@@ -205,6 +205,44 @@
       "severity": "error"
     }
   ],
+  "TopState.fsm": [
+    {
+      "id": "",
+      "line": 5,
+      "message": "Field 'entry' must be a text.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 6,
+      "message": "Field 'do' must be a text.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 9,
+      "message": "Field 'transitions' must be a list.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 13,
+      "message": "Missing field 'type' in a point.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 17,
+      "message": "Unknown field 'submachine' in the machine.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 18,
+      "message": "Unknown field 'group' in the machine.",
+      "severity": "error"
+    }
+  ],
   "Trailing.fsm": [
     {
       "id": "",

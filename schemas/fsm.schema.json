@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/vincedupuis/fsm-cli/blob/main/schemas/fsm.schema.json",
   "title": "UML state machine (.fsm), version 1",
-  "description": "A UML state machine. See the README of fsm-cli, \"The .fsm file format\".",
+  "description": "A UML state machine: the machine's own fields, and those of its top state, the composite state that holds everything else. See the README of fsm-cli, \"The .fsm file format\".",
   "type": "object",
   "required": [
     "name",
@@ -35,7 +35,7 @@
     },
     "name": {
       "type": "string",
-      "description": "The state machine's name, unique among the names of the file. No spaces, no '.'."
+      "description": "The state machine's name, and its top state's, unique among the names of the file. No spaces, no '.'."
     },
     "type": {
       "enum": [
@@ -52,9 +52,40 @@
       "type": "string",
       "description": "Documentation of the state machine."
     },
+    "stereotype": {
+      "type": "string",
+      "description": "A stereotype name, e.g. Critical."
+    },
+    "entry": {
+      "type": "string",
+      "description": "Entry behavior: argument-less calls separated by '; ', e.g. start(); log()."
+    },
+    "do": {
+      "type": "string",
+      "description": "Do activity: argument-less calls separated by '; '."
+    },
+    "exit": {
+      "type": "string",
+      "description": "Exit behavior: argument-less calls separated by '; '."
+    },
+    "defer": {
+      "type": "string",
+      "description": "Deferred events, separated by ', '."
+    },
+    "invariant": {
+      "type": "string",
+      "description": "State invariant: calls and state tests in(<state>) combined with !, && and ||."
+    },
+    "transitions": {
+      "type": "array",
+      "description": "The transitions leaving this element, in priority order.",
+      "items": {
+        "$ref": "#/definitions/transition"
+      }
+    },
     "points": {
       "type": "array",
-      "description": "The state machine's own entry and exit points, which submachine states use.",
+      "description": "The state machine's own entry and exit points, on its top state: submachine states use them.",
       "items": {
         "$ref": "#/definitions/point"
       }

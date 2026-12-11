@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "x": 20,
+  "y": 40,
+  "width": 640,
+  "height": 360,
+  "color": "#30a46c",
+  "transitions": [
+    {
+      "trigger": "reset",
+      "target": "TopState",
+      "bends": [
+        { "x": 660, "y": -20 }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "name": "resume",
+      "x": -8,
+      "y": 222,
+      "color": "#30a46c"
+    },
+    {
+      "name": "failed",
+      "x": 632,
+      "y": 132,
+      "color": "#30a46c"
+    }
+  ],
+  "initial": { "x": 50, "y": 130 },
+  "history": { "x": 187, "y": 217 },
+  "elements": [
+    {
+      "name": "here*",
+      "x": 20,
+      "y": 270,
+      "width": 280,
+      "height": 74,
+      "color": "#0090ff"
+    },
+    {
+      "name": "uml*",
+      "x": 340,
+      "y": 270,
+      "width": 280,
+      "height": 60,
+      "color": "#e5484d"
+    },
+    {
+      "name": "Idle",
+      "x": 130,
+      "y": 110,
+      "width": 140,
+      "height": 60
+    },
+    {
+      "name": "Playing",
+      "x": 390,
+      "y": 110,
+      "width": 140,
+      "height": 60
+    }
+  ]
+}

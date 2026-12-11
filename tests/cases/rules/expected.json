@@ -402,7 +402,7 @@
       "severity": "error"
     },
     {
-      "id": "Names",
+      "id": "Names~2",
       "line": 75,
       "message": "Name 'Names' is used more than once in the state machine.",
       "severity": "error"
@@ -438,7 +438,7 @@
       "severity": "error"
     },
     {
-      "id": "Names",
+      "id": "Names~2",
       "line": 75,
       "message": "State 'Names' can never be entered.",
       "severity": "error"
@@ -455,6 +455,18 @@
       "id": "Simple.in",
       "line": 41,
       "message": "Only composite states can have entry/exit points; add a region to 'Simple'.",
+      "severity": "error"
+    },
+    {
+      "id": "Points.start",
+      "line": 9,
+      "message": "Entry point 'start' of the state machine has no outgoing transition.",
+      "severity": "error"
+    },
+    {
+      "id": "Points.stop#1",
+      "line": 17,
+      "message": "Exit point 'stop' of the state machine cannot have outgoing transitions; the referencing submachine state continues from its connection point reference.",
       "severity": "error"
     },
     {
@@ -476,24 +488,6 @@
       "severity": "error"
     },
     {
-      "id": "Points.start",
-      "line": 9,
-      "message": "Entry point 'start' of the state machine has no outgoing transition.",
-      "severity": "error"
-    },
-    {
-      "id": "Simple#2",
-      "line": 34,
-      "message": "Entry point 'start' of the state machine cannot have incoming transitions; it is entered from a referencing submachine state's connection point reference.",
-      "severity": "error"
-    },
-    {
-      "id": "Points.stop#1",
-      "line": 17,
-      "message": "Exit point 'stop' of the state machine cannot have outgoing transitions; the referencing submachine state continues from its connection point reference.",
-      "severity": "error"
-    },
-    {
       "id": "C.in#2",
       "line": 66,
       "message": "Transitions leaving an entry point must be local.",
@@ -501,6 +495,12 @@
     }
   ],
   "Protocol.fsm": [
+    {
+      "id": "Protocol.open#1",
+      "line": 11,
+      "message": "Transitions leaving an entry point cannot have preconditions.",
+      "severity": "error"
+    },
     {
       "id": "A",
       "line": 23,
@@ -550,12 +550,6 @@
       "severity": "error"
     },
     {
-      "id": "Protocol.open#1",
-      "line": 11,
-      "message": "Transitions leaving an entry point cannot have preconditions.",
-      "severity": "error"
-    },
-    {
       "id": "A#1",
       "line": 27,
       "message": "Protocol transitions cannot have actions.",
@@ -583,12 +577,6 @@
     }
   ],
   "Pseudostates.fsm": [
-    {
-      "id": "Pseudostates.history",
-      "line": 8,
-      "message": "A history pseudostate can only be inside a composite state.",
-      "severity": "error"
-    },
     {
       "id": "fork1*#2",
       "line": 41,
@@ -702,6 +690,12 @@
   ],
   "References.fsm": [
     {
+      "id": "References.out#1",
+      "line": 11,
+      "message": "Exit point 'out' of the state machine cannot have outgoing transitions; the referencing submachine state continues from its connection point reference.",
+      "severity": "error"
+    },
+    {
       "id": "References.initial",
       "line": 5,
       "message": "The initial pseudostate has no target.",
@@ -711,12 +705,6 @@
       "id": "References.initial",
       "line": 5,
       "message": "An initial pseudostate cannot have incoming transitions.",
-      "severity": "error"
-    },
-    {
-      "id": "References.out#1",
-      "line": 11,
-      "message": "Exit point 'out' of the state machine cannot have outgoing transitions; the referencing submachine state continues from its connection point reference.",
       "severity": "error"
     },
     {
@@ -756,18 +744,6 @@
       "severity": "error"
     },
     {
-      "id": "A",
-      "line": 19,
-      "message": "State 'A' can never be entered.",
-      "severity": "error"
-    },
-    {
-      "id": "B",
-      "line": 65,
-      "message": "State 'B' can never be entered.",
-      "severity": "error"
-    },
-    {
       "id": "C",
       "line": 75,
       "message": "State 'C' can never be entered.",
@@ -799,12 +775,6 @@
       "id": "left~2",
       "line": 36,
       "message": "Name 'left' is used more than once in the state machine.",
-      "severity": "error"
-    },
-    {
-      "id": ".history",
-      "line": 51,
-      "message": "A history pseudostate can only be inside a composite state.",
       "severity": "error"
     },
     {
@@ -985,6 +955,109 @@
       "id": "A#1",
       "line": 15,
       "message": "Postcondition: Expected a function call, found '&&'.",
+      "severity": "error"
+    }
+  ],
+  "TopState.fsm": [],
+  "TopStateCycle.fsm": [
+    {
+      "id": "TopStateCycle",
+      "line": 1,
+      "message": "Completion transitions form a cycle: 'TopStateCycle' -> 'A' -> 'TopStateCycle'. The machine would take them forever, without waiting for an event.",
+      "severity": "error"
+    }
+  ],
+  "TopStateErrors.fsm": [
+    {
+      "id": "TopStateErrors.in#2",
+      "line": 38,
+      "message": "Entry point 'in' leads to an exit point of 'TopStateErrors', which leaves it at once: it can have no other transition.",
+      "severity": "error"
+    },
+    {
+      "id": "TopStateErrors.out#1",
+      "line": 48,
+      "message": "Exit point 'out' of the state machine cannot have outgoing transitions; the referencing submachine state continues from its connection point reference.",
+      "severity": "error"
+    },
+    {
+      "id": "TopStateErrors#3",
+      "line": 19,
+      "message": "A local transition must go from a composite state to a vertex it contains.",
+      "severity": "error"
+    },
+    {
+      "id": "TopStateErrors#4",
+      "line": 23,
+      "message": "Transition target 'Nowhere' does not exist.",
+      "severity": "error"
+    },
+    {
+      "id": "TopStateErrors#2",
+      "line": 14,
+      "message": "'TopStateErrors' has several transitions on 'e' without guards.",
+      "severity": "error"
+    },
+    {
+      "id": "B#1",
+      "line": 87,
+      "message": "'A' and 'B' both leave 'TopStateErrors' on 'stop': add a guard to one.",
+      "severity": "error"
+    },
+    {
+      "id": "A#2",
+      "line": 71,
+      "message": "A transition cannot go from one orthogonal region of the state machine to another.",
+      "severity": "error"
+    },
+    {
+      "id": "TopStateErrors",
+      "line": 1,
+      "message": "entry of 'TopStateErrors': '1' is not allowed: the state machine has no variables, so use function calls like isReady() combined with !, && and ||.",
+      "severity": "error"
+    },
+    {
+      "id": "TopStateErrors",
+      "line": 1,
+      "message": "Invariant of 'TopStateErrors': 'Nowhere' is not a state of the state machine.",
+      "severity": "error"
+    },
+    {
+      "id": "TopStateErrors",
+      "line": 1,
+      "message": "Stereotype of 'TopStateErrors': 'Not a name' is not a valid name: use letters a-z or A-Z, digits and _ only, not starting with a digit.",
+      "severity": "error"
+    },
+    {
+      "id": "",
+      "line": 1,
+      "message": "The top-level region has no initial pseudostate.",
+      "severity": "error"
+    }
+  ],
+  "TopStateProtocol.fsm": [
+    {
+      "id": "TopStateProtocol",
+      "line": 1,
+      "message": "States of a protocol state machine cannot have entry/exit/do behaviors ('TopStateProtocol').",
+      "severity": "error"
+    },
+    {
+      "id": "TopStateProtocol.history",
+      "line": 28,
+      "message": "A protocol state machine cannot have history pseudostates.",
+      "severity": "error"
+    },
+    {
+      "id": "TopStateProtocol#1",
+      "line": 11,
+      "message": "Protocol transitions cannot have actions.",
+      "severity": "error"
+    },
+    {
+      "id": "TopStateProtocol#1",
+      "line": 11,
+      "message": "Protocol transitions cannot have guards: use a precondition.",
       "severity": "error"
     }
   ],

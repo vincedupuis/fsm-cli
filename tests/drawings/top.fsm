@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "name": "Player",
+  "type": "behavioral",
+  "stereotype": "Critical",
+  "entry": "powerUp()",
+  "exit": "powerDown()",
+  "defer": "later",
+  "invariant": "hasPower()",
+  "transitions": [
+    {
+      "type": "internal",
+      "trigger": "volume",
+      "action": "setVolume()"
+    },
+    {
+      "type": "external",
+      "trigger": "reset",
+      "target": "Player"
+    },
+    {
+      "type": "local",
+      "trigger": "restart",
+      "target": "Player"
+    },
+    {
+      "type": "local",
+      "trigger": "home",
+      "target": "Idle"
+    },
+    {
+      "type": "external",
+      "trigger": "play",
+      "target": "Playing"
+    },
+    {
+      "type": "local",
+      "trigger": "abort",
+      "target": "Player.failed"
+    },
+    {
+      "type": "external",
+      "trigger": "again",
+      "target": "Player.resume"
+    }
+  ],
+  "points": [
+    {
+      "name": "resume",
+      "type": "entryPoint",
+      "transitions": [
+        {
+          "type": "local",
+          "target": "video.history"
+        }
+      ]
+    },
+    {
+      "name": "failed",
+      "type": "exitPoint"
+    }
+  ],
+  "regions": [
+    {
+      "name": "audio",
+      "initial": {
+        "target": "Mute"
+      },
+      "elements": [
+        {
+          "name": "Mute",
+          "type": "state",
+          "transitions": [
+            {
+              "type": "external",
+              "trigger": "unmute",
+              "target": "Sound"
+            }
+          ]
+        },
+        {
+          "name": "Sound",
+          "type": "state",
+          "transitions": [
+            {
+              "type": "external",
+              "trigger": "off",
+              "target": "final1*"
+            }
+          ]
+        },
+        {
+          "name": "final1*",
+          "type": "final"
+        }
+      ]
+    },
+    {
+      "name": "video",
+      "initial": {
+        "target": "Idle"
+      },
+      "history": {
+        "target": "Idle"
+      },
+      "elements": [
+        {
+          "name": "Idle",
+          "type": "state",
+          "transitions": [
+            {
+              "type": "external",
+              "trigger": "start",
+              "target": "Playing"
+            }
+          ]
+        },
+        {
+          "name": "Playing",
+          "type": "state",
+          "transitions": [
+            {
+              "type": "external",
+              "trigger": "error",
+              "target": "Player.failed"
+            },
+            {
+              "type": "external",
+              "trigger": "top",
+              "target": "Player"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
