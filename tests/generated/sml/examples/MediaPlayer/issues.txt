@@ -1,0 +1,3 @@
+MediaPlayer.fsm:35: warning: Exit point 'On.fault': Boost.SML has no exit points; the state taking the event leaves the composite state through an internal event
+MediaPlayer.fsm:44: warning: History 'deepHistory': Boost.SML's history (sml::H) is shallow and applies to every entry of the state; the generated code records each region's last active state, and the region's initial pseudostate restores it when entered through the deep history
+exit code 0

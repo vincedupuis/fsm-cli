@@ -1,0 +1,2 @@
+InitialHistory.fsm:38: warning: History 'history': Boost.SML's history (sml::H) is shallow and applies to every entry of the state; the generated code records each region's last active state, and the region's initial pseudostate restores it when entered through the shallow history
+exit code 0

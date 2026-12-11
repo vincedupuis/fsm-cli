@@ -1,0 +1,4 @@
+Guards.fsm:34: error: Guard: '>' is not allowed: the state machine has no variables, so use function calls like isReady() combined with !, && and ||.
+Guards.fsm:35: error: Guard: Functions take no arguments: write isFull().
+fsm: 2 errors in the state machine; nothing was generated.
+exit code 1

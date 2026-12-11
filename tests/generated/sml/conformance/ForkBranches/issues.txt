@@ -1,0 +1,2 @@
+ForkBranches.fsm:16: warning: Fork 'fork': Boost.SML has no forks; transitions to it enter the composite state, whose initial pseudostates lead to the fork's targets
+exit code 0

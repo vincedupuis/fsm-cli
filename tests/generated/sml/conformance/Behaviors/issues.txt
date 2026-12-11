@@ -1,0 +1,4 @@
+Behaviors.fsm:35: error: Action: '=' is not allowed: the state machine has no variables, so use function calls like isReady() combined with !, && and ||.
+Behaviors.fsm:36: error: Action: Unexpected character ','.
+fsm: 2 errors in the state machine; nothing was generated.
+exit code 1

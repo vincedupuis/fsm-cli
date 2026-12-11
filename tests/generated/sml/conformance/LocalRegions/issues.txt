@@ -1,0 +1,2 @@
+LocalRegions.fsm:15: warning: Transition 'P -> A2 (e)': Boost.SML has no local transitions; it is written as a transition of each state of P's region, which leaves the active substate but not P
+exit code 0

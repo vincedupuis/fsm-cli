@@ -1,0 +1,3 @@
+Names.fsm:38: warning: Entry point 'Run.in': Boost.SML has no entry points; transitions to it enter the state, whose initial pseudostates follow the entry point
+Names.fsm:69: warning: Entry point 'Test.in': Boost.SML has no entry points; transitions to it enter the state, whose initial pseudostates follow the entry point
+exit code 0

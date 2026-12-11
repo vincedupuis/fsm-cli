@@ -17,10 +17,12 @@ cargo test                  # unit tests (the JSON reader, grammar, front matter
                             # accepts builds its code model: tests/combinations/Base.fsm with one or two transitions
                             # more, of every kind, between all its vertices; about 20 s, the test profile is optimized), tests/cases.rs (the
                             # test cases, the schemas, and tests/uml-constraints.md: each UML constraint and the
-                            # cases showing it), tests/drawings.rs (tests/drawings: machines and their SVG, byte for byte) and
-                            # tests/cli.rs (the program as a process)
+                            # cases showing it), tests/drawings.rs (tests/drawings: machines and their SVG, byte for byte),
+                            # tests/generated.rs (tests/generated: what the bundled templates generate for the examples and
+                            # docs/conformance, byte for byte) and tests/cli.rs (the program as a process)
 FSM_UPDATE_CASES=1 cargo test --test cases   # writes tests/cases/*/expected.json: check the change first
 FSM_UPDATE_DRAWINGS=1 cargo test --test drawings   # writes tests/drawings/*.svg: check the drawings first
+FSM_UPDATE_GENERATED=1 cargo test --test generated   # writes tests/generated: review the diff of the generated code first
 cargo clippy --workspace --all-targets
 cargo fmt                   # rustfmt.toml: 120 columns
 cargo run -- write "tests/cases/examples/*.fsm" -t sml -o <dir>
@@ -63,7 +65,7 @@ The library (`src/`) holds the pipeline; the program (`src/cli/`) holds the comm
 - **The library gives what the program gives:** it must give the program's files and messages, byte for byte (`tests/cli.rs` checks one case). What `lib.rs::run` calls must not touch the file system or the process: it reads through `generate`'s callback and gets the current folder from `paths::set_cwd` (`paths::expand_glob` is the program's only).
 - **Ids** are derived from the names as README.md, "Ids", describes: problems, the code model and generated code's traces use them.
 - **Old files** (XMI) are refused with their own message. fsm-cli has no XML code.
-- **Output:** a change that alters generated files, messages or exit codes is a change of behavior: say so. Otherwise compare `fsm write` on many models before and after.
+- **Output:** a change that alters generated files, messages or exit codes is a change of behavior: say so, in the commit and in CHANGELOG.md. `tests/generated` holds what the bundled templates generate for the examples and `docs/conformance`: a change of the templates or the code model rewrites it (`FSM_UPDATE_GENERATED=1`), and its diff, reviewed file by file, is the change of the generated code.
 - Templates are Jinja only (`.jinja`): `.hbs` is refused with a pointer to the README's "Coming from the Handlebars templates".
 - MiniJinja evaluates a `for ... if` filter before the loop's body runs: a `namespace` flag set in the body must be tested inside the loop, not in its filter.
 - Templates are data: no filter or function may run code or read files from the template's repository.

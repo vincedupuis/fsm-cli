@@ -1,0 +1,3 @@
+Events.fsm:34: error: Trigger: Events are plain names without (): write ping. The only exception is after(...).
+fsm: 1 error in the state machine; nothing was generated.
+exit code 1

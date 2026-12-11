@@ -1,0 +1,4 @@
+DeferredEvents.fsm:38: error: Deferrable event of 'Printing': A time event cannot be deferred; use a named event.
+DeferredEvents.fsm:38: error: Deferrable event of 'Printing': The any-receive event (all) cannot be deferred; use a named event.
+fsm: 2 errors in the state machine; nothing was generated.
+exit code 1

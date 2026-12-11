@@ -1,0 +1,3 @@
+StateTests.fsm:56: error: Guard: Dotted names are not allowed: use a single function name like doThing().
+fsm: 1 error in the state machine; nothing was generated.
+exit code 1

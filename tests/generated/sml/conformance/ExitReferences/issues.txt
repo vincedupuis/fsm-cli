@@ -1,0 +1,3 @@
+ExitReferences.fsm:45: error: Submachine state 'Task' has no exit reference for 'done' of 'RunAlone': the submachine leaving through it would leave 'Task' with nothing active.
+fsm: 1 error in the state machines; nothing was generated.
+exit code 1

@@ -1,0 +1,2 @@
+InternalSubstate.fsm:40: warning: Transition 'Q -> C2 (f)': Boost.SML has no local transitions; it is written as a transition of each state of Q's region, which leaves the active substate but not Q
+exit code 0

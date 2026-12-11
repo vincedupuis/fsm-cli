@@ -1,0 +1,5 @@
+LocalSelf.fsm:23: warning: Entry point 'C.in': Boost.SML has no entry points; transitions to it enter the state, whose initial pseudostates follow the entry point
+LocalSelf.fsm:30: warning: Entry point 'C.skip': Boost.SML has no entry points; transitions to it enter the state, whose initial pseudostates follow the entry point
+LocalSelf.fsm:37: warning: Exit point 'C.out': Boost.SML has no exit points; the state taking the event leaves the composite state through an internal event
+LocalSelf.fsm:57: warning: Transition 'C -> C (reset)': Boost.SML has no local transitions; it is written as a transition of each state of C's region, which leaves the active substate but not C
+exit code 0

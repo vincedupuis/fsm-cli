@@ -1,0 +1,4 @@
+TimeEvents.fsm:28: error: Trigger: Events are plain names without (): write at. The only exception is after(...).
+TimeEvents.fsm:29: error: Trigger: Time triggers are written after(<number><unit>) with unit ms, s, m or h, e.g. after(500ms) or after(2s).
+fsm: 2 errors in the state machine; nothing was generated.
+exit code 1

@@ -1,0 +1,3 @@
+RegionsLeaving.fsm:37: error: 'A1' and 'B1' both leave 'P' on 'f': add a guard to one.
+fsm: 1 error in the state machine; nothing was generated.
+exit code 1

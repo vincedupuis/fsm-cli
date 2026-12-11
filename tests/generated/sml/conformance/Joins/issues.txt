@@ -1,0 +1,2 @@
+Joins.fsm:55: warning: Join 'join': Boost.SML has no joins; the completion of each source checks that the others have completed, then the composite state is left through an internal event
+exit code 0

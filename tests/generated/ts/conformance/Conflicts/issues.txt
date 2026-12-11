@@ -1,0 +1,3 @@
+Conflicts.fsm:16: error: 'Home' has several transitions on 'run' without guards.
+fsm: 1 error in the state machine; nothing was generated.
+exit code 1

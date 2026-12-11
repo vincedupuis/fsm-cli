@@ -1,0 +1,2 @@
+ExitPointRegions.fsm:13: warning: Exit point 'S.out': Boost.SML has no exit points; the state taking the event leaves the composite state through an internal event
+exit code 0

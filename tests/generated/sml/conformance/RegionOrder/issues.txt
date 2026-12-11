@@ -1,0 +1,2 @@
+RegionOrder.fsm:26: warning: Entry point 'P.in': Boost.SML has no entry points; transitions to it enter the state, whose initial pseudostates follow the entry point
+exit code 0

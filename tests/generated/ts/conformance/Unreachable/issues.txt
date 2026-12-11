@@ -1,0 +1,5 @@
+Unreachable.fsm:47: error: Exit reference 'done' has no outgoing transition.
+Unreachable.fsm:6: error: Entry point 'start' of the state machine has no outgoing transition.
+Unreachable.fsm:35: error: State 'Lost' can never be entered.
+fsm: 3 errors in the state machines; nothing was generated.
+exit code 1
