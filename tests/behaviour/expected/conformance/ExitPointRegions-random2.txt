@@ -1,0 +1,485 @@
+> start
+trace ExitPointRegions transition ExitPointRegions.initial#1 initial -> S
+trace ExitPointRegions enter S S
+trace ExitPointRegions transition top.initial#1 initial -> A1
+trace ExitPointRegions enter A1 A1
+trace ExitPointRegions transition bottom.initial#1 initial -> B1
+trace ExitPointRegions enter B1 B1
+active: S A1 B1
+> stop
+trace ExitPointRegions exit A1 A1
+trace ExitPointRegions exit B1 B1
+trace ExitPointRegions exit S S
+active:
+> resume
+trace ExitPointRegions enter S S
+trace ExitPointRegions enter A1 A1
+trace ExitPointRegions enter B1 B1
+active: S A1 B1
+> stop
+trace ExitPointRegions exit A1 A1
+trace ExitPointRegions exit B1 B1
+trace ExitPointRegions exit S S
+active:
+> resume
+trace ExitPointRegions enter S S
+trace ExitPointRegions enter A1 A1
+trace ExitPointRegions enter B1 B1
+active: S A1 B1
+> send stop
+trace ExitPointRegions event stop stop
+trace ExitPointRegions exit A1 A1
+trace ExitPointRegions transition A1#1 A1 -> out (stop)
+call ExitPointRegions halt
+trace ExitPointRegions exit B1 B1
+trace ExitPointRegions exit S S
+trace ExitPointRegions transition S.out#1 out -> Done
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send stop
+trace ExitPointRegions event stop stop
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> send b
+trace ExitPointRegions event b b
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:
+> resume
+trace ExitPointRegions enter Done Done
+active: Done
+> stop
+trace ExitPointRegions exit Done Done
+active:

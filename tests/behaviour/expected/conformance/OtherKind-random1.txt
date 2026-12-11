@@ -1,0 +1,746 @@
+> start
+trace OtherKind transition OtherKind.initial#1 initial -> Idle
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> stop
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> stop
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> stop
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> stop
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Closed Closed
+active: Door
+> stop
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> set isUnlocked true
+active: Door
+> set isUnlocked true
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> set isUnlocked true
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> stop
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> stop
+trace OtherKind exit Idle Idle
+active:
+> resume
+trace OtherKind enter Idle Idle
+active: Idle
+> set isUnlocked true
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> set isUnlocked true
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+trace OtherKind.Door exit Closed Closed
+trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
+trace OtherKind.Door enter Opened Opened
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Opened Opened
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> stop
+trace OtherKind exit Idle Idle
+active:
+> resume
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+trace OtherKind.Door exit Closed Closed
+trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
+trace OtherKind.Door enter Opened Opened
+active: Door
+> stop
+trace OtherKind.Door exit Opened Opened
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Opened Opened
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Opened Opened
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+trace OtherKind.Door exit Closed Closed
+trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
+trace OtherKind.Door enter Opened Opened
+active: Door
+> set isUnlocked false
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+active: Door
+> set isUnlocked false
+active: Door
+> stop
+trace OtherKind.Door exit Opened Opened
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Opened Opened
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+trace OtherKind.Door exit Opened Opened
+trace OtherKind.Door transition Opened#1 Opened -> Closed (close)
+trace OtherKind.Door enter Closed Closed
+active: Door
+> stop
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Closed Closed
+active: Door
+> set isUnlocked true
+active: Door
+> stop
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+trace OtherKind.Door exit Closed Closed
+trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
+trace OtherKind.Door enter Opened Opened
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Opened Opened
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> set isUnlocked true
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+trace OtherKind.Door exit Closed Closed
+trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
+trace OtherKind.Door enter Opened Opened
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+trace OtherKind.Door exit Opened Opened
+trace OtherKind.Door transition Opened#1 Opened -> Closed (close)
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> set isUnlocked true
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+trace OtherKind.Door exit Closed Closed
+trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
+trace OtherKind.Door enter Opened Opened
+active: Door
+> stop
+trace OtherKind.Door exit Opened Opened
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Opened Opened
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+trace OtherKind.Door exit Opened Opened
+trace OtherKind.Door transition Opened#1 Opened -> Closed (close)
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> stop
+trace OtherKind exit Idle Idle
+active:
+> resume
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> stop
+trace OtherKind exit Idle Idle
+active:
+> resume
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send use
+trace OtherKind event use use
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+trace OtherKind.Door exit Closed Closed
+trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
+trace OtherKind.Door enter Opened Opened
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Opened Opened
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> set isUnlocked true
+active: Door
+> stop
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+trace OtherKind.Door exit Closed Closed
+trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
+trace OtherKind.Door enter Opened Opened
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+active: Door
+> stop
+trace OtherKind.Door exit Opened Opened
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Opened Opened
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+trace OtherKind.Door exit Opened Opened
+trace OtherKind.Door transition Opened#1 Opened -> Closed (close)
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+trace OtherKind.Door exit Closed Closed
+trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
+trace OtherKind.Door enter Opened Opened
+active: Door
+> stop
+trace OtherKind.Door exit Opened Opened
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Opened Opened
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+active: Door
+> stop
+trace OtherKind.Door exit Opened Opened
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Opened Opened
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+trace OtherKind.Door exit Opened Opened
+trace OtherKind.Door transition Opened#1 Opened -> Closed (close)
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> set isUnlocked false
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> set isUnlocked true
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+trace OtherKind.Door exit Closed Closed
+trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
+trace OtherKind.Door enter Opened Opened
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+trace OtherKind.Door exit Opened Opened
+trace OtherKind.Door transition Opened#1 Opened -> Closed (close)
+trace OtherKind.Door enter Closed Closed
+active: Door
+> stop
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+trace OtherKind.Door exit Closed Closed
+trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
+trace OtherKind.Door enter Opened Opened
+active: Door
+> set isUnlocked false
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Opened Opened
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> stop
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Closed Closed
+active: Door
+> stop
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+active:
+> resume
+trace OtherKind enter Door Door
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+violation OtherKind.Door precondition Closed -> Opened (open)
+active: Door
+> send close
+trace OtherKind event close close
+trace OtherKind.Door event close close
+active: Door
+> set isUnlocked false
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send leave
+trace OtherKind event leave leave
+trace OtherKind.Door exit Closed Closed
+trace OtherKind exit Door Door
+trace OtherKind transition Door#1 Door -> Idle (leave)
+trace OtherKind enter Idle Idle
+active: Idle
+> send leave
+trace OtherKind event leave leave
+active: Idle
+> set isUnlocked true
+active: Idle
+> send use
+trace OtherKind event use use
+trace OtherKind exit Idle Idle
+trace OtherKind transition Idle#1 Idle -> Door (use)
+call OtherKind greet
+trace OtherKind enter Door Door
+trace OtherKind.Door transition DoorProtocol.initial#1 initial -> Closed
+trace OtherKind.Door enter Closed Closed
+active: Door
+> send open
+trace OtherKind event open open
+trace OtherKind.Door event open open
+trace OtherKind.Door exit Closed Closed
+trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
+trace OtherKind.Door enter Opened Opened
+active: Door
+> stop
+trace OtherKind.Door exit Opened Opened
+trace OtherKind exit Door Door
+active:

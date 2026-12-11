@@ -1,0 +1,551 @@
+> start
+trace DoorProtocol transition DoorProtocol.initial#1 initial -> Closed
+trace DoorProtocol enter Closed Closed
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> set isUnlocked true
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> set isUnlocked false
+active: Opened
+> set isUnlocked true
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send close
+trace DoorProtocol event close close
+violation DoorProtocol precondition close
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> stop
+trace DoorProtocol exit Opened Opened
+active:
+> resume
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> set isUnlocked false
+active: Closed
+> set isUnlocked true
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition open
+active: Opened
+> stop
+trace DoorProtocol exit Opened Opened
+active:
+> resume
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> set isUnlocked false
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send close
+trace DoorProtocol event close close
+violation DoorProtocol precondition close
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> set isUnlocked true
+active: Closed
+> set isUnlocked false
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> set isUnlocked false
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send close
+trace DoorProtocol event close close
+violation DoorProtocol precondition close
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send close
+trace DoorProtocol event close close
+violation DoorProtocol precondition close
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send close
+trace DoorProtocol event close close
+violation DoorProtocol precondition close
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> set isUnlocked false
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send close
+trace DoorProtocol event close close
+violation DoorProtocol precondition close
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send close
+trace DoorProtocol event close close
+violation DoorProtocol precondition close
+active: Closed
+> send close
+trace DoorProtocol event close close
+violation DoorProtocol precondition close
+active: Closed
+> set isUnlocked false
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> set isUnlocked true
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send close
+trace DoorProtocol event close close
+violation DoorProtocol precondition close
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> stop
+trace DoorProtocol exit Opened Opened
+active:
+> resume
+trace DoorProtocol enter Opened Opened
+active: Opened
+> set isUnlocked false
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> set isUnlocked false
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> set isUnlocked true
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> stop
+trace DoorProtocol exit Opened Opened
+active:
+> resume
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> set isUnlocked false
+active: Opened
+> stop
+trace DoorProtocol exit Opened Opened
+active:
+> resume
+trace DoorProtocol enter Opened Opened
+active: Opened
+> send close
+trace DoorProtocol event close close
+trace DoorProtocol exit Opened Opened
+trace DoorProtocol transition Opened#1 Opened -> Closed (close)
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> set isUnlocked false
+active: Closed
+> send open
+trace DoorProtocol event open open
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> set isUnlocked true
+active: Closed
+> send open
+trace DoorProtocol event open open
+trace DoorProtocol exit Closed Closed
+trace DoorProtocol transition Closed#1 Closed -> Opened (open)
+trace DoorProtocol enter Opened Opened
+active: Opened
+> set isUnlocked true
+active: Opened
+> stop
+trace DoorProtocol exit Opened Opened
+active:

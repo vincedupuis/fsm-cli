@@ -1,0 +1,440 @@
+> start
+trace SeveralGuards transition SeveralGuards.initial#1 initial -> Home
+trace SeveralGuards enter Home Home
+active: Home
+> send go
+trace SeveralGuards event go go
+trace SeveralGuards exit Home Home
+trace SeveralGuards transition Home#1 Home -> choice (go)
+trace SeveralGuards transition choice1*#3 choice -> Walk
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> set fast true
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> set fast true
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> set fast true
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> set fast false
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> set cheap false
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> set cheap false
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> set fast true
+active: Walk
+> set cheap false
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> set cheap false
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> set cheap false
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> set fast false
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> set fast false
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> set cheap false
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> set fast false
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> set cheap true
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> set fast true
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> set cheap true
+active: Walk
+> set fast true
+active: Walk
+> set cheap false
+active: Walk
+> set fast false
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> set cheap true
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> send go
+trace SeveralGuards event go go
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:
+> resume
+trace SeveralGuards enter Walk Walk
+active: Walk
+> stop
+trace SeveralGuards exit Walk Walk
+active:

@@ -1,0 +1,709 @@
+> start
+trace Stereotypes transition Stereotypes.initial#1 initial -> Idle
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> send stop
+trace Stereotypes event stop stop
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send start
+trace Stereotypes event start start
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send start
+trace Stereotypes event start start
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send stop
+trace Stereotypes event stop stop
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send stop
+trace Stereotypes event stop stop
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send start
+trace Stereotypes event start start
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> send start
+trace Stereotypes event start start
+trace Stereotypes exit Idle Idle
+trace Stereotypes transition Idle#1 Idle -> Motor (start)
+trace Stereotypes enter Motor Motor
+active: Motor
+> stop
+trace Stereotypes exit Motor Motor
+active:
+> resume
+trace Stereotypes enter Motor Motor
+active: Motor
+> send stop
+trace Stereotypes event stop stop
+trace Stereotypes exit Motor Motor
+trace Stereotypes transition Motor#1 Motor -> Idle (stop)
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:
+> resume
+trace Stereotypes enter Idle Idle
+active: Idle
+> stop
+trace Stereotypes exit Idle Idle
+active:

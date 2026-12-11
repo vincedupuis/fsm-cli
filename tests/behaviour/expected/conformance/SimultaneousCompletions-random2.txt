@@ -1,0 +1,686 @@
+> start
+trace SimultaneousCompletions transition SimultaneousCompletions.initial#1 initial -> P
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions transition top.initial#1 initial -> W1
+trace SimultaneousCompletions enter W1 W1
+trace SimultaneousCompletions transition bottom.initial#1 initial -> W2
+trace SimultaneousCompletions enter W2 W2
+active: P W1 W2
+> send go
+trace SimultaneousCompletions event go go
+trace SimultaneousCompletions exit W1 W1
+trace SimultaneousCompletions transition W1#1 W1 -> T1 (go)
+trace SimultaneousCompletions enter T1 T1
+trace SimultaneousCompletions exit W2 W2
+trace SimultaneousCompletions transition W2#1 W2 -> U1 (go)
+trace SimultaneousCompletions enter U1 U1
+trace SimultaneousCompletions exit T1 T1
+trace SimultaneousCompletions transition T1#1 T1 -> T2
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions exit U1 U1
+trace SimultaneousCompletions transition U1#1 U1 -> U2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> send go
+trace SimultaneousCompletions event go go
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:
+> resume
+trace SimultaneousCompletions enter P P
+trace SimultaneousCompletions enter T2 T2
+trace SimultaneousCompletions enter U2 U2
+active: P T2 U2
+> stop
+trace SimultaneousCompletions exit T2 T2
+trace SimultaneousCompletions exit U2 U2
+trace SimultaneousCompletions exit P P
+active:

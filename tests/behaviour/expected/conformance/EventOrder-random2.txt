@@ -1,0 +1,467 @@
+> start
+trace EventOrder transition EventOrder.initial#1 initial -> Idle
+trace EventOrder enter Idle Idle
+active: Idle
+> send a
+trace EventOrder event a a
+trace EventOrder exit Idle Idle
+trace EventOrder transition Idle#1 Idle -> A (a)
+call EventOrder post
+trace EventOrder enter A A
+active: A
+> send c
+trace EventOrder event c c
+trace EventOrder exit A A
+trace EventOrder transition A#2 A -> C (c)
+trace EventOrder enter C C
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> stop
+trace EventOrder exit C C
+active:
+> resume
+trace EventOrder enter C C
+active: C
+> send c
+trace EventOrder event c c
+active: C
+> send a
+trace EventOrder event a a
+active: C
+> send b
+trace EventOrder event b b
+active: C
+> stop
+trace EventOrder exit C C
+active:

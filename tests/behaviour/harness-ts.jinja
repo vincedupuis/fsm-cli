@@ -1,0 +1,119 @@
+---
+# The behaviour tests' TypeScript harness for a machine (tests/behaviour.rs): an actions class that logs every call,
+# and run_<Machine>(), which runs a script on the machine and prints what it does. With ts.jinja's naming (lang: ts).
+lang: ts
+---
+{% set M = machine.name %}
+{% filter file(M ~ "_harness.ts") %}
+import { {{ M }} } from './{{ M }}';
+import type { {{ M }}Actions } from './{{ M }}Actions';
+import { Command, Harness } from './harness';
+{% for sub in submachines %}
+import { {{ sub.name }}_HarnessActions } from './{{ sub.name }}_harness';
+{% endfor %}
+
+export class {{ M }}_HarnessActions implements {{ M }}Actions {
+{% if features.submachines %}
+  readonly submachines: {
+{% for s in states if s.submachine %}
+    {{ s.name }}: {{ s.submachine.machine }}_HarnessActions;
+{% endfor %}
+  };
+{% endif %}
+
+  constructor(
+    private readonly h: Harness,
+    private readonly prefix: string,
+  ) {
+{% if features.submachines %}
+    this.submachines = {
+{% for s in states if s.submachine %}
+      {{ s.name }}: new {{ s.submachine.machine }}_HarnessActions(h, prefix + '.{{ s.name }}'),
+{% endfor %}
+    };
+{% endif %}
+  }
+{% for a in actions %}
+  {{ a | id }}(): void {
+    this.h.log('call ' + this.prefix + ' {{ a }}');
+  }
+{% endfor %}
+{% for c in conditions %}
+  {{ c | id }}(): boolean {
+    return this.h.condition('{{ c }}');
+  }
+{% endfor %}
+{% for a in activities %}
+  start{{ a | pascal }}(): void {
+    this.h.log('start ' + this.prefix + ' {{ a }}');
+  }
+  stop{{ a | pascal }}(): void {
+    this.h.log('stop ' + this.prefix + ' {{ a }}');
+  }
+{% endfor %}
+{% if features.constraints %}
+  onConstraintViolation(kind: 'invariant' | 'precondition' | 'postcondition', element: string): void {
+    this.h.log('violation ' + this.prefix + ' ' + kind + ' ' + element);
+  }
+{% endif %}
+{% if features.terminate %}
+  onTerminate(): void {
+    this.h.log('terminate ' + this.prefix);
+  }
+{% endif %}
+}
+
+export function run_{{ M }}(script: Command[]): string[] {
+  const h = new Harness();
+  const machine = new {{ M }}(new {{ M }}_HarnessActions(h, '{{ M }}'), {
+    clock: h.clock,
+    onFinished: () => h.log('finished {{ M }}'),
+    onExitPoint: (point: string) => h.log('exitPoint {{ M }} ' + point),
+    onTrace: (m: string, kind: string, id: string, name: string) => h.log(`trace ${m} ${kind} ${id} ${name}`),
+  });
+  for (const c of script) {
+    h.log('> ' + c.text);
+    try {
+      if (c.op === 'set') {
+        h.conditions.set(c.arg, c.value === 'true');
+{% if features.defaultEntry %}
+      } else if (c.op === 'start') {
+        machine.start();
+{% endif %}
+{% for p in entryPoints %}
+      } else if (c.op === 'startAt' && c.arg === '{{ p.name }}') {
+        machine.startAt('{{ p.name }}');
+{% endfor %}
+      } else if (c.op === 'stop') {
+        machine.stop();
+      } else if (c.op === 'resume') {
+        machine.resume();
+{% if features.anyTimers %}
+      } else if (c.op === 'advance') {
+        h.advance(Number(c.arg));
+{% endif %}
+{% for e in events %}
+      } else if (c.op === 'send' && c.arg === '{{ e.name }}') {
+        machine.dispatch('{{ e.name }}');
+{% endfor %}
+{% for a in activities %}
+      } else if (c.op === 'done' && c.arg === '{{ a }}') {
+        machine.activityDone('{{ a }}');
+{% endfor %}
+{% for a in submachineActivities %}
+      } else if (c.op === 'done' && c.arg === '{{ a.name }}') {
+        machine.activityDone('{{ a.name }}');
+{% endfor %}
+      } else {
+        h.log('unknown command');
+        return h.lines;
+      }
+    } catch {
+      h.log('exception');
+    }
+    const active = ['active:', ...machine.activeStates].join(' ');
+    h.log(active + (machine.isFinished ? ' (finished)' : '') + (machine.isTerminated ? ' (terminated)' : ''));
+  }
+  return h.lines;
+}
+{% endfilter %}

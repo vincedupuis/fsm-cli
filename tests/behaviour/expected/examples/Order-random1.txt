@@ -1,0 +1,1106 @@
+> start
+trace Order transition Order.initial#1 initial -> Cart
+trace Order enter Cart Cart
+active: Cart
+> send retryPayment
+trace Order event retryPayment retryPayment
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> send declined
+trace Order event declined declined
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send checkout
+trace Order event checkout checkout
+active: Payment
+> send declined
+trace Order event declined declined
+trace Order.Payment event declined declined
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Order.Payment enter Declined Declined
+trace Order.Payment exit Declined Declined
+trace Order.Payment transition Declined#1 Declined -> failed
+trace Order exit Payment Payment
+trace Order transition Payment.failed#1 Payment.failed -> PaymentFailed
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+trace Order event retryPayment retryPayment
+trace Order exit PaymentFailed PaymentFailed
+trace Order transition PaymentFailed#1 PaymentFailed -> Payment.retry (retryPayment)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.retry#1 retry -> Authorizing
+call Order.Payment resetAttempt
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send approved
+trace Order event approved approved
+trace Order.Payment event approved approved
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#1 Authorizing -> Captured (approved)
+trace Order.Payment enter Captured Captured
+call Order.Payment capture
+trace Order.Payment exit Captured Captured
+trace Order.Payment transition Captured#1 Captured -> Final
+trace Order.Payment enter final1* Final
+trace Order.Payment exit final1* Final
+trace Order exit Payment Payment
+trace Order transition Payment#1 Payment -> Shipped
+trace Order enter Shipped Shipped
+call Order ship
+trace Order exit Shipped Shipped
+trace Order transition Shipped#1 Shipped -> Final
+trace Order enter final1* Final
+finished Order
+active: Final (finished)
+> stop
+trace Order exit final1* Final
+active: (finished)
+> start
+trace Order transition Order.initial#1 initial -> Cart
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send cancel
+trace Order event cancel cancel
+trace Order.Payment event cancel cancel
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#3 Authorizing -> cancelled (cancel)
+trace Order exit Payment Payment
+trace Order transition Payment.cancelled#1 Payment.cancelled -> Cart
+trace Order enter Cart Cart
+active: Cart
+> send approved
+trace Order event approved approved
+active: Cart
+> send declined
+trace Order event declined declined
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send approved
+trace Order event approved approved
+trace Order.Payment event approved approved
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#1 Authorizing -> Captured (approved)
+trace Order.Payment enter Captured Captured
+call Order.Payment capture
+trace Order.Payment exit Captured Captured
+trace Order.Payment transition Captured#1 Captured -> Final
+trace Order.Payment enter final1* Final
+trace Order.Payment exit final1* Final
+trace Order exit Payment Payment
+trace Order transition Payment#1 Payment -> Shipped
+trace Order enter Shipped Shipped
+call Order ship
+trace Order exit Shipped Shipped
+trace Order transition Shipped#1 Shipped -> Final
+trace Order enter final1* Final
+finished Order
+active: Final (finished)
+> stop
+trace Order exit final1* Final
+active: (finished)
+> start
+trace Order transition Order.initial#1 initial -> Cart
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> send retryPayment
+trace Order event retryPayment retryPayment
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send declined
+trace Order event declined declined
+trace Order.Payment event declined declined
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Order.Payment enter Declined Declined
+trace Order.Payment exit Declined Declined
+trace Order.Payment transition Declined#1 Declined -> failed
+trace Order exit Payment Payment
+trace Order transition Payment.failed#1 Payment.failed -> PaymentFailed
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+trace Order event retryPayment retryPayment
+trace Order exit PaymentFailed PaymentFailed
+trace Order transition PaymentFailed#1 PaymentFailed -> Payment.retry (retryPayment)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.retry#1 retry -> Authorizing
+call Order.Payment resetAttempt
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send approved
+trace Order event approved approved
+trace Order.Payment event approved approved
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#1 Authorizing -> Captured (approved)
+trace Order.Payment enter Captured Captured
+call Order.Payment capture
+trace Order.Payment exit Captured Captured
+trace Order.Payment transition Captured#1 Captured -> Final
+trace Order.Payment enter final1* Final
+trace Order.Payment exit final1* Final
+trace Order exit Payment Payment
+trace Order transition Payment#1 Payment -> Shipped
+trace Order enter Shipped Shipped
+call Order ship
+trace Order exit Shipped Shipped
+trace Order transition Shipped#1 Shipped -> Final
+trace Order enter final1* Final
+finished Order
+active: Final (finished)
+> stop
+trace Order exit final1* Final
+active: (finished)
+> start
+trace Order transition Order.initial#1 initial -> Cart
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send retryPayment
+trace Order event retryPayment retryPayment
+active: Payment
+> send cancel
+trace Order event cancel cancel
+trace Order.Payment event cancel cancel
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#3 Authorizing -> cancelled (cancel)
+trace Order exit Payment Payment
+trace Order transition Payment.cancelled#1 Payment.cancelled -> Cart
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send approved
+trace Order event approved approved
+trace Order.Payment event approved approved
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#1 Authorizing -> Captured (approved)
+trace Order.Payment enter Captured Captured
+call Order.Payment capture
+trace Order.Payment exit Captured Captured
+trace Order.Payment transition Captured#1 Captured -> Final
+trace Order.Payment enter final1* Final
+trace Order.Payment exit final1* Final
+trace Order exit Payment Payment
+trace Order transition Payment#1 Payment -> Shipped
+trace Order enter Shipped Shipped
+call Order ship
+trace Order exit Shipped Shipped
+trace Order transition Shipped#1 Shipped -> Final
+trace Order enter final1* Final
+finished Order
+active: Final (finished)
+> stop
+trace Order exit final1* Final
+active: (finished)
+> start
+trace Order transition Order.initial#1 initial -> Cart
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send declined
+trace Order event declined declined
+trace Order.Payment event declined declined
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Order.Payment enter Declined Declined
+trace Order.Payment exit Declined Declined
+trace Order.Payment transition Declined#1 Declined -> failed
+trace Order exit Payment Payment
+trace Order transition Payment.failed#1 Payment.failed -> PaymentFailed
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+trace Order event retryPayment retryPayment
+trace Order exit PaymentFailed PaymentFailed
+trace Order transition PaymentFailed#1 PaymentFailed -> Payment.retry (retryPayment)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.retry#1 retry -> Authorizing
+call Order.Payment resetAttempt
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send approved
+trace Order event approved approved
+trace Order.Payment event approved approved
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#1 Authorizing -> Captured (approved)
+trace Order.Payment enter Captured Captured
+call Order.Payment capture
+trace Order.Payment exit Captured Captured
+trace Order.Payment transition Captured#1 Captured -> Final
+trace Order.Payment enter final1* Final
+trace Order.Payment exit final1* Final
+trace Order exit Payment Payment
+trace Order transition Payment#1 Payment -> Shipped
+trace Order enter Shipped Shipped
+call Order ship
+trace Order exit Shipped Shipped
+trace Order transition Shipped#1 Shipped -> Final
+trace Order enter final1* Final
+finished Order
+active: Final (finished)
+> stop
+trace Order exit final1* Final
+active: (finished)
+> start
+trace Order transition Order.initial#1 initial -> Cart
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send declined
+trace Order event declined declined
+trace Order.Payment event declined declined
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Order.Payment enter Declined Declined
+trace Order.Payment exit Declined Declined
+trace Order.Payment transition Declined#1 Declined -> failed
+trace Order exit Payment Payment
+trace Order transition Payment.failed#1 Payment.failed -> PaymentFailed
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> stop
+trace Order exit PaymentFailed PaymentFailed
+active:
+> resume
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+trace Order event retryPayment retryPayment
+trace Order exit PaymentFailed PaymentFailed
+trace Order transition PaymentFailed#1 PaymentFailed -> Payment.retry (retryPayment)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.retry#1 retry -> Authorizing
+call Order.Payment resetAttempt
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send declined
+trace Order event declined declined
+trace Order.Payment event declined declined
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Order.Payment enter Declined Declined
+trace Order.Payment exit Declined Declined
+trace Order.Payment transition Declined#1 Declined -> failed
+trace Order exit Payment Payment
+trace Order transition Payment.failed#1 Payment.failed -> PaymentFailed
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+trace Order event retryPayment retryPayment
+trace Order exit PaymentFailed PaymentFailed
+trace Order transition PaymentFailed#1 PaymentFailed -> Payment.retry (retryPayment)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.retry#1 retry -> Authorizing
+call Order.Payment resetAttempt
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send cancel
+trace Order event cancel cancel
+trace Order.Payment event cancel cancel
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#3 Authorizing -> cancelled (cancel)
+trace Order exit Payment Payment
+trace Order transition Payment.cancelled#1 Payment.cancelled -> Cart
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send cancel
+trace Order event cancel cancel
+trace Order.Payment event cancel cancel
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#3 Authorizing -> cancelled (cancel)
+trace Order exit Payment Payment
+trace Order transition Payment.cancelled#1 Payment.cancelled -> Cart
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send declined
+trace Order event declined declined
+trace Order.Payment event declined declined
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Order.Payment enter Declined Declined
+trace Order.Payment exit Declined Declined
+trace Order.Payment transition Declined#1 Declined -> failed
+trace Order exit Payment Payment
+trace Order transition Payment.failed#1 Payment.failed -> PaymentFailed
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send checkout
+trace Order event checkout checkout
+active: PaymentFailed
+> stop
+trace Order exit PaymentFailed PaymentFailed
+active:
+> resume
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+trace Order event retryPayment retryPayment
+trace Order exit PaymentFailed PaymentFailed
+trace Order transition PaymentFailed#1 PaymentFailed -> Payment.retry (retryPayment)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.retry#1 retry -> Authorizing
+call Order.Payment resetAttempt
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send declined
+trace Order event declined declined
+trace Order.Payment event declined declined
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Order.Payment enter Declined Declined
+trace Order.Payment exit Declined Declined
+trace Order.Payment transition Declined#1 Declined -> failed
+trace Order exit Payment Payment
+trace Order transition Payment.failed#1 Payment.failed -> PaymentFailed
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+trace Order event retryPayment retryPayment
+trace Order exit PaymentFailed PaymentFailed
+trace Order transition PaymentFailed#1 PaymentFailed -> Payment.retry (retryPayment)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.retry#1 retry -> Authorizing
+call Order.Payment resetAttempt
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send cancel
+trace Order event cancel cancel
+trace Order.Payment event cancel cancel
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#3 Authorizing -> cancelled (cancel)
+trace Order exit Payment Payment
+trace Order transition Payment.cancelled#1 Payment.cancelled -> Cart
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send approved
+trace Order event approved approved
+trace Order.Payment event approved approved
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#1 Authorizing -> Captured (approved)
+trace Order.Payment enter Captured Captured
+call Order.Payment capture
+trace Order.Payment exit Captured Captured
+trace Order.Payment transition Captured#1 Captured -> Final
+trace Order.Payment enter final1* Final
+trace Order.Payment exit final1* Final
+trace Order exit Payment Payment
+trace Order transition Payment#1 Payment -> Shipped
+trace Order enter Shipped Shipped
+call Order ship
+trace Order exit Shipped Shipped
+trace Order transition Shipped#1 Shipped -> Final
+trace Order enter final1* Final
+finished Order
+active: Final (finished)
+> stop
+trace Order exit final1* Final
+active: (finished)
+> start
+trace Order transition Order.initial#1 initial -> Cart
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send cancel
+trace Order event cancel cancel
+trace Order.Payment event cancel cancel
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#3 Authorizing -> cancelled (cancel)
+trace Order exit Payment Payment
+trace Order transition Payment.cancelled#1 Payment.cancelled -> Cart
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send declined
+trace Order event declined declined
+trace Order.Payment event declined declined
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Order.Payment enter Declined Declined
+trace Order.Payment exit Declined Declined
+trace Order.Payment transition Declined#1 Declined -> failed
+trace Order exit Payment Payment
+trace Order transition Payment.failed#1 Payment.failed -> PaymentFailed
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> stop
+trace Order exit PaymentFailed PaymentFailed
+active:
+> resume
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+trace Order event retryPayment retryPayment
+trace Order exit PaymentFailed PaymentFailed
+trace Order transition PaymentFailed#1 PaymentFailed -> Payment.retry (retryPayment)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.retry#1 retry -> Authorizing
+call Order.Payment resetAttempt
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send retryPayment
+trace Order event retryPayment retryPayment
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send cancel
+trace Order event cancel cancel
+trace Order.Payment event cancel cancel
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#3 Authorizing -> cancelled (cancel)
+trace Order exit Payment Payment
+trace Order transition Payment.cancelled#1 Payment.cancelled -> Cart
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send approved
+trace Order event approved approved
+trace Order.Payment event approved approved
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#1 Authorizing -> Captured (approved)
+trace Order.Payment enter Captured Captured
+call Order.Payment capture
+trace Order.Payment exit Captured Captured
+trace Order.Payment transition Captured#1 Captured -> Final
+trace Order.Payment enter final1* Final
+trace Order.Payment exit final1* Final
+trace Order exit Payment Payment
+trace Order transition Payment#1 Payment -> Shipped
+trace Order enter Shipped Shipped
+call Order ship
+trace Order exit Shipped Shipped
+trace Order transition Shipped#1 Shipped -> Final
+trace Order enter final1* Final
+finished Order
+active: Final (finished)
+> stop
+trace Order exit final1* Final
+active: (finished)
+> start
+trace Order transition Order.initial#1 initial -> Cart
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send cancel
+trace Order event cancel cancel
+trace Order.Payment event cancel cancel
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#3 Authorizing -> cancelled (cancel)
+trace Order exit Payment Payment
+trace Order transition Payment.cancelled#1 Payment.cancelled -> Cart
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send declined
+trace Order event declined declined
+trace Order.Payment event declined declined
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Order.Payment enter Declined Declined
+trace Order.Payment exit Declined Declined
+trace Order.Payment transition Declined#1 Declined -> failed
+trace Order exit Payment Payment
+trace Order transition Payment.failed#1 Payment.failed -> PaymentFailed
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> stop
+trace Order exit PaymentFailed PaymentFailed
+active:
+> resume
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> stop
+trace Order exit PaymentFailed PaymentFailed
+active:
+> resume
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send checkout
+trace Order event checkout checkout
+active: PaymentFailed
+> stop
+trace Order exit PaymentFailed PaymentFailed
+active:
+> resume
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+trace Order event retryPayment retryPayment
+trace Order exit PaymentFailed PaymentFailed
+trace Order transition PaymentFailed#1 PaymentFailed -> Payment.retry (retryPayment)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.retry#1 retry -> Authorizing
+call Order.Payment resetAttempt
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send approved
+trace Order event approved approved
+trace Order.Payment event approved approved
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#1 Authorizing -> Captured (approved)
+trace Order.Payment enter Captured Captured
+call Order.Payment capture
+trace Order.Payment exit Captured Captured
+trace Order.Payment transition Captured#1 Captured -> Final
+trace Order.Payment enter final1* Final
+trace Order.Payment exit final1* Final
+trace Order exit Payment Payment
+trace Order transition Payment#1 Payment -> Shipped
+trace Order enter Shipped Shipped
+call Order ship
+trace Order exit Shipped Shipped
+trace Order transition Shipped#1 Shipped -> Final
+trace Order enter final1* Final
+finished Order
+active: Final (finished)
+> stop
+trace Order exit final1* Final
+active: (finished)
+> start
+trace Order transition Order.initial#1 initial -> Cart
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send declined
+trace Order event declined declined
+trace Order.Payment event declined declined
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Order.Payment enter Declined Declined
+trace Order.Payment exit Declined Declined
+trace Order.Payment transition Declined#1 Declined -> failed
+trace Order exit Payment Payment
+trace Order transition Payment.failed#1 Payment.failed -> PaymentFailed
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+trace Order event retryPayment retryPayment
+trace Order exit PaymentFailed PaymentFailed
+trace Order transition PaymentFailed#1 PaymentFailed -> Payment.retry (retryPayment)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.retry#1 retry -> Authorizing
+call Order.Payment resetAttempt
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send cancel
+trace Order event cancel cancel
+trace Order.Payment event cancel cancel
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#3 Authorizing -> cancelled (cancel)
+trace Order exit Payment Payment
+trace Order transition Payment.cancelled#1 Payment.cancelled -> Cart
+trace Order enter Cart Cart
+active: Cart
+> stop
+trace Order exit Cart Cart
+active:
+> resume
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send declined
+trace Order event declined declined
+trace Order.Payment event declined declined
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Order.Payment enter Declined Declined
+trace Order.Payment exit Declined Declined
+trace Order.Payment transition Declined#1 Declined -> failed
+trace Order exit Payment Payment
+trace Order transition Payment.failed#1 Payment.failed -> PaymentFailed
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+trace Order event retryPayment retryPayment
+trace Order exit PaymentFailed PaymentFailed
+trace Order transition PaymentFailed#1 PaymentFailed -> Payment.retry (retryPayment)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.retry#1 retry -> Authorizing
+call Order.Payment resetAttempt
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> send declined
+trace Order event declined declined
+trace Order.Payment event declined declined
+trace Order.Payment exit Authorizing Authorizing
+trace Order.Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Order.Payment enter Declined Declined
+trace Order.Payment exit Declined Declined
+trace Order.Payment transition Declined#1 Declined -> failed
+trace Order exit Payment Payment
+trace Order transition Payment.failed#1 Payment.failed -> PaymentFailed
+trace Order enter PaymentFailed PaymentFailed
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+trace Order event retryPayment retryPayment
+trace Order exit PaymentFailed PaymentFailed
+trace Order transition PaymentFailed#1 PaymentFailed -> Payment.retry (retryPayment)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.retry#1 retry -> Authorizing
+call Order.Payment resetAttempt
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:
+> resume
+trace Order enter Payment Payment
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment
+> stop
+trace Order.Payment exit Authorizing Authorizing
+trace Order exit Payment Payment
+active:

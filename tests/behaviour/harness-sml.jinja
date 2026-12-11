@@ -1,0 +1,159 @@
+---
+# The behaviour tests' C++ harness for a machine (tests/behaviour.rs): an actions class that logs every call, and
+# run_<Machine>(), which runs a script on the machine and prints what it does. With sml.jinja's naming (lang: cpp).
+lang: cpp
+---
+{% set M = machine.name %}
+{% filter file(M ~ "_harness.h") %}
+#pragma once
+
+#include "{{ M }}.h"
+#include "harness.h"
+{% for sub in submachines %}
+#include "{{ sub.name }}_harness.h"
+{% endfor %}
+
+#include <string>
+
+struct {{ M }}_HarnessActions : {{ M }}Actions {
+    harness::Harness& h;
+    std::string prefix;
+{% for s in states if s.submachine %}
+    {{ s.submachine.machine }}_HarnessActions sub_{{ s.name }};
+{% endfor %}
+
+    {{ M }}_HarnessActions(harness::Harness& h, std::string prefix)
+        : h(h), prefix(prefix){% for s in states if s.submachine %}, sub_{{ s.name }}(h, prefix + ".{{ s.name }}"){% endfor %} {}
+{% for a in actions %}
+    void {{ a | id }}() override { h.log("call " + prefix + " {{ a }}"); }
+{% endfor %}
+{% for c in conditions %}
+    bool {{ c | id }}() override { return h.condition("{{ c }}"); }
+{% endfor %}
+{% for a in activities %}
+    void start{{ a | pascal }}() override { h.log("start " + prefix + " {{ a }}"); }
+    void stop{{ a | pascal }}() override { h.log("stop " + prefix + " {{ a }}"); }
+{% endfor %}
+{% if features.constraints %}
+    void onConstraintViolation({{ M }}Constraint kind, const char* element) override {
+        const char* name = kind == {{ M }}Constraint::invariant ? "invariant"
+            : kind == {{ M }}Constraint::precondition ? "precondition" : "postcondition";
+        h.log("violation " + prefix + " " + name + " " + element);
+    }
+{% endif %}
+{% if features.terminate %}
+    void onTerminate() override { h.log("terminate " + prefix); }
+{% endif %}
+{% for s in states if s.submachine %}
+    {{ s.submachine.machine }}Actions& submachine{{ s.name | pascal }}() override { return sub_{{ s.name }}; }
+{% endfor %}
+};
+
+inline const char* {{ M }}_stateName({{ M }}State s) {
+    switch (s) {
+{% for s in states %}
+    case {{ M }}State::{{ s.name | id }}: return "{{ s.name }}";
+{% endfor %}
+    }
+    return "?";
+}
+
+inline int run_{{ M }}(const std::vector<harness::Command>& script) {
+    harness::Harness h;
+    {{ M }}_HarnessActions actions(h, "{{ M }}");
+{% if features.anyTimers %}
+    {{ M }} machine(actions, h.timers);
+{% else %}
+    {{ M }} machine(actions);
+{% endif %}
+    struct Listener : {{ M }}::Listener {
+        harness::Harness& h;
+        explicit Listener(harness::Harness& h) : h(h) {}
+        void onFinished() override { h.log("finished {{ M }}"); }
+{% if exitPoints %}
+        void onExitPoint({{ M }}ExitPoint point) override {
+            switch (point) {
+{% for p in exitPoints %}
+            case {{ M }}ExitPoint::{{ p.name | id }}: h.log("exitPoint {{ M }} {{ p.name }}"); break;
+{% endfor %}
+            }
+        }
+{% endif %}
+        void onTrace(const char* machine, const char* kind, const char* id, const char* name) override {
+            h.log(std::string("trace ") + machine + " " + kind + " " + id + " " + name);
+        }
+    } listener(h);
+    machine.setListener(&listener);
+    for (const harness::Command& c : script) {
+        h.log("> " + c.text);
+        try {
+            if (c.op == "set") {
+                h.conditions[c.arg] = c.value == "true";
+{% if features.defaultEntry %}
+            } else if (c.op == "start") {
+                machine.startMachine();
+{% endif %}
+{% for p in entryPoints %}
+            } else if (c.op == "startAt" && c.arg == "{{ p.name }}") {
+                machine.startMachineAt({{ M }}EntryPoint::{{ p.name | id }});
+{% endfor %}
+            } else if (c.op == "stop") {
+                machine.stopMachine();
+            } else if (c.op == "resume") {
+                machine.resumeMachine();
+{% if features.anyTimers %}
+            } else if (c.op == "advance") {
+                h.timers.advance(std::stoull(c.arg));
+{% endif %}
+{% for e in events %}
+            } else if (c.op == "send" && c.arg == "{{ e.name }}") {
+                machine.{{ e.name | id }}();
+{% endfor %}
+{% for a in activities %}
+            } else if (c.op == "done" && c.arg == "{{ a }}") {
+                machine.activityDone({{ M }}Activity::{{ a | id }});
+{% endfor %}
+{% for a in submachineActivities %}
+            } else if (c.op == "done" && c.arg == "{{ a.name }}") {
+                machine.activityDone({{ M }}Activity::{{ a.id | id }});
+{% endfor %}
+            } else {
+                h.log("unknown command");
+                return 2;
+            }
+        } catch (const std::exception&) {
+            h.log("exception");
+        }
+        std::string active = "active:";
+        for ({{ M }}State s : machine.activeStates()) {
+            active += std::string(" ") + {{ M }}_stateName(s);
+        }
+        h.log(active + (machine.isFinished() ? " (finished)" : "") + (machine.isTerminated() ? " (terminated)" : ""));
+    }
+    return 0;
+}
+{% endfilter %}
+{% filter file(M ~ ".info") %}
+defaultEntry {{ "true" if features.defaultEntry else "false" }}
+entryPoints{% for p in entryPoints %} {{ p.name }}{% endfor %}
+
+events{% for e in events %} {{ e.name }}{% endfor %}
+
+conditions{% for c in conditions %} {{ c }}{% endfor %}
+
+activities{% for a in activities %} {{ a }}{% endfor %}{% for a in submachineActivities %} {{ a.name }}{% endfor %}
+
+timers{% for t in timers %} {{ t.ms }}{% endfor %}
+
+submachines{% for sub in submachines %} {{ sub.name }}{% endfor %}
+
+{% for st in states %}
+handles {{ st.name }}{% for h in st.handlers if h.kind == "event" %} {{ h.signal }}{% endfor %}
+
+runs {{ st.name }}{% for a in st.activities %} {{ a }}{% endfor %}
+
+{% if st.submachine %}
+uses {{ st.name }} {{ st.submachine.machine }}
+{% endif %}
+{% endfor %}
+{% endfilter %}

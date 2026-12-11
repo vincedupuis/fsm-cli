@@ -1,0 +1,928 @@
+> start
+trace Names transition Names.initial#1 initial -> Idle
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+active:
+> resume
+trace Names enter Test Test
+trace Names enter Probe Probe
+active: Test Probe
+> stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+active:
+> resume
+trace Names enter Test Test
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+active:
+> resume
+trace Names enter Test Test
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+active:
+> resume
+trace Names enter Test Test
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+active:
+> resume
+trace Names enter Test Test
+trace Names enter Probe Probe
+active: Test Probe
+> send test
+trace Names event test test
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send test
+trace Names event test test
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send start
+trace Names event start start
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+active:
+> resume
+trace Names enter Test Test
+trace Names enter Probe Probe
+active: Test Probe
+> send start
+trace Names event start start
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+active:
+> resume
+trace Names enter Test Test
+trace Names enter Probe Probe
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> send start
+trace Names event start start
+trace Names exit Idle Idle
+trace Names transition Idle#1 Idle -> in (start)
+trace Names enter Run Run
+trace Names transition Run.in#1 in -> Spin
+trace Names transition Run.in#2 in -> Blow
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send test
+trace Names event test test
+active: Run Spin Blow
+> stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+active:
+> resume
+trace Names enter Run Run
+trace Names enter Spin Spin
+trace Names enter Blow Blow
+active: Run Spin Blow
+> send stop
+trace Names event stop stop
+trace Names exit Spin Spin
+trace Names exit Blow Blow
+trace Names exit Run Run
+trace Names transition Run#1 Run -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:
+> resume
+trace Names enter Idle Idle
+active: Idle
+> send test
+trace Names event test test
+trace Names exit Idle Idle
+trace Names transition Idle#2 Idle -> in (test)
+trace Names enter Test Test
+trace Names transition Test.in#1 in -> Probe
+trace Names enter Probe Probe
+active: Test Probe
+> send test
+trace Names event test test
+active: Test Probe
+> send stop
+trace Names event stop stop
+trace Names exit Probe Probe
+trace Names exit Test Test
+trace Names transition Test#1 Test -> Idle (stop)
+trace Names enter Idle Idle
+active: Idle
+> stop
+trace Names exit Idle Idle
+active:

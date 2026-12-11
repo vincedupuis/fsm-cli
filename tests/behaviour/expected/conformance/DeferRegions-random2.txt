@@ -1,0 +1,746 @@
+> start
+trace DeferRegions transition DeferRegions.initial#1 initial -> P
+trace DeferRegions enter P P
+trace DeferRegions transition top.initial#1 initial -> A
+trace DeferRegions enter A A
+trace DeferRegions transition bottom.initial#1 initial -> B1
+trace DeferRegions enter B1 B1
+active: P A B1
+> stop
+trace DeferRegions exit A A
+trace DeferRegions exit B1 B1
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A A
+trace DeferRegions enter B1 B1
+active: P A B1
+> stop
+trace DeferRegions exit A A
+trace DeferRegions exit B1 B1
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A A
+trace DeferRegions enter B1 B1
+active: P A B1
+> stop
+trace DeferRegions exit A A
+trace DeferRegions exit B1 B1
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A A
+trace DeferRegions enter B1 B1
+active: P A B1
+> send e
+trace DeferRegions event e e
+trace DeferRegions exit B1 B1
+trace DeferRegions transition B1#1 B1 -> B2 (e)
+trace DeferRegions enter B2 B2
+active: P A B2
+> stop
+trace DeferRegions exit A A
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A A
+trace DeferRegions enter B2 B2
+active: P A B2
+> stop
+trace DeferRegions exit A A
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A A
+trace DeferRegions enter B2 B2
+active: P A B2
+> send e
+trace DeferRegions event e e
+active: P A B2
+> stop
+trace DeferRegions exit A A
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A A
+trace DeferRegions enter B2 B2
+active: P A B2
+> send done
+trace DeferRegions event done done
+trace DeferRegions exit A A
+trace DeferRegions transition A#1 A -> A2 (done)
+trace DeferRegions enter A2 A2
+active: P A2 B2
+> stop
+trace DeferRegions exit A2 A2
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A2 A2
+trace DeferRegions enter B2 B2
+active: P A2 B2
+> stop
+trace DeferRegions exit A2 A2
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A2 A2
+trace DeferRegions enter B2 B2
+active: P A2 B2
+> send e
+trace DeferRegions event e e
+trace DeferRegions exit A2 A2
+trace DeferRegions transition A2#1 A2 -> A3 (e)
+trace DeferRegions enter A3 A3
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send done
+trace DeferRegions event done done
+active: P A3 B2
+> send e
+trace DeferRegions event e e
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:
+> resume
+trace DeferRegions enter P P
+trace DeferRegions enter A3 A3
+trace DeferRegions enter B2 B2
+active: P A3 B2
+> stop
+trace DeferRegions exit A3 A3
+trace DeferRegions exit B2 B2
+trace DeferRegions exit P P
+active:

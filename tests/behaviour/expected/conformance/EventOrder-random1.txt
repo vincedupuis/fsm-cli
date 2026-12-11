@@ -1,0 +1,527 @@
+> start
+trace EventOrder transition EventOrder.initial#1 initial -> Idle
+trace EventOrder enter Idle Idle
+active: Idle
+> stop
+trace EventOrder exit Idle Idle
+active:
+> resume
+trace EventOrder enter Idle Idle
+active: Idle
+> send a
+trace EventOrder event a a
+trace EventOrder exit Idle Idle
+trace EventOrder transition Idle#1 Idle -> A (a)
+call EventOrder post
+trace EventOrder enter A A
+active: A
+> stop
+trace EventOrder exit A A
+active:
+> resume
+trace EventOrder enter A A
+active: A
+> stop
+trace EventOrder exit A A
+active:
+> resume
+trace EventOrder enter A A
+active: A
+> send b
+trace EventOrder event b b
+trace EventOrder exit A A
+trace EventOrder transition A#1 A -> B (b)
+trace EventOrder enter B B
+active: B
+> stop
+trace EventOrder exit B B
+active:
+> resume
+trace EventOrder enter B B
+active: B
+> stop
+trace EventOrder exit B B
+active:
+> resume
+trace EventOrder enter B B
+active: B
+> send c
+trace EventOrder event c c
+trace EventOrder exit B B
+trace EventOrder transition B#1 B -> Done (c)
+trace EventOrder enter Done Done
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:
+> resume
+trace EventOrder enter Done Done
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send a
+trace EventOrder event a a
+active: Done
+> send c
+trace EventOrder event c c
+active: Done
+> send b
+trace EventOrder event b b
+active: Done
+> stop
+trace EventOrder exit Done Done
+active:

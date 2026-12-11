@@ -1,0 +1,872 @@
+> start
+trace InternalSubstate transition InternalSubstate.initial#1 initial -> P
+trace InternalSubstate enter P P
+trace InternalSubstate transition P.initial#1 initial -> A
+trace InternalSubstate enter A A
+active: P A
+> send next
+trace InternalSubstate event next next
+trace InternalSubstate exit A A
+trace InternalSubstate exit P P
+trace InternalSubstate transition P#2 P -> Q (next)
+trace InternalSubstate enter Q Q
+trace InternalSubstate transition top.initial#1 initial -> C1
+trace InternalSubstate enter C1 C1
+trace InternalSubstate transition bottom.initial#1 initial -> D1
+trace InternalSubstate enter D1 D1
+active: Q C1 D1
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit D1 D1
+trace InternalSubstate transition D1#1 D1 -> D2 (f)
+trace InternalSubstate enter D2 D2
+active: Q C1 D2
+> stop
+trace InternalSubstate exit C1 C1
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C1 C1
+trace InternalSubstate enter D2 D2
+active: Q C1 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C1 C1
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send e
+trace InternalSubstate event e e
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send next
+trace InternalSubstate event next next
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send next
+trace InternalSubstate event next next
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send next
+trace InternalSubstate event next next
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send e
+trace InternalSubstate event e e
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send next
+trace InternalSubstate event next next
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send e
+trace InternalSubstate event e e
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send next
+trace InternalSubstate event next next
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send e
+trace InternalSubstate event e e
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send e
+trace InternalSubstate event e e
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send next
+trace InternalSubstate event next next
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send e
+trace InternalSubstate event e e
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> send f
+trace InternalSubstate event f f
+trace InternalSubstate exit C2 C2
+trace InternalSubstate transition Q#1 Q -> C2 (f)
+trace InternalSubstate enter C2 C2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:
+> resume
+trace InternalSubstate enter Q Q
+trace InternalSubstate enter C2 C2
+trace InternalSubstate enter D2 D2
+active: Q C2 D2
+> stop
+trace InternalSubstate exit C2 C2
+trace InternalSubstate exit D2 D2
+trace InternalSubstate exit Q Q
+active:

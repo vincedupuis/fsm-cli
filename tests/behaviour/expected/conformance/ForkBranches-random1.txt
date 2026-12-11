@@ -1,0 +1,657 @@
+> start
+trace ForkBranches transition ForkBranches.initial#1 initial -> Idle
+trace ForkBranches enter Idle Idle
+active: Idle
+> stop
+trace ForkBranches exit Idle Idle
+active:
+> resume
+trace ForkBranches enter Idle Idle
+active: Idle
+> stop
+trace ForkBranches exit Idle Idle
+active:
+> resume
+trace ForkBranches enter Idle Idle
+active: Idle
+> send go
+trace ForkBranches event go go
+trace ForkBranches exit Idle Idle
+trace ForkBranches transition Idle#1 Idle -> fork (go)
+trace ForkBranches transition fork1*#1 fork -> Lower
+call ForkBranches low
+trace ForkBranches transition fork1*#2 fork -> Upper
+call ForkBranches up
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:
+> resume
+trace ForkBranches enter P P
+call ForkBranches eP
+trace ForkBranches enter Upper Upper
+call ForkBranches eUp
+trace ForkBranches enter Lower Lower
+call ForkBranches eLow
+active: P Upper Lower
+> send go
+trace ForkBranches event go go
+active: P Upper Lower
+> stop
+trace ForkBranches exit Upper Upper
+trace ForkBranches exit Lower Lower
+trace ForkBranches exit P P
+active:

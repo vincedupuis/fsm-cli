@@ -1,0 +1,41 @@
+# MediaPlayer, written by hand: what each step must do is said above it, so that the expected output can be reviewed
+# against it (tests/behaviour/expected/examples/MediaPlayer-playback.txt).
+# Off is entered at start: powerDown().
+start
+# Off -> On: Off exits, On enters (ampOn), then On's initial transition enters Stopped (rewind).
+send powerOn
+# Stopped -> Playing: Playing's two regions enter by default, audio first: Stereo, then HD.
+send play
+# Each region takes its own event; the other region stays.
+send toggleAudio
+send lowBandwidth
+# Playing -> Paused: the regions exit innermost first (Mono, SD), then Playing; Paused starts blinkLed.
+send pause
+# An internal transition: updateVolume() without leaving Paused, so blinkLed keeps running.
+send volumeChanged
+# 4 minutes: the 5-minute time event of Paused hasn't fired.
+advance 240000
+# One more minute: it fires: blinkLed stops, Paused exits, saveBookmark(), Stopped enters (rewind).
+advance 60000
+# Back to Paused, through Playing (by default again: Stereo, HD).
+send play
+send pause
+# blinkLed ends by itself: nothing else happens (Paused has no completion transition).
+done blinkLed
+# Leaving Paused before its time event cancels it: advancing 5 minutes fires nothing. stopBlinkLed() is still
+# called, although blinkLed ended (CHANGELOG.md, "Known issues").
+send stop
+advance 300000
+# The tray is jammed: eject goes through the choice to the exit point fault: Stopped and On exit (ampOff),
+# then Fault enters (showError).
+set isTrayJammed true
+send eject
+# reset returns through On's deep history: On enters (ampOn), and Stopped, its last active substate, is restored
+# without On's initial transition.
+send reset
+# The tray is free: the choice's else branch: openTray(), then Stopped again.
+set isTrayJammed false
+send eject
+# Off, then the final state: the machine finishes.
+send powerOff
+send unplug

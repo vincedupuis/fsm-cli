@@ -1,0 +1,598 @@
+> start
+trace Payment transition Payment.initial#1 initial -> Authorizing
+trace Payment enter Authorizing Authorizing
+call Payment requestAuthorization
+active: Authorizing
+> stop
+trace Payment exit Authorizing Authorizing
+active:
+> resume
+trace Payment enter Authorizing Authorizing
+call Payment requestAuthorization
+active: Authorizing
+> send cancel
+trace Payment event cancel cancel
+trace Payment exit Authorizing Authorizing
+trace Payment transition Authorizing#3 Authorizing -> cancelled (cancel)
+exitPoint Payment cancelled
+active:
+> send approved
+trace Payment event approved approved
+active:
+> stop
+active:
+> resume
+trace Payment enter Authorizing Authorizing
+call Payment requestAuthorization
+active: Authorizing
+> send declined
+trace Payment event declined declined
+trace Payment exit Authorizing Authorizing
+trace Payment transition Authorizing#2 Authorizing -> Declined (declined)
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send declined
+trace Payment event declined declined
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send declined
+trace Payment event declined declined
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send declined
+trace Payment event declined declined
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send declined
+trace Payment event declined declined
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send declined
+trace Payment event declined declined
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> send declined
+trace Payment event declined declined
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send declined
+trace Payment event declined declined
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send approved
+trace Payment event approved approved
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send approved
+trace Payment event approved approved
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> send declined
+trace Payment event declined declined
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send declined
+trace Payment event declined declined
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send approved
+trace Payment event approved approved
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send approved
+trace Payment event approved approved
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send approved
+trace Payment event approved approved
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send declined
+trace Payment event declined declined
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send declined
+trace Payment event declined declined
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send approved
+trace Payment event approved approved
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send approved
+trace Payment event approved approved
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send approved
+trace Payment event approved approved
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send approved
+trace Payment event approved approved
+active:
+> send approved
+trace Payment event approved approved
+active:
+> stop
+active:
+> resume
+trace Payment enter Declined Declined
+trace Payment exit Declined Declined
+trace Payment transition Declined#1 Declined -> failed
+exitPoint Payment failed
+active:
+> send approved
+trace Payment event approved approved
+active:
+> stop
+active:

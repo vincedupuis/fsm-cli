@@ -1,0 +1,495 @@
+> start
+trace RegionsEvent transition RegionsEvent.initial#1 initial -> P
+trace RegionsEvent enter P P
+trace RegionsEvent transition top.initial#1 initial -> A1
+trace RegionsEvent enter A1 A1
+trace RegionsEvent transition bottom.initial#1 initial -> B1
+trace RegionsEvent enter B1 B1
+active: P A1 B1
+> send t
+trace RegionsEvent event t t
+trace RegionsEvent exit A1 A1
+trace RegionsEvent transition A1#1 A1 -> A2 (t)
+trace RegionsEvent enter A2 A2
+trace RegionsEvent exit B1 B1
+trace RegionsEvent transition B1#1 B1 -> B2 (t)
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> set g true
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> set g false
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> set g false
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> set g true
+active: P A2 B2
+> set g false
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> set g true
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> set g false
+active: P A2 B2
+> set g true
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> set g true
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> set g true
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> set g false
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> set g true
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> set g true
+active: P A2 B2
+> set g false
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> set g true
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:
+> resume
+trace RegionsEvent enter P P
+trace RegionsEvent enter A2 A2
+trace RegionsEvent enter B2 B2
+active: P A2 B2
+> set g false
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send e
+trace RegionsEvent event e e
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> set g true
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> send t
+trace RegionsEvent event t t
+active: P A2 B2
+> stop
+trace RegionsEvent exit A2 A2
+trace RegionsEvent exit B2 B2
+trace RegionsEvent exit P P
+active:

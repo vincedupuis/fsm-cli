@@ -1,0 +1,851 @@
+> start
+trace LocalSelf transition LocalSelf.initial#1 initial -> Off
+trace LocalSelf enter Off Off
+active: Off
+> send on
+trace LocalSelf event on on
+trace LocalSelf exit Off Off
+trace LocalSelf transition Off#1 Off -> in (on)
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf transition C.in#1 in -> C
+call LocalSelf start
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send skip
+trace LocalSelf event skip skip
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send skip
+trace LocalSelf event skip skip
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send a
+trace LocalSelf event a a
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send on
+trace LocalSelf event on on
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> stop
+trace LocalSelf exit A2 A2
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send skip
+trace LocalSelf event skip skip
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send skip
+trace LocalSelf event skip skip
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send a
+trace LocalSelf event a a
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send skip
+trace LocalSelf event skip skip
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send on
+trace LocalSelf event on on
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send skip
+trace LocalSelf event skip skip
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> stop
+trace LocalSelf exit A2 A2
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A2 A2
+active: C A2
+> stop
+trace LocalSelf exit A2 A2
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A2 A2
+active: C A2
+> stop
+trace LocalSelf exit A2 A2
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A2 A2
+active: C A2
+> stop
+trace LocalSelf exit A2 A2
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A2 A2
+active: C A2
+> send on
+trace LocalSelf event on on
+active: C A2
+> stop
+trace LocalSelf exit A2 A2
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send a
+trace LocalSelf event a a
+active: C A2
+> send a
+trace LocalSelf event a a
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send on
+trace LocalSelf event on on
+active: C A1
+> send on
+trace LocalSelf event on on
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send skip
+trace LocalSelf event skip skip
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send skip
+trace LocalSelf event skip skip
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send skip
+trace LocalSelf event skip skip
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send skip
+trace LocalSelf event skip skip
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send skip
+trace LocalSelf event skip skip
+active: C A1
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A1 A1
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> stop
+trace LocalSelf exit A1 A1
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> send reset
+trace LocalSelf event reset reset
+trace LocalSelf exit A2 A2
+trace LocalSelf transition C#1 C -> C (reset)
+trace LocalSelf transition C.initial#1 initial -> A1
+trace LocalSelf enter A1 A1
+active: C A1
+> send a
+trace LocalSelf event a a
+trace LocalSelf exit A1 A1
+trace LocalSelf transition A1#1 A1 -> A2 (a)
+trace LocalSelf enter A2 A2
+active: C A2
+> stop
+trace LocalSelf exit A2 A2
+call LocalSelf xC
+trace LocalSelf exit C C
+active:
+> resume
+trace LocalSelf enter C C
+call LocalSelf eC
+trace LocalSelf enter A2 A2
+active: C A2
+> stop
+trace LocalSelf exit A2 A2
+call LocalSelf xC
+trace LocalSelf exit C C
+active:

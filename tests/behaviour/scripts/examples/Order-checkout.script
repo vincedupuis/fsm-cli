@@ -1,0 +1,10 @@
+# Order with its Payment submachine, written by hand (tests/behaviour/expected/examples/Order-checkout.txt).
+start
+# Cart -> Payment: the submachine starts by default.
+send checkout
+# Declined: Payment leaves through its exit point failed, then Order goes to PaymentFailed.
+send declined
+# Retry: Payment is entered again through its entry point retry.
+send retryPayment
+# Approved: Payment finishes, and Order's completion transition goes to Shipped.
+send approved

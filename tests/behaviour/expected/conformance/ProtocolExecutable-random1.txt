@@ -1,0 +1,709 @@
+> start
+trace ProtocolExecutable transition ProtocolExecutable.initial#1 initial -> Closed
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send close
+trace ProtocolExecutable event close close
+violation ProtocolExecutable precondition close
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send open
+trace ProtocolExecutable event open open
+violation ProtocolExecutable precondition open
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send open
+trace ProtocolExecutable event open open
+violation ProtocolExecutable precondition open
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send open
+trace ProtocolExecutable event open open
+violation ProtocolExecutable precondition open
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send open
+trace ProtocolExecutable event open open
+violation ProtocolExecutable precondition open
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send close
+trace ProtocolExecutable event close close
+violation ProtocolExecutable precondition close
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send open
+trace ProtocolExecutable event open open
+violation ProtocolExecutable precondition open
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send open
+trace ProtocolExecutable event open open
+violation ProtocolExecutable precondition open
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send close
+trace ProtocolExecutable event close close
+violation ProtocolExecutable precondition close
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:
+> resume
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> stop
+trace ProtocolExecutable exit Opened Opened
+active:
+> resume
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> send open
+trace ProtocolExecutable event open open
+trace ProtocolExecutable exit Closed Closed
+trace ProtocolExecutable transition Closed#1 Closed -> Opened (open)
+trace ProtocolExecutable enter Opened Opened
+active: Opened
+> send close
+trace ProtocolExecutable event close close
+trace ProtocolExecutable exit Opened Opened
+trace ProtocolExecutable transition Opened#1 Opened -> Closed (close)
+trace ProtocolExecutable enter Closed Closed
+active: Closed
+> stop
+trace ProtocolExecutable exit Closed Closed
+active:

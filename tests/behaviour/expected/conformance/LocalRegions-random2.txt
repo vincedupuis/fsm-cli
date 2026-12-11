@@ -1,0 +1,1253 @@
+> start
+trace LocalRegions transition LocalRegions.initial#1 initial -> P
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions transition top.initial#1 initial -> A1
+trace LocalRegions enter A1 A1
+trace LocalRegions transition bottom.initial#1 initial -> B1
+trace LocalRegions enter B1 B1
+active: P A1 B1
+> stop
+call LocalRegions xA1
+trace LocalRegions exit A1 A1
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A1 A1
+trace LocalRegions enter B1 B1
+active: P A1 B1
+> stop
+call LocalRegions xA1
+trace LocalRegions exit A1 A1
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A1 A1
+trace LocalRegions enter B1 B1
+active: P A1 B1
+> stop
+call LocalRegions xA1
+trace LocalRegions exit A1 A1
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A1 A1
+trace LocalRegions enter B1 B1
+active: P A1 B1
+> send e
+trace LocalRegions event e e
+call LocalRegions xA1
+trace LocalRegions exit A1 A1
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:
+> resume
+trace LocalRegions enter P P
+call LocalRegions eP
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+trace LocalRegions enter B1 B1
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> send e
+trace LocalRegions event e e
+trace LocalRegions exit A2 A2
+trace LocalRegions transition P#1 P -> A2 (e)
+call LocalRegions loc
+trace LocalRegions enter A2 A2
+call LocalRegions eA2
+active: P A2 B1
+> stop
+trace LocalRegions exit A2 A2
+call LocalRegions xB1
+trace LocalRegions exit B1 B1
+call LocalRegions xP
+trace LocalRegions exit P P
+active:

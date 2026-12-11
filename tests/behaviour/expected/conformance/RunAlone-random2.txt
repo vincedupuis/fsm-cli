@@ -1,0 +1,566 @@
+> start
+trace RunAlone transition RunAlone.initial#1 initial -> Idle
+trace RunAlone enter Idle Idle
+active: Idle
+> stop
+trace RunAlone exit Idle Idle
+active:
+> resume
+trace RunAlone enter Idle Idle
+active: Idle
+> send go
+trace RunAlone event go go
+trace RunAlone exit Idle Idle
+trace RunAlone transition Idle#1 Idle -> Running (go)
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send go
+trace RunAlone event go go
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> send go
+trace RunAlone event go go
+active:
+> send go
+trace RunAlone event go go
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send go
+trace RunAlone event go go
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send go
+trace RunAlone event go go
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send go
+trace RunAlone event go go
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send go
+trace RunAlone event go go
+active:
+> send go
+trace RunAlone event go go
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> send go
+trace RunAlone event go go
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> send go
+trace RunAlone event go go
+active:
+> send go
+trace RunAlone event go go
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send go
+trace RunAlone event go go
+active:
+> send go
+trace RunAlone event go go
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send go
+trace RunAlone event go go
+active:
+> send go
+trace RunAlone event go go
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> send go
+trace RunAlone event go go
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send go
+trace RunAlone event go go
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> send go
+trace RunAlone event go go
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send go
+trace RunAlone event go go
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send go
+trace RunAlone event go go
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send go
+trace RunAlone event go go
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send go
+trace RunAlone event go go
+active:
+> send go
+trace RunAlone event go go
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send go
+trace RunAlone event go go
+active:
+> send go
+trace RunAlone event go go
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send go
+trace RunAlone event go go
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> send go
+trace RunAlone event go go
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send go
+trace RunAlone event go go
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send stop
+trace RunAlone event stop stop
+trace RunAlone exit Running Running
+trace RunAlone transition Running#1 Running -> done (stop)
+exitPoint RunAlone done
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> send go
+trace RunAlone event go go
+active: Running
+> stop
+trace RunAlone exit Running Running
+active:

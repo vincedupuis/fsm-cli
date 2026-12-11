@@ -1,0 +1,529 @@
+> start
+trace DeferEnclosing transition DeferEnclosing.initial#1 initial -> P
+trace DeferEnclosing enter P P
+trace DeferEnclosing transition P.initial#1 initial -> Busy
+trace DeferEnclosing enter Busy Busy
+active: P Busy
+> send e
+trace DeferEnclosing event e e
+active: P Busy
+> send e
+trace DeferEnclosing event e e
+active: P Busy
+> send e
+trace DeferEnclosing event e e
+active: P Busy
+> stop
+trace DeferEnclosing exit Busy Busy
+trace DeferEnclosing exit P P
+active:
+> resume
+trace DeferEnclosing enter P P
+trace DeferEnclosing enter Busy Busy
+active: P Busy
+> send e
+trace DeferEnclosing event e e
+active: P Busy
+> stop
+trace DeferEnclosing exit Busy Busy
+trace DeferEnclosing exit P P
+active:
+> resume
+trace DeferEnclosing enter P P
+trace DeferEnclosing enter Busy Busy
+active: P Busy
+> stop
+trace DeferEnclosing exit Busy Busy
+trace DeferEnclosing exit P P
+active:
+> resume
+trace DeferEnclosing enter P P
+trace DeferEnclosing enter Busy Busy
+active: P Busy
+> send e
+trace DeferEnclosing event e e
+active: P Busy
+> stop
+trace DeferEnclosing exit Busy Busy
+trace DeferEnclosing exit P P
+active:
+> resume
+trace DeferEnclosing enter P P
+trace DeferEnclosing enter Busy Busy
+active: P Busy
+> stop
+trace DeferEnclosing exit Busy Busy
+trace DeferEnclosing exit P P
+active:
+> resume
+trace DeferEnclosing enter P P
+trace DeferEnclosing enter Busy Busy
+active: P Busy
+> stop
+trace DeferEnclosing exit Busy Busy
+trace DeferEnclosing exit P P
+active:
+> resume
+trace DeferEnclosing enter P P
+trace DeferEnclosing enter Busy Busy
+active: P Busy
+> stop
+trace DeferEnclosing exit Busy Busy
+trace DeferEnclosing exit P P
+active:
+> resume
+trace DeferEnclosing enter P P
+trace DeferEnclosing enter Busy Busy
+active: P Busy
+> send done
+trace DeferEnclosing event done done
+trace DeferEnclosing exit Busy Busy
+trace DeferEnclosing transition Busy#1 Busy -> Idle (done)
+trace DeferEnclosing enter Idle Idle
+active: P Idle
+> stop
+trace DeferEnclosing exit Idle Idle
+trace DeferEnclosing exit P P
+active:
+> resume
+trace DeferEnclosing enter P P
+trace DeferEnclosing enter Idle Idle
+active: P Idle
+> stop
+trace DeferEnclosing exit Idle Idle
+trace DeferEnclosing exit P P
+active:
+> resume
+trace DeferEnclosing enter P P
+trace DeferEnclosing enter Idle Idle
+active: P Idle
+> send e
+trace DeferEnclosing event e e
+trace DeferEnclosing exit Idle Idle
+trace DeferEnclosing exit P P
+trace DeferEnclosing transition P#1 P -> Out (e)
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:
+> resume
+trace DeferEnclosing enter Out Out
+active: Out
+> send e
+trace DeferEnclosing event e e
+active: Out
+> send done
+trace DeferEnclosing event done done
+active: Out
+> stop
+trace DeferEnclosing exit Out Out
+active:

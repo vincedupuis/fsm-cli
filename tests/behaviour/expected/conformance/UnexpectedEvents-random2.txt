@@ -1,0 +1,591 @@
+> start
+trace UnexpectedEvents transition UnexpectedEvents.initial#1 initial -> Closed
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> set isUnlocked true
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> set isUnlocked true
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send lock
+trace UnexpectedEvents event lock lock
+violation UnexpectedEvents precondition lock
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> set isUnlocked true
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send close
+trace UnexpectedEvents event close close
+violation UnexpectedEvents precondition close
+active: Locked
+> send lock
+trace UnexpectedEvents event lock lock
+violation UnexpectedEvents precondition lock
+active: Locked
+> set isUnlocked false
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> set isUnlocked false
+active: Locked
+> set isUnlocked false
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> set isUnlocked true
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
+trace UnexpectedEvents enter Opened Opened
+active: Opened
+> send close
+trace UnexpectedEvents event close close
+trace UnexpectedEvents exit Opened Opened
+trace UnexpectedEvents transition Opened#1 Opened -> Closed (close)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> set isUnlocked true
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> stop
+trace UnexpectedEvents exit Locked Locked
+active:
+> resume
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> stop
+trace UnexpectedEvents exit Locked Locked
+active:
+> resume
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
+trace UnexpectedEvents enter Opened Opened
+active: Opened
+> set isUnlocked false
+active: Opened
+> send close
+trace UnexpectedEvents event close close
+trace UnexpectedEvents exit Opened Opened
+trace UnexpectedEvents transition Opened#1 Opened -> Closed (close)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send close
+trace UnexpectedEvents event close close
+violation UnexpectedEvents precondition close
+active: Closed
+> set isUnlocked true
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> stop
+trace UnexpectedEvents exit Locked Locked
+active:
+> resume
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
+trace UnexpectedEvents enter Opened Opened
+active: Opened
+> send close
+trace UnexpectedEvents event close close
+trace UnexpectedEvents exit Opened Opened
+trace UnexpectedEvents transition Opened#1 Opened -> Closed (close)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> set isUnlocked false
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send close
+trace UnexpectedEvents event close close
+violation UnexpectedEvents precondition close
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send lock
+trace UnexpectedEvents event lock lock
+violation UnexpectedEvents precondition lock
+active: Locked
+> stop
+trace UnexpectedEvents exit Locked Locked
+active:
+> resume
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> set isUnlocked false
+active: Closed
+> set isUnlocked false
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> send close
+trace UnexpectedEvents event close close
+violation UnexpectedEvents precondition close
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send lock
+trace UnexpectedEvents event lock lock
+violation UnexpectedEvents precondition lock
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send close
+trace UnexpectedEvents event close close
+violation UnexpectedEvents precondition close
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> set isUnlocked true
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> set isUnlocked true
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
+trace UnexpectedEvents enter Opened Opened
+active: Opened
+> send close
+trace UnexpectedEvents event close close
+trace UnexpectedEvents exit Opened Opened
+trace UnexpectedEvents transition Opened#1 Opened -> Closed (close)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> set isUnlocked false
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> set isUnlocked true
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
+trace UnexpectedEvents enter Opened Opened
+active: Opened
+> send close
+trace UnexpectedEvents event close close
+trace UnexpectedEvents exit Opened Opened
+trace UnexpectedEvents transition Opened#1 Opened -> Closed (close)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
+trace UnexpectedEvents enter Opened Opened
+active: Opened
+> set isUnlocked true
+active: Opened
+> send unlock
+trace UnexpectedEvents event unlock unlock
+violation UnexpectedEvents precondition unlock
+active: Opened
+> send close
+trace UnexpectedEvents event close close
+trace UnexpectedEvents exit Opened Opened
+trace UnexpectedEvents transition Opened#1 Opened -> Closed (close)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send lock
+trace UnexpectedEvents event lock lock
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#2 Closed -> Locked (lock)
+trace UnexpectedEvents enter Locked Locked
+active: Locked
+> send unlock
+trace UnexpectedEvents event unlock unlock
+trace UnexpectedEvents exit Locked Locked
+trace UnexpectedEvents transition Locked#1 Locked -> Closed (unlock)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+trace UnexpectedEvents exit Closed Closed
+trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
+trace UnexpectedEvents enter Opened Opened
+active: Opened
+> send close
+trace UnexpectedEvents event close close
+trace UnexpectedEvents exit Opened Opened
+trace UnexpectedEvents transition Opened#1 Opened -> Closed (close)
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> set isUnlocked false
+active: Closed
+> set isUnlocked true
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:

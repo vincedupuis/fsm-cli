@@ -1,0 +1,715 @@
+> start
+trace MachineRegions transition MachineRegions.initial#1 initial -> Playing
+trace MachineRegions enter Playing Playing
+trace MachineRegions transition audio.initial#1 initial -> Stereo
+trace MachineRegions enter Stereo Stereo
+trace MachineRegions transition video.initial#1 initial -> HD
+trace MachineRegions enter HD HD
+active: Playing Stereo HD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+trace MachineRegions exit Stereo Stereo
+trace MachineRegions transition Stereo#1 Stereo -> Mono (toggleAudio)
+trace MachineRegions enter Mono Mono
+active: Playing Mono HD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+trace MachineRegions exit HD HD
+trace MachineRegions transition HD#1 HD -> SD (lowBandwidth)
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> send toggleAudio
+trace MachineRegions event toggleAudio toggleAudio
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
+> resume
+trace MachineRegions enter Playing Playing
+trace MachineRegions enter Mono Mono
+trace MachineRegions enter SD SD
+active: Playing Mono SD
+> send lowBandwidth
+trace MachineRegions event lowBandwidth lowBandwidth
+active: Playing Mono SD
+> stop
+trace MachineRegions exit Mono Mono
+trace MachineRegions exit SD SD
+trace MachineRegions exit Playing Playing
+active:
