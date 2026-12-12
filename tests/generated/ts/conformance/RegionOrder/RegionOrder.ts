@@ -187,8 +187,9 @@ export class RegionOrder {
     this.run();
   }
 
-  /** Leaves every active state, running their exit behaviors. */
+  /** Leaves every active state, running their exit behaviors; a terminated machine has nothing to leave. */
   stop(): void {
+    if (this.terminated) return;
     for (const region of TOP_REGIONS) this.exitRegion(region);
     this.queue.length = 0;
     this.work.length = 0;
