@@ -23,7 +23,6 @@ stop Worker work
 trace Worker exit Step Step
 trace Worker transition Step#1 Step -> terminate (abort)
 call Worker panic
-stop Worker monitor
 terminate Worker
 active: Busy (terminated)
 > stop
@@ -162,7 +161,6 @@ active: Busy Step
 active: Busy Step
 > send abort
 trace Worker event abort abort
-stop Worker work
 trace Worker exit Step Step
 trace Worker transition Step#1 Step -> terminate (abort)
 call Worker panic
@@ -310,7 +308,6 @@ stop Worker work
 trace Worker exit Step Step
 trace Worker transition Step#1 Step -> terminate (abort)
 call Worker panic
-stop Worker monitor
 terminate Worker
 active: Busy (terminated)
 > stop
@@ -477,7 +474,6 @@ stop Worker work
 trace Worker exit Step Step
 trace Worker transition Step#1 Step -> terminate (abort)
 call Worker panic
-stop Worker monitor
 terminate Worker
 active: Busy (terminated)
 > stop

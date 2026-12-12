@@ -46,12 +46,13 @@ options:
 {# A state or pseudostate of a table (code model `tables`), as an SML state. #}
 {% macro sml_state(s) %}sml::state<{{ "pseudo" if s.kind == "pseudo" else "states" }}::{{ s.name | id }}>{% endmacro %}
 
-{# The entry or exit steps of a state, on one line. #}
-{% macro steps(list) -%}
+{# The entry or exit steps of a state, on one line; its exit (with `state`) stops only its do activities that haven't
+   ended. #}
+{% macro steps(list, state=none) -%}
 {% for s in list -%}
 {% if s.kind == "call" %} c.actions.{{ s.action | id }}();
 {%- elif s.kind == "startActivity" %} c.actions.start{{ s.activity | pascal }}();
-{%- elif s.kind == "stopActivity" %} c.actions.stop{{ s.activity | pascal }}();
+{%- elif s.kind == "stopActivity" %}{% for a in state.activities %}{% if a == s.activity %} if (c.activityRunning({{ state.index }}, {{ loop.index0 }})) c.actions.stop{{ a | pascal }}();{% endif %}{% endfor %}
 {%- elif s.kind == "startTimer" %} c.startTimer({{ s.timerIndex }}, {{ s.ms }});
 {%- elif s.kind == "cancelTimer" %} c.cancelTimer({{ s.timerIndex }});
 {%- elif s.kind == "stopSubmachine" %} c.sub_{{ s.state }}.stopMachine();
@@ -62,7 +63,7 @@ options:
 {# An action of a table row: one statement of its lambda. #}
 {% macro action(a) -%}
 {% if a.kind == "stateEntry" %} c.enter({{ a.state.index }});{{ steps(a.state.entry) }}{{ " c.startSubmachine(" ~ a.state.index ~ ");" if a.state.submachine }} c.entered({{ a.state.index }});
-{%- elif a.kind == "stateExit" %}{{ steps(a.state.exit) }} c.exited({{ a.state.index }});
+{%- elif a.kind == "stateExit" %}{{ steps(a.state.exit, a.state) }} c.exited({{ a.state.index }});
 {%- elif a.kind == "call" %} c.actions.{{ a.action | id }}();
 {%- elif a.kind == "transition" %} c.trace("transition", {{ a.id | quote }}, {{ a.label | quote }});
 {%- elif a.kind == "postcondition" %} c.postcondition({{ a.index }});
@@ -260,7 +261,7 @@ public:
 {% for a in activities %}
     /// Starts the do activity {{ a }}(). Call activityDone({{ machine.name }}Activity::{{ a | id }}) if it ends by itself.
     virtual void start{{ a | pascal }}() = 0;
-    /// Aborts the do activity {{ a }}(): its state is being left.
+    /// Aborts the do activity {{ a }}(): its state is being left before it ended.
     virtual void stop{{ a | pascal }}() = 0;
 {% endfor %}
 {% endif %}
@@ -509,6 +510,10 @@ inline constexpr std::array<bool, STATE_COUNT> IS_FINAL = { {{- states | map(att
 /// submachine finishes, 4 never (final states).
 inline constexpr std::array<int, STATE_COUNT> COMPLETES = { {%- for s in states %}{{ ", " if not loop.first }}{{ options.completes[s.completes] }}{% endfor -%} };
 inline constexpr std::array<int, STATE_COUNT> ACTIVITY_COUNT = { {%- for s in states %}{{ ", " if not loop.first }}{{ s.activities | length }}{% endfor -%} };
+/// Where each state's do activities start in Context::pending, and their number in all.
+{% set slots = namespace(n=0) %}
+inline constexpr std::array<int, STATE_COUNT> FIRST_ACTIVITY = { {%- for s in states %}{{ ", " if not loop.first }}{{ slots.n }}{% set slots.n = slots.n + (s.activities | length) %}{% endfor -%} };
+inline constexpr int ACTIVITY_SLOTS = {{ slots.n }};
 /// Table event of each state's completion (-1: no transition waits for it).
 inline constexpr std::array<int, STATE_COUNT> COMPLETION_EVENT = { {%- for e in tables.completionEvents %}{{ ", " if not loop.first }}{{ e.index if e else -1 }}{% endfor -%} };
 inline constexpr std::array<const char*, STATE_COUNT> STATE_NAMES = { {{- states | map(attribute="name") | map("quote") | join(", ") -}} };
@@ -600,8 +605,8 @@ struct Context {
     std::array<int, REGION_COUNT> mode{};
     std::array<int, REGION_COUNT> hist{};
     std::array<bool, STATE_COUNT> completed{};
-    /// Do activities still running in each state.
-    std::array<int, STATE_COUNT> pending{};
+    /// Whether each do activity of each active state (FIRST_ACTIVITY) hasn't ended yet.
+    std::array<bool, ACTIVITY_SLOTS> pending{};
     /// A composite or submachine state that has finished inside, waiting for its do activities to end to complete.
     std::array<bool, STATE_COUNT> waiting{};
 {% if features.submachines %}
@@ -869,7 +874,7 @@ struct Context {
         active[REGION_OF[s]] = s;
         completed[s] = false;
         trace("enter", STATE_IDS[s], STATE_NAMES[s]);
-        pending[s] = ACTIVITY_COUNT[s];
+        for (int i = 0; i < ACTIVITY_COUNT[s]; ++i) pending[FIRST_ACTIVITY[s] + i] = true;
         waiting[s] = false;
     }
 
@@ -902,14 +907,27 @@ struct Context {
     /// A composite or submachine state finished inside: whether it completes now, or once its do activities have
     /// ended (14.2.3.8.3).
     bool ready(int s) {
-        if (pending[s] == 0) return true;
+        if (!activitiesRunning(s)) return true;
         waiting[s] = true;
         return false;
     }
 
-    /// One of the do activities of `s` ended by itself.
-    void activityEnded(int s) {
-        if (!isActive(s) || pending[s] == 0 || --pending[s] > 0) return;
+    /// Whether the do activity `i` of `s` hasn't ended yet.
+    bool activityRunning(int s, int i) const { return pending[FIRST_ACTIVITY[s] + i]; }
+
+    /// Whether one of the do activities of `s` hasn't ended yet.
+    bool activitiesRunning(int s) const {
+        for (int i = 0; i < ACTIVITY_COUNT[s]; ++i) {
+            if (activityRunning(s, i)) return true;
+        }
+        return false;
+    }
+
+    /// The do activity `i` of `s` ended by itself.
+    void activityEnded(int s, int i) {
+        if (!isActive(s) || !activityRunning(s, i)) return;
+        pending[FIRST_ACTIVITY[s] + i] = false;
+        if (activitiesRunning(s)) return;
         if (COMPLETES[s] == 1) {
             completion(s);
         } else if (waiting[s]) {
@@ -1068,12 +1086,13 @@ struct Context {
     }
 {% endif %}
 
-    /// The machine is terminated: aborts the do activities of the states still active, without exits.
+    /// The machine is terminated: aborts the do activities of the states still active that haven't ended, without
+    /// exits.
     void abortActivities() {
 {% for s in states | reverse if s.activities or s.submachine %}
         if (isActive({{ s.index }})) { // {{ s.name }}
 {% for a in s.activities | reverse %}
-            actions.stop{{ a | pascal }}();
+            if (activityRunning({{ s.index }}, {{ loop.revindex0 }})) actions.stop{{ a | pascal }}();
 {% endfor %}
 {% if s.submachine %}
             sub_{{ s.name }}.abortActivities();
@@ -1404,7 +1423,7 @@ void {{ machine.name }}::activityDone({{ machine.name }}Activity activity) {
     Runtime& c = *runtime_;
 {% for s in states %}
 {% for a in s.activities %}
-    if (activity == {{ machine.name }}Activity::{{ a | id }}) c.activityEnded({{ s.index }});
+    if (activity == {{ machine.name }}Activity::{{ a | id }}) c.activityEnded({{ s.index }}, {{ loop.index0 }});
 {% endfor %}
 {% endfor %}
 {% for a in submachineActivities %}

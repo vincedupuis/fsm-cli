@@ -37,7 +37,6 @@ active: Run
 active: Run
 > send complete
 trace Inner event complete complete
-stop Inner spin
 trace Inner exit Run Run
 trace Inner transition Run#2 Run -> Final (complete)
 trace Inner enter final1* Final
@@ -55,7 +54,6 @@ active: Run
 active: Run
 > send kill
 trace Inner event kill kill
-stop Inner spin
 trace Inner exit Run Run
 trace Inner transition Run#1 Run -> terminate (kill)
 terminate Inner
@@ -115,7 +113,6 @@ active: Run
 active: Run
 > send complete
 trace Inner event complete complete
-stop Inner spin
 trace Inner exit Run Run
 trace Inner transition Run#2 Run -> Final (complete)
 trace Inner enter final1* Final
@@ -167,7 +164,6 @@ active: Run
 active: Run
 > send complete
 trace Inner event complete complete
-stop Inner spin
 trace Inner exit Run Run
 trace Inner transition Run#2 Run -> Final (complete)
 trace Inner enter final1* Final
@@ -401,7 +397,6 @@ active: Run
 active: Run
 > send complete
 trace Inner event complete complete
-stop Inner spin
 trace Inner exit Run Run
 trace Inner transition Run#2 Run -> Final (complete)
 trace Inner enter final1* Final
@@ -451,7 +446,6 @@ active: Run
 active: Run
 > send kill
 trace Inner event kill kill
-stop Inner spin
 trace Inner exit Run Run
 trace Inner transition Run#1 Run -> terminate (kill)
 terminate Inner
@@ -467,7 +461,6 @@ active: Run
 active: Run
 > send complete
 trace Inner event complete complete
-stop Inner spin
 trace Inner exit Run Run
 trace Inner transition Run#2 Run -> Final (complete)
 trace Inner enter final1* Final
@@ -485,7 +478,6 @@ active: Run
 active: Run
 > send complete
 trace Inner event complete complete
-stop Inner spin
 trace Inner exit Run Run
 trace Inner transition Run#2 Run -> Final (complete)
 trace Inner enter final1* Final
@@ -519,7 +511,6 @@ active: Run
 active: Run
 > send kill
 trace Inner event kill kill
-stop Inner spin
 trace Inner exit Run Run
 trace Inner transition Run#1 Run -> terminate (kill)
 terminate Inner
@@ -542,120 +533,6 @@ active: Final (finished)
 > stop
 trace Inner exit final1* Final
 active: (finished)
-> start
-trace Inner transition Inner.initial#1 initial -> Run
-trace Inner enter Run Run
-start Inner spin
-active: Run
-> send kill
-trace Inner event kill kill
-stop Inner spin
-trace Inner exit Run Run
-trace Inner transition Run#1 Run -> terminate (kill)
-terminate Inner
-active: (terminated)
-> stop
-active: (terminated)
-> start
-trace Inner transition Inner.initial#1 initial -> Run
-trace Inner enter Run Run
-start Inner spin
-active: Run
-> send complete
-trace Inner event complete complete
-stop Inner spin
-trace Inner exit Run Run
-trace Inner transition Run#2 Run -> Final (complete)
-trace Inner enter final1* Final
-finished Inner
-active: Final (finished)
-> stop
-trace Inner exit final1* Final
-active: (finished)
-> start
-trace Inner transition Inner.initial#1 initial -> Run
-trace Inner enter Run Run
-start Inner spin
-active: Run
-> send complete
-trace Inner event complete complete
-stop Inner spin
-trace Inner exit Run Run
-trace Inner transition Run#2 Run -> Final (complete)
-trace Inner enter final1* Final
-finished Inner
-active: Final (finished)
-> stop
-trace Inner exit final1* Final
-active: (finished)
-> start
-trace Inner transition Inner.initial#1 initial -> Run
-trace Inner enter Run Run
-start Inner spin
-active: Run
-> done spin
-active: Run
-> done spin
-active: Run
-> done spin
-active: Run
-> send kill
-trace Inner event kill kill
-stop Inner spin
-trace Inner exit Run Run
-trace Inner transition Run#1 Run -> terminate (kill)
-terminate Inner
-active: (terminated)
-> stop
-active: (terminated)
-> start
-trace Inner transition Inner.initial#1 initial -> Run
-trace Inner enter Run Run
-start Inner spin
-active: Run
-> send kill
-trace Inner event kill kill
-stop Inner spin
-trace Inner exit Run Run
-trace Inner transition Run#1 Run -> terminate (kill)
-terminate Inner
-active: (terminated)
-> stop
-active: (terminated)
-> start
-trace Inner transition Inner.initial#1 initial -> Run
-trace Inner enter Run Run
-start Inner spin
-active: Run
-> done spin
-active: Run
-> send complete
-trace Inner event complete complete
-stop Inner spin
-trace Inner exit Run Run
-trace Inner transition Run#2 Run -> Final (complete)
-trace Inner enter final1* Final
-finished Inner
-active: Final (finished)
-> stop
-trace Inner exit final1* Final
-active: (finished)
-> start
-trace Inner transition Inner.initial#1 initial -> Run
-trace Inner enter Run Run
-start Inner spin
-active: Run
-> done spin
-active: Run
-> send kill
-trace Inner event kill kill
-stop Inner spin
-trace Inner exit Run Run
-trace Inner transition Run#1 Run -> terminate (kill)
-terminate Inner
-active: (terminated)
-> stop
-active: (terminated)
 > start
 trace Inner transition Inner.initial#1 initial -> Run
 trace Inner enter Run Run
@@ -691,11 +568,121 @@ trace Inner transition Inner.initial#1 initial -> Run
 trace Inner enter Run Run
 start Inner spin
 active: Run
+> send complete
+trace Inner event complete complete
+stop Inner spin
+trace Inner exit Run Run
+trace Inner transition Run#2 Run -> Final (complete)
+trace Inner enter final1* Final
+finished Inner
+active: Final (finished)
+> stop
+trace Inner exit final1* Final
+active: (finished)
+> start
+trace Inner transition Inner.initial#1 initial -> Run
+trace Inner enter Run Run
+start Inner spin
+active: Run
+> done spin
+active: Run
+> done spin
+active: Run
 > done spin
 active: Run
 > send kill
 trace Inner event kill kill
+trace Inner exit Run Run
+trace Inner transition Run#1 Run -> terminate (kill)
+terminate Inner
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Inner transition Inner.initial#1 initial -> Run
+trace Inner enter Run Run
+start Inner spin
+active: Run
+> send kill
+trace Inner event kill kill
 stop Inner spin
+trace Inner exit Run Run
+trace Inner transition Run#1 Run -> terminate (kill)
+terminate Inner
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Inner transition Inner.initial#1 initial -> Run
+trace Inner enter Run Run
+start Inner spin
+active: Run
+> done spin
+active: Run
+> send complete
+trace Inner event complete complete
+trace Inner exit Run Run
+trace Inner transition Run#2 Run -> Final (complete)
+trace Inner enter final1* Final
+finished Inner
+active: Final (finished)
+> stop
+trace Inner exit final1* Final
+active: (finished)
+> start
+trace Inner transition Inner.initial#1 initial -> Run
+trace Inner enter Run Run
+start Inner spin
+active: Run
+> done spin
+active: Run
+> send kill
+trace Inner event kill kill
+trace Inner exit Run Run
+trace Inner transition Run#1 Run -> terminate (kill)
+terminate Inner
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Inner transition Inner.initial#1 initial -> Run
+trace Inner enter Run Run
+start Inner spin
+active: Run
+> send kill
+trace Inner event kill kill
+stop Inner spin
+trace Inner exit Run Run
+trace Inner transition Run#1 Run -> terminate (kill)
+terminate Inner
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Inner transition Inner.initial#1 initial -> Run
+trace Inner enter Run Run
+start Inner spin
+active: Run
+> send complete
+trace Inner event complete complete
+stop Inner spin
+trace Inner exit Run Run
+trace Inner transition Run#2 Run -> Final (complete)
+trace Inner enter final1* Final
+finished Inner
+active: Final (finished)
+> stop
+trace Inner exit final1* Final
+active: (finished)
+> start
+trace Inner transition Inner.initial#1 initial -> Run
+trace Inner enter Run Run
+start Inner spin
+active: Run
+> done spin
+active: Run
+> send kill
+trace Inner event kill kill
 trace Inner exit Run Run
 trace Inner transition Run#1 Run -> terminate (kill)
 terminate Inner
@@ -781,7 +768,6 @@ active: Run
 active: Run
 > send complete
 trace Inner event complete complete
-stop Inner spin
 trace Inner exit Run Run
 trace Inner transition Run#2 Run -> Final (complete)
 trace Inner enter final1* Final
@@ -799,7 +785,6 @@ active: Run
 active: Run
 > send kill
 trace Inner event kill kill
-stop Inner spin
 trace Inner exit Run Run
 trace Inner transition Run#1 Run -> terminate (kill)
 terminate Inner

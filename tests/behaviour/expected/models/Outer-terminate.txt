@@ -8,6 +8,7 @@ trace Outer exit Ready Ready
 trace Outer transition Ready#1 Ready -> Job (launch)
 trace Outer enter Job Job
 start Outer watch
+start Outer record
 trace Outer.Job transition Inner.initial#1 initial -> Run
 trace Outer.Job enter Run Run
 start Outer.Job spin
@@ -21,8 +22,9 @@ trace Outer.Job transition Run#2 Run -> Final (complete)
 trace Outer.Job enter final1* Final
 active: Job
 > done watch
+active: Job
+> done record
 trace Outer.Job exit final1* Final
-stop Outer watch
 trace Outer exit Job Job
 trace Outer transition Job#1 Job -> Ready
 trace Outer enter Ready Ready
@@ -33,6 +35,7 @@ trace Outer exit Ready Ready
 trace Outer transition Ready#1 Ready -> Job (launch)
 trace Outer enter Job Job
 start Outer watch
+start Outer record
 trace Outer.Job transition Inner.initial#1 initial -> Run
 trace Outer.Job enter Run Run
 start Outer.Job spin
@@ -43,6 +46,7 @@ trace Outer.Job event kill kill
 stop Outer.Job spin
 trace Outer.Job exit Run Run
 trace Outer.Job transition Run#1 Run -> terminate (kill)
+stop Outer record
 stop Outer watch
 terminate Outer
 active: Job (terminated)

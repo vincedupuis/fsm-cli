@@ -253,12 +253,15 @@ Verified by:
 - `tests/behaviour/scripts/models/Worker-terminate.script`
 
 ### SEM-4: Do activities
-A state's do activities start after its entry behavior, and are stopped before its exit behavior; `activityDone()`
-reports an activity's end, and a state completes once its activities have ended. Known issue: an activity that has
-ended is stopped too (CHANGELOG.md).
+A state's do activities start after its entry behavior; leaving the state, or terminating the machine, stops those
+still running, before its exit behavior. `activityDone()` reports an activity's end, once: a state completes once all
+its activities have ended, and an activity that has ended isn't stopped.
 Verified by:
 - `tests/behaviour/scripts/examples/MediaPlayer-playback.script`
-- `tests/behaviour/scripts/models/Outer-terminate.script`: a state completing once its activity has ended
+- `tests/behaviour/scripts/models/Outer-terminate.script`: a state completing once its activities have ended
+- `tests/behaviour/scripts/models/Outer-ended.script`: a state with two activities, one reported twice, and terminating
+  after one has ended
+- `tests/behaviour/scripts/models/Worker-ended.script`: leaving states whose activities have ended, and terminating
 
 ### SEM-5: History
 A history pseudostate restores the last active substates, without the initial transition, at the depth of its kind.

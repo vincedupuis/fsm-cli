@@ -25,6 +25,6 @@ public:
     // Do activities.
     /// Starts the do activity blinkLed(). Call activityDone(MediaPlayerActivity::blinkLed) if it ends by itself.
     virtual void startBlinkLed() = 0;
-    /// Aborts the do activity blinkLed(): its state is being left.
+    /// Aborts the do activity blinkLed(): its state is being left before it ended.
     virtual void stopBlinkLed() = 0;
 };

@@ -11,15 +11,20 @@ guard:
 ---
 {#- ================================================================ macros #}
 
-{#- The steps of a transition, an entry or an exit (code model `Step`), one statement per line. #}
-{% macro steps(list) %}
+{#- The steps of a transition, an entry or an exit (code model `Step`), one statement per line; a state's exit (with
+    `state`) stops only its do activities that haven't ended. #}
+{% macro steps(list, state=none) %}
 {% for s in list %}
 {% if s.kind == "call" %}
 this.actions.{{ s.action | id }}();
 {% elif s.kind == "startActivity" %}
 this.actions.start{{ s.activity | pascal }}();
 {% elif s.kind == "stopActivity" %}
-this.actions.stop{{ s.activity | pascal }}();
+{% for a in state.activities %}
+{% if a == s.activity %}
+if (this.pending[{{ state.index }}][{{ loop.index0 }}]) this.actions.stop{{ a | pascal }}();
+{% endif %}
+{% endfor %}
 {% elif s.kind == "startTimer" %}
 this.startTimer({{ s.timerIndex }}, {{ s.ms }}); // {{ s.timer }}
 {% elif s.kind == "cancelTimer" %}
@@ -156,7 +161,7 @@ export interface {{ machine.name }}Actions {
 {% for a in activities %}
   /** Starts the do activity {{ a }}(). Call activityDone({{ a | quote }}) if it ends by itself. */
   start{{ a | pascal }}(): void;
-  /** Aborts the do activity {{ a }}(): its state is being left. */
+  /** Aborts the do activity {{ a }}(): its state is being left before it ended. */
   stop{{ a | pascal }}(): void;
 {% endfor %}
 {% if features.constraints %}
@@ -366,8 +371,8 @@ export class {{ machine.name }} {
   private finished = false;
   private terminated = false;
 {% if features.activities %}
-  /** The do activities of each active state that haven't ended yet. */
-  private readonly pending: number[] = new Array({{ states | length }}).fill(0);
+  /** Whether each do activity of each active state (STATE_ACTIVITIES) hasn't ended yet. */
+  private readonly pending: boolean[][] = STATE_ACTIVITIES.map((list) => list.map(() => false));
   /** A composite or submachine state that has finished inside, waiting for its do activities to end to complete. */
   private readonly waiting: boolean[] = new Array({{ states | length }}).fill(false);
 {% endif %}
@@ -479,7 +484,10 @@ export class {{ machine.name }} {
   activityDone(activity: {{ machine.name }}Activity): void {
 {% if features.activities %}
     STATE_ACTIVITIES.forEach((list, s) => {
-      if (!list.includes(activity) || !this.isActive(s) || this.pending[s] === 0 || --this.pending[s] > 0) return;
+      const i = list.indexOf(activity);
+      if (i < 0 || !this.isActive(s) || !this.pending[s][i]) return;
+      this.pending[s][i] = false;
+      if (this.pending[s].includes(true)) return;
       if (COMPLETES[s] === 'activities') this.completion(s);
       else if (this.waiting[s]) {
         this.waiting[s] = false;
@@ -745,7 +753,7 @@ export class {{ machine.name }} {
     this.completed[s] = false;
     this.trace('enter', STATE_IDS[s], STATE_NAMES[s]);
 {% if features.activities %}
-    this.pending[s] = STATE_ACTIVITIES[s].length;
+    this.pending[s].fill(true);
     this.waiting[s] = false;
 {% endif %}
     switch (s) {
@@ -767,7 +775,7 @@ export class {{ machine.name }} {
     switch (s) {
 {% for s in states if s.exit %}
       case {{ s.index }}: // {{ s.name }}
-        {{ steps(s.exit) | indent(8) }}
+        {{ steps(s.exit, s) | indent(8) }}
         break;
 {% endfor %}
     }
@@ -829,7 +837,7 @@ export class {{ machine.name }} {
    * (14.2.3.8.3).
    */
   private ready(s: number): boolean {
-    if (this.pending[s] === 0) return true;
+    if (!this.pending[s].includes(true)) return true;
     this.waiting[s] = true;
     return false;
   }
@@ -871,12 +879,15 @@ export class {{ machine.name }} {
   }
 {% endif %}
 
-  /** @internal The machine is terminated: aborts the do activities of the states still active, without exits. */
+  /**
+   * @internal The machine is terminated: aborts the do activities of the states still active that haven't ended,
+   * without exits.
+   */
   abortActivities(): void {
 {% for s in states | reverse if s.activities or s.submachine %}
     if (this.isActive({{ s.index }})) { // {{ s.name }}
 {% for a in s.activities | reverse %}
-      this.actions.stop{{ a | pascal }}();
+      if (this.pending[{{ s.index }}][{{ loop.revindex0 }}]) this.actions.stop{{ a | pascal }}();
 {% endfor %}
 {% if s.submachine %}
       this.submachines[{{ s.index }}].abortActivities();

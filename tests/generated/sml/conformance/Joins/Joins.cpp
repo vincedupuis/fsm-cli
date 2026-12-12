@@ -41,6 +41,9 @@ inline constexpr std::array<bool, STATE_COUNT> IS_FINAL = {false, false, false, 
 /// submachine finishes, 4 never (final states).
 inline constexpr std::array<int, STATE_COUNT> COMPLETES = {2, 0, 0, 0, 0, 0};
 inline constexpr std::array<int, STATE_COUNT> ACTIVITY_COUNT = {0, 0, 0, 0, 0, 0};
+/// Where each state's do activities start in Context::pending, and their number in all.
+inline constexpr std::array<int, STATE_COUNT> FIRST_ACTIVITY = {0, 0, 0, 0, 0, 0};
+inline constexpr int ACTIVITY_SLOTS = 0;
 /// Table event of each state's completion (-1: no transition waits for it).
 inline constexpr std::array<int, STATE_COUNT> COMPLETION_EVENT = {-1, -1, 2, -1, 4, -1};
 inline constexpr std::array<const char*, STATE_COUNT> STATE_NAMES = {"P", "A1", "A2", "B1", "B2", "Done"};
@@ -113,8 +116,8 @@ struct Context {
     std::array<int, REGION_COUNT> mode{};
     std::array<int, REGION_COUNT> hist{};
     std::array<bool, STATE_COUNT> completed{};
-    /// Do activities still running in each state.
-    std::array<int, STATE_COUNT> pending{};
+    /// Whether each do activity of each active state (FIRST_ACTIVITY) hasn't ended yet.
+    std::array<bool, ACTIVITY_SLOTS> pending{};
     /// A composite or submachine state that has finished inside, waiting for its do activities to end to complete.
     std::array<bool, STATE_COUNT> waiting{};
     /// Events (signals) to process, deferred ones, completion events and exit points to process first, and the
@@ -256,7 +259,7 @@ struct Context {
         active[REGION_OF[s]] = s;
         completed[s] = false;
         trace("enter", STATE_IDS[s], STATE_NAMES[s]);
-        pending[s] = ACTIVITY_COUNT[s];
+        for (int i = 0; i < ACTIVITY_COUNT[s]; ++i) pending[FIRST_ACTIVITY[s] + i] = true;
         waiting[s] = false;
     }
 
@@ -289,14 +292,27 @@ struct Context {
     /// A composite or submachine state finished inside: whether it completes now, or once its do activities have
     /// ended (14.2.3.8.3).
     bool ready(int s) {
-        if (pending[s] == 0) return true;
+        if (!activitiesRunning(s)) return true;
         waiting[s] = true;
         return false;
     }
 
-    /// One of the do activities of `s` ended by itself.
-    void activityEnded(int s) {
-        if (!isActive(s) || pending[s] == 0 || --pending[s] > 0) return;
+    /// Whether the do activity `i` of `s` hasn't ended yet.
+    bool activityRunning(int s, int i) const { return pending[FIRST_ACTIVITY[s] + i]; }
+
+    /// Whether one of the do activities of `s` hasn't ended yet.
+    bool activitiesRunning(int s) const {
+        for (int i = 0; i < ACTIVITY_COUNT[s]; ++i) {
+            if (activityRunning(s, i)) return true;
+        }
+        return false;
+    }
+
+    /// The do activity `i` of `s` ended by itself.
+    void activityEnded(int s, int i) {
+        if (!isActive(s) || !activityRunning(s, i)) return;
+        pending[FIRST_ACTIVITY[s] + i] = false;
+        if (activitiesRunning(s)) return;
         if (COMPLETES[s] == 1) {
             completion(s);
         } else if (waiting[s]) {
@@ -348,7 +364,8 @@ struct Context {
     void checkInvariants() {
     }
 
-    /// The machine is terminated: aborts the do activities of the states still active, without exits.
+    /// The machine is terminated: aborts the do activities of the states still active that haven't ended, without
+    /// exits.
     void abortActivities() {
     }
 };

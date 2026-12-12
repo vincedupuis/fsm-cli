@@ -1,0 +1,14 @@
+# Worker, written by hand (tests/behaviour/expected/models/Worker-ended.txt): do activities that have ended.
+start
+# Idle -> Busy: begin(), monitor starts, then Step's work.
+send go
+# work and monitor end by themselves: nothing else happens (neither Step nor Busy has a completion transition).
+done work
+done monitor
+# The 1-second time event: Busy -> Idle: Step exits without stopping work, Busy exits without stopping monitor, end().
+advance 1000
+# Back to Busy, and only monitor ends; abort: Step is left (work stops), panic(), and the machine terminates: Busy's
+# monitor has ended, so nothing is aborted, and onTerminate() is called.
+send go
+done monitor
+send abort

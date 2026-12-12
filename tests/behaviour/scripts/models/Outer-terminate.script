@@ -1,12 +1,15 @@
 # Outer with its Inner submachine, written by hand (tests/behaviour/expected/models/Outer-terminate.txt).
 start
-# Ready -> Job: Job's do activity watch starts, and Inner starts by default: Run, whose do activity spin starts.
+# Ready -> Job: Job's do activities watch and record start, and Inner starts by default: Run, whose do activity spin
+# starts.
 send launch
-# Inner completes: its final state; Job completes once watch has ended too: back to Ready.
+# Inner completes: its final state; Job completes once watch and record have ended too: back to Ready.
 send complete
 done watch
+done record
 # Again, then kill: Inner reaches its terminate pseudostate, which terminates Outer as a whole: Run is left (spin
-# stops), the do activities still active (Job's watch) are aborted, and Outer's onTerminate() is called, not Inner's.
+# stops), the do activities still active (Job's record, then watch) are aborted, and Outer's onTerminate() is called,
+# not Inner's.
 send launch
 send kill
 send launch

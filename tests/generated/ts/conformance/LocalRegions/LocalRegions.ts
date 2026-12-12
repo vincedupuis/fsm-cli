@@ -499,7 +499,10 @@ export class LocalRegions {
     this.options.onExitPoint?.(point);
   }
 
-  /** @internal The machine is terminated: aborts the do activities of the states still active, without exits. */
+  /**
+   * @internal The machine is terminated: aborts the do activities of the states still active that haven't ended,
+   * without exits.
+   */
   abortActivities(): void {
   }
 

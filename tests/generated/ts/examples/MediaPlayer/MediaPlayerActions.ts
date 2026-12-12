@@ -36,7 +36,7 @@ export interface MediaPlayerActions {
   isTrayJammed(): boolean;
   /** Starts the do activity blinkLed(). Call activityDone("blinkLed") if it ends by itself. */
   startBlinkLed(): void;
-  /** Aborts the do activity blinkLed(): its state is being left. */
+  /** Aborts the do activity blinkLed(): its state is being left before it ended. */
   stopBlinkLed(): void;
 }
 

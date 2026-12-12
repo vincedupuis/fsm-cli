@@ -606,7 +606,6 @@ trace MediaPlayer transition Paused#3 Paused -> Paused (volumeChanged)
 call MediaPlayer updateVolume
 active: On Paused
 > stop
-stop MediaPlayer blinkLed
 trace MediaPlayer exit Paused Paused
 call MediaPlayer ampOff
 trace MediaPlayer exit On On

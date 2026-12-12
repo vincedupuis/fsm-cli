@@ -83,7 +83,6 @@ active: On Paused
 active: On Paused
 > send stop
 trace MediaPlayer event stop stop
-stop MediaPlayer blinkLed
 trace MediaPlayer exit Paused Paused
 trace MediaPlayer transition Paused#2 Paused -> Stopped (stop)
 trace MediaPlayer enter Stopped Stopped

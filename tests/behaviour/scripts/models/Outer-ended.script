@@ -1,0 +1,18 @@
+# Outer with its Inner submachine, written by hand (tests/behaviour/expected/models/Outer-ended.txt): do activities
+# that have ended.
+start
+# Ready -> Job: watch and record start, then Inner's Run, whose do activity spin starts.
+send launch
+# Inner completes: its final state. Job waits for its do activities.
+send complete
+# watch ends: Job still waits for record.
+done watch
+# watch again: it has already ended, so nothing happens; Job still waits for record.
+done watch
+# record ends: Job completes: Inner's final state exits, Job exits without stopping watch or record, back to Ready.
+done record
+# Again, and watch ends; then kill: Inner reaches its terminate pseudostate: Run is left (spin stops), and only the do
+# activity still running, record, is aborted.
+send launch
+done watch
+send kill

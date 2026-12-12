@@ -2,7 +2,7 @@
   "version": 1,
   "name": "Outer",
   "type": "behavioral",
-  "documentation": "Behaviour tests: a terminate pseudostate reached inside a submachine terminates the outermost machine.",
+  "documentation": "Behaviour tests: a terminate pseudostate reached inside a submachine terminates the outermost machine; a state with two do activities.",
   "initial": { "target": "Ready" },
   "elements": [
     {
@@ -16,7 +16,7 @@
       "name": "Job",
       "type": "state",
       "submachine": "Inner.fsm",
-      "do": "watch()",
+      "do": "watch(); record()",
       "transitions": [
         { "type": "external", "target": "Ready" }
       ]

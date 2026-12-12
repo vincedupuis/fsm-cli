@@ -171,7 +171,7 @@ A **condition** is `{ op: "call", name }`, `{ op: "in", state, stateIndex }` (a 
 | `kind` | Fields | Meaning |
 | --- | --- | --- |
 | `call` | `action` | Call a behavior function. |
-| `startActivity`, `stopActivity` | `activity` | Start or abort a do activity. |
+| `startActivity`, `stopActivity` | `activity` | Start a do activity, or abort it if it hasn't ended. |
 | `startTimer`, `cancelTimer` | `timer`, `timerIndex`, `ms` | Arm or cancel a time event. |
 | `exit` | `state`, `stateIndex` | If the state is active: exit its active substates (innermost first), run its `exit` steps, and record it as its region's history. |
 | `exitRegion` | `region`, `regionIndex` | Exit the region's active state, if any. |
@@ -182,7 +182,7 @@ A **condition** is `{ op: "call", name }`, `{ op: "in", state, stateIndex }` (a 
 | `startSubmachine` | `state`, `stateIndex`, `point` | Start the submachine by default, or through its entry point `point`. |
 | `stopSubmachine` | `state`, `stateIndex` | Exit all states of the submachine. |
 | `exitMachine` | `point` | Leave through the machine's exit point: exit every state, then tell the parent machine. |
-| `terminate` | | Stop the machine: abort the do activities of the states still active, without exit behaviors. |
+| `terminate` | | Stop the machine: abort the do activities of the states still active that haven't ended, without exit behaviors. |
 | `check` | `constraint` (`postcondition`), `element`, `condition` | Report a violation when the condition is false. |
 | `transition` | `id`, `label` | A transition is taken (one of the transitions of a compound transition, before its action): report it for [tracing](#tracing), or print nothing. |
 
@@ -218,6 +218,7 @@ The code model and the bundled templates implement UML run-to-completion semanti
 - **Events** are queued and processed one at a time. Each run-to-completion step first selects the enabled transitions, then fires them.
 - **Priority:** the innermost states get the event first. A state's own transitions apply only when none of its substates (or its submachine) used the event. Every transition the event fires is picked before any fires, every guard evaluated, the submachines' included; then orthogonal regions each fire their own transition in the same step, in region order, a submachine's at its submachine state's place, except that a transition fires after those whose source state it leaves: one staying inside its region fires before one leaving the state holding the regions, which then leaves what the first entered. Of two picks that both leave the innermost state around their sources (UML 14.2.3.9.3), only the first in region order fires.
 - **Completion events** (states entered, do activities ended, all regions final, submachine finished) are processed before the next event. A completion event whose transitions are all disabled is lost.
+- **Do activities** start after the state's entry behavior. Leaving the state, or terminating the machine, aborts those still running (their `stop` hook), before the exit behavior: one whose end `activityDone()` reported isn't stopped. `activityDone()` for an activity that has already ended, or whose state isn't active, does nothing.
 - **State tests** `in(S)` in a guard, an invariant or a pre/postcondition hold while state S is active when the condition is evaluated.
 - **Any-receive events:** a transition triggered by `all` takes every named event that the other transitions of its state don't name, and that the state doesn't defer. Time events and completion events aren't received messages: `all` doesn't take them.
 - **Deferred events** are kept while a deferring state is active and there is no transition for them. They are dispatched again after the next state change. A deferring state has priority over transitions of the states around it.

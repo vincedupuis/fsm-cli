@@ -22,8 +22,8 @@ send play
 send pause
 # blinkLed ends by itself: nothing else happens (Paused has no completion transition).
 done blinkLed
-# Leaving Paused before its time event cancels it: advancing 5 minutes fires nothing. stopBlinkLed() is still
-# called, although blinkLed ended (CHANGELOG.md, "Known issues").
+# Leaving Paused before its time event cancels it: advancing 5 minutes fires nothing. stopBlinkLed() isn't called:
+# blinkLed has ended.
 send stop
 advance 300000
 # The tray is jammed: eject goes through the choice to the exit point fault: Stopped and On exit (ampOff),

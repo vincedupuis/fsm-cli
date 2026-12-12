@@ -22,6 +22,11 @@ messages or the exit codes is a change of behavior, listed first. Versions befor
 - **`ts`: `stop()` does nothing once the machine has terminated.** It left the states still active, running their exit
   behaviors and stopping their do activities a second time, which a terminate pseudostate rules out; the `sml`
   template's `stopMachine()` already did nothing.
+- **A do activity that has ended isn't stopped.** Both templates call `stopX()` only while `X` is still running: once
+  `activityDone(X)` has reported its end, it isn't stopped when its state is left or the machine terminates, as UML says
+  (14.2.3.4.3, and 14.2.3.4.6: "If the State has a doActivity Behavior that is still executing when the State is
+  exited, that Behavior is aborted"). `activityDone(X)` for an activity that has already ended does nothing: called
+  twice, it no longer counts as the end of another do activity of the same state.
 - **Validation: a state machine has one region.** Several regions at the first level are an error; put them in a
   composite state, which means the same (UML-CONFORMANCE.md, "Regions of a state machine").
 
@@ -39,7 +44,4 @@ messages or the exit codes is a change of behavior, listed first. Versions befor
 
 ### Known issues
 
-- **A do activity is stopped after it has ended.** When a state is left, both templates call its `stopX()` even after
-  `activityDone(X)` reported that `X` ended. UML aborts a do activity only while it is still running (14.2.3.4.3, and
-  14.2.3.4.6: "If the State has a doActivity Behavior that is still executing when the State is exited, that Behavior
-  is aborted"). Your `stopX()` must accept being called for an activity that has already ended.
+None.

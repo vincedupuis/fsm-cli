@@ -1,0 +1,48 @@
+> start
+trace Worker transition Worker.initial#1 initial -> Idle
+trace Worker enter Idle Idle
+active: Idle
+> send go
+trace Worker event go go
+trace Worker exit Idle Idle
+trace Worker transition Idle#1 Idle -> Busy (go)
+trace Worker enter Busy Busy
+call Worker begin
+start Worker monitor
+trace Worker transition Busy.initial#1 initial -> Step
+trace Worker enter Step Step
+start Worker work
+active: Busy Step
+> done work
+active: Busy Step
+> done monitor
+active: Busy Step
+> advance 1000
+trace Worker event Busy_after_1s Busy_after_1s
+trace Worker exit Step Step
+call Worker end
+trace Worker exit Busy Busy
+trace Worker transition Busy#1 Busy -> Idle (after(1s))
+trace Worker enter Idle Idle
+active: Idle
+> send go
+trace Worker event go go
+trace Worker exit Idle Idle
+trace Worker transition Idle#1 Idle -> Busy (go)
+trace Worker enter Busy Busy
+call Worker begin
+start Worker monitor
+trace Worker transition Busy.initial#1 initial -> Step
+trace Worker enter Step Step
+start Worker work
+active: Busy Step
+> done monitor
+active: Busy Step
+> send abort
+trace Worker event abort abort
+stop Worker work
+trace Worker exit Step Step
+trace Worker transition Step#1 Step -> terminate (abort)
+call Worker panic
+terminate Worker
+active: Busy (terminated)

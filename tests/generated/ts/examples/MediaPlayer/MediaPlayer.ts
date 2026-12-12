@@ -143,8 +143,8 @@ export class MediaPlayer {
   private selected: Picked | undefined;
   private finished = false;
   private terminated = false;
-  /** The do activities of each active state that haven't ended yet. */
-  private readonly pending: number[] = new Array(11).fill(0);
+  /** Whether each do activity of each active state (STATE_ACTIVITIES) hasn't ended yet. */
+  private readonly pending: boolean[][] = STATE_ACTIVITIES.map((list) => list.map(() => false));
   /** A composite or submachine state that has finished inside, waiting for its do activities to end to complete. */
   private readonly waiting: boolean[] = new Array(11).fill(false);
   private readonly clock: Clock;
@@ -219,7 +219,10 @@ export class MediaPlayer {
    */
   activityDone(activity: MediaPlayerActivity): void {
     STATE_ACTIVITIES.forEach((list, s) => {
-      if (!list.includes(activity) || !this.isActive(s) || this.pending[s] === 0 || --this.pending[s] > 0) return;
+      const i = list.indexOf(activity);
+      if (i < 0 || !this.isActive(s) || !this.pending[s][i]) return;
+      this.pending[s][i] = false;
+      if (this.pending[s].includes(true)) return;
       if (COMPLETES[s] === 'activities') this.completion(s);
       else if (this.waiting[s]) {
         this.waiting[s] = false;
@@ -604,7 +607,7 @@ export class MediaPlayer {
     this.active[REGION_OF[s]] = s;
     this.completed[s] = false;
     this.trace('enter', STATE_IDS[s], STATE_NAMES[s]);
-    this.pending[s] = STATE_ACTIVITIES[s].length;
+    this.pending[s].fill(true);
     this.waiting[s] = false;
     switch (s) {
       case 0: // Off
@@ -639,7 +642,7 @@ export class MediaPlayer {
         break;
       case 4: // Paused
         this.cancelTimer(0); // Paused_after_5m
-        this.actions.stopBlinkLed();
+        if (this.pending[4][0]) this.actions.stopBlinkLed();
         break;
     }
     this.active[region] = -1;
@@ -706,7 +709,7 @@ export class MediaPlayer {
    * (14.2.3.8.3).
    */
   private ready(s: number): boolean {
-    if (this.pending[s] === 0) return true;
+    if (!this.pending[s].includes(true)) return true;
     this.waiting[s] = true;
     return false;
   }
@@ -729,10 +732,13 @@ export class MediaPlayer {
     this.options.onExitPoint?.(point);
   }
 
-  /** @internal The machine is terminated: aborts the do activities of the states still active, without exits. */
+  /**
+   * @internal The machine is terminated: aborts the do activities of the states still active that haven't ended,
+   * without exits.
+   */
   abortActivities(): void {
     if (this.isActive(4)) { // Paused
-      this.actions.stopBlinkLed();
+      if (this.pending[4][0]) this.actions.stopBlinkLed();
     }
   }
 

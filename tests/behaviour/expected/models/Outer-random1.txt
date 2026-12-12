@@ -14,6 +14,7 @@ trace Outer exit Ready Ready
 trace Outer transition Ready#1 Ready -> Job (launch)
 trace Outer enter Job Job
 start Outer watch
+start Outer record
 trace Outer.Job transition Inner.initial#1 initial -> Run
 trace Outer.Job enter Run Run
 start Outer.Job spin
@@ -21,12 +22,14 @@ active: Job
 > stop
 stop Outer.Job spin
 trace Outer.Job exit Run Run
+stop Outer record
 stop Outer watch
 trace Outer exit Job Job
 active:
 > resume
 trace Outer enter Job Job
 start Outer watch
+start Outer record
 trace Outer.Job enter Run Run
 start Outer.Job spin
 active: Job
@@ -39,54 +42,24 @@ stop Outer.Job spin
 trace Outer.Job exit Run Run
 trace Outer.Job transition Run#2 Run -> Final (complete)
 trace Outer.Job enter final1* Final
-trace Outer.Job exit final1* Final
-stop Outer watch
-trace Outer exit Job Job
-trace Outer transition Job#1 Job -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
 active: Job
 > send complete
 trace Outer event complete complete
 trace Outer.Job event complete complete
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#2 Run -> Final (complete)
-trace Outer.Job enter final1* Final
 active: Job
-> done watch
-trace Outer.Job exit final1* Final
-stop Outer watch
-trace Outer exit Job Job
-trace Outer transition Job#1 Job -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
+> done Job.spin
 active: Job
 > send complete
 trace Outer event complete complete
 trace Outer.Job event complete complete
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#2 Run -> Final (complete)
-trace Outer.Job enter final1* Final
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
 active: Job
 > send complete
 trace Outer event complete complete
@@ -96,36 +69,34 @@ active: Job
 trace Outer event kill kill
 trace Outer.Job event kill kill
 active: Job
-> done watch
-trace Outer.Job exit final1* Final
-stop Outer watch
-trace Outer exit Job Job
-trace Outer transition Job#1 Job -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
+> done Job.spin
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
 active: Job
 > send kill
 trace Outer event kill kill
 trace Outer.Job event kill kill
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#1 Run -> terminate (kill)
-stop Outer watch
-terminate Outer
-active: Job (terminated)
-> stop
-active: Job (terminated)
-> start
-trace Outer transition Outer.initial#1 initial -> Ready
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+active: Job
+> done Job.spin
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> done record
+trace Outer.Job exit final1* Final
+trace Outer exit Job Job
+trace Outer transition Job#1 Job -> Ready
 trace Outer enter Ready Ready
 active: Ready
 > send launch
@@ -134,6 +105,7 @@ trace Outer exit Ready Ready
 trace Outer transition Ready#1 Ready -> Job (launch)
 trace Outer enter Job Job
 start Outer watch
+start Outer record
 trace Outer.Job transition Inner.initial#1 initial -> Run
 trace Outer.Job enter Run Run
 start Outer.Job spin
@@ -145,48 +117,6 @@ stop Outer.Job spin
 trace Outer.Job exit Run Run
 trace Outer.Job transition Run#2 Run -> Final (complete)
 trace Outer.Job enter final1* Final
-active: Job
-> done watch
-trace Outer.Job exit final1* Final
-stop Outer watch
-trace Outer exit Job Job
-trace Outer transition Job#1 Job -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> done watch
-active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#2 Run -> Final (complete)
-trace Outer.Job enter final1* Final
-trace Outer.Job exit final1* Final
-stop Outer watch
-trace Outer exit Job Job
-trace Outer transition Job#1 Job -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
 active: Job
 > done watch
 active: Job
@@ -195,468 +125,17 @@ active: Job
 > send kill
 trace Outer event kill kill
 trace Outer.Job event kill kill
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#1 Run -> terminate (kill)
-stop Outer watch
-terminate Outer
-active: Job (terminated)
-> stop
-active: Job (terminated)
-> start
-trace Outer transition Outer.initial#1 initial -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> done watch
-active: Job
-> done watch
 active: Job
 > send kill
 trace Outer event kill kill
 trace Outer.Job event kill kill
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#1 Run -> terminate (kill)
-stop Outer watch
-terminate Outer
-active: Job (terminated)
-> stop
-active: Job (terminated)
-> start
-trace Outer transition Outer.initial#1 initial -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#2 Run -> Final (complete)
-trace Outer.Job enter final1* Final
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-active: Job
-> stop
-trace Outer.Job exit final1* Final
-stop Outer watch
-trace Outer exit Job Job
-active:
-> resume
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#2 Run -> Final (complete)
-trace Outer.Job enter final1* Final
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-active: Job
-> done watch
-trace Outer.Job exit final1* Final
-stop Outer watch
-trace Outer exit Job Job
-trace Outer transition Job#1 Job -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send complete
-trace Outer event complete complete
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> stop
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-stop Outer watch
-trace Outer exit Job Job
-active:
-> resume
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#2 Run -> Final (complete)
-trace Outer.Job enter final1* Final
-active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-active: Job
-> done watch
-trace Outer.Job exit final1* Final
-stop Outer watch
-trace Outer exit Job Job
-trace Outer transition Job#1 Job -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> stop
-trace Outer exit Ready Ready
-active:
-> resume
-trace Outer enter Ready Ready
-active: Ready
-> send kill
-trace Outer event kill kill
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#1 Run -> terminate (kill)
-stop Outer watch
-terminate Outer
-active: Job (terminated)
-> stop
-active: Job (terminated)
-> start
-trace Outer transition Outer.initial#1 initial -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> stop
-trace Outer exit Ready Ready
-active:
-> resume
-trace Outer enter Ready Ready
-active: Ready
-> stop
-trace Outer exit Ready Ready
-active:
-> resume
-trace Outer enter Ready Ready
-active: Ready
-> stop
-trace Outer exit Ready Ready
-active:
-> resume
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> done watch
-active: Job
-> send launch
-trace Outer event launch launch
-active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#2 Run -> Final (complete)
-trace Outer.Job enter final1* Final
-trace Outer.Job exit final1* Final
-stop Outer watch
-trace Outer exit Job Job
-trace Outer transition Job#1 Job -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#2 Run -> Final (complete)
-trace Outer.Job enter final1* Final
-active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-active: Job
-> done watch
-trace Outer.Job exit final1* Final
-stop Outer watch
-trace Outer exit Job Job
-trace Outer transition Job#1 Job -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#1 Run -> terminate (kill)
-stop Outer watch
-terminate Outer
-active: Job (terminated)
-> stop
-active: Job (terminated)
-> start
-trace Outer transition Outer.initial#1 initial -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> done watch
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#1 Run -> terminate (kill)
-stop Outer watch
-terminate Outer
-active: Job (terminated)
-> stop
-active: Job (terminated)
-> start
-trace Outer transition Outer.initial#1 initial -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> stop
-trace Outer exit Ready Ready
-active:
-> resume
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#1 Run -> terminate (kill)
-stop Outer watch
-terminate Outer
-active: Job (terminated)
-> stop
-active: Job (terminated)
-> start
-trace Outer transition Outer.initial#1 initial -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#1 Run -> terminate (kill)
-stop Outer watch
-terminate Outer
-active: Job (terminated)
-> stop
-active: Job (terminated)
-> start
-trace Outer transition Outer.initial#1 initial -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> stop
-trace Outer exit Ready Ready
-active:
-> resume
-trace Outer enter Ready Ready
-active: Ready
-> stop
-trace Outer exit Ready Ready
-active:
-> resume
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#1 Run -> terminate (kill)
-stop Outer watch
-terminate Outer
-active: Job (terminated)
-> stop
-active: Job (terminated)
-> start
-trace Outer transition Outer.initial#1 initial -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> stop
-trace Outer exit Ready Ready
-active:
-> resume
-trace Outer enter Ready Ready
-active: Ready
-> send complete
-trace Outer event complete complete
-active: Ready
-> stop
-trace Outer exit Ready Ready
-active:
-> resume
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
 active: Job
 > done Job.spin
 active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#2 Run -> Final (complete)
-trace Outer.Job enter final1* Final
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-active: Job
-> done watch
+> done record
 trace Outer.Job exit final1* Final
-stop Outer watch
 trace Outer exit Job Job
 trace Outer transition Job#1 Job -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> stop
-trace Outer exit Ready Ready
-active:
-> resume
-trace Outer enter Ready Ready
-active: Ready
-> stop
-trace Outer exit Ready Ready
-active:
-> resume
-trace Outer enter Ready Ready
-active: Ready
-> stop
-trace Outer exit Ready Ready
-active:
-> resume
 trace Outer enter Ready Ready
 active: Ready
 > send launch
@@ -665,6 +144,41 @@ trace Outer exit Ready Ready
 trace Outer transition Ready#1 Ready -> Job (launch)
 trace Outer enter Job Job
 start Outer watch
+start Outer record
+trace Outer.Job transition Inner.initial#1 initial -> Run
+trace Outer.Job enter Run Run
+start Outer.Job spin
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+stop Outer.Job spin
+trace Outer.Job exit Run Run
+trace Outer.Job transition Run#2 Run -> Final (complete)
+trace Outer.Job enter final1* Final
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+active: Job
+> stop
+trace Outer.Job exit final1* Final
+stop Outer record
+stop Outer watch
+trace Outer exit Job Job
+active:
+> resume
+trace Outer enter Job Job
+start Outer watch
+start Outer record
 trace Outer.Job transition Inner.initial#1 initial -> Run
 trace Outer.Job enter Run Run
 start Outer.Job spin
@@ -685,14 +199,287 @@ active: Job
 trace Outer event kill kill
 trace Outer.Job event kill kill
 active: Job
-> send launch
-trace Outer event launch launch
+> done record
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+active: Job
+> stop
+trace Outer.Job exit final1* Final
+stop Outer watch
+trace Outer exit Job Job
+active:
+> resume
+trace Outer enter Job Job
+start Outer watch
+start Outer record
+trace Outer.Job transition Inner.initial#1 initial -> Run
+trace Outer.Job enter Run Run
+start Outer.Job spin
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+stop Outer.Job spin
+trace Outer.Job exit Run Run
+trace Outer.Job transition Run#2 Run -> Final (complete)
+trace Outer.Job enter final1* Final
 active: Job
 > send complete
 trace Outer event complete complete
 trace Outer.Job event complete complete
 active: Job
 > done Job.spin
+active: Job
+> done Job.spin
+active: Job
+> done Job.spin
+active: Job
+> done Job.spin
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> done Job.spin
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> done record
+active: Job
+> send launch
+trace Outer event launch launch
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+active: Job
+> done Job.spin
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> done Job.spin
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> stop
+trace Outer.Job exit final1* Final
+stop Outer watch
+trace Outer exit Job Job
+active:
+> resume
+trace Outer enter Job Job
+start Outer watch
+start Outer record
+trace Outer.Job transition Inner.initial#1 initial -> Run
+trace Outer.Job enter Run Run
+start Outer.Job spin
+active: Job
+> send launch
+trace Outer event launch launch
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+stop Outer.Job spin
+trace Outer.Job exit Run Run
+trace Outer.Job transition Run#1 Run -> terminate (kill)
+stop Outer record
+stop Outer watch
+terminate Outer
+active: Job (terminated)
+> stop
+active: Job (terminated)
+> start
+trace Outer transition Outer.initial#1 initial -> Ready
+trace Outer enter Ready Ready
+active: Ready
+> send launch
+trace Outer event launch launch
+trace Outer exit Ready Ready
+trace Outer transition Ready#1 Ready -> Job (launch)
+trace Outer enter Job Job
+start Outer watch
+start Outer record
+trace Outer.Job transition Inner.initial#1 initial -> Run
+trace Outer.Job enter Run Run
+start Outer.Job spin
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+stop Outer.Job spin
+trace Outer.Job exit Run Run
+trace Outer.Job transition Run#1 Run -> terminate (kill)
+stop Outer record
+stop Outer watch
+terminate Outer
+active: Job (terminated)
+> stop
+active: Job (terminated)
+> start
+trace Outer transition Outer.initial#1 initial -> Ready
+trace Outer enter Ready Ready
+active: Ready
+> stop
+trace Outer exit Ready Ready
+active:
+> resume
+trace Outer enter Ready Ready
+active: Ready
+> stop
+trace Outer exit Ready Ready
+active:
+> resume
+trace Outer enter Ready Ready
+active: Ready
+> send launch
+trace Outer event launch launch
+trace Outer exit Ready Ready
+trace Outer transition Ready#1 Ready -> Job (launch)
+trace Outer enter Job Job
+start Outer watch
+start Outer record
+trace Outer.Job transition Inner.initial#1 initial -> Run
+trace Outer.Job enter Run Run
+start Outer.Job spin
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+stop Outer.Job spin
+trace Outer.Job exit Run Run
+trace Outer.Job transition Run#1 Run -> terminate (kill)
+stop Outer record
+stop Outer watch
+terminate Outer
+active: Job (terminated)
+> stop
+active: Job (terminated)
+> start
+trace Outer transition Outer.initial#1 initial -> Ready
+trace Outer enter Ready Ready
+active: Ready
+> stop
+trace Outer exit Ready Ready
+active:
+> resume
+trace Outer enter Ready Ready
+active: Ready
+> send complete
+trace Outer event complete complete
+active: Ready
+> stop
+trace Outer exit Ready Ready
+active:
+> resume
+trace Outer enter Ready Ready
+active: Ready
+> send launch
+trace Outer event launch launch
+trace Outer exit Ready Ready
+trace Outer transition Ready#1 Ready -> Job (launch)
+trace Outer enter Job Job
+start Outer watch
+start Outer record
+trace Outer.Job transition Inner.initial#1 initial -> Run
+trace Outer.Job enter Run Run
+start Outer.Job spin
+active: Job
+> done watch
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+stop Outer.Job spin
+trace Outer.Job exit Run Run
+trace Outer.Job transition Run#2 Run -> Final (complete)
+trace Outer.Job enter final1* Final
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> done watch
+active: Job
+> done record
+trace Outer.Job exit final1* Final
+trace Outer exit Job Job
+trace Outer transition Job#1 Job -> Ready
+trace Outer enter Ready Ready
+active: Ready
+> stop
+trace Outer exit Ready Ready
+active:
+> resume
+trace Outer enter Ready Ready
+active: Ready
+> send launch
+trace Outer event launch launch
+trace Outer exit Ready Ready
+trace Outer transition Ready#1 Ready -> Job (launch)
+trace Outer enter Job Job
+start Outer watch
+start Outer record
+trace Outer.Job transition Inner.initial#1 initial -> Run
+trace Outer.Job enter Run Run
+start Outer.Job spin
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+stop Outer.Job spin
+trace Outer.Job exit Run Run
+trace Outer.Job transition Run#2 Run -> Final (complete)
+trace Outer.Job enter final1* Final
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> send launch
+trace Outer event launch launch
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+active: Job
+> done watch
 active: Job
 > done Job.spin
 active: Job
@@ -715,88 +502,130 @@ active: Job
 trace Outer event kill kill
 trace Outer.Job event kill kill
 active: Job
-> done watch
-trace Outer.Job exit final1* Final
-stop Outer watch
-trace Outer exit Job Job
-trace Outer transition Job#1 Job -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#2 Run -> Final (complete)
-trace Outer.Job enter final1* Final
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-active: Job
-> send complete
-trace Outer event complete complete
-trace Outer.Job event complete complete
-active: Job
-> send kill
-trace Outer event kill kill
-trace Outer.Job event kill kill
-active: Job
-> done watch
-trace Outer.Job exit final1* Final
-stop Outer watch
-trace Outer exit Job Job
-trace Outer transition Job#1 Job -> Ready
-trace Outer enter Ready Ready
-active: Ready
-> send launch
-trace Outer event launch launch
-trace Outer exit Ready Ready
-trace Outer transition Ready#1 Ready -> Job (launch)
-trace Outer enter Job Job
-start Outer watch
-trace Outer.Job transition Inner.initial#1 initial -> Run
-trace Outer.Job enter Run Run
-start Outer.Job spin
-active: Job
 > done Job.spin
 active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> done watch
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+active: Job
+> done watch
+active: Job
 > send launch
 trace Outer event launch launch
 active: Job
 > send complete
 trace Outer event complete complete
 trace Outer.Job event complete complete
-stop Outer.Job spin
-trace Outer.Job exit Run Run
-trace Outer.Job transition Run#2 Run -> Final (complete)
-trace Outer.Job enter final1* Final
 active: Job
-> done watch
+> done record
 trace Outer.Job exit final1* Final
-stop Outer watch
 trace Outer exit Job Job
 trace Outer transition Job#1 Job -> Ready
 trace Outer enter Ready Ready
 active: Ready
 > stop
 trace Outer exit Ready Ready
+active:
+> resume
+trace Outer enter Ready Ready
+active: Ready
+> stop
+trace Outer exit Ready Ready
+active:
+> resume
+trace Outer enter Ready Ready
+active: Ready
+> stop
+trace Outer exit Ready Ready
+active:
+> resume
+trace Outer enter Ready Ready
+active: Ready
+> send launch
+trace Outer event launch launch
+trace Outer exit Ready Ready
+trace Outer transition Ready#1 Ready -> Job (launch)
+trace Outer enter Job Job
+start Outer watch
+start Outer record
+trace Outer.Job transition Inner.initial#1 initial -> Run
+trace Outer.Job enter Run Run
+start Outer.Job spin
+active: Job
+> send kill
+trace Outer event kill kill
+trace Outer.Job event kill kill
+stop Outer.Job spin
+trace Outer.Job exit Run Run
+trace Outer.Job transition Run#1 Run -> terminate (kill)
+stop Outer record
+stop Outer watch
+terminate Outer
+active: Job (terminated)
+> stop
+active: Job (terminated)
+> start
+trace Outer transition Outer.initial#1 initial -> Ready
+trace Outer enter Ready Ready
+active: Ready
+> stop
+trace Outer exit Ready Ready
+active:
+> resume
+trace Outer enter Ready Ready
+active: Ready
+> send launch
+trace Outer event launch launch
+trace Outer exit Ready Ready
+trace Outer transition Ready#1 Ready -> Job (launch)
+trace Outer enter Job Job
+start Outer watch
+start Outer record
+trace Outer.Job transition Inner.initial#1 initial -> Run
+trace Outer.Job enter Run Run
+start Outer.Job spin
+active: Job
+> send complete
+trace Outer event complete complete
+trace Outer.Job event complete complete
+stop Outer.Job spin
+trace Outer.Job exit Run Run
+trace Outer.Job transition Run#2 Run -> Final (complete)
+trace Outer.Job enter final1* Final
+active: Job
+> stop
+trace Outer.Job exit final1* Final
+stop Outer record
+stop Outer watch
+trace Outer exit Job Job
 active:
