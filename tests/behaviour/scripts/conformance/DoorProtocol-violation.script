@@ -1,0 +1,13 @@
+# DoorProtocol, written by hand (tests/behaviour/expected/conformance/DoorProtocol-violation.txt).
+# Closed enters.
+start
+# open while isUnlocked() is false: no transition can be taken, a protocol violation reported with the transition's
+# label; Closed stays.
+send open
+# Unlocked: Closed -> Opened.
+set isUnlocked true
+send open
+# Opened has no transition for open: a protocol violation reported with the event's name; Opened stays.
+send open
+# Opened -> Closed.
+send close

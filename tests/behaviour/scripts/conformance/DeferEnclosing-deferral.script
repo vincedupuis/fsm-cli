@@ -1,0 +1,9 @@
+# DeferEnclosing, written by hand (tests/behaviour/expected/conformance/DeferEnclosing-deferral.txt).
+# P enters, then Busy by P's initial transition.
+start
+# Busy defers e, and a deferring state has priority over the transitions of the states around it: P -> Out doesn't
+# fire, and e is kept.
+send e
+# Busy -> Idle, a change of state: the deferred e is dispatched again. Idle doesn't defer it, so P -> Out fires: Idle
+# and P exit, Out enters.
+send done

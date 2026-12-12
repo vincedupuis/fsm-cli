@@ -1,0 +1,27 @@
+> start
+trace Joins transition Joins.initial#1 initial -> P
+trace Joins enter P P
+trace Joins transition top.initial#1 initial -> A1
+trace Joins enter A1 A1
+trace Joins transition bottom.initial#1 initial -> B1
+trace Joins enter B1 B1
+active: P A1 B1
+> send a
+trace Joins event a a
+trace Joins exit A1 A1
+trace Joins transition A1#1 A1 -> A2 (a)
+trace Joins enter A2 A2
+active: P A2 B1
+> send b
+trace Joins event b b
+trace Joins exit B1 B1
+trace Joins transition B1#1 B1 -> B2 (b)
+trace Joins enter B2 B2
+trace Joins exit A2 A2
+trace Joins exit B2 B2
+trace Joins exit P P
+trace Joins transition A2#1 A2 -> join
+trace Joins transition B2#1 B2 -> join
+trace Joins transition join1*#1 join -> Done
+trace Joins enter Done Done
+active: Done

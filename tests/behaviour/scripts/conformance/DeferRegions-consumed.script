@@ -1,0 +1,9 @@
+# DeferRegions, written by hand (tests/behaviour/expected/conformance/DeferRegions-consumed.txt).
+# P enters, then its regions by default: A (top), B1 (bottom).
+start
+# e: A defers it, but B1 -> B2 takes it, so it is consumed, not kept for A.
+send e
+# A -> A2, a change of state: no e was kept, so A2 stays.
+send done
+# A new e: A2 -> A3; B2 has no transition for it.
+send e

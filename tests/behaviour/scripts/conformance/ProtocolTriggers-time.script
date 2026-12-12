@@ -1,0 +1,12 @@
+# ProtocolTriggers, written by hand (tests/behaviour/expected/conformance/ProtocolTriggers-time.txt).
+# Closed enters.
+start
+# Closed -> Opened: Opened's 30-second time event is armed.
+send open
+# 29 seconds: nothing.
+advance 29000
+# One more second: the time event fires, Opened -> Closing, then Closing's completion transition goes to Closed:
+# neither is a protocol violation.
+advance 1000
+# Closed has no transition for close: a protocol violation, with the event's name.
+send close

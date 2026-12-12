@@ -1,0 +1,47 @@
+> start
+trace InitialHistory transition InitialHistory.initial#1 initial -> Off
+trace InitialHistory enter Off Off
+active: Off
+> send resume
+trace InitialHistory event resume resume
+trace InitialHistory exit Off Off
+trace InitialHistory transition Off#1 Off -> history (resume)
+trace InitialHistory enter Player Player
+trace InitialHistory transition Player.history#1 history -> Low
+trace InitialHistory enter Low Low
+active: Player Low
+> send up
+trace InitialHistory event up up
+trace InitialHistory exit Low Low
+trace InitialHistory transition Low#1 Low -> High (up)
+trace InitialHistory enter High High
+active: Player High
+> send off
+trace InitialHistory event off off
+trace InitialHistory exit High High
+trace InitialHistory exit Player Player
+trace InitialHistory transition Player#1 Player -> Off (off)
+trace InitialHistory enter Off Off
+active: Off
+> send resume
+trace InitialHistory event resume resume
+trace InitialHistory exit Off Off
+trace InitialHistory transition Off#1 Off -> history (resume)
+trace InitialHistory enter Player Player
+trace InitialHistory enter High High
+active: Player High
+> send off
+trace InitialHistory event off off
+trace InitialHistory exit High High
+trace InitialHistory exit Player Player
+trace InitialHistory transition Player#1 Player -> Off (off)
+trace InitialHistory enter Off Off
+active: Off
+> send start
+trace InitialHistory event start start
+trace InitialHistory exit Off Off
+trace InitialHistory transition Off#2 Off -> Player (start)
+trace InitialHistory enter Player Player
+trace InitialHistory transition Player.initial#1 initial -> Low
+trace InitialHistory enter Low Low
+active: Player Low

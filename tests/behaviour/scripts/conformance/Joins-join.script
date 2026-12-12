@@ -1,0 +1,7 @@
+# Joins, written by hand (tests/behaviour/expected/conformance/Joins-join.txt).
+# P enters, then its regions by default: A1 (top), B1 (bottom).
+start
+# A1 -> A2: A2 completes, and its completion waits at the join while B2 isn't active: nothing else happens.
+send a
+# B1 -> B2: B2 completes too, so the join fires: A2 and B2 exit, then P, and Done enters.
+send b

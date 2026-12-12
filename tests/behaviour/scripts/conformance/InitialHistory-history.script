@@ -1,0 +1,15 @@
+# InitialHistory, written by hand (tests/behaviour/expected/conformance/InitialHistory-history.txt).
+# Off enters.
+start
+# Off -> Player's history before Player was ever active: the history's default transition enters Low.
+send resume
+# Low -> High.
+send up
+# High exits, then Player: Off enters.
+send off
+# Off -> Player's history: Player enters, and High, its last active substate, is restored, without Player's initial
+# transition.
+send resume
+send off
+# Off -> Player by default: Player's initial transition enters Low, whatever the history holds.
+send start

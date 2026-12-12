@@ -1,0 +1,25 @@
+> start
+trace ProtocolTriggers transition ProtocolTriggers.initial#1 initial -> Closed
+trace ProtocolTriggers enter Closed Closed
+active: Closed
+> send open
+trace ProtocolTriggers event open open
+trace ProtocolTriggers exit Closed Closed
+trace ProtocolTriggers transition Closed#1 Closed -> Opened (open)
+trace ProtocolTriggers enter Opened Opened
+active: Opened
+> advance 29000
+active: Opened
+> advance 1000
+trace ProtocolTriggers event Opened_after_30s Opened_after_30s
+trace ProtocolTriggers exit Opened Opened
+trace ProtocolTriggers transition Opened#1 Opened -> Closing (after(30s))
+trace ProtocolTriggers enter Closing Closing
+trace ProtocolTriggers exit Closing Closing
+trace ProtocolTriggers transition Closing#1 Closing -> Closed
+trace ProtocolTriggers enter Closed Closed
+active: Closed
+> send close
+trace ProtocolTriggers event close close
+violation ProtocolTriggers precondition close
+active: Closed

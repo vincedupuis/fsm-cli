@@ -21,7 +21,9 @@ cargo test                  # unit tests (the JSON reader, grammar, front matter
                             # test cases, the schemas, and tests/uml-constraints.md: each UML constraint and the
                             # cases showing it), tests/drawings.rs (tests/drawings: machines and their SVG, byte for byte),
                             # tests/generated.rs (tests/generated: what the bundled templates generate for the examples and
-                            # docs/conformance, byte for byte) and tests/cli.rs (the program as a process)
+                            # docs/conformance, byte for byte), tests/requirements.rs (docs/REQUIREMENTS.md: every
+                            # requirement's evidence exists, every integration test and behaviour script is named by
+                            # one) and tests/cli.rs (the program as a process)
 FSM_UPDATE_CASES=1 cargo test --test cases   # writes tests/cases/*/expected.json: check the change first
 FSM_UPDATE_DRAWINGS=1 cargo test --test drawings   # writes tests/drawings/*.svg: check the drawings first
 FSM_UPDATE_GENERATED=1 cargo test --test generated   # writes tests/generated: review the diff of the generated code first
@@ -74,6 +76,7 @@ The library (`src/`) holds the pipeline; the program (`src/cli/`) holds the comm
 - **Old files** (XMI) are refused with their own message. fsm-cli has no XML code.
 - **Output:** a change that alters generated files, messages or exit codes is a change of behavior: say so, in the commit and in CHANGELOG.md. `tests/generated` holds what the bundled templates generate for the examples and `docs/conformance`: a change of the templates or the code model rewrites it (`FSM_UPDATE_GENERATED=1`), and its diff, reviewed file by file, is the change of the generated code. Its behaviour is tested by `tests/behaviour.rs`: the C++ and the TypeScript must do the same, line for line; a
   script written by hand (`tests/behaviour/scripts`) says above each step what it must do.
+- **Requirements:** `docs/REQUIREMENTS.md` lists what `fsm` must do, each requirement with its evidence; a new integration test or behaviour script is named there, under the requirement it verifies (`tests/requirements.rs`). `docs/VALIDATION.md` (for validating `fsm` as a tool) describes the evidence each release comes with: keep it in step with the tests and the release workflow.
 - Templates are Jinja only (`.jinja`): `.hbs` is refused with a pointer to the README's "Coming from the Handlebars templates".
 - MiniJinja evaluates a `for ... if` filter before the loop's body runs: a `namespace` flag set in the body must be tested inside the loop, not in its filter.
 - Templates are data: no filter or function may run code or read files from the template's repository.
