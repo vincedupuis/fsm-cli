@@ -1,20 +1,29 @@
 # Composite, written by hand (tests/behaviour/expected/semantics/Composite-completion-state-initial-effects.txt):
 # completion of a composite state, initial effects, several triggers, invariant.
 set okP true
-# Calls boot (since the previous check).
+# Calls boot, the effect of the machine's initial transition; active then: Idle.
 start
-# Calls enterP, initA, enterQ, okP (since the previous check); active then: P A Q Q1.
+# start, the second trigger of Idle -> P: calls enterP, initA (the effect of the first region's initial transition),
+# enterQ, then okP, P's invariant, at the end of the step; active then: P A Q Q1.
 send start
+# Calls enterQ2, okP; active then: P A Q Q2.
 send next
+# Q2 -> the second region's final state, leaving Q: calls okP; active then: P A P_Final_2.
 send finishQ
-# Calls enterQ2, okP, okP, okP, canLeave (since the previous check); active then: P P_Final P_Final_2.
+# The first region reaches its final state too: P completes, but the guard of its completion transition, canLeave(),
+# is false: the transition isn't taken, and the completion event is lost. Calls okP, canLeave; active then: P P_Final
+# P_Final_2.
 send finishA
+# canLeave() is true now, but P doesn't complete again.
 set canLeave true
-# Calls exitP (since the previous check).
+# P -> Idle: calls exitP; active then: Idle.
 send abort
+# go, the first trigger of Idle -> P: calls enterP, initA, enterQ, okP; active then: P A Q Q1.
 send go
+# Calls okP; active then: P P_Final Q Q1.
 send finishA
+# Calls enterQ2, okP; active then: P P_Final Q Q2.
 send next
-# Calls enterP, initA, enterQ, okP, okP, enterQ2, okP, okP, canLeave, exitP, done (since the previous check); active
-# then: Done.
+# Both regions have reached their final states: P completes, and canLeave() holds: calls okP, canLeave, exitP, done;
+# active then: Done.
 send finishQ

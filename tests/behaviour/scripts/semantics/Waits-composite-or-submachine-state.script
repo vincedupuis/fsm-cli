@@ -1,11 +1,12 @@
 # Waits, written by hand (tests/behaviour/expected/semantics/Waits-composite-or-submachine-state.txt): a composite or
 # submachine state with a do activity completes once the activity has ended.
+# C enters, its do activity work starts, then C1: calls startWork; active then: C C1.
 start
-# Calls startWork (since the previous check); active then: C Final.
+# C1 -> C's final state: C waits for work; active then: C Final.
 send fin
-# Calls nothing (since the previous check): work has ended, so it isn't stopped; active then: D.
+# work ends: C completes, C -> D. Calls nothing: work has ended, so it isn't stopped; active then: D.
 done work
-# Calls startWork2 (since the previous check); active then: S.
+# D -> S: work2 starts, and Brief goes at once to its final state: calls startWork2; active then: S.
 send toS
-# Calls nothing (since the previous check): work2 has ended, so it isn't stopped; active then: D.
+# work2 ends: S completes, S -> D. Calls nothing: work2 has ended, so it isn't stopped; active then: D.
 done work2

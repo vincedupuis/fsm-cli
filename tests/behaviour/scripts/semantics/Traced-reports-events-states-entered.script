@@ -1,13 +1,14 @@
 # Traced, written by hand (tests/behaviour/expected/semantics/Traced-reports-events-states-entered.txt): reports events,
 # states entered and left, and every segment of the transitions taken.
-# Calls ~Traced transition Traced.initial#1, ~Traced enter S (since the previous check).
+# Traces the initial transition (Traced.initial#1), then S entered.
 start
-# Calls ~Traced event e, g, g, ~Traced exit S, ~Traced transition S#1, ~Traced transition junction1*#2, ~Traced enter Y
-# (since the previous check).
+# e with g() false: the junction's branch to the choice isn't enabled, its else branch is. Traces event e, then g is
+# called once for each path through the junction, then S exited, each segment taken (S#1 to the junction,
+# junction1*#2 to Y), Y entered.
 send e
 send back
 set g true
 set h true
-# Calls ~Traced event e, g, ~Traced exit S, ~Traced transition S#1, ~Traced transition junction1*#1, h, ~Traced
-# transition choice1*#1, ~Traced enter X (since the previous check).
+# e with g() and h() true: traces event e, g is called (true: the first path), S exited, S#1 to the junction,
+# junction1*#1 to the choice; then h is called, when the choice is reached, and choice1*#1 to X, X entered.
 send e

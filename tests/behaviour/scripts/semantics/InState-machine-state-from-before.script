@@ -1,7 +1,9 @@
 # InState, written by hand (tests/behaviour/expected/semantics/InState-machine-state-from-before.txt): the machine is in
 # a state from before its entry behavior until after its exit behavior.
+# enterS and leaveS print the active states when they are called.
 watch enterS
 watch leaveS
+# Calls enterS while S is active; active then: S.
 start
-# Calls enterS[S], leaveS[S] (since the previous check).
+# Calls leaveS while S is still active; active then: T.
 send e

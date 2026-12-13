@@ -241,8 +241,9 @@ Verified by:
 
 ### GEN-1: Deterministic output
 The same machines, template and `fsm` version give the same files and messages, byte for byte, on every platform.
-What the bundled templates generate for the examples and `docs/conformance` is kept, reviewed, in `tests/generated`;
-each shipped executable is checked against it on its own platform before a release (`cargo xtask verify`).
+What the bundled templates generate for the examples and `docs/conformance` is kept, reviewed (VALIDATION.md, "Who
+reviews"), in `tests/generated`; each shipped executable is checked against it on its own platform before a release
+(`cargo xtask verify`).
 Verified by:
 - `tests/generated.rs::generates_the_expected_code`
 - `tests/generated.rs::no_leftover_expectations`

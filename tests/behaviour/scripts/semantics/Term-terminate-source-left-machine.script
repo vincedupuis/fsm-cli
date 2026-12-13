@@ -1,6 +1,7 @@
 # Term, written by hand (tests/behaviour/expected/semantics/Term-terminate-source-left-machine.txt): terminate: the
 # source is left, then the machine stops.
 start
+# S -> the terminate pseudostate: S is left (leaveS), then the machine terminates (onTerminate).
 send kill
-# Calls leaveS, onTerminate (since the previous check); the machine has terminated.
+# The machine has terminated: ping is ignored (no pong).
 send ping

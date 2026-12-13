@@ -6,5 +6,6 @@ send checkout
 send declined
 # Retry: Payment is entered again through its entry point retry.
 send retryPayment
-# Approved: Payment finishes, and Order's completion transition goes to Shipped.
+# Approved: Payment finishes, and Order's completion transition goes to Shipped (ship), then Shipped's to the final
+# state: Order finishes.
 send approved

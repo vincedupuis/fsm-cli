@@ -1,7 +1,10 @@
 # Twins, written by hand (tests/behaviour/expected/semantics/Twins-two-submachine-states-using.txt): two submachine
 # states using the same machine are two instances, each with its own behaviors.
+# A's instance of Twin starts: calls A.enterX; active then: A.
 start
+# A's instance takes n: calls A.enterY.
 send n
+# A -> B: B's instance starts at X, whatever A's reached: calls B.enterX; active then: B.
 send next
-# Calls A.enterX, A.enterY, B.enterX, B.enterY (since the previous check).
+# B's instance takes n: calls B.enterY.
 send n
