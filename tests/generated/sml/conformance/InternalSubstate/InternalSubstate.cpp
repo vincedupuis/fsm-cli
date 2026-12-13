@@ -292,6 +292,16 @@ struct Context {
         else if (COMPLETES[s] == 0) completion(s);
     }
 
+    /// Stopped by a parent machine during the step in which this one finished, which Boost.SML can't interrupt with
+    /// another step: its active states are final states, left without behaviors.
+    void leaveFinished() {
+        for (int r = 0; r < REGION_COUNT; ++r) {
+            if (OWNER_OF[r] < 0 && active[r] >= 0) exited(active[r]);
+        }
+        queue.clear();
+        work.clear();
+    }
+
     void exited(int s) {
         const int r = REGION_OF[s];
         active[r] = -1;
@@ -648,7 +658,11 @@ void InternalSubstate::resumeMachine() {
 
 void InternalSubstate::stopMachine() {
     Runtime& c = *runtime_;
-    if (!c.sm || c.terminated || c.running) return;
+    if (!c.sm || c.terminated) return;
+    if (c.running) {
+        if (c.finished) c.leaveFinished();
+        return;
+    }
     {
         Runtime::Running guard(c.running);
         c.step(InternalSubstate_sml::STOP, true);

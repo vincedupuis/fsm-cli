@@ -27,6 +27,15 @@ messages or the exit codes is a change of behavior, listed first. Versions befor
   (14.2.3.4.3, and 14.2.3.4.6: "If the State has a doActivity Behavior that is still executing when the State is
   exited, that Behavior is aborted"). `activityDone(X)` for an activity that has already ended does nothing: called
   twice, it no longer counts as the end of another do activity of the same state.
+- **`sml`: entering a region's initial target explicitly isn't taking its initial transition.** A transition or an
+  entry point going to the state an initial pseudostate leads to, from outside its region, traced that initial
+  transition as taken (`transition <region>.initial#1`), which `ts` doesn't, nor UML: the calls were the same. `sml`
+  now gives such a transition its own way into the region, and warns about it as about every transition into a
+  composite state's inside ("Boost.SML has no transitions into a composite state's inside; it enters C, whose initial
+  pseudostate leads on to C1").
+- **`sml`: a submachine that finishes leaves its final state when its parent leaves it at once.** When the submachine
+  state was left in the step in which its submachine finished (by its completion transition), the submachine's final
+  state wasn't exited: no `exit` trace for it, which `ts` gives.
 - **Validation: a state machine has one region.** Several regions at the first level are an error; put them in a
   composite state, which means the same (UML-CONFORMANCE.md, "Regions of a state machine").
 

@@ -415,23 +415,6 @@ fn left_at_once(steps: &[Step], i: usize, s: usize) -> Option<usize> {
     matches!(steps[j], Step::Exit { state_index, .. } if state_index == s).then_some(j)
 }
 
-/// `steps` as JSON without their `transition` steps, to compare what they do.
-fn untraced(steps: &[Step]) -> String {
-    fn strip(v: &mut serde_json::Value) {
-        match v {
-            serde_json::Value::Array(list) => {
-                list.retain(|x| x.get("kind").and_then(|k| k.as_str()) != Some("transition"));
-                list.iter_mut().for_each(strip);
-            }
-            serde_json::Value::Object(map) => map.values_mut().for_each(strip),
-            _ => {}
-        }
-    }
-    let mut v = serde_json::to_value(steps).unwrap_or_default();
-    strip(&mut v);
-    v.to_string()
-}
-
 fn steps_json(steps: &[Step]) -> String {
     serde_json::to_string(steps).unwrap_or_default()
 }
@@ -1332,9 +1315,9 @@ impl<'a> Lowering<'a> {
                 }
                 continue;
             }
-            // The region's own default entry needs no route. Its transitions aside: tracing them differently is no
-            // reason for a route.
-            if pre.is_empty() && untraced(region_steps) == untraced(&cm.regions[r].default_steps) {
+            // The region's own default entry needs no route, unless it would trace a transition not taken: entering
+            // its initial pseudostate's target explicitly isn't taking its initial transition.
+            if pre.is_empty() && region_steps == cm.regions[r].default_steps.as_slice() {
                 continue;
             }
             if let Some(state) = state {
