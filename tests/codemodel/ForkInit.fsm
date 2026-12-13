@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "ForkInit",
+  "type": "behavioral",
+  "initial": { "target": "split" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "X" }
+      ],
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A1" },
+          "elements": [
+            { "name": "A1", "type": "state" },
+            { "name": "A2", "type": "state" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "B1" },
+          "elements": [
+            { "name": "B1", "type": "state" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "X",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "dive", "target": "A2" }
+      ]
+    },
+    {
+      "name": "split",
+      "type": "fork",
+      "transitions": [
+        { "type": "external", "target": "A2" },
+        { "type": "external", "target": "B1" }
+      ]
+    }
+  ]
+}

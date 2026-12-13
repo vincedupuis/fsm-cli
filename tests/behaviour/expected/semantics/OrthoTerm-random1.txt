@@ -1,0 +1,1052 @@
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:
+> resume
+trace OrthoTerm enter P P
+trace OrthoTerm enter A A
+trace OrthoTerm enter B B
+active: P A B
+> send kill
+trace OrthoTerm event kill kill
+trace OrthoTerm exit A A
+trace OrthoTerm transition A#1 A -> terminate (kill)
+terminate OrthoTerm
+active: P B (terminated)
+> stop
+active: P B (terminated)
+> start
+trace OrthoTerm transition OrthoTerm.initial#1 initial -> P
+trace OrthoTerm enter P P
+trace OrthoTerm transition region1*.initial#1 initial -> A
+trace OrthoTerm enter A A
+trace OrthoTerm transition region2*.initial#1 initial -> B
+trace OrthoTerm enter B B
+active: P A B
+> stop
+trace OrthoTerm exit A A
+call OrthoTerm exitB
+trace OrthoTerm exit B B
+trace OrthoTerm exit P P
+active:

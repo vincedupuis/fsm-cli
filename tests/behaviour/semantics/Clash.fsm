@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "name": "Clash",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "entry": "eP()",
+      "exit": "xP()",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A" },
+          "elements": [
+            {
+              "name": "A",
+              "type": "state",
+              "exit": "xA()",
+              "transitions": [
+                { "type": "external", "trigger": "e", "action": "again()", "target": "P" },
+                { "type": "external", "trigger": "f", "action": "self()", "target": "A" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "C" },
+          "elements": [
+            {
+              "name": "C",
+              "type": "state",
+              "exit": "xC()",
+              "transitions": [
+                { "type": "external", "trigger": "e", "guard": "ok()", "action": "stay()", "target": "C2" },
+                { "type": "external", "trigger": "f", "guard": "ok()", "action": "leave()", "target": "Out" }
+              ]
+            },
+            { "name": "C2", "type": "state" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Out",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "P" }
+      ]
+    }
+  ]
+}

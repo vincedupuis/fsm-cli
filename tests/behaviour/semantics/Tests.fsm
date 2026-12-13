@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "Tests",
+  "type": "behavioral",
+  "initial": { "target": "O" },
+  "elements": [
+    {
+      "name": "O",
+      "type": "state",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A" },
+          "elements": [
+            {
+              "name": "A",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "finish", "guard": "!in(Busy)", "target": "Done" }
+              ]
+            },
+            { "name": "Done", "type": "state" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "Idle" },
+          "elements": [
+            {
+              "name": "Idle",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "work", "target": "Busy" }
+              ]
+            },
+            {
+              "name": "Busy",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "rest", "target": "Idle" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

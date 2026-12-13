@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "name": "NestedLeave",
+  "type": "behavioral",
+  "initial": { "target": "P2" },
+  "elements": [
+    {
+      "name": "P2",
+      "type": "state",
+      "exit": "xP2()",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "X" },
+          "elements": [
+            {
+              "name": "X",
+              "type": "state",
+              "exit": "xX()",
+              "transitions": [
+                { "type": "external", "trigger": "e", "action": "x()", "target": "Out2" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "P1" },
+          "elements": [
+            {
+              "name": "P1",
+              "type": "state",
+              "exit": "xP1()",
+              "regions": [
+                {
+                  "name": "region3*",
+                  "initial": { "target": "A" },
+                  "elements": [
+                    {
+                      "name": "A",
+                      "type": "state",
+                      "exit": "xA()",
+                      "transitions": [
+                        { "type": "external", "trigger": "e", "action": "a()", "target": "Out1" }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "region4*",
+                  "initial": { "target": "B" },
+                  "elements": [
+                    { "name": "B", "type": "state", "exit": "xB()" }
+                  ]
+                }
+              ]
+            },
+            { "name": "Out1", "type": "state", "entry": "eOut1()" }
+          ]
+        }
+      ]
+    },
+    { "name": "Out2", "type": "state", "entry": "eOut2()" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "InternalPriority",
+  "type": "behavioral",
+  "initial": { "target": "C" },
+  "elements": [
+    {
+      "name": "C",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "e", "target": "Out" }
+      ],
+      "initial": { "target": "A" },
+      "elements": [
+        {
+          "name": "A",
+          "type": "state",
+          "transitions": [
+            { "type": "internal", "trigger": "e", "action": "fx()" }
+          ]
+        }
+      ]
+    },
+    { "name": "Out", "type": "state" }
+  ]
+}

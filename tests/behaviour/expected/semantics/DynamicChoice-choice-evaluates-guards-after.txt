@@ -1,0 +1,13 @@
+> start
+trace DynamicChoice transition DynamicChoice.initial#1 initial -> S
+trace DynamicChoice enter S S
+active: S
+> send e
+trace DynamicChoice event e e
+trace DynamicChoice exit S S
+trace DynamicChoice transition S#1 S -> choice (e)
+call DynamicChoice act
+check DynamicChoice ok false
+trace DynamicChoice transition choice1*#2 choice -> B
+trace DynamicChoice enter B B
+active: B

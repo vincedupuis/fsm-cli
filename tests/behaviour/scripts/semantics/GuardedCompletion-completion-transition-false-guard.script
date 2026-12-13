@@ -1,0 +1,5 @@
+# GuardedCompletion, written by hand
+# (tests/behaviour/expected/semantics/GuardedCompletion-completion-transition-false-guard.txt): a completion transition
+# with a false guard is not taken.
+# Active then: S.
+start

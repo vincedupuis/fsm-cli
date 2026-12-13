@@ -76,6 +76,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked false
 violation OtherKind.Door precondition Closed -> Opened (open)
 active: Door
 > send leave
@@ -160,6 +161,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked false
 violation OtherKind.Door precondition Closed -> Opened (open)
 active: Door
 > send leave
@@ -183,6 +185,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked true
 trace OtherKind.Door exit Closed Closed
 trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
 trace OtherKind.Door enter Opened Opened
@@ -197,6 +200,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked true
 trace OtherKind.Door exit Closed Closed
 trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
 trace OtherKind.Door enter Opened Opened
@@ -230,6 +234,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked true
 trace OtherKind.Door exit Closed Closed
 trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
 trace OtherKind.Door enter Opened Opened
@@ -307,6 +312,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked true
 trace OtherKind.Door exit Closed Closed
 trace OtherKind.Door transition Closed#1 Closed -> Opened (open)
 trace OtherKind.Door enter Opened Opened
@@ -372,11 +378,13 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked false
 violation OtherKind.Door precondition Closed -> Opened (open)
 active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked false
 violation OtherKind.Door precondition Closed -> Opened (open)
 active: Door
 > send leave
@@ -398,6 +406,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked false
 violation OtherKind.Door precondition Closed -> Opened (open)
 active: Door
 > set isUnlocked false
@@ -455,6 +464,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked false
 violation OtherKind.Door precondition Closed -> Opened (open)
 active: Door
 > send close
@@ -464,6 +474,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked false
 violation OtherKind.Door precondition Closed -> Opened (open)
 active: Door
 > send close
@@ -525,6 +536,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked false
 violation OtherKind.Door precondition Closed -> Opened (open)
 active: Door
 > send leave
@@ -614,6 +626,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked false
 violation OtherKind.Door precondition Closed -> Opened (open)
 active: Door
 > set isUnlocked false
@@ -621,6 +634,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked false
 violation OtherKind.Door precondition Closed -> Opened (open)
 active: Door
 > set isUnlocked false
@@ -660,6 +674,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked false
 violation OtherKind.Door precondition Closed -> Opened (open)
 active: Door
 > stop
@@ -689,6 +704,7 @@ active: Door
 > send open
 trace OtherKind event open open
 trace OtherKind.Door event open open
+check OtherKind.Door isUnlocked false
 violation OtherKind.Door precondition Closed -> Opened (open)
 active: Door
 > send use

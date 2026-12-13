@@ -1,0 +1,7 @@
+# Lamp, written by hand (tests/behaviour/expected/semantics/Lamp-protocol-machines-after-false.txt): protocol machines:
+# after a false postcondition, the machine stays in the state it reached and goes on.
+start
+# Calls isLit, !postcondition: Off -> On (press) (since the previous check); active then: On.
+send press
+# Calls nothing (since the previous check); active then: Off.
+send press

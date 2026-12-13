@@ -1,0 +1,21 @@
+> start
+trace Order transition Order.initial#1 initial -> Cart
+trace Order enter Cart Cart
+active: Cart
+> untraced
+active: Cart
+> send checkout
+call Order.Payment requestAuthorization
+active: Payment
+> send declined
+call Order notifyCustomer
+active: PaymentFailed
+> send retryPayment
+call Order.Payment resetAttempt
+call Order.Payment requestAuthorization
+active: Payment
+> send approved
+call Order.Payment capture
+call Order ship
+finished Order
+active: Final (finished)

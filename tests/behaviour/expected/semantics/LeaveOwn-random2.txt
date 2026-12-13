@@ -1,0 +1,1169 @@
+> start
+trace LeaveOwn transition LeaveOwn.initial#1 initial -> C
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> send x
+trace LeaveOwn event x x
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C#2 C -> x (x)
+call LeaveOwn e1
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send x
+trace LeaveOwn event x x
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send back
+trace LeaveOwn event back back
+active: C S
+> send x
+trace LeaveOwn event x x
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C#2 C -> x (x)
+call LeaveOwn e1
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send x
+trace LeaveOwn event x x
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C#2 C -> x (x)
+call LeaveOwn e1
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send x
+trace LeaveOwn event x x
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C#2 C -> x (x)
+call LeaveOwn e1
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send x
+trace LeaveOwn event x x
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send x
+trace LeaveOwn event x x
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> send x
+trace LeaveOwn event x x
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C#2 C -> x (x)
+call LeaveOwn e1
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send l
+trace LeaveOwn event l l
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send l
+trace LeaveOwn event l l
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send x
+trace LeaveOwn event x x
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C#2 C -> x (x)
+call LeaveOwn e1
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send x
+trace LeaveOwn event x x
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send x
+trace LeaveOwn event x x
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C#2 C -> x (x)
+call LeaveOwn e1
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> send x
+trace LeaveOwn event x x
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C#2 C -> x (x)
+call LeaveOwn e1
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send x
+trace LeaveOwn event x x
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C#2 C -> x (x)
+call LeaveOwn e1
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send x
+trace LeaveOwn event x x
+active: D
+> send x
+trace LeaveOwn event x x
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send x
+trace LeaveOwn event x x
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C#2 C -> x (x)
+call LeaveOwn e1
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> send l
+trace LeaveOwn event l l
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+trace LeaveOwn transition C#1 C -> x (l)
+call LeaveOwn e1
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> stop
+trace LeaveOwn exit D D
+active:
+> resume
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> send x
+trace LeaveOwn event x x
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C#2 C -> x (x)
+call LeaveOwn e1
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:
+> resume
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn enter S S
+active: C S
+> send x
+trace LeaveOwn event x x
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+trace LeaveOwn transition C#2 C -> x (x)
+call LeaveOwn e1
+trace LeaveOwn transition C.x#1 x -> D
+call LeaveOwn e2
+trace LeaveOwn enter D D
+call LeaveOwn enterD
+active: D
+> send x
+trace LeaveOwn event x x
+active: D
+> send back
+trace LeaveOwn event back back
+trace LeaveOwn exit D D
+trace LeaveOwn transition D#1 D -> C (back)
+trace LeaveOwn enter C C
+call LeaveOwn enterC
+trace LeaveOwn transition C.initial#1 initial -> S
+trace LeaveOwn enter S S
+active: C S
+> stop
+call LeaveOwn exitS
+trace LeaveOwn exit S S
+call LeaveOwn exitC
+trace LeaveOwn exit C C
+active:

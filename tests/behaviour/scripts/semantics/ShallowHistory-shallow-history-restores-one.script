@@ -1,0 +1,7 @@
+# ShallowHistory, written by hand (tests/behaviour/expected/semantics/ShallowHistory-shallow-history-restores-one.txt):
+# shallow history restores one level.
+start
+send next
+send leave
+# Active then: C D D1.
+send back

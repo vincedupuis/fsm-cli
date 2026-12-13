@@ -1,0 +1,18 @@
+> start
+trace Defer transition Defer.initial#1 initial -> Busy
+trace Defer enter Busy Busy
+active: Busy
+> send req
+trace Defer event req req
+active: Busy
+> send done
+trace Defer event done done
+trace Defer exit Busy Busy
+trace Defer transition Busy#1 Busy -> Idle (done)
+trace Defer enter Idle Idle
+trace Defer event req req
+trace Defer exit Idle Idle
+trace Defer transition Idle#1 Idle -> Handling (req)
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling

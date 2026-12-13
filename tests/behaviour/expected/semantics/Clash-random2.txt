@@ -1,0 +1,1472 @@
+> start
+trace Clash transition Clash.initial#1 initial -> P
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> set ok false
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send back
+trace Clash event back back
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> send back
+trace Clash event back back
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> set ok true
+active: P A C
+> set ok false
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> set ok false
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> set ok true
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> set ok false
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> send back
+trace Clash event back back
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> set ok true
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok true
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition C#2 C -> Out (f)
+call Clash leave
+trace Clash enter Out Out
+active: Out
+> send back
+trace Clash event back back
+trace Clash exit Out Out
+trace Clash transition Out#1 Out -> P (back)
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok true
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition C#2 C -> Out (f)
+call Clash leave
+trace Clash enter Out Out
+active: Out
+> stop
+trace Clash exit Out Out
+active:
+> resume
+trace Clash enter Out Out
+active: Out
+> send f
+trace Clash event f f
+active: Out
+> send back
+trace Clash event back back
+trace Clash exit Out Out
+trace Clash transition Out#1 Out -> P (back)
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok true
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition C#2 C -> Out (f)
+call Clash leave
+trace Clash enter Out Out
+active: Out
+> send back
+trace Clash event back back
+trace Clash exit Out Out
+trace Clash transition Out#1 Out -> P (back)
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok true
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition C#2 C -> Out (f)
+call Clash leave
+trace Clash enter Out Out
+active: Out
+> send back
+trace Clash event back back
+trace Clash exit Out Out
+trace Clash transition Out#1 Out -> P (back)
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok true
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition C#2 C -> Out (f)
+call Clash leave
+trace Clash enter Out Out
+active: Out
+> send f
+trace Clash event f f
+active: Out
+> set ok true
+active: Out
+> send e
+trace Clash event e e
+active: Out
+> stop
+trace Clash exit Out Out
+active:
+> resume
+trace Clash enter Out Out
+active: Out
+> send back
+trace Clash event back back
+trace Clash exit Out Out
+trace Clash transition Out#1 Out -> P (back)
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> set ok false
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok false
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> set ok true
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok true
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition C#2 C -> Out (f)
+call Clash leave
+trace Clash enter Out Out
+active: Out
+> set ok true
+active: Out
+> send f
+trace Clash event f f
+active: Out
+> send back
+trace Clash event back back
+trace Clash exit Out Out
+trace Clash transition Out#1 Out -> P (back)
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok true
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition C#2 C -> Out (f)
+call Clash leave
+trace Clash enter Out Out
+active: Out
+> stop
+trace Clash exit Out Out
+active:
+> resume
+trace Clash enter Out Out
+active: Out
+> send e
+trace Clash event e e
+active: Out
+> stop
+trace Clash exit Out Out
+active:
+> resume
+trace Clash enter Out Out
+active: Out
+> send back
+trace Clash event back back
+trace Clash exit Out Out
+trace Clash transition Out#1 Out -> P (back)
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> set ok true
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok true
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition C#2 C -> Out (f)
+call Clash leave
+trace Clash enter Out Out
+active: Out
+> send back
+trace Clash event back back
+trace Clash exit Out Out
+trace Clash transition Out#1 Out -> P (back)
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> set ok true
+active: P A C
+> send back
+trace Clash event back back
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok true
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition C#2 C -> Out (f)
+call Clash leave
+trace Clash enter Out Out
+active: Out
+> stop
+trace Clash exit Out Out
+active:
+> resume
+trace Clash enter Out Out
+active: Out
+> send back
+trace Clash event back back
+trace Clash exit Out Out
+trace Clash transition Out#1 Out -> P (back)
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok true
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition C#2 C -> Out (f)
+call Clash leave
+trace Clash enter Out Out
+active: Out
+> send e
+trace Clash event e e
+active: Out
+> send f
+trace Clash event f f
+active: Out
+> send f
+trace Clash event f f
+active: Out
+> send back
+trace Clash event back back
+trace Clash exit Out Out
+trace Clash transition Out#1 Out -> P (back)
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> send back
+trace Clash event back back
+active: P A C
+> send e
+trace Clash event e e
+check Clash ok true
+call Clash xC
+trace Clash exit C C
+trace Clash transition C#1 C -> C2 (e)
+call Clash stay
+trace Clash enter C2 C2
+call Clash xA
+trace Clash exit A A
+trace Clash exit C2 C2
+call Clash xP
+trace Clash exit P P
+trace Clash transition A#1 A -> P (e)
+call Clash again
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:
+> resume
+trace Clash enter P P
+call Clash eP
+trace Clash enter A A
+trace Clash enter C C
+active: P A C
+> send f
+trace Clash event f f
+check Clash ok true
+call Clash xA
+trace Clash exit A A
+trace Clash transition A#2 A -> A (f)
+call Clash self
+trace Clash enter A A
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+trace Clash transition C#2 C -> Out (f)
+call Clash leave
+trace Clash enter Out Out
+active: Out
+> send back
+trace Clash event back back
+trace Clash exit Out Out
+trace Clash transition Out#1 Out -> P (back)
+trace Clash enter P P
+call Clash eP
+trace Clash transition region1*.initial#1 initial -> A
+trace Clash enter A A
+trace Clash transition region2*.initial#1 initial -> C
+trace Clash enter C C
+active: P A C
+> stop
+call Clash xA
+trace Clash exit A A
+call Clash xC
+trace Clash exit C C
+call Clash xP
+trace Clash exit P P
+active:

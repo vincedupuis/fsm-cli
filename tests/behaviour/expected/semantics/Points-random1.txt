@@ -1,0 +1,500 @@
+> start
+trace Points transition Points.initial#1 initial -> A
+trace Points enter A A
+active: A
+> send go
+trace Points event go go
+trace Points exit A A
+trace Points transition A#1 A -> in (go)
+trace Points enter C C
+call Points enterC
+trace Points transition C.in#1 in -> Inner
+call Points viaIn
+trace Points enter Inner Inner
+call Points inner
+active: C Inner
+> send quit
+trace Points event quit quit
+trace Points exit Inner Inner
+trace Points transition Inner#1 Inner -> out (quit)
+call Points viaQuit
+call Points exitC
+trace Points exit C C
+trace Points transition C.out#1 out -> After
+call Points viaOut
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> send go
+trace Points event go go
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> send go
+trace Points event go go
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> send go
+trace Points event go go
+active: After
+> send go
+trace Points event go go
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> send go
+trace Points event go go
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> stop
+trace Points exit After After
+active:
+> resume
+trace Points enter After After
+active: After
+> send quit
+trace Points event quit quit
+active: After
+> stop
+trace Points exit After After
+active:

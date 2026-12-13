@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Any",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "defer": "later",
+      "transitions": [
+        { "type": "internal", "trigger": "all", "action": "took()" },
+        { "type": "external", "trigger": "go", "target": "T" },
+        { "type": "external", "trigger": "after(1s)", "guard": "never()", "target": "T" }
+      ]
+    },
+    {
+      "name": "T",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "other", "target": "S" },
+        { "type": "internal", "trigger": "later", "action": "later()" }
+      ]
+    }
+  ]
+}

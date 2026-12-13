@@ -1,0 +1,7 @@
+# RegionOrder, written by hand (tests/behaviour/expected/semantics/RegionOrder-orthogonal-regions-entered-left.txt):
+# orthogonal regions are entered, and left, in region order.
+start
+# Calls enterP, enterA, enterB (since the previous check).
+send go
+# Calls exitA, exitB, exitP (since the previous check).
+send leave

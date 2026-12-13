@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Keywords",
+  "type": "behavioral",
+  "initial": { "target": "default" },
+  "elements": [
+    {
+      "name": "default",
+      "type": "state",
+      "entry": "delete()",
+      "exit": "new()",
+      "transitions": [
+        { "type": "external", "guard": "ready()", "target": "Wait" },
+        { "type": "external", "trigger": "union", "target": "Wait" }
+      ]
+    },
+    {
+      "name": "Wait",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "after(1.5s)", "action": "class()", "target": "final1*" }
+      ]
+    },
+    { "name": "final1*", "type": "final" }
+  ]
+}

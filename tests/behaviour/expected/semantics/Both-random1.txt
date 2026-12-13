@@ -1,0 +1,502 @@
+> start
+trace Both transition Both.initial#1 initial -> S
+trace Both enter S S
+trace Both transition region1*.initial#1 initial -> A1
+trace Both enter A1 A1
+trace Both transition region2*.initial#1 initial -> B1
+trace Both enter B1 B1
+active: S A1 B1
+> stop
+trace Both exit A1 A1
+trace Both exit B1 B1
+call Both exitS
+trace Both exit S S
+active:
+> resume
+trace Both enter S S
+trace Both enter A1 A1
+trace Both enter B1 B1
+active: S A1 B1
+> send b
+trace Both event b b
+trace Both exit B1 B1
+trace Both transition B1#1 B1 -> B2 (b)
+trace Both enter B2 B2
+call Both leaveB2
+trace Both exit B2 B2
+trace Both transition B2#1 B2 -> out
+call Both fromB
+trace Both exit A1 A1
+call Both exitS
+trace Both exit S S
+trace Both transition S.out#1 out -> Done
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:
+> resume
+trace Both enter Done Done
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send a
+trace Both event a a
+active: Done
+> send b
+trace Both event b b
+active: Done
+> send a
+trace Both event a a
+active: Done
+> stop
+trace Both exit Done Done
+active:

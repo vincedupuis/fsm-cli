@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Halts",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "S" },
+          "elements": [
+            { "name": "S", "type": "state", "submachine": "Halter.fsm" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "B" },
+          "elements": [
+            {
+              "name": "B",
+              "type": "state",
+              "do": "spin()",
+              "transitions": [
+                { "type": "external", "trigger": "k", "action": "other()", "target": "B2" }
+              ]
+            },
+            { "name": "B2", "type": "state" }
+          ]
+        }
+      ]
+    }
+  ]
+}

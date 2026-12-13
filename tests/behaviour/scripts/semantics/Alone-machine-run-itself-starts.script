@@ -1,0 +1,6 @@
+# Alone, written by hand (tests/behaviour/expected/semantics/Alone-machine-run-itself-starts.txt): a machine run by
+# itself starts at an entry point, and on reaching an exit point stops and reports it.
+# Calls viaIn (since the previous check).
+startAt in
+# Calls xA, @exit out (since the previous check); active then: none.
+send quit

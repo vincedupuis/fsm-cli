@@ -1,0 +1,14 @@
+# HistoryDefault, written by hand
+# (tests/behaviour/expected/semantics/HistoryDefault-history-default-transition-first.txt): history: the default
+# transition on the first entry and after the region's final state, else the last state.
+start
+# Calls byDefault (since the previous check); active then: C D2.
+send back
+send fin
+send leave
+# Calls byDefault (since the previous check); active then: C D2.
+send back
+send n
+send leave
+# Calls nothing (since the previous check); active then: C D1.
+send back

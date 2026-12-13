@@ -1,0 +1,1264 @@
+> start
+trace RegionOrder transition RegionOrder.initial#1 initial -> Idle
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send go
+trace RegionOrder event go go
+active: P A B
+> send go
+trace RegionOrder event go go
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send go
+trace RegionOrder event go go
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send leave
+trace RegionOrder event leave leave
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send leave
+trace RegionOrder event leave leave
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send leave
+trace RegionOrder event leave leave
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send leave
+trace RegionOrder event leave leave
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send leave
+trace RegionOrder event leave leave
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send leave
+trace RegionOrder event leave leave
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send go
+trace RegionOrder event go go
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send go
+trace RegionOrder event go go
+active: P A B
+> send go
+trace RegionOrder event go go
+active: P A B
+> send go
+trace RegionOrder event go go
+active: P A B
+> send go
+trace RegionOrder event go go
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send go
+trace RegionOrder event go go
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> send leave
+trace RegionOrder event leave leave
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+trace RegionOrder transition P#1 P -> Idle (leave)
+trace RegionOrder enter Idle Idle
+active: Idle
+> stop
+trace RegionOrder exit Idle Idle
+active:
+> resume
+trace RegionOrder enter Idle Idle
+active: Idle
+> send go
+trace RegionOrder event go go
+trace RegionOrder exit Idle Idle
+trace RegionOrder transition Idle#1 Idle -> P (go)
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder transition region1*.initial#1 initial -> A
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder transition region2*.initial#1 initial -> B
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:
+> resume
+trace RegionOrder enter P P
+call RegionOrder enterP
+trace RegionOrder enter A A
+call RegionOrder enterA
+trace RegionOrder enter B B
+call RegionOrder enterB
+active: P A B
+> stop
+call RegionOrder exitA
+trace RegionOrder exit A A
+call RegionOrder exitB
+trace RegionOrder exit B B
+call RegionOrder exitP
+trace RegionOrder exit P P
+active:

@@ -4,12 +4,14 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > set isUnlocked true
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened

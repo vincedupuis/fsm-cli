@@ -1,0 +1,7 @@
+# Shared, written by hand (tests/behaviour/expected/semantics/Shared-event-one-region-defers.txt): an event one region
+# defers and another takes is consumed: not kept for the deferring region.
+start
+# Calls takenB (since the previous check).
+send e
+# Active then: P A2 B2.
+send n

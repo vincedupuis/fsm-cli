@@ -1,0 +1,8 @@
+# Clash, written by hand (tests/behaviour/expected/semantics/Clash-one-event-orthogonal-regions.txt): one event in
+# orthogonal regions: the one staying inside fires first, then the one leaving the state.
+set ok true
+start
+# Calls ok, xC, stay, xA, xP, again, eP (since the previous check); active then: P A C.
+send e
+# Calls ok, xA, self, xA, xC, xP, leave (since the previous check); active then: Out.
+send f

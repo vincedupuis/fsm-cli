@@ -1,0 +1,7 @@
+# Contract, written by hand (tests/behaviour/expected/semantics/Contract-protocol-machines-several-regions.txt):
+# protocol machines with several regions: an event is a violation only when no region takes it.
+start
+# Active then: P A2 B.
+send e
+# Calls !precondition: e (since the previous check).
+send e

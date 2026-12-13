@@ -1,0 +1,5 @@
+# Figure, written by hand (tests/behaviour/expected/semantics/Figure-14-2-exits-up.txt): Figure 14.2: exits up to the
+# least common ancestor, the effect, then the entries from the outermost.
+start
+# Calls xS11, t1, xS1, t2, eT1, eT11, t3, eT111 (since the previous check); active then: S T1 T11 T111.
+send sig

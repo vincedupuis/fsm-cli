@@ -1,0 +1,5 @@
+# EntryOnly, written by hand (tests/behaviour/expected/semantics/EntryOnly-entry-points-only.txt): a machine without
+# an initial pseudostate is started through its entry points only (the generated code has no start(): the harness
+# takes no start command for it).
+# Started at its entry point in: A is entered.
+startAt in

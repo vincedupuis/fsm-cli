@@ -1,0 +1,489 @@
+> start
+trace Keywords transition Keywords.initial#1 initial -> default
+trace Keywords enter default default
+call Keywords delete
+check Keywords ready false
+active: default
+> send union
+trace Keywords event union union
+call Keywords new
+trace Keywords exit default default
+trace Keywords transition default#2 default -> Wait (union)
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> advance 750
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> set ready true
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> advance 1500
+trace Keywords event Wait_after_1_5s Wait_after_1_5s
+trace Keywords exit Wait Wait
+trace Keywords transition Wait#1 Wait -> Final (after(1.5s))
+call Keywords class
+trace Keywords enter final1* Final
+finished Keywords
+active: Final (finished)
+> stop
+trace Keywords exit final1* Final
+active: (finished)
+> start
+trace Keywords transition Keywords.initial#1 initial -> default
+trace Keywords enter default default
+call Keywords delete
+check Keywords ready true
+call Keywords new
+trace Keywords exit default default
+trace Keywords transition default#1 default -> Wait
+trace Keywords enter Wait Wait
+active: Wait
+> set ready false
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> set ready false
+active: Wait
+> set ready false
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> set ready true
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> advance 1
+active: Wait
+> advance 1500
+trace Keywords event Wait_after_1_5s Wait_after_1_5s
+trace Keywords exit Wait Wait
+trace Keywords transition Wait#1 Wait -> Final (after(1.5s))
+call Keywords class
+trace Keywords enter final1* Final
+finished Keywords
+active: Final (finished)
+> stop
+trace Keywords exit final1* Final
+active: (finished)
+> start
+trace Keywords transition Keywords.initial#1 initial -> default
+trace Keywords enter default default
+call Keywords delete
+check Keywords ready true
+call Keywords new
+trace Keywords exit default default
+trace Keywords transition default#1 default -> Wait
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> advance 750
+active: Wait
+> advance 1500
+trace Keywords event Wait_after_1_5s Wait_after_1_5s
+trace Keywords exit Wait Wait
+trace Keywords transition Wait#1 Wait -> Final (after(1.5s))
+call Keywords class
+trace Keywords enter final1* Final
+finished Keywords
+active: Final (finished)
+> stop
+trace Keywords exit final1* Final
+active: (finished)
+> start
+trace Keywords transition Keywords.initial#1 initial -> default
+trace Keywords enter default default
+call Keywords delete
+check Keywords ready true
+call Keywords new
+trace Keywords exit default default
+trace Keywords transition default#1 default -> Wait
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> advance 1
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> set ready true
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> advance 750
+active: Wait
+> advance 1
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> set ready false
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> advance 1500
+trace Keywords event Wait_after_1_5s Wait_after_1_5s
+trace Keywords exit Wait Wait
+trace Keywords transition Wait#1 Wait -> Final (after(1.5s))
+call Keywords class
+trace Keywords enter final1* Final
+finished Keywords
+active: Final (finished)
+> stop
+trace Keywords exit final1* Final
+active: (finished)
+> start
+trace Keywords transition Keywords.initial#1 initial -> default
+trace Keywords enter default default
+call Keywords delete
+check Keywords ready false
+active: default
+> advance 1500
+active: default
+> send union
+trace Keywords event union union
+call Keywords new
+trace Keywords exit default default
+trace Keywords transition default#2 default -> Wait (union)
+trace Keywords enter Wait Wait
+active: Wait
+> set ready true
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> set ready true
+active: Wait
+> set ready false
+active: Wait
+> advance 750
+active: Wait
+> advance 1500
+trace Keywords event Wait_after_1_5s Wait_after_1_5s
+trace Keywords exit Wait Wait
+trace Keywords transition Wait#1 Wait -> Final (after(1.5s))
+call Keywords class
+trace Keywords enter final1* Final
+finished Keywords
+active: Final (finished)
+> stop
+trace Keywords exit final1* Final
+active: (finished)
+> start
+trace Keywords transition Keywords.initial#1 initial -> default
+trace Keywords enter default default
+call Keywords delete
+check Keywords ready false
+active: default
+> send union
+trace Keywords event union union
+call Keywords new
+trace Keywords exit default default
+trace Keywords transition default#2 default -> Wait (union)
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> advance 1
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:
+> resume
+trace Keywords enter Wait Wait
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> send union
+trace Keywords event union union
+active: Wait
+> stop
+trace Keywords exit Wait Wait
+active:

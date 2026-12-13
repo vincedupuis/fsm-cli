@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "Contract",
+  "type": "protocol",
+  "context": "Thing",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A" },
+          "elements": [
+            {
+              "name": "A",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "e", "target": "A2" }
+              ]
+            },
+            { "name": "A2", "type": "state" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "B" },
+          "elements": [
+            {
+              "name": "B",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "f", "target": "B2" }
+              ]
+            },
+            {
+              "name": "B2",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "e", "target": "B" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

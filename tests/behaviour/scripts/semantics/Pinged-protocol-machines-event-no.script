@@ -1,0 +1,8 @@
+# Pinged, written by hand (tests/behaviour/expected/semantics/Pinged-protocol-machines-event-no.txt): protocol machines:
+# an event that no transition names, only deferred, is allowed in every state.
+start
+send ping
+send open
+send ping
+# Calls nothing (since the previous check); active then: Idle.
+send close

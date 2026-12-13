@@ -1,0 +1,726 @@
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> stop
+trace Halter exit X X
+active:
+> resume
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)
+> start
+trace Halter transition Halter.initial#1 initial -> X
+trace Halter enter X X
+active: X
+> send k
+trace Halter event k k
+trace Halter exit X X
+trace Halter transition X#1 X -> terminate (k)
+terminate Halter
+active: (terminated)
+> stop
+active: (terminated)

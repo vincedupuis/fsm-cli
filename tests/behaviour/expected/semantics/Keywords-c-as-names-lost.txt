@@ -1,0 +1,24 @@
+> start
+trace Keywords transition Keywords.initial#1 initial -> default
+trace Keywords enter default default
+call Keywords delete
+check Keywords ready false
+active: default
+> send union
+trace Keywords event union union
+call Keywords new
+trace Keywords exit default default
+trace Keywords transition default#2 default -> Wait (union)
+trace Keywords enter Wait Wait
+active: Wait
+> pending
+pending 1500
+active: Wait
+> advance 1500
+trace Keywords event Wait_after_1_5s Wait_after_1_5s
+trace Keywords exit Wait Wait
+trace Keywords transition Wait#1 Wait -> Final (after(1.5s))
+call Keywords class
+trace Keywords enter final1* Final
+finished Keywords
+active: Final (finished)

@@ -1,0 +1,10 @@
+> start
+trace Override transition Override.initial#1 initial -> S
+trace Override enter S S
+active: S
+> send e
+trace Override event e e
+trace Override exit S S
+trace Override transition S#1 S -> T (e)
+trace Override enter T T
+active: T

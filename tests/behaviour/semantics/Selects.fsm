@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Selects",
+  "type": "protocol",
+  "context": "Selects",
+  "initial": { "target": "S1" },
+  "elements": [
+    {
+      "name": "S1",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "S2" }
+      ]
+    },
+    {
+      "name": "S2",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "S1" },
+        { "type": "external", "precondition": "ok()", "target": "S3" },
+        { "type": "external", "trigger": "after(1s)", "precondition": "late()", "target": "S4" }
+      ]
+    },
+    { "name": "S3", "type": "state" },
+    { "name": "S4", "type": "state" }
+  ]
+}

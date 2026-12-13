@@ -1,0 +1,6 @@
+# ForkOut, written by hand (tests/behaviour/expected/semantics/ForkOut-fork-whose-targets-outside.txt): a fork whose
+# targets are outside its state exits that state before its transitions are taken.
+# Calls enterC (since the previous check).
+start
+# Calls exitS, e1, exitC, toA, toB, enterP, enterA, enterB (since the previous check); active then: P A B.
+send go

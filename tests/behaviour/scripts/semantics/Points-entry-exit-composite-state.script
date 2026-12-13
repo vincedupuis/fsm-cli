@@ -1,0 +1,7 @@
+# Points, written by hand (tests/behaviour/expected/semantics/Points-entry-exit-composite-state.txt): entry and exit
+# points of a composite state.
+start
+# Calls enterC, viaIn, inner (since the previous check); active then: C Inner.
+send go
+# Calls viaQuit, exitC, viaOut (since the previous check); active then: After.
+send quit

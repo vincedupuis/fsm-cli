@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "name": "Restart",
+  "type": "behavioral",
+  "initial": { "target": "Player" },
+  "elements": [
+    {
+      "name": "Player",
+      "type": "state",
+      "entry": "eP()",
+      "exit": "xP()",
+      "transitions": [
+        { "type": "local", "trigger": "restart", "target": "Song1" }
+      ],
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "Song1" },
+          "elements": [
+            {
+              "name": "Song1",
+              "type": "state",
+              "entry": "eSong1()",
+              "exit": "xSong1()",
+              "transitions": [
+                { "type": "external", "trigger": "next", "target": "Song2" }
+              ]
+            },
+            { "name": "Song2", "type": "state", "entry": "eSong2()", "exit": "xSong2()" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "Quiet" },
+          "elements": [
+            {
+              "name": "Quiet",
+              "type": "state",
+              "entry": "eQuiet()",
+              "exit": "xQuiet()",
+              "transitions": [
+                { "type": "external", "trigger": "up", "target": "Loud" }
+              ]
+            },
+            { "name": "Loud", "type": "state", "entry": "eLoud()", "exit": "xLoud()" }
+          ]
+        }
+      ]
+    }
+  ]
+}

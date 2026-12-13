@@ -1,0 +1,33 @@
+> set g1 true
+active:
+> set g2 true
+active:
+> start
+trace JunctionGuards transition JunctionGuards.initial#1 initial -> S
+trace JunctionGuards enter S S
+active: S
+> send e
+trace JunctionGuards event e e
+check JunctionGuards g1 true
+trace JunctionGuards exit S S
+trace JunctionGuards transition S#1 S -> junction (e)
+trace JunctionGuards transition junction1*#2 junction -> X
+trace JunctionGuards enter X X
+active: X
+> send back
+trace JunctionGuards event back back
+trace JunctionGuards exit X X
+trace JunctionGuards transition X#1 X -> S (back)
+trace JunctionGuards enter S S
+active: S
+> set g1 false
+active: S
+> send e
+trace JunctionGuards event e e
+check JunctionGuards g1 false
+check JunctionGuards g2 true
+trace JunctionGuards exit S S
+trace JunctionGuards transition S#1 S -> junction (e)
+trace JunctionGuards transition junction1*#3 junction -> Y
+trace JunctionGuards enter Y Y
+active: Y

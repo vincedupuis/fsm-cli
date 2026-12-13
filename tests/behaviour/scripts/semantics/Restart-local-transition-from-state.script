@@ -1,0 +1,8 @@
+# Restart, written by hand (tests/behaviour/expected/semantics/Restart-local-transition-from-state.txt): a local
+# transition from a state with several regions restarts only the target region.
+start
+send next
+# Active then: Player Song2 Loud.
+send up
+# Calls xSong2, eSong1 (since the previous check); active then: Player Song1 Loud.
+send restart

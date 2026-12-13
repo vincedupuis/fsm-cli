@@ -1,0 +1,716 @@
+> start
+trace EntryDefault transition EntryDefault.initial#1 initial -> A
+trace EntryDefault enter A A
+active: A
+> send go
+trace EntryDefault event go go
+trace EntryDefault exit A A
+trace EntryDefault transition A#1 A -> in (go)
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault transition C.initial#1 initial -> D
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:
+> resume
+trace EntryDefault enter C C
+call EntryDefault enterC
+trace EntryDefault enter D D
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> send go
+trace EntryDefault event go go
+active: C D
+> stop
+trace EntryDefault exit D D
+trace EntryDefault exit C C
+active:

@@ -5,9 +5,9 @@ lang: ts
 ---
 {% set M = machine.name %}
 {% filter file(M ~ "_harness.ts") %}
-import { {{ M }} } from './{{ M }}';
+import { {{ M }}, type {{ M }}Options } from './{{ M }}';
 import type { {{ M }}Actions } from './{{ M }}Actions';
-import { Command, Harness } from './harness';
+import { Command, Harness, Stuck } from './harness';
 {% for sub in submachines %}
 import { {{ sub.name }}_HarnessActions } from './{{ sub.name }}_harness';
 {% endfor %}
@@ -22,55 +22,73 @@ export class {{ M }}_HarnessActions implements {{ M }}Actions {
 {% endif %}
 
   constructor(
-    private readonly h: Harness,
-    private readonly prefix: string,
+    private readonly fsmHarness_: Harness,
+    private readonly fsmPrefix_: string,
   ) {
 {% if features.submachines %}
     this.submachines = {
 {% for s in states if s.submachine %}
-      {{ s.name }}: new {{ s.submachine.machine }}_HarnessActions(h, prefix + '.{{ s.name }}'),
+      {{ s.name }}: new {{ s.submachine.machine }}_HarnessActions(fsmHarness_, fsmPrefix_ + '.{{ s.name }}'),
 {% endfor %}
     };
 {% endif %}
   }
 {% for a in actions %}
   {{ a | id }}(): void {
-    this.h.log('call ' + this.prefix + ' {{ a }}');
+    this.fsmHarness_.log('call ' + this.fsmPrefix_ + ' {{ a }}');
+    this.fsmHarness_.called(this.fsmPrefix_, '{{ a }}');
   }
 {% endfor %}
 {% for c in conditions %}
   {{ c | id }}(): boolean {
-    return this.h.condition('{{ c }}');
+    return this.fsmHarness_.condition(this.fsmPrefix_, '{{ c }}');
   }
 {% endfor %}
 {% for a in activities %}
   start{{ a | pascal }}(): void {
-    this.h.log('start ' + this.prefix + ' {{ a }}');
+    this.fsmHarness_.log('start ' + this.fsmPrefix_ + ' {{ a }}');
   }
   stop{{ a | pascal }}(): void {
-    this.h.log('stop ' + this.prefix + ' {{ a }}');
+    this.fsmHarness_.log('stop ' + this.fsmPrefix_ + ' {{ a }}');
   }
 {% endfor %}
 {% if features.constraints %}
   onConstraintViolation(kind: 'invariant' | 'precondition' | 'postcondition', element: string): void {
-    this.h.log('violation ' + this.prefix + ' ' + kind + ' ' + element);
+    this.fsmHarness_.log('violation ' + this.fsmPrefix_ + ' ' + kind + ' ' + element);
   }
 {% endif %}
 {% if features.terminate %}
   onTerminate(): void {
-    this.h.log('terminate ' + this.prefix);
+    this.fsmHarness_.log('terminate ' + this.fsmPrefix_);
   }
 {% endif %}
 }
 
 export function run_{{ M }}(script: Command[]): string[] {
   const h = new Harness();
-  const machine = new {{ M }}(new {{ M }}_HarnessActions(h, '{{ M }}'), {
+  const options: {{ M }}Options = {
     clock: h.clock,
     onFinished: () => h.log('finished {{ M }}'),
     onExitPoint: (point: string) => h.log('exitPoint {{ M }} ' + point),
     onTrace: (m: string, kind: string, id: string, name: string) => h.log(`trace ${m} ${kind} ${id} ${name}`),
-  });
+  };
+  const machine = new {{ M }}(new {{ M }}_HarnessActions(h, '{{ M }}'), options);
+  h.send = (event: string) => {
+{% for e in events %}
+    if (event === '{{ e.name }}') machine.dispatch('{{ e.name }}');
+{% endfor %}
+  };
+  h.active = () => ['active:', ...machine.activeStates].join(' ');
+  try {
+    run(machine, options, h, script);
+  } catch (e) {
+    // Stuck in a step: the run ends there.
+    if (!(e instanceof Stuck)) throw e;
+  }
+  return h.lines;
+}
+
+function run(machine: {{ M }}, options: {{ M }}Options, h: Harness, script: Command[]): void {
   for (const c of script) {
     h.log('> ' + c.text);
     try {
@@ -84,13 +102,22 @@ export function run_{{ M }}(script: Command[]): string[] {
       } else if (c.op === 'startAt' && c.arg === '{{ p.name }}') {
         machine.startAt('{{ p.name }}');
 {% endfor %}
+      } else if (c.op === 'sends') {
+        h.sends.set(c.arg, [...(h.sends.get(c.arg) ?? []), c.value]);
+      } else if (c.op === 'watch') {
+        h.watched.push(c.arg);
       } else if (c.op === 'stop') {
         machine.stop();
+      } else if (c.op === 'untraced') {
+        // The trace hook is optional: the machine runs on without it.
+        delete options.onTrace;
       } else if (c.op === 'resume') {
         machine.resume();
 {% if features.anyTimers %}
       } else if (c.op === 'advance') {
         h.advance(Number(c.arg));
+      } else if (c.op === 'pending') {
+        h.log('pending' + h.delays());
 {% endif %}
 {% for e in events %}
       } else if (c.op === 'send' && c.arg === '{{ e.name }}') {
@@ -106,14 +133,13 @@ export function run_{{ M }}(script: Command[]): string[] {
 {% endfor %}
       } else {
         h.log('unknown command');
-        return h.lines;
+        return;
       }
-    } catch {
+    } catch (e) {
+      if (e instanceof Stuck) throw e;
       h.log('exception');
     }
-    const active = ['active:', ...machine.activeStates].join(' ');
-    h.log(active + (machine.isFinished ? ' (finished)' : '') + (machine.isTerminated ? ' (terminated)' : ''));
+    h.log(h.active() + (machine.isFinished ? ' (finished)' : '') + (machine.isTerminated ? ' (terminated)' : ''));
   }
-  return h.lines;
 }
 {% endfilter %}

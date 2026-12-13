@@ -1,0 +1,5 @@
+# Both, written by hand (tests/behaviour/expected/semantics/Both-exit-point-reached-from.txt): an exit point reached
+# from several orthogonal regions: the first region to reach it leaves the state.
+start
+# Calls leaveA2, fromA, exitS (since the previous check); active then: Done.
+send a

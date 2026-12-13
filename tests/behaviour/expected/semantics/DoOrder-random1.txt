@@ -1,0 +1,466 @@
+> start
+trace DoOrder transition DoOrder.initial#1 initial -> S
+trace DoOrder enter S S
+call DoOrder enter
+start DoOrder work
+active: S
+> done work
+active: S
+> done work
+active: S
+> done work
+active: S
+> send e
+trace DoOrder event e e
+call DoOrder leave
+trace DoOrder exit S S
+trace DoOrder transition S#1 S -> T (e)
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:
+> resume
+trace DoOrder enter T T
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> send e
+trace DoOrder event e e
+active: T
+> stop
+trace DoOrder exit T T
+active:

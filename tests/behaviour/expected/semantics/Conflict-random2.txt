@@ -1,0 +1,626 @@
+> start
+trace Conflict transition Conflict.initial#1 initial -> S
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> set a true
+active: S
+> send back
+trace Conflict event back back
+active: S
+> send back
+trace Conflict event back back
+active: S
+> set a false
+active: S
+> set a false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> set b true
+active: S
+> set a true
+active: S
+> send e
+trace Conflict event e e
+check Conflict a true
+trace Conflict exit S S
+trace Conflict transition S#1 S -> X (e)
+trace Conflict enter X X
+active: X
+> set a false
+active: X
+> send back
+trace Conflict event back back
+trace Conflict exit X X
+trace Conflict transition X#1 X -> S (back)
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b true
+trace Conflict exit S S
+trace Conflict transition S#2 S -> Y (e)
+trace Conflict enter Y Y
+active: Y
+> send back
+trace Conflict event back back
+trace Conflict exit Y Y
+trace Conflict transition Y#1 Y -> S (back)
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b true
+trace Conflict exit S S
+trace Conflict transition S#2 S -> Y (e)
+trace Conflict enter Y Y
+active: Y
+> send back
+trace Conflict event back back
+trace Conflict exit Y Y
+trace Conflict transition Y#1 Y -> S (back)
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b true
+trace Conflict exit S S
+trace Conflict transition S#2 S -> Y (e)
+trace Conflict enter Y Y
+active: Y
+> set b true
+active: Y
+> send back
+trace Conflict event back back
+trace Conflict exit Y Y
+trace Conflict transition Y#1 Y -> S (back)
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b true
+trace Conflict exit S S
+trace Conflict transition S#2 S -> Y (e)
+trace Conflict enter Y Y
+active: Y
+> stop
+trace Conflict exit Y Y
+active:
+> resume
+trace Conflict enter Y Y
+active: Y
+> set b false
+active: Y
+> send back
+trace Conflict event back back
+trace Conflict exit Y Y
+trace Conflict transition Y#1 Y -> S (back)
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> set b false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> set a false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send back
+trace Conflict event back back
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send back
+trace Conflict event back back
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b false
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> set b true
+active: S
+> set b true
+active: S
+> set a true
+active: S
+> send e
+trace Conflict event e e
+check Conflict a true
+trace Conflict exit S S
+trace Conflict transition S#1 S -> X (e)
+trace Conflict enter X X
+active: X
+> send back
+trace Conflict event back back
+trace Conflict exit X X
+trace Conflict transition X#1 X -> S (back)
+trace Conflict enter S S
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a true
+trace Conflict exit S S
+trace Conflict transition S#1 S -> X (e)
+trace Conflict enter X X
+active: X
+> send back
+trace Conflict event back back
+trace Conflict exit X X
+trace Conflict transition X#1 X -> S (back)
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a true
+trace Conflict exit S S
+trace Conflict transition S#1 S -> X (e)
+trace Conflict enter X X
+active: X
+> stop
+trace Conflict exit X X
+active:
+> resume
+trace Conflict enter X X
+active: X
+> send back
+trace Conflict event back back
+trace Conflict exit X X
+trace Conflict transition X#1 X -> S (back)
+trace Conflict enter S S
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a true
+trace Conflict exit S S
+trace Conflict transition S#1 S -> X (e)
+trace Conflict enter X X
+active: X
+> stop
+trace Conflict exit X X
+active:
+> resume
+trace Conflict enter X X
+active: X
+> send back
+trace Conflict event back back
+trace Conflict exit X X
+trace Conflict transition X#1 X -> S (back)
+trace Conflict enter S S
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a true
+trace Conflict exit S S
+trace Conflict transition S#1 S -> X (e)
+trace Conflict enter X X
+active: X
+> send back
+trace Conflict event back back
+trace Conflict exit X X
+trace Conflict transition X#1 X -> S (back)
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a true
+trace Conflict exit S S
+trace Conflict transition S#1 S -> X (e)
+trace Conflict enter X X
+active: X
+> send back
+trace Conflict event back back
+trace Conflict exit X X
+trace Conflict transition X#1 X -> S (back)
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a true
+trace Conflict exit S S
+trace Conflict transition S#1 S -> X (e)
+trace Conflict enter X X
+active: X
+> stop
+trace Conflict exit X X
+active:
+> resume
+trace Conflict enter X X
+active: X
+> send back
+trace Conflict event back back
+trace Conflict exit X X
+trace Conflict transition X#1 X -> S (back)
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a true
+trace Conflict exit S S
+trace Conflict transition S#1 S -> X (e)
+trace Conflict enter X X
+active: X
+> stop
+trace Conflict exit X X
+active:
+> resume
+trace Conflict enter X X
+active: X
+> send back
+trace Conflict event back back
+trace Conflict exit X X
+trace Conflict transition X#1 X -> S (back)
+trace Conflict enter S S
+active: S
+> stop
+trace Conflict exit S S
+active:
+> resume
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a true
+trace Conflict exit S S
+trace Conflict transition S#1 S -> X (e)
+trace Conflict enter X X
+active: X
+> send e
+trace Conflict event e e
+active: X
+> set a false
+active: X
+> stop
+trace Conflict exit X X
+active:

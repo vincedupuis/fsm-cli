@@ -1,0 +1,295 @@
+> start
+trace Chief transition Chief.initial#1 initial -> R
+trace Chief enter R R
+trace Chief.R transition Boss.initial#1 initial -> P
+trace Chief.R enter P P
+trace Chief.R.P transition Worker.initial#1 initial -> W
+trace Chief.R.P enter W W
+start Chief.R.P work
+active: R
+> stop
+stop Chief.R.P work
+trace Chief.R.P exit W W
+trace Chief.R exit P P
+trace Chief exit R R
+active:
+> resume
+trace Chief enter R R
+trace Chief.R enter P P
+trace Chief.R.P enter W W
+start Chief.R.P work
+active: R
+> done R.P.work
+trace Chief.R.P exit W W
+trace Chief.R.P transition W#1 W -> Final
+trace Chief.R.P enter final1* Final
+trace Chief.R.P exit final1* Final
+trace Chief.R exit P P
+trace Chief.R transition P#1 P -> Final
+trace Chief.R enter final1* Final
+trace Chief.R exit final1* Final
+trace Chief exit R R
+trace Chief transition R#1 R -> End
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:
+> resume
+trace Chief enter End End
+active: End
+> stop
+trace Chief exit End End
+active:

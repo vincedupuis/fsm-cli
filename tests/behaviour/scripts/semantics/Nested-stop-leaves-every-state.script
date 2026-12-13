@@ -1,0 +1,8 @@
+# Nested, written by hand (tests/behaviour/expected/semantics/Nested-stop-leaves-every-state.txt): stop leaves every
+# state; resume re-enters them.
+start
+send dive
+# Calls exitDeep, exitD, exitC (since the previous check); active then: none.
+stop
+# Calls enterC, enterD, enterDeep (since the previous check); active then: C D Deep.
+resume

@@ -1,0 +1,962 @@
+> start
+trace Underneath transition Underneath.initial#1 initial -> P
+trace Underneath enter P P
+trace Underneath transition region1*.initial#1 initial -> A
+trace Underneath enter A A
+trace Underneath transition region2*.initial#1 initial -> B1
+trace Underneath enter B1 B1
+active: P A B1
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B1
+> send k
+trace Underneath event k k
+call Underneath xB1
+trace Underneath exit B1 B1
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> send e
+trace Underneath event e e
+trace Underneath transition A#1 A -> A (e)
+call Underneath inA
+active: P A B2
+> send k
+trace Underneath event k k
+trace Underneath exit B2 B2
+trace Underneath transition P#1 P -> B2 (e, k)
+call Underneath loc
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:
+> resume
+trace Underneath enter P P
+trace Underneath enter A A
+trace Underneath enter B2 B2
+call Underneath eB2
+active: P A B2
+> stop
+trace Underneath exit A A
+trace Underneath exit B2 B2
+trace Underneath exit P P
+active:

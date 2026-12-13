@@ -1,0 +1,697 @@
+> start
+trace Discard transition Discard.initial#1 initial -> S
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send a
+trace Discard event a a
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send a
+trace Discard event a a
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send a
+trace Discard event a a
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send b
+trace Discard event b b
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send a
+trace Discard event a a
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send a
+trace Discard event a a
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send b
+trace Discard event b b
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send a
+trace Discard event a a
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send b
+trace Discard event b b
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send b
+trace Discard event b b
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:
+> resume
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> stop
+trace Discard exit S S
+active:
+> resume
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> send b
+trace Discard event b b
+trace Discard exit T T
+trace Discard transition T#1 T -> S (b)
+trace Discard enter S S
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T
+> stop
+trace Discard exit T T
+active:

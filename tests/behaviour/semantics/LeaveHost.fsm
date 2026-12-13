@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "name": "LeaveHost",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "Run" }
+      ]
+    },
+    {
+      "name": "Run",
+      "type": "state",
+      "submachine": "Leaver.fsm",
+      "exit": "exitRun()",
+      "points": [
+        {
+          "name": "done",
+          "type": "exitPoint",
+          "transitions": [
+            { "type": "external", "guard": "ok()", "action": "toGood()", "target": "Good" },
+            { "type": "external", "guard": "else", "action": "toOther()", "target": "Other" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Good",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "Run" }
+      ]
+    },
+    {
+      "name": "Other",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "Run" }
+      ]
+    }
+  ]
+}

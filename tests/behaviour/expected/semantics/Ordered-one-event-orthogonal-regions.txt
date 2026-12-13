@@ -1,0 +1,28 @@
+> start
+trace Ordered transition Ordered.initial#1 initial -> P
+trace Ordered enter P P
+trace Ordered transition region1*.initial#1 initial -> Q
+trace Ordered enter Q Q
+call Ordered eQ
+trace Ordered transition Q.initial#1 initial -> Q1
+trace Ordered enter Q1 Q1
+trace Ordered transition region2*.initial#1 initial -> B
+trace Ordered enter B B
+active: P Q Q1 B
+> send e
+trace Ordered event e e
+trace Ordered exit Q1 Q1
+call Ordered xQ
+trace Ordered exit Q Q
+trace Ordered transition Q1#1 Q1 -> Q (e)
+call Ordered q
+trace Ordered enter Q Q
+call Ordered eQ
+trace Ordered transition Q.initial#1 initial -> Q1
+trace Ordered enter Q1 Q1
+call Ordered xB
+trace Ordered exit B B
+trace Ordered transition B#1 B -> B2 (e)
+call Ordered b
+trace Ordered enter B2 B2
+active: P Q Q1 B2

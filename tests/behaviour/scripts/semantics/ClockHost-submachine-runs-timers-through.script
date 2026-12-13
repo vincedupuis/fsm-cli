@@ -1,0 +1,14 @@
+# ClockHost, written by hand (tests/behaviour/expected/semantics/ClockHost-submachine-runs-timers-through.txt): a
+# submachine runs its timers through the FsmTimers of its parent, and cancels them when left.
+start
+# Calls Run.waiting (since the previous check).
+send go
+# Pending timers: 250.
+pending
+# Calls Run.rung (since the previous check).
+advance 250
+send halt
+send go
+send halt
+# Pending timers: none.
+pending

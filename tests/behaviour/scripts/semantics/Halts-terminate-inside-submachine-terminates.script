@@ -1,0 +1,6 @@
+# Halts, written by hand (tests/behaviour/expected/semantics/Halts-terminate-inside-submachine-terminates.txt): a
+# terminate inside a submachine terminates the whole machine.
+# Calls startSpin (since the previous check).
+start
+# Calls stopSpin, onTerminate (since the previous check); the machine has terminated.
+send k

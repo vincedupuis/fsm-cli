@@ -1,0 +1,755 @@
+> start
+trace Mixed transition Mixed.initial#1 initial -> S
+trace Mixed enter S S
+trace Mixed.S transition Acts.initial#1 initial -> X
+trace Mixed.S enter X X
+call Mixed.S doIt
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+trace Mixed.S exit X X
+trace Mixed.S transition X#1 X -> Y (go)
+call Mixed.S act
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:
+> resume
+trace Mixed enter S S
+trace Mixed.S enter Y Y
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> send go
+trace Mixed event go go
+trace Mixed.S event go go
+violation Mixed precondition go
+active: S
+> stop
+trace Mixed.S exit Y Y
+trace Mixed exit S S
+active:

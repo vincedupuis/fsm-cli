@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "Bad",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "transitions": [
+        { "type": "local", "trigger": "offer", "action": "go()", "target": "X" },
+        { "type": "local", "target": "X" },
+        { "type": "external", "guard": "ok()", "target": "Out" },
+        { "type": "local", "trigger": "reset", "target": "P" }
+      ],
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "X" },
+          "elements": [
+            {
+              "name": "X",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "e", "guard": "go()", "target": "X" },
+                { "type": "external", "trigger": "f", "target": "final1*" }
+              ]
+            },
+            { "name": "final1*", "type": "final" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "Y" },
+          "elements": [
+            {
+              "name": "Y",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "f", "target": "final2*" }
+              ]
+            },
+            { "name": "final2*", "type": "final" }
+          ]
+        }
+      ]
+    },
+    { "name": "Out", "type": "state" }
+  ]
+}

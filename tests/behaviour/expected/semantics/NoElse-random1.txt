@@ -1,0 +1,444 @@
+> start
+trace NoElse transition NoElse.initial#1 initial -> S
+trace NoElse enter S S
+active: S
+> send e
+trace NoElse event e e
+check NoElse c false
+active: S
+> send e
+trace NoElse event e e
+check NoElse c false
+active: S
+> send e
+trace NoElse event e e
+check NoElse c false
+active: S
+> send e
+trace NoElse event e e
+check NoElse c false
+active: S
+> send e
+trace NoElse event e e
+check NoElse c false
+active: S
+> stop
+call NoElse leaveS
+trace NoElse exit S S
+active:
+> resume
+trace NoElse enter S S
+active: S
+> stop
+call NoElse leaveS
+trace NoElse exit S S
+active:
+> resume
+trace NoElse enter S S
+active: S
+> stop
+call NoElse leaveS
+trace NoElse exit S S
+active:
+> resume
+trace NoElse enter S S
+active: S
+> set c true
+active: S
+> send e
+trace NoElse event e e
+check NoElse c true
+call NoElse leaveS
+trace NoElse exit S S
+trace NoElse transition S#1 S -> junction (e)
+trace NoElse transition junction1*#1 junction -> X
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> set c false
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> set c true
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> set c false
+active: X
+> send e
+trace NoElse event e e
+active: X
+> set c true
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> set c false
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> set c false
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> set c false
+active: X
+> send e
+trace NoElse event e e
+active: X
+> set c true
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> set c false
+active: X
+> set c false
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> set c false
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> set c true
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> set c false
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> set c true
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> set c true
+active: X
+> set c true
+active: X
+> set c false
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> send e
+trace NoElse event e e
+active: X
+> stop
+trace NoElse exit X X
+active:
+> resume
+trace NoElse enter X X
+active: X
+> stop
+trace NoElse exit X X
+active:

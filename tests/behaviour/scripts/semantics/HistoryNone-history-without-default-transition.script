@@ -1,0 +1,5 @@
+# HistoryNone, written by hand (tests/behaviour/expected/semantics/HistoryNone-history-without-default-transition.txt):
+# history without a default transition: the default entry of its region.
+start
+# Active then: C D1.
+send back

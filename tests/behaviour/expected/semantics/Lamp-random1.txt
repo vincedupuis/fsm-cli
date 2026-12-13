@@ -1,0 +1,697 @@
+> start
+trace Lamp transition Lamp.initial#1 initial -> Off
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> set isLit false
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> set isLit false
+active: Off
+> set isLit true
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> set isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> stop
+trace Lamp exit On On
+active:
+> resume
+trace Lamp enter On On
+active: On
+> set isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> stop
+trace Lamp exit On On
+active:
+> resume
+trace Lamp enter On On
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> stop
+trace Lamp exit On On
+active:
+> resume
+trace Lamp enter On On
+active: On
+> stop
+trace Lamp exit On On
+active:
+> resume
+trace Lamp enter On On
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> set isLit true
+active: On
+> set isLit false
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> set isLit true
+active: On
+> set isLit false
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> set isLit true
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> stop
+trace Lamp exit On On
+active:
+> resume
+trace Lamp enter On On
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> stop
+trace Lamp exit On On
+active:
+> resume
+trace Lamp enter On On
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> set isLit false
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> set isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> stop
+trace Lamp exit On On
+active:
+> resume
+trace Lamp enter On On
+active: On
+> stop
+trace Lamp exit On On
+active:
+> resume
+trace Lamp enter On On
+active: On
+> stop
+trace Lamp exit On On
+active:
+> resume
+trace Lamp enter On On
+active: On
+> stop
+trace Lamp exit On On
+active:
+> resume
+trace Lamp enter On On
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> set isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> set isLit true
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> set isLit false
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> set isLit true
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit true
+active: On
+> stop
+trace Lamp exit On On
+active:
+> resume
+trace Lamp enter On On
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> set isLit false
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> set isLit false
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> stop
+trace Lamp exit On On
+active:
+> resume
+trace Lamp enter On On
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> send press
+trace Lamp event press press
+trace Lamp exit On On
+trace Lamp transition On#1 On -> Off (press)
+trace Lamp enter Off Off
+active: Off
+> set isLit false
+active: Off
+> stop
+trace Lamp exit Off Off
+active:
+> resume
+trace Lamp enter Off Off
+active: Off
+> send press
+trace Lamp event press press
+trace Lamp exit Off Off
+trace Lamp transition Off#1 Off -> On (press)
+trace Lamp enter On On
+check Lamp isLit false
+violation Lamp postcondition Off -> On (press)
+active: On
+> set isLit false
+active: On
+> set isLit false
+active: On
+> stop
+trace Lamp exit On On
+active:

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "Priority",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "e", "target": "Out" }
+      ],
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "X" },
+          "elements": [
+            {
+              "name": "X",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "e", "action": "fx()", "target": "X2" }
+              ]
+            },
+            {
+              "name": "X2",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "f", "target": "Out" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "Y" },
+          "elements": [
+            {
+              "name": "Y",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "e", "action": "fy()", "target": "Y2" }
+              ]
+            },
+            { "name": "Y2", "type": "state" }
+          ]
+        }
+      ]
+    },
+    { "name": "Out", "type": "state" }
+  ]
+}

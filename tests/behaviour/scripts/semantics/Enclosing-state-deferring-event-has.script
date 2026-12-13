@@ -1,0 +1,7 @@
+# Enclosing, written by hand (tests/behaviour/expected/semantics/Enclosing-state-deferring-event-has.txt): a state
+# deferring an event has priority over an enclosing state's transition.
+start
+# Active then: C S.
+send e
+# Active then: Out.
+send next

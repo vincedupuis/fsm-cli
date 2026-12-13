@@ -1,0 +1,6 @@
+# Payment, written by hand (tests/behaviour/expected/examples/Payment-entry-points-exit-points.txt): Payment on its own:
+# entry points, exit points and the listener.
+# Calls resetAttempt, requestAuthorization (since the previous check).
+startAt retry
+# Calls @exit failed (since the previous check); active then: none.
+send declined

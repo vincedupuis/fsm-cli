@@ -5,13 +5,16 @@ active: Closed
 > send close
 trace FalseConditions event close close
 violation FalseConditions precondition close
+check FalseConditions isOpen false
 active: Closed
 > send open
 trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > set isOpen true
@@ -21,7 +24,9 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen true
 violation FalseConditions postcondition Opened -> Closed (close)
+check FalseConditions isOpen true
 violation FalseConditions invariant Closed
 active: Closed
 > set isOpen true
@@ -31,13 +36,17 @@ trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen true
+check FalseConditions isOpen true
 active: Opened
 > send close
 trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen true
 violation FalseConditions postcondition Opened -> Closed (close)
+check FalseConditions isOpen true
 violation FalseConditions invariant Closed
 active: Closed
 > stop
@@ -51,13 +60,17 @@ trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen true
+check FalseConditions isOpen true
 active: Opened
 > send close
 trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen true
 violation FalseConditions postcondition Opened -> Closed (close)
+check FalseConditions isOpen true
 violation FalseConditions invariant Closed
 active: Closed
 > send open
@@ -65,13 +78,17 @@ trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen true
+check FalseConditions isOpen true
 active: Opened
 > send close
 trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen true
 violation FalseConditions postcondition Opened -> Closed (close)
+check FalseConditions isOpen true
 violation FalseConditions invariant Closed
 active: Closed
 > set isOpen false
@@ -85,13 +102,16 @@ active: Closed
 > send close
 trace FalseConditions event close close
 violation FalseConditions precondition close
+check FalseConditions isOpen false
 active: Closed
 > send open
 trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > set isOpen false
@@ -103,13 +123,17 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > send open
 trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > stop
@@ -123,13 +147,17 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > send open
 trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > stop
@@ -143,6 +171,8 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > stop
 trace FalseConditions exit Closed Closed
@@ -157,13 +187,17 @@ trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen true
+check FalseConditions isOpen true
 active: Opened
 > send close
 trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen true
 violation FalseConditions postcondition Opened -> Closed (close)
+check FalseConditions isOpen true
 violation FalseConditions invariant Closed
 active: Closed
 > send open
@@ -171,6 +205,8 @@ trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen true
+check FalseConditions isOpen true
 active: Opened
 > stop
 trace FalseConditions exit Opened Opened
@@ -183,7 +219,9 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen true
 violation FalseConditions postcondition Opened -> Closed (close)
+check FalseConditions isOpen true
 violation FalseConditions invariant Closed
 active: Closed
 > set isOpen false
@@ -193,7 +231,9 @@ trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > send close
@@ -201,10 +241,13 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > send close
 trace FalseConditions event close close
 violation FalseConditions precondition close
+check FalseConditions isOpen false
 active: Closed
 > stop
 trace FalseConditions exit Closed Closed
@@ -217,7 +260,9 @@ trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > set isOpen false
@@ -227,13 +272,17 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > send open
 trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > send close
@@ -241,208 +290,8 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
-active: Closed
-> stop
-trace FalseConditions exit Closed Closed
-active:
-> resume
-trace FalseConditions enter Closed Closed
-active: Closed
-> set isOpen false
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> stop
-trace FalseConditions exit Opened Opened
-active:
-> resume
-trace FalseConditions enter Opened Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> stop
-trace FalseConditions exit Closed Closed
-active:
-> resume
-trace FalseConditions enter Closed Closed
-active: Closed
-> stop
-trace FalseConditions exit Closed Closed
-active:
-> resume
-trace FalseConditions enter Closed Closed
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> set isOpen false
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> stop
-trace FalseConditions exit Opened Opened
-active:
-> resume
-trace FalseConditions enter Opened Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> stop
-trace FalseConditions exit Opened Opened
-active:
-> resume
-trace FalseConditions enter Opened Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> stop
-trace FalseConditions exit Closed Closed
-active:
-> resume
-trace FalseConditions enter Closed Closed
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> set isOpen false
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > stop
 trace FalseConditions exit Closed Closed
@@ -457,75 +306,29 @@ trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
-> set isOpen false
+> stop
+trace FalseConditions exit Opened Opened
+active:
+> resume
+trace FalseConditions enter Opened Opened
 active: Opened
 > send close
 trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
-> send open
-trace FalseConditions event open open
+> stop
 trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
-trace FalseConditions enter Closed Closed
-active: Closed
-> send open
-trace FalseConditions event open open
-trace FalseConditions exit Closed Closed
-trace FalseConditions transition Closed#1 Closed -> Opened (open)
-trace FalseConditions enter Opened Opened
-violation FalseConditions postcondition Closed -> Opened (open)
-violation FalseConditions invariant Opened
-active: Opened
-> set isOpen false
-active: Opened
-> set isOpen false
-active: Opened
-> send close
-trace FalseConditions event close close
-trace FalseConditions exit Opened Opened
-trace FalseConditions transition Opened#1 Opened -> Closed (close)
+active:
+> resume
 trace FalseConditions enter Closed Closed
 active: Closed
 > stop
@@ -539,7 +342,321 @@ trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> set isOpen false
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> stop
+trace FalseConditions exit Opened Opened
+active:
+> resume
+trace FalseConditions enter Opened Opened
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> stop
+trace FalseConditions exit Opened Opened
+active:
+> resume
+trace FalseConditions enter Opened Opened
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> stop
+trace FalseConditions exit Closed Closed
+active:
+> resume
+trace FalseConditions enter Closed Closed
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> set isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> stop
+trace FalseConditions exit Closed Closed
+active:
+> resume
+trace FalseConditions enter Closed Closed
+active: Closed
+> set isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> set isOpen false
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
+violation FalseConditions invariant Opened
+active: Opened
+> set isOpen false
+active: Opened
+> set isOpen false
+active: Opened
+> send close
+trace FalseConditions event close close
+trace FalseConditions exit Opened Opened
+trace FalseConditions transition Opened#1 Opened -> Closed (close)
+trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
+active: Closed
+> stop
+trace FalseConditions exit Closed Closed
+active:
+> resume
+trace FalseConditions enter Closed Closed
+active: Closed
+> send open
+trace FalseConditions event open open
+trace FalseConditions exit Closed Closed
+trace FalseConditions transition Closed#1 Closed -> Opened (open)
+trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
+violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > set isOpen true
@@ -557,6 +674,8 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > set isOpen false
 active: Closed
@@ -565,7 +684,9 @@ trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > set isOpen false
@@ -575,13 +696,17 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > send open
 trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > stop
@@ -597,6 +722,8 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > set isOpen false
 active: Closed
@@ -607,7 +734,9 @@ trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > send close
@@ -615,6 +744,8 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > stop
 trace FalseConditions exit Closed Closed
@@ -631,13 +762,16 @@ active: Closed
 > send close
 trace FalseConditions event close close
 violation FalseConditions precondition close
+check FalseConditions isOpen false
 active: Closed
 > send open
 trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > stop
@@ -657,13 +791,17 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > send open
 trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > stop
@@ -677,13 +815,17 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > send open
 trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > send close
@@ -691,13 +833,17 @@ trace FalseConditions event close close
 trace FalseConditions exit Opened Opened
 trace FalseConditions transition Opened#1 Opened -> Closed (close)
 trace FalseConditions enter Closed Closed
+check FalseConditions isOpen false
+check FalseConditions isOpen false
 active: Closed
 > send open
 trace FalseConditions event open open
 trace FalseConditions exit Closed Closed
 trace FalseConditions transition Closed#1 Closed -> Opened (open)
 trace FalseConditions enter Opened Opened
+check FalseConditions isOpen false
 violation FalseConditions postcondition Closed -> Opened (open)
+check FalseConditions isOpen false
 violation FalseConditions invariant Opened
 active: Opened
 > stop

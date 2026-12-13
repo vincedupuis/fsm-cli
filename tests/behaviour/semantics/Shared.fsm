@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "Shared",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A" },
+          "elements": [
+            {
+              "name": "A",
+              "type": "state",
+              "defer": "e",
+              "transitions": [
+                { "type": "external", "trigger": "n", "target": "A2" }
+              ]
+            },
+            {
+              "name": "A2",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "e", "action": "takenA()", "target": "A3" }
+              ]
+            },
+            { "name": "A3", "type": "state" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "B" },
+          "elements": [
+            {
+              "name": "B",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "e", "action": "takenB()", "target": "B2" }
+              ]
+            },
+            { "name": "B2", "type": "state" }
+          ]
+        }
+      ]
+    }
+  ]
+}

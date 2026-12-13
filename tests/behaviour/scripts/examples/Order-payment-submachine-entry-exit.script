@@ -1,0 +1,15 @@
+# Order, written by hand (tests/behaviour/expected/examples/Order-payment-submachine-entry-exit.txt): Order and Payment:
+# submachine with entry and exit point references.
+start
+# Calls Payment.requestAuthorization (since the previous check); active then: Payment.
+send checkout
+# Calls notifyCustomer (since the previous check); active then: PaymentFailed.
+send declined
+# Calls Payment.resetAttempt, Payment.requestAuthorization (since the previous check).
+send retryPayment
+# Calls Payment.capture, ship (since the previous check); the machine has finished.
+send approved
+start
+send checkout
+# Active then: Cart.
+send cancel

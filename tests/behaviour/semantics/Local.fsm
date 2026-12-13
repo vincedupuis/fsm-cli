@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "Local",
+  "type": "behavioral",
+  "initial": { "target": "C" },
+  "elements": [
+    {
+      "name": "C",
+      "type": "state",
+      "entry": "enterC()",
+      "exit": "exitC()",
+      "transitions": [
+        { "type": "local", "trigger": "local", "target": "C2" },
+        { "type": "external", "trigger": "external", "target": "C1" }
+      ],
+      "initial": { "target": "C1" },
+      "elements": [
+        { "name": "C1", "type": "state", "exit": "exitC1()" },
+        { "name": "C2", "type": "state", "entry": "enterC2()" }
+      ]
+    }
+  ]
+}

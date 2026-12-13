@@ -1,0 +1,5 @@
+# EntryDefault, written by hand (tests/behaviour/expected/semantics/EntryDefault-entry-point-without-transition.txt): an
+# entry point without a transition inside enters its state by default.
+start
+# Active then: C D.
+send go

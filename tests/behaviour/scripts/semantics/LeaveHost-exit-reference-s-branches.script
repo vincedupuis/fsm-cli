@@ -1,0 +1,10 @@
+# LeaveHost, written by hand (tests/behaviour/expected/semantics/LeaveHost-exit-reference-s-branches.txt): an exit
+# reference's branches are taken after the submachine left, [else] when no guard holds.
+start
+send go
+# Calls Run.inner, ok, ok, exitRun, toOther (since the previous check); active then: Other.
+send finish
+set ok true
+send go
+# Calls Run.inner, ok, exitRun, toGood (since the previous check); active then: Good.
+send finish

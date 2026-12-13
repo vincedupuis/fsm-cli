@@ -1,0 +1,18 @@
+> start
+trace OwnBorder transition OwnBorder.initial#1 initial -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A

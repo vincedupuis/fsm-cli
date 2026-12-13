@@ -1,0 +1,20 @@
+> start
+trace Enclosing transition Enclosing.initial#1 initial -> C
+trace Enclosing enter C C
+trace Enclosing transition C.initial#1 initial -> S
+trace Enclosing enter S S
+active: C S
+> send e
+trace Enclosing event e e
+active: C S
+> send next
+trace Enclosing event next next
+trace Enclosing exit S S
+trace Enclosing transition S#1 S -> S2 (next)
+trace Enclosing enter S2 S2
+trace Enclosing event e e
+trace Enclosing exit S2 S2
+trace Enclosing exit C C
+trace Enclosing transition C#1 C -> Out (e)
+trace Enclosing enter Out Out
+active: Out

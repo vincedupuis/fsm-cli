@@ -1,0 +1,20 @@
+> start
+trace Group transition Group.initial#1 initial -> C
+trace Group enter C C
+trace Group transition C.initial#1 initial -> D
+trace Group enter D D
+trace Group transition D.initial#1 initial -> E
+trace Group enter E E
+active: C D E
+> send e
+trace Group event e e
+call Group xE
+trace Group exit E E
+call Group xD
+trace Group exit D D
+call Group xC
+trace Group exit C C
+trace Group transition C#1 C -> Out (e)
+call Group fx
+trace Group enter Out Out
+active: Out

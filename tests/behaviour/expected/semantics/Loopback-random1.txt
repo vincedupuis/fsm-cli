@@ -1,0 +1,1543 @@
+> start
+trace Loopback transition Loopback.initial#1 initial -> C
+trace Loopback enter C C
+call Loopback eC
+trace Loopback transition C.initial#1 initial -> C1
+trace Loopback enter C1 C1
+call Loopback eC1
+active: C C1
+> stop
+call Loopback xC1
+trace Loopback exit C1 C1
+call Loopback xC
+trace Loopback exit C C
+active:
+> resume
+trace Loopback enter C C
+call Loopback eC
+trace Loopback enter C1 C1
+call Loopback eC1
+active: C C1
+> send y
+trace Loopback event y y
+call Loopback xC1
+trace Loopback exit C1 C1
+trace Loopback transition C1#2 C1 -> out2 (y)
+call Loopback xC
+trace Loopback exit C C
+trace Loopback transition C.out2#1 out2 -> C
+call Loopback toC
+trace Loopback enter C C
+call Loopback eC
+trace Loopback transition C.initial#1 initial -> C1
+trace Loopback enter C1 C1
+call Loopback eC1
+active: C C1
+> send s
+trace Loopback event s s
+call Loopback xC1
+trace Loopback exit C1 C1
+call Loopback xC
+trace Loopback exit C C
+trace Loopback transition C#1 C -> S (s)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.initial#1 initial -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send s
+trace Loopback event s s
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send x
+trace Loopback event x x
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send s
+trace Loopback event s s
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send s
+trace Loopback event s s
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send y
+trace Loopback event y y
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send y
+trace Loopback event y y
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send leave
+trace Loopback event leave leave
+trace Loopback.S event leave leave
+call Loopback.S xW
+trace Loopback.S exit W W
+trace Loopback.S transition W#1 W -> q (leave)
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S.q#1 S.q -> S.e
+call Loopback qToE
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> send again
+trace Loopback event again again
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+trace Loopback transition S#1 S -> S.e (again)
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S transition Hop.e#1 e -> W
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:
+> resume
+trace Loopback enter S S
+call Loopback eS
+trace Loopback.S enter W W
+call Loopback.S eW
+active: S
+> stop
+call Loopback.S xW
+trace Loopback.S exit W W
+call Loopback xS
+trace Loopback exit S S
+active:

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "DeferComposite",
+  "type": "behavioral",
+  "initial": { "target": "C" },
+  "elements": [
+    {
+      "name": "C",
+      "type": "state",
+      "defer": "e",
+      "transitions": [
+        { "type": "external", "trigger": "leave", "target": "Out" }
+      ],
+      "initial": { "target": "A" },
+      "elements": [
+        {
+          "name": "A",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "n", "target": "A2" }
+          ]
+        },
+        { "name": "A2", "type": "state" }
+      ]
+    },
+    {
+      "name": "Out",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "e", "target": "Done" }
+      ]
+    },
+    { "name": "Done", "type": "state" }
+  ]
+}

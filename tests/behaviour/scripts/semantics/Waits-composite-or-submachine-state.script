@@ -1,0 +1,11 @@
+# Waits, written by hand (tests/behaviour/expected/semantics/Waits-composite-or-submachine-state.txt): a composite or
+# submachine state with a do activity completes once the activity has ended.
+start
+# Calls startWork (since the previous check); active then: C Final.
+send fin
+# Calls nothing (since the previous check): work has ended, so it isn't stopped; active then: D.
+done work
+# Calls startWork2 (since the previous check); active then: S.
+send toS
+# Calls nothing (since the previous check): work2 has ended, so it isn't stopped; active then: D.
+done work2

@@ -1,0 +1,31 @@
+> set a true
+active:
+> set b true
+active:
+> start
+trace Conflict transition Conflict.initial#1 initial -> S
+trace Conflict enter S S
+active: S
+> send e
+trace Conflict event e e
+check Conflict a true
+trace Conflict exit S S
+trace Conflict transition S#1 S -> X (e)
+trace Conflict enter X X
+active: X
+> send back
+trace Conflict event back back
+trace Conflict exit X X
+trace Conflict transition X#1 X -> S (back)
+trace Conflict enter S S
+active: S
+> set a false
+active: S
+> send e
+trace Conflict event e e
+check Conflict a false
+check Conflict b true
+trace Conflict exit S S
+trace Conflict transition S#2 S -> Y (e)
+trace Conflict enter Y Y
+active: Y

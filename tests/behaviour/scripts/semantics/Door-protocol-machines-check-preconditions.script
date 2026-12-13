@@ -1,0 +1,15 @@
+# Door, written by hand (tests/behaviour/expected/semantics/Door-protocol-machines-check-preconditions.txt): protocol
+# machines check preconditions, postconditions and invariants, and report an event no transition takes.
+set isClosed true
+start
+# Calls isUnlocked, !precondition: Closed -> Open (open), isClosed (since the previous check).
+send open
+set isUnlocked true
+# Calls isUnlocked, isOpen, !postcondition: Closed -> Open (open) (since the previous check).
+send open
+set isClosed false
+# Calls isClosed, !invariant: Closed (since the previous check).
+send close
+set isClosed true
+# Calls !precondition: close, isClosed (since the previous check).
+send close

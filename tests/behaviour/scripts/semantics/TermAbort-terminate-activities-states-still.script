@@ -1,0 +1,6 @@
+# TermAbort, written by hand (tests/behaviour/expected/semantics/TermAbort-terminate-activities-states-still.txt):
+# terminate: the do activities of the states still active are aborted, without their exits.
+# Calls startCrunch, startSpin (since the previous check).
+start
+# Calls stopCrunch, leaveS, fx, stopSpin, onTerminate (since the previous check); the machine has terminated.
+send kill

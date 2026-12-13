@@ -1,0 +1,6 @@
+# Hops, written by hand (tests/behaviour/expected/semantics/Hops-effects-between-exits-several.txt): effects between the
+# exits of several levels.
+# Calls enterC1, enterC2 (since the previous check).
+start
+# Calls exitS, e1, exitC2, e2, exitC1, e3, enterT (since the previous check); active then: T.
+send go

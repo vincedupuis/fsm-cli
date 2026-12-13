@@ -1,0 +1,11 @@
+# Any, written by hand (tests/behaviour/expected/semantics/Any-all-takes-events-state.txt): all takes the events the
+# state's other transitions don't name, except deferred and time events.
+start
+# Calls took (since the previous check).
+send other
+# Calls nothing (since the previous check).
+send later
+# Calls never (since the previous check).
+advance 1000
+# Calls later (since the previous check); active then: T.
+send go

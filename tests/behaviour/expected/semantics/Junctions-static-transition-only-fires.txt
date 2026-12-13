@@ -1,0 +1,24 @@
+> start
+trace Junctions transition Junctions.initial#1 initial -> S
+trace Junctions enter S S
+active: S
+> send e
+trace Junctions event e e
+check Junctions g false
+check Junctions g false
+active: S
+> set g true
+active: S
+> send e
+trace Junctions event e e
+check Junctions g true
+check Junctions c false
+check Junctions g true
+check Junctions c false
+call Junctions leaveS
+trace Junctions exit S S
+trace Junctions transition S#1 S -> junction (e)
+trace Junctions transition junction1*#2 junction -> Y
+call Junctions toY
+trace Junctions enter Y Y
+active: Y

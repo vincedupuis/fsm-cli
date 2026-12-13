@@ -1,0 +1,8 @@
+# Junctions, written by hand (tests/behaviour/expected/semantics/Junctions-static-transition-only-fires.txt): junctions
+# are static: the transition only fires when a whole path is enabled.
+start
+# Calls g, g (since the previous check); active then: S.
+send e
+set g true
+# Calls g, c, g, c, leaveS, toY (since the previous check); active then: Y.
+send e

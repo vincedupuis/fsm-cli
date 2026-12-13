@@ -1,0 +1,341 @@
+> start
+trace GuardedCompletion transition GuardedCompletion.initial#1 initial -> S
+trace GuardedCompletion enter S S
+check GuardedCompletion ok false
+active: S
+> set ok false
+active: S
+> set ok true
+active: S
+> set ok true
+active: S
+> set ok true
+active: S
+> set ok true
+active: S
+> set ok true
+active: S
+> set ok true
+active: S
+> set ok true
+active: S
+> set ok false
+active: S
+> set ok true
+active: S
+> set ok false
+active: S
+> set ok false
+active: S
+> set ok true
+active: S
+> set ok true
+active: S
+> set ok true
+active: S
+> set ok true
+active: S
+> set ok false
+active: S
+> set ok true
+active: S
+> set ok false
+active: S
+> set ok true
+active: S
+> set ok true
+active: S
+> set ok false
+active: S
+> set ok false
+active: S
+> set ok true
+active: S
+> set ok false
+active: S
+> stop
+trace GuardedCompletion exit S S
+active:
+> resume
+trace GuardedCompletion enter S S
+check GuardedCompletion ok false
+active: S
+> set ok false
+active: S
+> set ok true
+active: S
+> set ok true
+active: S
+> set ok false
+active: S
+> set ok false
+active: S
+> set ok true
+active: S
+> stop
+trace GuardedCompletion exit S S
+active:
+> resume
+trace GuardedCompletion enter S S
+check GuardedCompletion ok true
+trace GuardedCompletion exit S S
+trace GuardedCompletion transition S#1 S -> T
+trace GuardedCompletion enter T T
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok false
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> set ok true
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok false
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> set ok false
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok true
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok false
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok true
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> set ok false
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok true
+active: T
+> set ok true
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok false
+active: T
+> set ok false
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok true
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> set ok true
+active: T
+> set ok true
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok false
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok false
+active: T
+> set ok true
+active: T
+> set ok true
+active: T
+> set ok false
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok true
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> set ok true
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:
+> resume
+trace GuardedCompletion enter T T
+active: T
+> stop
+trace GuardedCompletion exit T T
+active:

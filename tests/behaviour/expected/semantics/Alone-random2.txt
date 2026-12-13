@@ -1,0 +1,639 @@
+> startAt in
+trace Alone transition Alone.in#1 in -> A
+call Alone viaIn
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> send quit
+trace Alone event quit quit
+active:
+> stop
+active:
+> resume
+trace Alone enter A A
+active: A
+> stop
+call Alone xA
+trace Alone exit A A
+active:
+> resume
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:
+> stop
+active:

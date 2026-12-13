@@ -1,0 +1,9 @@
+# Tests, written by hand (tests/behaviour/expected/semantics/Tests-state-test-s-holds.txt): a state test in(S) holds
+# while S is active.
+start
+send work
+# Active then: O A Busy.
+send finish
+send rest
+# Active then: O Done Idle.
+send finish

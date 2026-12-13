@@ -1,0 +1,8 @@
+# Sharer, written by hand (tests/behaviour/expected/semantics/Sharer-transition-leaving-state-several.txt): a transition
+# leaving a state with several regions and a local transition of it, on one event: the first enabled fires.
+start
+# Calls g, xB1, loc, eB2 (since the previous check); active then: P A B2.
+send e
+set g true
+# Calls g, xA, xP, leave, eOut (since the previous check); active then: Out.
+send e

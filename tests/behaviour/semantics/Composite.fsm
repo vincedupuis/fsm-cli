@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "name": "Composite",
+  "type": "behavioral",
+  "initial": { "target": "Idle", "action": "boot()" },
+  "elements": [
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go, start", "target": "P" },
+        { "type": "external", "trigger": "jump", "target": "P.deep" }
+      ]
+    },
+    {
+      "name": "P",
+      "type": "state",
+      "entry": "enterP()",
+      "exit": "exitP()",
+      "invariant": "okP()",
+      "transitions": [
+        { "type": "external", "guard": "canLeave()", "target": "Done" },
+        { "type": "external", "trigger": "abort", "target": "Idle" }
+      ],
+      "points": [
+        {
+          "name": "deep",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "action": "viaDeep()", "target": "Q2" }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A", "action": "initA()" },
+          "elements": [
+            {
+              "name": "A",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "finishA", "target": "final1*" }
+              ]
+            },
+            { "name": "final1*", "type": "final" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "Q" },
+          "elements": [
+            {
+              "name": "Q",
+              "type": "state",
+              "entry": "enterQ()",
+              "initial": { "target": "Q1" },
+              "elements": [
+                {
+                  "name": "Q1",
+                  "type": "state",
+                  "transitions": [
+                    { "type": "external", "trigger": "next", "target": "Q2" }
+                  ]
+                },
+                {
+                  "name": "Q2",
+                  "type": "state",
+                  "entry": "enterQ2()",
+                  "transitions": [
+                    { "type": "external", "trigger": "finishQ", "target": "final2*" }
+                  ]
+                }
+              ]
+            },
+            { "name": "final2*", "type": "final" }
+          ]
+        }
+      ]
+    },
+    { "name": "Done", "type": "state", "entry": "done()" }
+  ]
+}

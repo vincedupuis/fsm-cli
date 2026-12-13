@@ -1,0 +1,5 @@
+# Fork, written by hand (tests/behaviour/expected/semantics/Fork-branches-effects-file-order.txt): fork: the branches'
+# effects in file order, then the targets in region order.
+start
+# Calls toB, toA, enterP, enterA, enterB (since the previous check); active then: P A B.
+send go

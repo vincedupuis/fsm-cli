@@ -1,0 +1,10 @@
+# Nested, written by hand (tests/behaviour/expected/semantics/Nested-transitions-into-out-states.txt): transitions into
+# and out of nested states.
+start
+# Calls exitA, diving, enterC, enterD, enterDeep (since the previous check); active then: C D Deep.
+send dive
+# Calls exitDeep, exitD, exitC, surfacing (since the previous check); active then: A.
+send surface
+send dive
+# Calls exitDeep, exitD, up (since the previous check); active then: C C0.
+send up

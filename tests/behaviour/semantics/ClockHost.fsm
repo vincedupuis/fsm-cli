@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "ClockHost",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "Run" }
+      ]
+    },
+    {
+      "name": "Run",
+      "type": "state",
+      "submachine": "Clocked.fsm",
+      "transitions": [
+        { "type": "external", "trigger": "halt", "target": "Idle" }
+      ]
+    }
+  ]
+}

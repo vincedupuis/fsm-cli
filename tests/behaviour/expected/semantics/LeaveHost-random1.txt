@@ -1,0 +1,963 @@
+> start
+trace LeaveHost transition LeaveHost.initial#1 initial -> Idle
+trace LeaveHost enter Idle Idle
+active: Idle
+> stop
+trace LeaveHost exit Idle Idle
+active:
+> resume
+trace LeaveHost enter Idle Idle
+active: Idle
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Idle Idle
+trace LeaveHost transition Idle#1 Idle -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send go
+trace LeaveHost event go go
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> stop
+trace LeaveHost exit Other Other
+active:
+> resume
+trace LeaveHost enter Other Other
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> set ok true
+active: Other
+> stop
+trace LeaveHost exit Other Other
+active:
+> resume
+trace LeaveHost enter Other Other
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> set ok true
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> stop
+trace LeaveHost exit Good Good
+active:
+> resume
+trace LeaveHost enter Good Good
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> stop
+trace LeaveHost exit Good Good
+active:
+> resume
+trace LeaveHost enter Good Good
+active: Good
+> set ok true
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> stop
+trace LeaveHost exit Good Good
+active:
+> resume
+trace LeaveHost enter Good Good
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> set ok true
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> set ok false
+active: Run
+> set ok true
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> stop
+trace LeaveHost exit Good Good
+active:
+> resume
+trace LeaveHost enter Good Good
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> stop
+trace LeaveHost exit Good Good
+active:
+> resume
+trace LeaveHost enter Good Good
+active: Good
+> set ok false
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> set ok true
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> set ok false
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> set ok true
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send go
+trace LeaveHost event go go
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> stop
+trace LeaveHost exit Good Good
+active:
+> resume
+trace LeaveHost enter Good Good
+active: Good
+> stop
+trace LeaveHost exit Good Good
+active:
+> resume
+trace LeaveHost enter Good Good
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send go
+trace LeaveHost event go go
+active: Run
+> set ok false
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> send go
+trace LeaveHost event go go
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> stop
+trace LeaveHost exit Other Other
+active:
+> resume
+trace LeaveHost enter Other Other
+active: Other
+> stop
+trace LeaveHost exit Other Other
+active:
+> resume
+trace LeaveHost enter Other Other
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> set ok true
+active: Other
+> stop
+trace LeaveHost exit Other Other
+active:
+> resume
+trace LeaveHost enter Other Other
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> stop
+trace LeaveHost exit Good Good
+active:
+> resume
+trace LeaveHost enter Good Good
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> stop
+trace LeaveHost exit Good Good
+active:
+> resume
+trace LeaveHost enter Good Good
+active: Good
+> set ok false
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> set ok true
+active: Other
+> stop
+trace LeaveHost exit Other Other
+active:
+> resume
+trace LeaveHost enter Other Other
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> set ok false
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> send finish
+trace LeaveHost event finish finish
+active: Other
+> set ok true
+active: Other
+> send finish
+trace LeaveHost event finish finish
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> set ok true
+active: Good
+> set ok false
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> set ok false
+active: Run
+> set ok false
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok false
+check LeaveHost ok false
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#2 Run.done -> Other
+call LeaveHost toOther
+trace LeaveHost enter Other Other
+active: Other
+> set ok true
+active: Other
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Other Other
+trace LeaveHost transition Other#1 Other -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> send finish
+trace LeaveHost event finish finish
+trace LeaveHost.Run event finish finish
+trace LeaveHost.Run exit W W
+trace LeaveHost.Run transition W#1 W -> done (finish)
+call LeaveHost.Run inner
+check LeaveHost ok true
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+trace LeaveHost transition Run.done#1 Run.done -> Good
+call LeaveHost toGood
+trace LeaveHost enter Good Good
+active: Good
+> send go
+trace LeaveHost event go go
+trace LeaveHost exit Good Good
+trace LeaveHost transition Good#1 Good -> Run (go)
+trace LeaveHost enter Run Run
+trace LeaveHost.Run transition Leaver.initial#1 initial -> W
+trace LeaveHost.Run enter W W
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:
+> resume
+trace LeaveHost enter Run Run
+trace LeaveHost.Run enter W W
+active: Run
+> stop
+trace LeaveHost.Run exit W W
+call LeaveHost exitRun
+trace LeaveHost exit Run Run
+active:

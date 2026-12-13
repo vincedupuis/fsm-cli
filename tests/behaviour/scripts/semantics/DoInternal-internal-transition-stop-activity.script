@@ -1,0 +1,7 @@
+# DoInternal, written by hand (tests/behaviour/expected/semantics/DoInternal-internal-transition-stop-activity.txt): an
+# internal transition does not stop the do activity.
+start
+# Calls fx (since the previous check).
+send e
+# Active then: T.
+done work

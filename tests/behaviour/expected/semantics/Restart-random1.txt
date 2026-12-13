@@ -1,0 +1,1278 @@
+> start
+trace Restart transition Restart.initial#1 initial -> Player
+trace Restart enter Player Player
+call Restart eP
+trace Restart transition region1*.initial#1 initial -> Song1
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart transition region2*.initial#1 initial -> Quiet
+trace Restart enter Quiet Quiet
+call Restart eQuiet
+active: Player Song1 Quiet
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Quiet
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xQuiet
+trace Restart exit Quiet Quiet
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Quiet Quiet
+call Restart eQuiet
+active: Player Song1 Quiet
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xQuiet
+trace Restart exit Quiet Quiet
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Quiet Quiet
+call Restart eQuiet
+active: Player Song1 Quiet
+> send up
+trace Restart event up up
+call Restart xQuiet
+trace Restart exit Quiet Quiet
+trace Restart transition Quiet#1 Quiet -> Loud (up)
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send up
+trace Restart event up up
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send up
+trace Restart event up up
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> send up
+trace Restart event up up
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send up
+trace Restart event up up
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send up
+trace Restart event up up
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> send up
+trace Restart event up up
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> send next
+trace Restart event next next
+active: Player Song2 Loud
+> send next
+trace Restart event next next
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> send up
+trace Restart event up up
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> send restart
+trace Restart event restart restart
+call Restart xSong2
+trace Restart exit Song2 Song2
+trace Restart transition Player#1 Player -> Song1 (restart)
+trace Restart enter Song1 Song1
+call Restart eSong1
+active: Player Song1 Loud
+> stop
+call Restart xSong1
+trace Restart exit Song1 Song1
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song1 Song1
+call Restart eSong1
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song1 Loud
+> send next
+trace Restart event next next
+call Restart xSong1
+trace Restart exit Song1 Song1
+trace Restart transition Song1#1 Song1 -> Song2 (next)
+trace Restart enter Song2 Song2
+call Restart eSong2
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:
+> resume
+trace Restart enter Player Player
+call Restart eP
+trace Restart enter Song2 Song2
+call Restart eSong2
+trace Restart enter Loud Loud
+call Restart eLoud
+active: Player Song2 Loud
+> stop
+call Restart xSong2
+trace Restart exit Song2 Song2
+call Restart xLoud
+trace Restart exit Loud Loud
+call Restart xP
+trace Restart exit Player Player
+active:

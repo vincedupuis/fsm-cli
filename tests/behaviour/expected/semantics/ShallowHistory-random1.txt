@@ -1,0 +1,920 @@
+> start
+trace ShallowHistory transition ShallowHistory.initial#1 initial -> C
+trace ShallowHistory enter C C
+trace ShallowHistory transition C.initial#1 initial -> D
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send next
+trace ShallowHistory event next next
+trace ShallowHistory exit D1 D1
+trace ShallowHistory transition D1#1 D1 -> D2 (next)
+trace ShallowHistory enter D2 D2
+active: C D D2
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send back
+trace ShallowHistory event back back
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send next
+trace ShallowHistory event next next
+trace ShallowHistory exit D1 D1
+trace ShallowHistory transition D1#1 D1 -> D2 (next)
+trace ShallowHistory enter D2 D2
+active: C D D2
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send next
+trace ShallowHistory event next next
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send next
+trace ShallowHistory event next next
+trace ShallowHistory exit D1 D1
+trace ShallowHistory transition D1#1 D1 -> D2 (next)
+trace ShallowHistory enter D2 D2
+active: C D D2
+> stop
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D2 D2
+active: C D D2
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send leave
+trace ShallowHistory event leave leave
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send next
+trace ShallowHistory event next next
+trace ShallowHistory exit D1 D1
+trace ShallowHistory transition D1#1 D1 -> D2 (next)
+trace ShallowHistory enter D2 D2
+active: C D D2
+> stop
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D2 D2
+active: C D D2
+> stop
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D2 D2
+active: C D D2
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send next
+trace ShallowHistory event next next
+trace ShallowHistory exit D1 D1
+trace ShallowHistory transition D1#1 D1 -> D2 (next)
+trace ShallowHistory enter D2 D2
+active: C D D2
+> stop
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D2 D2
+active: C D D2
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send next
+trace ShallowHistory event next next
+trace ShallowHistory exit D1 D1
+trace ShallowHistory transition D1#1 D1 -> D2 (next)
+trace ShallowHistory enter D2 D2
+active: C D D2
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send next
+trace ShallowHistory event next next
+trace ShallowHistory exit D1 D1
+trace ShallowHistory transition D1#1 D1 -> D2 (next)
+trace ShallowHistory enter D2 D2
+active: C D D2
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send next
+trace ShallowHistory event next next
+active: Out
+> send leave
+trace ShallowHistory event leave leave
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send next
+trace ShallowHistory event next next
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send next
+trace ShallowHistory event next next
+trace ShallowHistory exit D1 D1
+trace ShallowHistory transition D1#1 D1 -> D2 (next)
+trace ShallowHistory enter D2 D2
+active: C D D2
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send next
+trace ShallowHistory event next next
+trace ShallowHistory exit D1 D1
+trace ShallowHistory transition D1#1 D1 -> D2 (next)
+trace ShallowHistory enter D2 D2
+active: C D D2
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send next
+trace ShallowHistory event next next
+trace ShallowHistory exit D1 D1
+trace ShallowHistory transition D1#1 D1 -> D2 (next)
+trace ShallowHistory enter D2 D2
+active: C D D2
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send leave
+trace ShallowHistory event leave leave
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> send leave
+trace ShallowHistory event leave leave
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send next
+trace ShallowHistory event next next
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send next
+trace ShallowHistory event next next
+trace ShallowHistory exit D1 D1
+trace ShallowHistory transition D1#1 D1 -> D2 (next)
+trace ShallowHistory enter D2 D2
+active: C D D2
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send next
+trace ShallowHistory event next next
+trace ShallowHistory exit D1 D1
+trace ShallowHistory transition D1#1 D1 -> D2 (next)
+trace ShallowHistory enter D2 D2
+active: C D D2
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D2 D2
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> send back
+trace ShallowHistory event back back
+active: C D D1
+> send leave
+trace ShallowHistory event leave leave
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+trace ShallowHistory transition C#1 C -> Out (leave)
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> stop
+trace ShallowHistory exit Out Out
+active:
+> resume
+trace ShallowHistory enter Out Out
+active: Out
+> send back
+trace ShallowHistory event back back
+trace ShallowHistory exit Out Out
+trace ShallowHistory transition Out#1 Out -> history (back)
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory transition D.initial#1 initial -> D1
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:
+> resume
+trace ShallowHistory enter C C
+trace ShallowHistory enter D D
+trace ShallowHistory enter D1 D1
+active: C D D1
+> stop
+trace ShallowHistory exit D1 D1
+trace ShallowHistory exit D D
+trace ShallowHistory exit C C
+active:

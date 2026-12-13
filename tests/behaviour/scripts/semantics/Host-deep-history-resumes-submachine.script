@@ -1,0 +1,12 @@
+# Host, written by hand (tests/behaviour/expected/semantics/Host-deep-history-resumes-submachine.txt): deep history
+# resumes a submachine.
+# Calls P.enterS1 (since the previous check).
+start
+# Calls P.enterS2 (since the previous check).
+send step
+send leave
+# Calls P.enterS2 (since the previous check); active then: C P.
+send back
+send leave
+# Calls P.enterS1 (since the previous check).
+send restart

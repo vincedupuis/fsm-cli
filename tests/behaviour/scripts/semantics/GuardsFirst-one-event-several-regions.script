@@ -1,0 +1,6 @@
+# GuardsFirst, written by hand (tests/behaviour/expected/semantics/GuardsFirst-one-event-several-regions.txt): one event
+# in several regions: every guard is evaluated before any transition fires.
+start
+set isOpen false
+# Calls isOpen, open (since the previous check); active then: P A2 B.
+send e

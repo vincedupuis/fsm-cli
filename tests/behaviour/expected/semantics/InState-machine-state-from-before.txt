@@ -1,0 +1,18 @@
+> watch enterS
+active:
+> watch leaveS
+active:
+> start
+trace InState transition InState.initial#1 initial -> S
+trace InState enter S S
+call InState enterS
+watch enterS active: S
+active: S
+> send e
+trace InState event e e
+call InState leaveS
+watch leaveS active: S
+trace InState exit S S
+trace InState transition S#1 S -> T (e)
+trace InState enter T T
+active: T

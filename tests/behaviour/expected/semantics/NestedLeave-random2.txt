@@ -1,0 +1,554 @@
+> start
+trace NestedLeave transition NestedLeave.initial#1 initial -> P2
+trace NestedLeave enter P2 P2
+trace NestedLeave transition region1*.initial#1 initial -> X
+trace NestedLeave enter X X
+trace NestedLeave transition region2*.initial#1 initial -> P1
+trace NestedLeave enter P1 P1
+trace NestedLeave transition region3*.initial#1 initial -> A
+trace NestedLeave enter A A
+trace NestedLeave transition region4*.initial#1 initial -> B
+trace NestedLeave enter B B
+active: P2 X P1 A B
+> send e
+trace NestedLeave event e e
+call NestedLeave xA
+trace NestedLeave exit A A
+call NestedLeave xB
+trace NestedLeave exit B B
+call NestedLeave xP1
+trace NestedLeave exit P1 P1
+trace NestedLeave transition A#1 A -> Out1 (e)
+call NestedLeave a
+trace NestedLeave enter Out1 Out1
+call NestedLeave eOut1
+call NestedLeave xX
+trace NestedLeave exit X X
+trace NestedLeave exit Out1 Out1
+call NestedLeave xP2
+trace NestedLeave exit P2 P2
+trace NestedLeave transition X#1 X -> Out2 (e)
+call NestedLeave x
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> send e
+trace NestedLeave event e e
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:
+> resume
+trace NestedLeave enter Out2 Out2
+call NestedLeave eOut2
+active: Out2
+> stop
+trace NestedLeave exit Out2 Out2
+active:

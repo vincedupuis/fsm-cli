@@ -1,0 +1,726 @@
+> start
+trace Valve transition Valve.initial#1 initial -> Closed
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> stop
+trace Valve exit Ajar Ajar
+active:
+> resume
+trace Valve enter Ajar Ajar
+active: Ajar
+> stop
+trace Valve exit Ajar Ajar
+active:
+> resume
+trace Valve enter Ajar Ajar
+active: Ajar
+> stop
+trace Valve exit Ajar Ajar
+active:
+> resume
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> stop
+trace Valve exit Ajar Ajar
+active:
+> resume
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send open
+trace Valve event open open
+violation Valve precondition open
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> set isWide false
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> set isOpen true
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> set isWide false
+active: Closed
+> set isWide false
+active: Closed
+> set isOpen false
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> stop
+trace Valve exit Ajar Ajar
+active:
+> resume
+trace Valve enter Ajar Ajar
+active: Ajar
+> send open
+trace Valve event open open
+violation Valve precondition open
+active: Ajar
+> stop
+trace Valve exit Ajar Ajar
+active:
+> resume
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> stop
+trace Valve exit Ajar Ajar
+active:
+> resume
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> send close
+trace Valve event close close
+violation Valve precondition close
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> set isOpen true
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> set isWide false
+active: Closed
+> set isWide false
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> set isOpen true
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> set isOpen true
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> stop
+trace Valve exit Ajar Ajar
+active:
+> resume
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> set isWide true
+active: Ajar
+> send open
+trace Valve event open open
+violation Valve precondition open
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide true
+trace Valve transition choice1*#1 choice -> Wide
+trace Valve enter Wide Wide
+check Valve isOpen true
+active: Wide
+> send close
+trace Valve event close close
+trace Valve exit Wide Wide
+trace Valve transition Wide#1 Wide -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide true
+trace Valve transition choice1*#1 choice -> Wide
+trace Valve enter Wide Wide
+check Valve isOpen true
+active: Wide
+> stop
+trace Valve exit Wide Wide
+active:
+> resume
+trace Valve enter Wide Wide
+active: Wide
+> send close
+trace Valve event close close
+trace Valve exit Wide Wide
+trace Valve transition Wide#1 Wide -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide true
+trace Valve transition choice1*#1 choice -> Wide
+trace Valve enter Wide Wide
+check Valve isOpen true
+active: Wide
+> set isWide false
+active: Wide
+> set isOpen true
+active: Wide
+> send close
+trace Valve event close close
+trace Valve exit Wide Wide
+trace Valve transition Wide#1 Wide -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> stop
+trace Valve exit Ajar Ajar
+active:
+> resume
+trace Valve enter Ajar Ajar
+active: Ajar
+> set isWide false
+active: Ajar
+> stop
+trace Valve exit Ajar Ajar
+active:
+> resume
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> send close
+trace Valve event close close
+violation Valve precondition close
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send open
+trace Valve event open open
+violation Valve precondition open
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> stop
+trace Valve exit Ajar Ajar
+active:
+> resume
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> set isOpen false
+active: Ajar
+> stop
+trace Valve exit Ajar Ajar
+active:
+> resume
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> send open
+trace Valve event open open
+trace Valve exit Closed Closed
+trace Valve transition Closed#1 Closed -> choice (open)
+check Valve isWide false
+trace Valve transition choice1*#2 choice -> Ajar
+trace Valve enter Ajar Ajar
+active: Ajar
+> send close
+trace Valve event close close
+trace Valve exit Ajar Ajar
+trace Valve transition Ajar#1 Ajar -> Closed (close)
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:
+> resume
+trace Valve enter Closed Closed
+active: Closed
+> stop
+trace Valve exit Closed Closed
+active:

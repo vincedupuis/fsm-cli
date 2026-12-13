@@ -1,0 +1,6 @@
+# DeferCompletion, written by hand (tests/behaviour/expected/semantics/DeferCompletion-completion-events-go-before.txt):
+# completion events go before deferred events.
+start
+send e
+# Calls handled (since the previous check); active then: V.
+send f

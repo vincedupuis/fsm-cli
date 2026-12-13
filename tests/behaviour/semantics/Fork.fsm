@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "Fork",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "fork1*" }
+      ]
+    },
+    {
+      "name": "P",
+      "type": "state",
+      "entry": "enterP()",
+      "regions": [
+        {
+          "name": "region1*",
+          "elements": [
+            { "name": "A", "type": "state", "entry": "enterA()" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "elements": [
+            { "name": "B", "type": "state", "entry": "enterB()" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fork1*",
+      "type": "fork",
+      "transitions": [
+        { "type": "external", "action": "toB()", "target": "B" },
+        { "type": "external", "action": "toA()", "target": "A" }
+      ]
+    }
+  ]
+}

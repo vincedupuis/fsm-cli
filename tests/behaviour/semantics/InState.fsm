@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "InState",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "entry": "enterS()",
+      "exit": "leaveS()",
+      "transitions": [
+        { "type": "external", "trigger": "e", "target": "T" }
+      ]
+    },
+    { "name": "T", "type": "state" }
+  ]
+}

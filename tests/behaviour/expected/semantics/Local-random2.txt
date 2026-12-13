@@ -1,0 +1,1157 @@
+> start
+trace Local transition Local.initial#1 initial -> C
+trace Local enter C C
+call Local enterC
+trace Local transition C.initial#1 initial -> C1
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send local
+trace Local event local local
+trace Local exit C2 C2
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send local
+trace Local event local local
+call Local exitC1
+trace Local exit C1 C1
+trace Local transition C#1 C -> C2 (local)
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> stop
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+active:
+> resume
+trace Local enter C C
+call Local enterC
+trace Local enter C2 C2
+call Local enterC2
+active: C C2
+> send external
+trace Local event external external
+trace Local exit C2 C2
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> send external
+trace Local event external external
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+trace Local transition C#2 C -> C1 (external)
+trace Local enter C C
+call Local enterC
+trace Local enter C1 C1
+active: C C1
+> stop
+call Local exitC1
+trace Local exit C1 C1
+call Local exitC
+trace Local exit C C
+active:

@@ -1,0 +1,7 @@
+# Completions, written by hand
+# (tests/behaviour/expected/semantics/Completions-simultaneous-completion-events-order.txt): simultaneous completion
+# events: in the order their states completed, all before the next event.
+sends sendX x
+start
+# Calls sendX, ca, cb, xa, xb (since the previous check).
+send go

@@ -1,0 +1,568 @@
+> start
+trace Sub transition Sub.initial#1 initial -> S1
+trace Sub enter S1 S1
+call Sub enterS1
+active: S1
+> stop
+trace Sub exit S1 S1
+active:
+> resume
+trace Sub enter S1 S1
+call Sub enterS1
+active: S1
+> stop
+trace Sub exit S1 S1
+active:
+> resume
+trace Sub enter S1 S1
+call Sub enterS1
+active: S1
+> send step
+trace Sub event step step
+trace Sub exit S1 S1
+trace Sub transition S1#1 S1 -> S2 (step)
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> send step
+trace Sub event step step
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:
+> resume
+trace Sub enter S2 S2
+call Sub enterS2
+active: S2
+> stop
+trace Sub exit S2 S2
+active:

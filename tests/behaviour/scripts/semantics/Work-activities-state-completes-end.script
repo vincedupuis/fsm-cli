@@ -1,0 +1,6 @@
+# Work, written by hand (tests/behaviour/expected/semantics/Work-activities-state-completes-end.txt): do activities: the
+# state completes when they end.
+# Calls startCrunch (since the previous check); active then: Working.
+start
+# Calls nothing (since the previous check): crunch has ended, so it isn't stopped; active then: Done.
+done crunch

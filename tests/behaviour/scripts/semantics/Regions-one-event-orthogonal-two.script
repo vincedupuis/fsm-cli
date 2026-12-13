@@ -1,0 +1,7 @@
+# Regions, written by hand (tests/behaviour/expected/semantics/Regions-one-event-orthogonal-two.txt): one event in
+# orthogonal regions: of two transitions leaving the state, the first fires.
+set ga true
+set gb true
+start
+# Calls ga, gb, exitO, fa (since the previous check); active then: Out1.
+send e

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "name": "Loopback",
+  "type": "behavioral",
+  "initial": { "target": "C" },
+  "elements": [
+    {
+      "name": "C",
+      "type": "state",
+      "entry": "eC()",
+      "exit": "xC()",
+      "transitions": [
+        { "type": "external", "trigger": "s", "target": "S" }
+      ],
+      "points": [
+        {
+          "name": "in",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "target": "C2" }
+          ]
+        },
+        {
+          "name": "out",
+          "type": "exitPoint",
+          "transitions": [
+            { "type": "external", "action": "toIn()", "target": "C.in" }
+          ]
+        },
+        {
+          "name": "out2",
+          "type": "exitPoint",
+          "transitions": [
+            { "type": "external", "action": "toC()", "target": "C" }
+          ]
+        }
+      ],
+      "initial": { "target": "C1" },
+      "elements": [
+        {
+          "name": "C1",
+          "type": "state",
+          "entry": "eC1()",
+          "exit": "xC1()",
+          "transitions": [
+            { "type": "external", "trigger": "x", "target": "C.out" },
+            { "type": "external", "trigger": "y", "target": "C.out2" }
+          ]
+        },
+        {
+          "name": "C2",
+          "type": "state",
+          "entry": "eC2()",
+          "exit": "xC2()",
+          "transitions": [
+            { "type": "external", "trigger": "y", "target": "C.out2" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "S",
+      "type": "state",
+      "submachine": "Hop.fsm",
+      "entry": "eS()",
+      "exit": "xS()",
+      "transitions": [
+        { "type": "external", "trigger": "again", "target": "S.e" }
+      ],
+      "points": [
+        { "name": "e", "type": "entryPoint" },
+        {
+          "name": "q",
+          "type": "exitPoint",
+          "transitions": [
+            { "type": "external", "action": "qToE()", "target": "S.e" }
+          ]
+        }
+      ]
+    }
+  ]
+}

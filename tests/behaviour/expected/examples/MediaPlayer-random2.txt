@@ -137,6 +137,7 @@ active: On Stopped
 trace MediaPlayer event eject eject
 trace MediaPlayer exit Stopped Stopped
 trace MediaPlayer transition Stopped#2 Stopped -> choice (eject)
+check MediaPlayer isTrayJammed true
 trace MediaPlayer transition choice1*#2 choice -> fault
 call MediaPlayer ampOff
 trace MediaPlayer exit On On
@@ -200,6 +201,7 @@ active: On Stopped
 trace MediaPlayer event eject eject
 trace MediaPlayer exit Stopped Stopped
 trace MediaPlayer transition Stopped#2 Stopped -> choice (eject)
+check MediaPlayer isTrayJammed false
 trace MediaPlayer transition choice1*#1 choice -> Stopped
 call MediaPlayer openTray
 trace MediaPlayer enter Stopped Stopped
@@ -286,6 +288,7 @@ active: On Stopped
 trace MediaPlayer event eject eject
 trace MediaPlayer exit Stopped Stopped
 trace MediaPlayer transition Stopped#2 Stopped -> choice (eject)
+check MediaPlayer isTrayJammed true
 trace MediaPlayer transition choice1*#2 choice -> fault
 call MediaPlayer ampOff
 trace MediaPlayer exit On On
@@ -308,6 +311,7 @@ active: On Stopped
 trace MediaPlayer event eject eject
 trace MediaPlayer exit Stopped Stopped
 trace MediaPlayer transition Stopped#2 Stopped -> choice (eject)
+check MediaPlayer isTrayJammed true
 trace MediaPlayer transition choice1*#2 choice -> fault
 call MediaPlayer ampOff
 trace MediaPlayer exit On On

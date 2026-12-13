@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "name": "Figure",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "initial": { "target": "S1" },
+      "elements": [
+        {
+          "name": "S1",
+          "type": "state",
+          "exit": "xS1()",
+          "points": [
+            {
+              "name": "x",
+              "type": "exitPoint",
+              "transitions": [
+                { "type": "external", "action": "t2()", "target": "T11.n" }
+              ]
+            }
+          ],
+          "initial": { "target": "S11" },
+          "elements": [
+            {
+              "name": "S11",
+              "type": "state",
+              "exit": "xS11()",
+              "transitions": [
+                { "type": "external", "trigger": "sig", "action": "t1()", "target": "S1.x" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "T1",
+          "type": "state",
+          "entry": "eT1()",
+          "initial": { "target": "T11" },
+          "elements": [
+            {
+              "name": "T11",
+              "type": "state",
+              "entry": "eT11()",
+              "points": [
+                {
+                  "name": "n",
+                  "type": "entryPoint",
+                  "transitions": [
+                    { "type": "local", "action": "t3()", "target": "T111" }
+                  ]
+                }
+              ],
+              "initial": { "target": "T111" },
+              "elements": [
+                { "name": "T111", "type": "state", "entry": "eT111()" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

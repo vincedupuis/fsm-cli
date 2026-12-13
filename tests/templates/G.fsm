@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "G",
+  "type": "behavioral",
+  "initial": { "target": "A" },
+  "elements": [
+    {
+      "name": "A",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "e", "guard": "a() && !(b() || del())", "target": "B" }
+      ]
+    },
+    { "name": "B", "type": "state" }
+  ]
+}

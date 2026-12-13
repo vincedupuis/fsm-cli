@@ -1,0 +1,13 @@
+> start
+trace Inner transition Inner.initial#1 initial -> O
+trace Inner enter O O
+trace Inner transition O.initial#1 initial -> A
+trace Inner enter A A
+active: O A
+> send e
+trace Inner event e e
+trace Inner exit A A
+trace Inner transition A#1 A -> A2 (e)
+call Inner inner
+trace Inner enter A2 A2
+active: O A2

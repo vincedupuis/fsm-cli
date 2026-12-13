@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "GuardedCompletion",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "guard": "ok()", "target": "T" }
+      ]
+    },
+    { "name": "T", "type": "state" }
+  ]
+}

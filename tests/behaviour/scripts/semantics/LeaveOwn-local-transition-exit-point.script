@@ -1,0 +1,10 @@
+# LeaveOwn, written by hand (tests/behaviour/expected/semantics/LeaveOwn-local-transition-exit-point.txt): a local
+# transition to its own exit point: the effect before the state is exited, an external one's after.
+# Calls enterC (since the previous check).
+start
+# Calls exitS, e1, exitC, e2, enterD (since the previous check); active then: D.
+send l
+# Calls enterC (since the previous check).
+send back
+# Calls exitS, exitC, e1, e2, enterD (since the previous check); active then: D.
+send x

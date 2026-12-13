@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Enclosing",
+  "type": "behavioral",
+  "initial": { "target": "C" },
+  "elements": [
+    {
+      "name": "C",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "e", "target": "Out" }
+      ],
+      "initial": { "target": "S" },
+      "elements": [
+        {
+          "name": "S",
+          "type": "state",
+          "defer": "e",
+          "transitions": [
+            { "type": "external", "trigger": "next", "target": "S2" }
+          ]
+        },
+        { "name": "S2", "type": "state" }
+      ]
+    },
+    { "name": "Out", "type": "state" }
+  ]
+}

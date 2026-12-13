@@ -1,0 +1,5 @@
+# Override, written by hand (tests/behaviour/expected/semantics/Override-deferred-event-taken-transition.txt): a
+# deferred event is taken by a transition of the deferring state that names it.
+start
+# Active then: T.
+send e

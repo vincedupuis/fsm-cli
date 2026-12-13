@@ -1,0 +1,496 @@
+> start
+trace EntryMachine transition EntryMachine.initial#1 initial -> A
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:
+> resume
+trace EntryMachine enter A A
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> send quit
+trace EntryMachine event quit quit
+active: A
+> stop
+trace EntryMachine exit A A
+active:

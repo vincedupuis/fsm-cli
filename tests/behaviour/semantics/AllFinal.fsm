@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "AllFinal",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "target": "Done" }
+      ],
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A" },
+          "elements": [
+            {
+              "name": "A",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "a", "target": "final1*" }
+              ]
+            },
+            { "name": "final1*", "type": "final" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "C" },
+          "elements": [
+            {
+              "name": "C",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "c", "target": "final2*" }
+              ]
+            },
+            { "name": "final2*", "type": "final" }
+          ]
+        }
+      ]
+    },
+    { "name": "Done", "type": "state", "entry": "done()" }
+  ]
+}

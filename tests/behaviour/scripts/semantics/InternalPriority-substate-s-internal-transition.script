@@ -1,0 +1,6 @@
+# InternalPriority, written by hand
+# (tests/behaviour/expected/semantics/InternalPriority-substate-s-internal-transition.txt): a substate's internal
+# transition has priority over its enclosing state's transition.
+start
+# Calls fx (since the previous check); active then: C A.
+send e

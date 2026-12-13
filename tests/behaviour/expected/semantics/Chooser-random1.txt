@@ -1,0 +1,454 @@
+> start
+trace Chooser transition Chooser.initial#1 initial -> X
+trace Chooser enter X X
+active: X
+> stop
+trace Chooser exit X X
+active:
+> resume
+trace Chooser enter X X
+active: X
+> stop
+trace Chooser exit X X
+active:
+> resume
+trace Chooser enter X X
+active: X
+> send e
+trace Chooser event e e
+check Chooser g false
+active: X
+> stop
+trace Chooser exit X X
+active:
+> resume
+trace Chooser enter X X
+active: X
+> send e
+trace Chooser event e e
+check Chooser g false
+active: X
+> send e
+trace Chooser event e e
+check Chooser g false
+active: X
+> send e
+trace Chooser event e e
+check Chooser g false
+active: X
+> set g true
+active: X
+> send e
+trace Chooser event e e
+check Chooser g true
+trace Chooser exit X X
+trace Chooser transition X#1 X -> Y (e)
+call Chooser subAct
+trace Chooser enter Y Y
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> set g false
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> set g false
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> set g true
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> set g true
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> set g false
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> set g true
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> set g true
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> set g true
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> set g true
+active: Y
+> set g false
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> set g true
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> send e
+trace Chooser event e e
+active: Y
+> stop
+trace Chooser exit Y Y
+active:
+> resume
+trace Chooser enter Y Y
+active: Y
+> stop
+trace Chooser exit Y Y
+active:

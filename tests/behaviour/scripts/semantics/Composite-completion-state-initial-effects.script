@@ -1,0 +1,20 @@
+# Composite, written by hand (tests/behaviour/expected/semantics/Composite-completion-state-initial-effects.txt):
+# completion of a composite state, initial effects, several triggers, invariant.
+set okP true
+# Calls boot (since the previous check).
+start
+# Calls enterP, initA, enterQ, okP (since the previous check); active then: P A Q Q1.
+send start
+send next
+send finishQ
+# Calls enterQ2, okP, okP, okP, canLeave (since the previous check); active then: P P_Final P_Final_2.
+send finishA
+set canLeave true
+# Calls exitP (since the previous check).
+send abort
+send go
+send finishA
+send next
+# Calls enterP, initA, enterQ, okP, okP, enterQ2, okP, okP, canLeave, exitP, done (since the previous check); active
+# then: Done.
+send finishQ

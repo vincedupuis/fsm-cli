@@ -1,0 +1,569 @@
+> start
+trace Any transition Any.initial#1 initial -> S
+trace Any enter S S
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send later
+trace Any event later later
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+trace Any event later later
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> advance 500
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> stop
+trace Any exit T T
+active:
+> resume
+trace Any enter T T
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> set never true
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> stop
+trace Any exit S S
+active:
+> resume
+trace Any enter S S
+active: S
+> send later
+trace Any event later later
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> advance 500
+active: T
+> advance 500
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> advance 1
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> set never false
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> set never true
+active: T
+> set never true
+active: T
+> stop
+trace Any exit T T
+active:
+> resume
+trace Any enter T T
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> send later
+trace Any event later later
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> set never false
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> advance 500
+active: T
+> advance 500
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> set never true
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> stop
+trace Any exit S S
+active:
+> resume
+trace Any enter S S
+active: S
+> stop
+trace Any exit S S
+active:
+> resume
+trace Any enter S S
+active: S
+> set never false
+active: S
+> stop
+trace Any exit S S
+active:
+> resume
+trace Any enter S S
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> advance 1000
+active: T
+> set never true
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> set never true
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> set never false
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> stop
+trace Any exit T T
+active:
+> resume
+trace Any enter T T
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> stop
+trace Any exit S S
+active:
+> resume
+trace Any enter S S
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> set never false
+active: T
+> set never false
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> advance 500
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> advance 1
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> advance 1000
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> set never true
+active: S
+> stop
+trace Any exit S S
+active:
+> resume
+trace Any enter S S
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> set never true
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> send later
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> set never true
+active: S
+> set never false
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> advance 1
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> advance 500
+active: T
+> stop
+trace Any exit T T
+active:
+> resume
+trace Any enter T T
+active: T
+> send other
+trace Any event other other
+trace Any exit T T
+trace Any transition T#1 T -> S (other)
+trace Any enter S S
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> advance 1000
+trace Any event S_after_1s S_after_1s
+check Any never false
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+active: T
+> stop
+trace Any exit T T
+active:

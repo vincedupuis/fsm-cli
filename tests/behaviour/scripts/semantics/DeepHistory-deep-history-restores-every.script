@@ -1,0 +1,7 @@
+# DeepHistory, written by hand (tests/behaviour/expected/semantics/DeepHistory-deep-history-restores-every.txt): deep
+# history restores every level.
+start
+send next
+send leave
+# Active then: C D D2.
+send back

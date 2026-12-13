@@ -3,13 +3,6 @@ trace Payment transition Payment.initial#1 initial -> Authorizing
 trace Payment enter Authorizing Authorizing
 call Payment requestAuthorization
 active: Authorizing
-> stop
-trace Payment exit Authorizing Authorizing
-active:
-> resume
-trace Payment enter Authorizing Authorizing
-call Payment requestAuthorization
-active: Authorizing
 > send cancel
 trace Payment event cancel cancel
 trace Payment exit Authorizing Authorizing
@@ -593,6 +586,9 @@ exitPoint Payment failed
 active:
 > send approved
 trace Payment event approved approved
+active:
+> send declined
+trace Payment event declined declined
 active:
 > stop
 active:

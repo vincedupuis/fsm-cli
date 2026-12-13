@@ -1,0 +1,875 @@
+> start
+trace DeepHistory transition DeepHistory.initial#1 initial -> C
+trace DeepHistory enter C C
+trace DeepHistory transition C.initial#1 initial -> D
+trace DeepHistory enter D D
+trace DeepHistory transition D.initial#1 initial -> D1
+trace DeepHistory enter D1 D1
+active: C D D1
+> send next
+trace DeepHistory event next next
+trace DeepHistory exit D1 D1
+trace DeepHistory transition D1#1 D1 -> D2 (next)
+trace DeepHistory enter D2 D2
+active: C D D2
+> send back
+trace DeepHistory event back back
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send next
+trace DeepHistory event next next
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send next
+trace DeepHistory event next next
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send next
+trace DeepHistory event next next
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send next
+trace DeepHistory event next next
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send back
+trace DeepHistory event back back
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send next
+trace DeepHistory event next next
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send next
+trace DeepHistory event next next
+active: Out
+> send leave
+trace DeepHistory event leave leave
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> send next
+trace DeepHistory event next next
+active: C D D2
+> send leave
+trace DeepHistory event leave leave
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+trace DeepHistory transition C#1 C -> Out (leave)
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> stop
+trace DeepHistory exit Out Out
+active:
+> resume
+trace DeepHistory enter Out Out
+active: Out
+> send back
+trace DeepHistory event back back
+trace DeepHistory exit Out Out
+trace DeepHistory transition Out#1 Out -> deepHistory (back)
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:
+> resume
+trace DeepHistory enter C C
+trace DeepHistory enter D D
+trace DeepHistory enter D2 D2
+active: C D D2
+> stop
+trace DeepHistory exit D2 D2
+trace DeepHistory exit D D
+trace DeepHistory exit C C
+active:

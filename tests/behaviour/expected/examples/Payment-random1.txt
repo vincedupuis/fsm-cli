@@ -1,23 +1,6 @@
-> start
-trace Payment transition Payment.initial#1 initial -> Authorizing
-trace Payment enter Authorizing Authorizing
-call Payment requestAuthorization
-active: Authorizing
-> send cancel
-trace Payment event cancel cancel
-trace Payment exit Authorizing Authorizing
-trace Payment transition Authorizing#3 Authorizing -> cancelled (cancel)
-exitPoint Payment cancelled
-active:
-> send approved
-trace Payment event approved approved
-active:
-> send approved
-trace Payment event approved approved
-active:
-> stop
-active:
-> resume
+> startAt retry
+trace Payment transition Payment.retry#1 retry -> Authorizing
+call Payment resetAttempt
 trace Payment enter Authorizing Authorizing
 call Payment requestAuthorization
 active: Authorizing
@@ -33,6 +16,15 @@ active:
 > send declined
 trace Payment event declined declined
 active:
+> send cancel
+trace Payment event cancel cancel
+active:
+> send declined
+trace Payment event declined declined
+active:
+> send declined
+trace Payment event declined declined
+active:
 > send approved
 trace Payment event approved approved
 active:
@@ -584,6 +576,9 @@ trace Payment enter Declined Declined
 trace Payment exit Declined Declined
 trace Payment transition Declined#1 Declined -> failed
 exitPoint Payment failed
+active:
+> send approved
+trace Payment event approved approved
 active:
 > stop
 active:

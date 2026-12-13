@@ -1,0 +1,6 @@
+# Twice, written by hand (tests/behaviour/expected/semantics/Twice-listed-twice.txt): a do activity listed twice in one
+# do is started, stopped and awaited once.
+# Working is entered: crunch starts once.
+start
+# crunch ends: Working has no other activity, so it completes: Working -> Done, without stopping crunch, which ended.
+done crunch

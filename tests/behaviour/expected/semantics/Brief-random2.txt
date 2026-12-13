@@ -1,0 +1,968 @@
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)
+> start
+trace Brief transition Brief.initial#1 initial -> Final
+trace Brief enter final1* Final
+finished Brief
+active: Final (finished)
+> stop
+trace Brief exit final1* Final
+active: (finished)

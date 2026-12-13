@@ -1,0 +1,5 @@
+# Explicit, written by hand (tests/behaviour/expected/semantics/Explicit-transition-into-one-region.txt): a transition
+# into one region of an orthogonal state enters its other regions by default.
+start
+# Calls enterP, enterX2, enterY (since the previous check); active then: P X2 Y.
+send go

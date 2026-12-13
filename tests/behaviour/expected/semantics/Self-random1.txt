@@ -1,0 +1,912 @@
+> start
+trace Self transition Self.initial#1 initial -> S
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send internal
+trace Self event internal internal
+trace Self transition S#2 S -> S (internal)
+call Self fx
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:
+> resume
+trace Self enter S S
+call Self in
+active: S
+> send self
+trace Self event self self
+call Self out
+trace Self exit S S
+trace Self transition S#1 S -> S (self)
+call Self fx
+trace Self enter S S
+call Self in
+active: S
+> stop
+call Self out
+trace Self exit S S
+active:

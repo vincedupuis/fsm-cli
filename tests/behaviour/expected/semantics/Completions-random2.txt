@@ -1,0 +1,948 @@
+> start
+trace Completions transition Completions.initial#1 initial -> Idle
+trace Completions enter Idle Idle
+active: Idle
+> send go
+trace Completions event go go
+trace Completions exit Idle Idle
+trace Completions transition Idle#1 Idle -> fork (go)
+call Completions sendX
+trace Completions transition fork1*#1 fork -> A1
+trace Completions transition fork1*#2 fork -> B1
+trace Completions enter P P
+trace Completions enter A1 A1
+trace Completions enter B1 B1
+trace Completions exit A1 A1
+trace Completions transition A1#1 A1 -> A2
+call Completions ca
+trace Completions enter A2 A2
+trace Completions exit B1 B1
+trace Completions transition B1#1 B1 -> B2
+call Completions cb
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send go
+trace Completions event go go
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send go
+trace Completions event go go
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send go
+trace Completions event go go
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send go
+trace Completions event go go
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send go
+trace Completions event go go
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send go
+trace Completions event go go
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:
+> resume
+trace Completions enter P P
+trace Completions enter A2 A2
+trace Completions enter B2 B2
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> send x
+trace Completions event x x
+trace Completions transition A2#1 A2 -> A2 (x)
+call Completions xa
+trace Completions transition B2#1 B2 -> B2 (x)
+call Completions xb
+active: P A2 B2
+> stop
+trace Completions exit A2 A2
+trace Completions exit B2 B2
+trace Completions exit P P
+active:

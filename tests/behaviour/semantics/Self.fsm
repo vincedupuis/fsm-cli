@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "Self",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "entry": "in()",
+      "exit": "out()",
+      "transitions": [
+        { "type": "external", "trigger": "self", "action": "fx()", "target": "S" },
+        { "type": "internal", "trigger": "internal", "action": "fx()" }
+      ]
+    }
+  ]
+}

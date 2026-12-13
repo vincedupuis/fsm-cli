@@ -1,0 +1,505 @@
+> start
+trace Acts transition Acts.initial#1 initial -> X
+trace Acts enter X X
+call Acts doIt
+active: X
+> stop
+trace Acts exit X X
+active:
+> resume
+trace Acts enter X X
+call Acts doIt
+active: X
+> send go
+trace Acts event go go
+trace Acts exit X X
+trace Acts transition X#1 X -> Y (go)
+call Acts act
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:
+> resume
+trace Acts enter Y Y
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> send go
+trace Acts event go go
+active: Y
+> stop
+trace Acts exit Y Y
+active:

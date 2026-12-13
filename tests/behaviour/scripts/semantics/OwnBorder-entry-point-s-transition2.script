@@ -1,0 +1,5 @@
+# OwnBorder, written by hand (tests/behaviour/expected/semantics/OwnBorder-entry-point-s-transition2.txt): an entry
+# point's transition to its state's exit point leaves the state at once: entry, effect, exit.
+start
+# Calls xOff, eC, pass, xC, eOff (since the previous check); active then: Off.
+send skip

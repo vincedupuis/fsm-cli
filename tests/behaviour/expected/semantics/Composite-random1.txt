@@ -1,0 +1,1023 @@
+> start
+trace Composite transition Composite.initial#1 initial -> Idle
+call Composite boot
+trace Composite enter Idle Idle
+active: Idle
+> send jump
+trace Composite event jump jump
+trace Composite exit Idle Idle
+trace Composite transition Idle#2 Idle -> deep (jump)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition P.deep#1 deep -> Q2
+call Composite viaDeep
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> stop
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+active: P A Q Q2
+> send jump
+trace Composite event jump jump
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> set okP true
+active: Idle
+> send jump
+trace Composite event jump jump
+trace Composite exit Idle Idle
+trace Composite transition Idle#2 Idle -> deep (jump)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition P.deep#1 deep -> Q2
+call Composite viaDeep
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP true
+active: P A Q Q2
+> send finishA
+trace Composite event finishA finishA
+trace Composite exit A A
+trace Composite transition A#1 A -> P_Final (finishA)
+trace Composite enter final1* P_Final
+check Composite okP true
+active: P P_Final Q Q2
+> set okP true
+active: P P_Final Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit final1* P_Final
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> send go
+trace Composite event go go
+trace Composite exit Idle Idle
+trace Composite transition Idle#1 Idle -> P (go, start)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite transition region2*.initial#1 initial -> Q
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite transition Q.initial#1 initial -> Q1
+trace Composite enter Q1 Q1
+check Composite okP true
+active: P A Q Q1
+> set okP false
+active: P A Q Q1
+> send next
+trace Composite event next next
+trace Composite exit Q1 Q1
+trace Composite transition Q1#1 Q1 -> Q2 (next)
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> send next
+trace Composite event next next
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> stop
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+active: P A Q Q2
+> set okP false
+active: P A Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> stop
+trace Composite exit Idle Idle
+active:
+> resume
+trace Composite enter Idle Idle
+active: Idle
+> send jump
+trace Composite event jump jump
+trace Composite exit Idle Idle
+trace Composite transition Idle#2 Idle -> deep (jump)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition P.deep#1 deep -> Q2
+call Composite viaDeep
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> set okP false
+active: Idle
+> send jump
+trace Composite event jump jump
+trace Composite exit Idle Idle
+trace Composite transition Idle#2 Idle -> deep (jump)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition P.deep#1 deep -> Q2
+call Composite viaDeep
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> send finishQ
+trace Composite event finishQ finishQ
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+trace Composite transition Q2#1 Q2 -> P_Final_2 (finishQ)
+trace Composite enter final2* P_Final_2
+check Composite okP false
+violation Composite invariant P
+active: P A P_Final_2
+> send finishA
+trace Composite event finishA finishA
+trace Composite exit A A
+trace Composite transition A#1 A -> P_Final (finishA)
+trace Composite enter final1* P_Final
+check Composite okP false
+violation Composite invariant P
+check Composite canLeave false
+active: P P_Final P_Final_2
+> send abort
+trace Composite event abort abort
+trace Composite exit final1* P_Final
+trace Composite exit final2* P_Final_2
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> send go
+trace Composite event go go
+trace Composite exit Idle Idle
+trace Composite transition Idle#1 Idle -> P (go, start)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite transition region2*.initial#1 initial -> Q
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite transition Q.initial#1 initial -> Q1
+trace Composite enter Q1 Q1
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q1
+> send next
+trace Composite event next next
+trace Composite exit Q1 Q1
+trace Composite transition Q1#1 Q1 -> Q2 (next)
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> stop
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+active: P A Q Q2
+> set okP true
+active: P A Q Q2
+> stop
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+active: P A Q Q2
+> stop
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+active: P A Q Q2
+> stop
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+active: P A Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> send start
+trace Composite event start start
+trace Composite exit Idle Idle
+trace Composite transition Idle#1 Idle -> P (go, start)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite transition region2*.initial#1 initial -> Q
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite transition Q.initial#1 initial -> Q1
+trace Composite enter Q1 Q1
+check Composite okP true
+active: P A Q Q1
+> set canLeave false
+active: P A Q Q1
+> send next
+trace Composite event next next
+trace Composite exit Q1 Q1
+trace Composite transition Q1#1 Q1 -> Q2 (next)
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP true
+active: P A Q Q2
+> send go
+trace Composite event go go
+check Composite okP true
+active: P A Q Q2
+> set okP true
+active: P A Q Q2
+> send go
+trace Composite event go go
+check Composite okP true
+active: P A Q Q2
+> set canLeave false
+active: P A Q Q2
+> stop
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+active: P A Q Q2
+> stop
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+active: P A Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> send jump
+trace Composite event jump jump
+trace Composite exit Idle Idle
+trace Composite transition Idle#2 Idle -> deep (jump)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition P.deep#1 deep -> Q2
+call Composite viaDeep
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP true
+active: P A Q Q2
+> stop
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+active: P A Q Q2
+> set okP false
+active: P A Q Q2
+> send finishA
+trace Composite event finishA finishA
+trace Composite exit A A
+trace Composite transition A#1 A -> P_Final (finishA)
+trace Composite enter final1* P_Final
+check Composite okP false
+violation Composite invariant P
+active: P P_Final Q Q2
+> set canLeave false
+active: P P_Final Q Q2
+> send finishA
+trace Composite event finishA finishA
+check Composite okP false
+violation Composite invariant P
+active: P P_Final Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit final1* P_Final
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> stop
+trace Composite exit Idle Idle
+active:
+> resume
+trace Composite enter Idle Idle
+active: Idle
+> set canLeave false
+active: Idle
+> set canLeave true
+active: Idle
+> send jump
+trace Composite event jump jump
+trace Composite exit Idle Idle
+trace Composite transition Idle#2 Idle -> deep (jump)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition P.deep#1 deep -> Q2
+call Composite viaDeep
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> stop
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+active: P A Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> stop
+trace Composite exit Idle Idle
+active:
+> resume
+trace Composite enter Idle Idle
+active: Idle
+> send start
+trace Composite event start start
+trace Composite exit Idle Idle
+trace Composite transition Idle#1 Idle -> P (go, start)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite transition region2*.initial#1 initial -> Q
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite transition Q.initial#1 initial -> Q1
+trace Composite enter Q1 Q1
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q1
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q1 Q1
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> send jump
+trace Composite event jump jump
+trace Composite exit Idle Idle
+trace Composite transition Idle#2 Idle -> deep (jump)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition P.deep#1 deep -> Q2
+call Composite viaDeep
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> stop
+trace Composite exit Idle Idle
+active:
+> resume
+trace Composite enter Idle Idle
+active: Idle
+> stop
+trace Composite exit Idle Idle
+active:
+> resume
+trace Composite enter Idle Idle
+active: Idle
+> stop
+trace Composite exit Idle Idle
+active:
+> resume
+trace Composite enter Idle Idle
+active: Idle
+> send jump
+trace Composite event jump jump
+trace Composite exit Idle Idle
+trace Composite transition Idle#2 Idle -> deep (jump)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition P.deep#1 deep -> Q2
+call Composite viaDeep
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> send finishA
+trace Composite event finishA finishA
+active: Idle
+> stop
+trace Composite exit Idle Idle
+active:
+> resume
+trace Composite enter Idle Idle
+active: Idle
+> send finishQ
+trace Composite event finishQ finishQ
+active: Idle
+> send jump
+trace Composite event jump jump
+trace Composite exit Idle Idle
+trace Composite transition Idle#2 Idle -> deep (jump)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition P.deep#1 deep -> Q2
+call Composite viaDeep
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> stop
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+active: P A Q Q2
+> set canLeave true
+active: P A Q Q2
+> set canLeave true
+active: P A Q Q2
+> set okP false
+active: P A Q Q2
+> stop
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+active: P A Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> send go
+trace Composite event go go
+trace Composite exit Idle Idle
+trace Composite transition Idle#1 Idle -> P (go, start)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite transition region2*.initial#1 initial -> Q
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite transition Q.initial#1 initial -> Q1
+trace Composite enter Q1 Q1
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q1
+> send start
+trace Composite event start start
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q1
+> send next
+trace Composite event next next
+trace Composite exit Q1 Q1
+trace Composite transition Q1#1 Q1 -> Q2 (next)
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> stop
+trace Composite exit Idle Idle
+active:
+> resume
+trace Composite enter Idle Idle
+active: Idle
+> send finishA
+trace Composite event finishA finishA
+active: Idle
+> send jump
+trace Composite event jump jump
+trace Composite exit Idle Idle
+trace Composite transition Idle#2 Idle -> deep (jump)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition P.deep#1 deep -> Q2
+call Composite viaDeep
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> send go
+trace Composite event go go
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> send jump
+trace Composite event jump jump
+trace Composite exit Idle Idle
+trace Composite transition Idle#2 Idle -> deep (jump)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition P.deep#1 deep -> Q2
+call Composite viaDeep
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> set okP false
+active: P A Q Q2
+> send finishA
+trace Composite event finishA finishA
+trace Composite exit A A
+trace Composite transition A#1 A -> P_Final (finishA)
+trace Composite enter final1* P_Final
+check Composite okP false
+violation Composite invariant P
+active: P P_Final Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit final1* P_Final
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> send start
+trace Composite event start start
+trace Composite exit Idle Idle
+trace Composite transition Idle#1 Idle -> P (go, start)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite transition region2*.initial#1 initial -> Q
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite transition Q.initial#1 initial -> Q1
+trace Composite enter Q1 Q1
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q1
+> stop
+trace Composite exit A A
+trace Composite exit Q1 Q1
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+active:
+> resume
+trace Composite enter P P
+call Composite enterP
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q1 Q1
+active: P A Q Q1
+> send next
+trace Composite event next next
+trace Composite exit Q1 Q1
+trace Composite transition Q1#1 Q1 -> Q2 (next)
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q2
+> send abort
+trace Composite event abort abort
+trace Composite exit A A
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#2 P -> Idle (abort)
+trace Composite enter Idle Idle
+active: Idle
+> send start
+trace Composite event start start
+trace Composite exit Idle Idle
+trace Composite transition Idle#1 Idle -> P (go, start)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite transition region2*.initial#1 initial -> Q
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite transition Q.initial#1 initial -> Q1
+trace Composite enter Q1 Q1
+check Composite okP false
+violation Composite invariant P
+active: P A Q Q1
+> set okP true
+active: P A Q Q1
+> send next
+trace Composite event next next
+trace Composite exit Q1 Q1
+trace Composite transition Q1#1 Q1 -> Q2 (next)
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP true
+active: P A Q Q2
+> send finishA
+trace Composite event finishA finishA
+trace Composite exit A A
+trace Composite transition A#1 A -> P_Final (finishA)
+trace Composite enter final1* P_Final
+check Composite okP true
+active: P P_Final Q Q2
+> send go
+trace Composite event go go
+check Composite okP true
+active: P P_Final Q Q2
+> send finishQ
+trace Composite event finishQ finishQ
+trace Composite exit Q2 Q2
+trace Composite exit Q Q
+trace Composite transition Q2#1 Q2 -> P_Final_2 (finishQ)
+trace Composite enter final2* P_Final_2
+check Composite okP true
+check Composite canLeave true
+trace Composite exit final1* P_Final
+trace Composite exit final2* P_Final_2
+call Composite exitP
+trace Composite exit P P
+trace Composite transition P#1 P -> Done
+trace Composite enter Done Done
+call Composite done
+active: Done
+> send finishA
+trace Composite event finishA finishA
+active: Done
+> stop
+trace Composite exit Done Done
+active:
+> resume
+trace Composite enter Done Done
+call Composite done
+active: Done
+> set okP true
+active: Done
+> send abort
+trace Composite event abort abort
+active: Done
+> send start
+trace Composite event start start
+active: Done
+> stop
+trace Composite exit Done Done
+active:
+> resume
+trace Composite enter Done Done
+call Composite done
+active: Done
+> stop
+trace Composite exit Done Done
+active:
+> resume
+trace Composite enter Done Done
+call Composite done
+active: Done
+> send jump
+trace Composite event jump jump
+active: Done
+> send start
+trace Composite event start start
+active: Done
+> stop
+trace Composite exit Done Done
+active:
+> resume
+trace Composite enter Done Done
+call Composite done
+active: Done
+> send abort
+trace Composite event abort abort
+active: Done
+> send finishQ
+trace Composite event finishQ finishQ
+active: Done
+> send finishQ
+trace Composite event finishQ finishQ
+active: Done
+> set canLeave true
+active: Done
+> send start
+trace Composite event start start
+active: Done
+> send next
+trace Composite event next next
+active: Done
+> send start
+trace Composite event start start
+active: Done
+> send go
+trace Composite event go go
+active: Done
+> send jump
+trace Composite event jump jump
+active: Done
+> send finishA
+trace Composite event finishA finishA
+active: Done
+> send abort
+trace Composite event abort abort
+active: Done
+> send finishQ
+trace Composite event finishQ finishQ
+active: Done
+> stop
+trace Composite exit Done Done
+active:

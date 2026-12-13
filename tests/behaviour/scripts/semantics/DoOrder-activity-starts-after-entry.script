@@ -1,0 +1,6 @@
+# DoOrder, written by hand (tests/behaviour/expected/semantics/DoOrder-activity-starts-after-entry.txt): a do activity
+# starts after its entry behavior, and is aborted before its exit behavior.
+# Calls enter, startWork (since the previous check).
+start
+# Calls stopWork, leave (since the previous check).
+send e

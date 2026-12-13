@@ -1,0 +1,627 @@
+> start
+trace Session transition Session.initial#1 initial -> Idle
+trace Session enter Idle Idle
+active: Idle
+> send open
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 500
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> stop
+trace Session exit Busy Busy
+active:
+> resume
+trace Session enter Busy Busy
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 500
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 500
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> stop
+trace Session exit Busy Busy
+active:
+> resume
+trace Session enter Busy Busy
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 500
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+active: Busy
+> stop
+trace Session exit Busy Busy
+active:
+> resume
+trace Session enter Busy Busy
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> stop
+trace Session exit Busy Busy
+active:
+> resume
+trace Session enter Busy Busy
+active: Busy
+> advance 500
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 500
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 500
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+active: Busy
+> advance 1
+active: Busy
+> advance 500
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1
+active: Busy
+> advance 500
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> stop
+trace Session exit Busy Busy
+active:
+> resume
+trace Session enter Busy Busy
+active: Busy
+> stop
+trace Session exit Busy Busy
+active:
+> resume
+trace Session enter Busy Busy
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 500
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+trace Session event open open
+active: Busy
+> advance 1000
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 500
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 500
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 500
+trace Session event Busy_after_1s Busy_after_1s
+trace Session exit Busy Busy
+trace Session transition Busy#1 Busy -> Cooling (after(1s))
+trace Session enter Cooling Cooling
+trace Session exit Cooling Cooling
+trace Session transition Cooling#1 Cooling -> Idle
+trace Session enter Idle Idle
+trace Session event open open
+trace Session exit Idle Idle
+trace Session transition Idle#1 Idle -> Busy (open)
+trace Session enter Busy Busy
+trace Session event open open
+trace Session event open open
+trace Session event open open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> stop
+trace Session exit Busy Busy
+active:
+> resume
+trace Session enter Busy Busy
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 1
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> advance 500
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> send open
+trace Session event open open
+active: Busy
+> stop
+trace Session exit Busy Busy
+active:

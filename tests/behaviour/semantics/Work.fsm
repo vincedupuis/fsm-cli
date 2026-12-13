@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Work",
+  "type": "behavioral",
+  "initial": { "target": "Working" },
+  "elements": [
+    {
+      "name": "Working",
+      "type": "state",
+      "do": "crunch()",
+      "transitions": [
+        { "type": "external", "target": "Done" }
+      ]
+    },
+    { "name": "Done", "type": "state" }
+  ]
+}

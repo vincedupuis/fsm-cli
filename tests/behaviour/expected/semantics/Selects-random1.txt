@@ -1,0 +1,639 @@
+> start
+trace Selects transition Selects.initial#1 initial -> S1
+trace Selects enter S1 S1
+active: S1
+> stop
+trace Selects exit S1 S1
+active:
+> resume
+trace Selects enter S1 S1
+active: S1
+> stop
+trace Selects exit S1 S1
+active:
+> resume
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> set ok false
+active: S2
+> set ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> set late false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> advance 1000
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> stop
+trace Selects exit S2 S2
+active:
+> resume
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> set late false
+active: S2
+> advance 500
+active: S2
+> stop
+trace Selects exit S2 S2
+active:
+> resume
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> stop
+trace Selects exit S1 S1
+active:
+> resume
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> set ok false
+active: S2
+> stop
+trace Selects exit S2 S2
+active:
+> resume
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send go
+trace Selects event go go
+violation Selects precondition go
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> set late false
+active: S1
+> stop
+trace Selects exit S1 S1
+active:
+> resume
+trace Selects enter S1 S1
+active: S1
+> stop
+trace Selects exit S1 S1
+active:
+> resume
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> set late true
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> set ok false
+active: S2
+> stop
+trace Selects exit S2 S2
+active:
+> resume
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send go
+trace Selects event go go
+violation Selects precondition go
+active: S2
+> send go
+trace Selects event go go
+violation Selects precondition go
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> set ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> set ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> stop
+trace Selects exit S1 S1
+active:
+> resume
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> set late true
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send go
+trace Selects event go go
+violation Selects precondition go
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> stop
+trace Selects exit S2 S2
+active:
+> resume
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> advance 500
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> advance 1
+active: S1
+> stop
+trace Selects exit S1 S1
+active:
+> resume
+trace Selects enter S1 S1
+active: S1
+> send back
+trace Selects event back back
+violation Selects precondition back
+active: S1
+> stop
+trace Selects exit S1 S1
+active:
+> resume
+trace Selects enter S1 S1
+active: S1
+> set ok false
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> set late true
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send go
+trace Selects event go go
+violation Selects precondition go
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> stop
+trace Selects exit S1 S1
+active:
+> resume
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> set ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> set late true
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> set ok true
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok true
+trace Selects exit S2 S2
+trace Selects transition S2#2 S2 -> S3
+trace Selects enter S3 S3
+active: S3
+> send back
+trace Selects event back back
+violation Selects precondition back
+active: S3
+> stop
+trace Selects exit S3 S3
+active:
+> resume
+trace Selects enter S3 S3
+active: S3
+> send back
+trace Selects event back back
+violation Selects precondition back
+active: S3
+> send back
+trace Selects event back back
+violation Selects precondition back
+active: S3
+> send go
+trace Selects event go go
+violation Selects precondition go
+active: S3
+> send back
+trace Selects event back back
+violation Selects precondition back
+active: S3
+> stop
+trace Selects exit S3 S3
+active:
+> resume
+trace Selects enter S3 S3
+active: S3
+> send back
+trace Selects event back back
+violation Selects precondition back
+active: S3
+> send back
+trace Selects event back back
+violation Selects precondition back
+active: S3
+> stop
+trace Selects exit S3 S3
+active:
+> resume
+trace Selects enter S3 S3
+active: S3
+> set ok true
+active: S3
+> set late true
+active: S3
+> send back
+trace Selects event back back
+violation Selects precondition back
+active: S3
+> send go
+trace Selects event go go
+violation Selects precondition go
+active: S3
+> send go
+trace Selects event go go
+violation Selects precondition go
+active: S3
+> set late true
+active: S3
+> set ok true
+active: S3
+> stop
+trace Selects exit S3 S3
+active:

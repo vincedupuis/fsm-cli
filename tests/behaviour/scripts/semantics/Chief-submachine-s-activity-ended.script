@@ -1,0 +1,6 @@
+# Chief, written by hand (tests/behaviour/expected/semantics/Chief-submachine-s-activity-ended.txt): a submachine's do
+# activity is ended through its parent, named by the submachine states leading to it.
+# Calls R.P.startWork (since the previous check).
+start
+# Calls nothing (since the previous check): work has ended, so it isn't stopped; active then: End.
+done R.P.work

@@ -10,24 +10,17 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> stop
-trace DoorProtocol exit Closed Closed
-active:
-> resume
-trace DoorProtocol enter Closed Closed
-active: Closed
-> send open
-trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > stop
@@ -38,6 +31,18 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> stop
+trace DoorProtocol exit Closed Closed
+active:
+> resume
+trace DoorProtocol enter Closed Closed
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > set isUnlocked true
@@ -50,6 +55,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -62,6 +68,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -80,6 +87,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -92,6 +100,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -118,6 +127,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -140,6 +150,7 @@ active: Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -152,6 +163,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -176,6 +188,7 @@ active: Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send close
@@ -184,6 +197,7 @@ violation DoorProtocol precondition close
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > stop
@@ -198,86 +212,103 @@ active: Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> set isUnlocked false
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send close
-trace DoorProtocol event close close
-violation DoorProtocol precondition close
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send close
-trace DoorProtocol event close close
-violation DoorProtocol precondition close
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send close
-trace DoorProtocol event close close
-violation DoorProtocol precondition close
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send open
-trace DoorProtocol event open open
-violation DoorProtocol precondition Closed -> Opened (open)
-active: Closed
-> send open
-trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > set isUnlocked false
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send close
+trace DoorProtocol event close close
+violation DoorProtocol precondition close
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send close
+trace DoorProtocol event close close
+violation DoorProtocol precondition close
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send close
+trace DoorProtocol event close close
+violation DoorProtocol precondition close
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
+violation DoorProtocol precondition Closed -> Opened (open)
+active: Closed
+> set isUnlocked false
+active: Closed
+> send open
+trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > stop
@@ -288,6 +319,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send close
@@ -302,6 +334,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > stop
@@ -340,6 +373,7 @@ violation DoorProtocol precondition close
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -352,6 +386,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -364,6 +399,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -376,6 +412,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -396,50 +433,61 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > set isUnlocked false
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > set isUnlocked true
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -452,6 +500,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -470,6 +519,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -488,6 +538,7 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened
@@ -508,14 +559,17 @@ trace DoorProtocol enter Closed Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > stop
@@ -528,6 +582,7 @@ active: Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked false
 violation DoorProtocol precondition Closed -> Opened (open)
 active: Closed
 > stop
@@ -540,6 +595,7 @@ active: Closed
 active: Closed
 > send open
 trace DoorProtocol event open open
+check DoorProtocol isUnlocked true
 trace DoorProtocol exit Closed Closed
 trace DoorProtocol transition Closed#1 Closed -> Opened (open)
 trace DoorProtocol enter Opened Opened

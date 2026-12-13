@@ -1,0 +1,749 @@
+> start
+trace Door transition Door.initial#1 initial -> Closed
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> set isUnlocked true
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked true
+trace Door exit Closed Closed
+trace Door transition Closed#1 Closed -> Open (open)
+trace Door enter Open Open
+check Door isOpen false
+violation Door postcondition Closed -> Open (open)
+active: Open
+> send close
+trace Door event close close
+trace Door exit Open Open
+trace Door transition Open#1 Open -> Closed (close)
+trace Door enter Closed Closed
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> set isUnlocked true
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked true
+trace Door exit Closed Closed
+trace Door transition Closed#1 Closed -> Open (open)
+trace Door enter Open Open
+check Door isOpen false
+violation Door postcondition Closed -> Open (open)
+active: Open
+> set isUnlocked true
+active: Open
+> send close
+trace Door event close close
+trace Door exit Open Open
+trace Door transition Open#1 Open -> Closed (close)
+trace Door enter Closed Closed
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked true
+trace Door exit Closed Closed
+trace Door transition Closed#1 Closed -> Open (open)
+trace Door enter Open Open
+check Door isOpen false
+violation Door postcondition Closed -> Open (open)
+active: Open
+> set isUnlocked false
+active: Open
+> stop
+trace Door exit Open Open
+active:
+> resume
+trace Door enter Open Open
+active: Open
+> stop
+trace Door exit Open Open
+active:
+> resume
+trace Door enter Open Open
+active: Open
+> send close
+trace Door event close close
+trace Door exit Open Open
+trace Door transition Open#1 Open -> Closed (close)
+trace Door enter Closed Closed
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> set isOpen false
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> set isUnlocked false
+active: Closed
+> send close
+trace Door event close close
+violation Door precondition close
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> set isUnlocked false
+active: Closed
+> set isUnlocked false
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send close
+trace Door event close close
+violation Door precondition close
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> set isUnlocked false
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send close
+trace Door event close close
+violation Door precondition close
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send close
+trace Door event close close
+violation Door precondition close
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> set isOpen false
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> set isOpen true
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:
+> resume
+trace Door enter Closed Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> set isUnlocked false
+active: Closed
+> set isUnlocked true
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked true
+trace Door exit Closed Closed
+trace Door transition Closed#1 Closed -> Open (open)
+trace Door enter Open Open
+check Door isOpen true
+active: Open
+> send close
+trace Door event close close
+trace Door exit Open Open
+trace Door transition Open#1 Open -> Closed (close)
+trace Door enter Closed Closed
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> set isOpen false
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked true
+trace Door exit Closed Closed
+trace Door transition Closed#1 Closed -> Open (open)
+trace Door enter Open Open
+check Door isOpen false
+violation Door postcondition Closed -> Open (open)
+active: Open
+> send close
+trace Door event close close
+trace Door exit Open Open
+trace Door transition Open#1 Open -> Closed (close)
+trace Door enter Closed Closed
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked true
+trace Door exit Closed Closed
+trace Door transition Closed#1 Closed -> Open (open)
+trace Door enter Open Open
+check Door isOpen false
+violation Door postcondition Closed -> Open (open)
+active: Open
+> send close
+trace Door event close close
+trace Door exit Open Open
+trace Door transition Open#1 Open -> Closed (close)
+trace Door enter Closed Closed
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked true
+trace Door exit Closed Closed
+trace Door transition Closed#1 Closed -> Open (open)
+trace Door enter Open Open
+check Door isOpen false
+violation Door postcondition Closed -> Open (open)
+active: Open
+> stop
+trace Door exit Open Open
+active:
+> resume
+trace Door enter Open Open
+active: Open
+> send open
+trace Door event open open
+violation Door precondition open
+active: Open
+> set isClosed false
+active: Open
+> send close
+trace Door event close close
+trace Door exit Open Open
+trace Door transition Open#1 Open -> Closed (close)
+trace Door enter Closed Closed
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send close
+trace Door event close close
+violation Door precondition close
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked true
+trace Door exit Closed Closed
+trace Door transition Closed#1 Closed -> Open (open)
+trace Door enter Open Open
+check Door isOpen false
+violation Door postcondition Closed -> Open (open)
+active: Open
+> stop
+trace Door exit Open Open
+active:
+> resume
+trace Door enter Open Open
+active: Open
+> set isUnlocked false
+active: Open
+> set isOpen true
+active: Open
+> send close
+trace Door event close close
+trace Door exit Open Open
+trace Door transition Open#1 Open -> Closed (close)
+trace Door enter Closed Closed
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> send open
+trace Door event open open
+check Door isUnlocked false
+violation Door precondition Closed -> Open (open)
+check Door isClosed false
+violation Door invariant Closed
+active: Closed
+> stop
+trace Door exit Closed Closed
+active:

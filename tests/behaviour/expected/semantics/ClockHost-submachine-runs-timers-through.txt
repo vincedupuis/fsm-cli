@@ -1,0 +1,49 @@
+> start
+trace ClockHost transition ClockHost.initial#1 initial -> Idle
+trace ClockHost enter Idle Idle
+active: Idle
+> send go
+trace ClockHost event go go
+trace ClockHost exit Idle Idle
+trace ClockHost transition Idle#1 Idle -> Run (go)
+trace ClockHost enter Run Run
+trace ClockHost.Run transition Clocked.initial#1 initial -> Waiting
+trace ClockHost.Run enter Waiting Waiting
+call ClockHost.Run waiting
+active: Run
+> pending
+pending 250
+active: Run
+> advance 250
+trace ClockHost.Run event Waiting_after_250ms Waiting_after_250ms
+trace ClockHost.Run exit Waiting Waiting
+trace ClockHost.Run transition Waiting#1 Waiting -> Rung (after(250ms))
+trace ClockHost.Run enter Rung Rung
+call ClockHost.Run rung
+active: Run
+> send halt
+trace ClockHost event halt halt
+trace ClockHost.Run exit Rung Rung
+trace ClockHost exit Run Run
+trace ClockHost transition Run#1 Run -> Idle (halt)
+trace ClockHost enter Idle Idle
+active: Idle
+> send go
+trace ClockHost event go go
+trace ClockHost exit Idle Idle
+trace ClockHost transition Idle#1 Idle -> Run (go)
+trace ClockHost enter Run Run
+trace ClockHost.Run transition Clocked.initial#1 initial -> Waiting
+trace ClockHost.Run enter Waiting Waiting
+call ClockHost.Run waiting
+active: Run
+> send halt
+trace ClockHost event halt halt
+trace ClockHost.Run exit Waiting Waiting
+trace ClockHost exit Run Run
+trace ClockHost transition Run#1 Run -> Idle (halt)
+trace ClockHost enter Idle Idle
+active: Idle
+> pending
+pending
+active: Idle

@@ -1,0 +1,33 @@
+> start
+trace Traced transition Traced.initial#1 initial -> S
+trace Traced enter S S
+active: S
+> send e
+trace Traced event e e
+check Traced g false
+check Traced g false
+trace Traced exit S S
+trace Traced transition S#1 S -> junction (e)
+trace Traced transition junction1*#2 junction -> Y
+trace Traced enter Y Y
+active: Y
+> send back
+trace Traced event back back
+trace Traced exit Y Y
+trace Traced transition Y#1 Y -> S (back)
+trace Traced enter S S
+active: S
+> set g true
+active: S
+> set h true
+active: S
+> send e
+trace Traced event e e
+check Traced g true
+trace Traced exit S S
+trace Traced transition S#1 S -> junction (e)
+trace Traced transition junction1*#1 junction -> choice
+check Traced h true
+trace Traced transition choice1*#1 choice -> X
+trace Traced enter X X
+active: X

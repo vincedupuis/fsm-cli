@@ -1,0 +1,5 @@
+# Ordered, written by hand (tests/behaviour/expected/semantics/Ordered-one-event-orthogonal-regions.txt): one event in
+# orthogonal regions: a transition leaving its own composite state fires in region order too.
+start
+# Calls xQ, q, eQ, xB, b (since the previous check); active then: P Q Q1 B2.
+send e

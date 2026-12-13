@@ -1,0 +1,8 @@
+# NoElse, written by hand (tests/behaviour/expected/semantics/NoElse-junction-whose-guards-all.txt): a junction whose
+# guards are all false, without [else], does not fire.
+start
+# Calls c (since the previous check); active then: S.
+send e
+set c true
+# Calls c, leaveS (since the previous check); active then: X.
+send e

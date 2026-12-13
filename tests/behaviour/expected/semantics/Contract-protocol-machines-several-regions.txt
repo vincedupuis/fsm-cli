@@ -1,0 +1,18 @@
+> start
+trace Contract transition Contract.initial#1 initial -> P
+trace Contract enter P P
+trace Contract transition region1*.initial#1 initial -> A
+trace Contract enter A A
+trace Contract transition region2*.initial#1 initial -> B
+trace Contract enter B B
+active: P A B
+> send e
+trace Contract event e e
+trace Contract exit A A
+trace Contract transition A#1 A -> A2 (e)
+trace Contract enter A2 A2
+active: P A2 B
+> send e
+trace Contract event e e
+violation Contract precondition e
+active: P A2 B

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "NoElse",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "exit": "leaveS()",
+      "transitions": [
+        { "type": "external", "trigger": "e", "target": "junction1*" }
+      ]
+    },
+    { "name": "X", "type": "state" },
+    {
+      "name": "junction1*",
+      "type": "junction",
+      "transitions": [
+        { "type": "external", "guard": "c()", "target": "X" }
+      ]
+    }
+  ]
+}

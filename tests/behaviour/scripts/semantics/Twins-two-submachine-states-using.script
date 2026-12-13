@@ -1,0 +1,7 @@
+# Twins, written by hand (tests/behaviour/expected/semantics/Twins-two-submachine-states-using.txt): two submachine
+# states using the same machine are two instances, each with its own behaviors.
+start
+send n
+send next
+# Calls A.enterX, A.enterY, B.enterX, B.enterY (since the previous check).
+send n

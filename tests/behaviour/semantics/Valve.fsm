@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "Valve",
+  "type": "protocol",
+  "context": "Valve",
+  "initial": { "target": "Closed" },
+  "elements": [
+    {
+      "name": "Closed",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "open", "target": "choice1*" }
+      ]
+    },
+    {
+      "name": "Wide",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "close", "target": "Closed" }
+      ]
+    },
+    {
+      "name": "Ajar",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "close", "target": "Closed" }
+      ]
+    },
+    {
+      "name": "choice1*",
+      "type": "choice",
+      "transitions": [
+        { "type": "external", "precondition": "isWide()", "postcondition": "isOpen()", "target": "Wide" },
+        { "type": "external", "precondition": "else", "target": "Ajar" }
+      ]
+    }
+  ]
+}

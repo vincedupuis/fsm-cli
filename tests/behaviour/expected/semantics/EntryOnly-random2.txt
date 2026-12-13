@@ -1,0 +1,289 @@
+> startAt in
+trace EntryOnly transition EntryOnly.in#1 in -> A
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:
+> resume
+trace EntryOnly enter A A
+active: A
+> stop
+trace EntryOnly exit A A
+active:

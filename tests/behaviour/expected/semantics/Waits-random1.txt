@@ -1,0 +1,617 @@
+> start
+trace Waits transition Waits.initial#1 initial -> C
+trace Waits enter C C
+start Waits work
+trace Waits transition C.initial#1 initial -> C1
+trace Waits enter C1 C1
+active: C C1
+> send fin
+trace Waits event fin fin
+trace Waits exit C1 C1
+trace Waits transition C1#1 C1 -> Final (fin)
+trace Waits enter final1* Final
+active: C Final
+> send fin
+trace Waits event fin fin
+active: C Final
+> done work
+trace Waits exit final1* Final
+trace Waits exit C C
+trace Waits transition C#1 C -> D
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> send fin
+trace Waits event fin fin
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> stop
+trace Waits.S exit final1* Final
+stop Waits work2
+trace Waits exit S S
+active:
+> resume
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send fin
+trace Waits event fin fin
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send fin
+trace Waits event fin fin
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> stop
+trace Waits.S exit final1* Final
+stop Waits work2
+trace Waits exit S S
+active:
+> resume
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send fin
+trace Waits event fin fin
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> send toS
+trace Waits event toS toS
+trace Waits exit D D
+trace Waits transition D#1 D -> S (toS)
+trace Waits enter S S
+start Waits work2
+trace Waits.S transition Brief.initial#1 initial -> Final
+trace Waits.S enter final1* Final
+active: S
+> send toS
+trace Waits event toS toS
+active: S
+> done work2
+trace Waits.S exit final1* Final
+trace Waits exit S S
+trace Waits transition S#1 S -> D
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:
+> resume
+trace Waits enter D D
+active: D
+> stop
+trace Waits exit D D
+active:

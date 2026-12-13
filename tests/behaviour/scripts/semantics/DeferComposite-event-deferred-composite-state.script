@@ -1,0 +1,9 @@
+# DeferComposite, written by hand
+# (tests/behaviour/expected/semantics/DeferComposite-event-deferred-composite-state.txt): an event deferred by a
+# composite state stays deferred while it is active.
+start
+send e
+# Active then: C A2.
+send n
+# Active then: Done.
+send leave

@@ -1,0 +1,11 @@
+# JunctionGuards, written by hand (tests/behaviour/expected/semantics/JunctionGuards-several-true-guards-junction.txt):
+# several true guards on a junction: the first true branch in file order, else last.
+set g1 true
+set g2 true
+start
+# Active then: X.
+send e
+send back
+set g1 false
+# Active then: Y.
+send e

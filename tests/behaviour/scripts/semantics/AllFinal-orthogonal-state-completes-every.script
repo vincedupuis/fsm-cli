@@ -1,0 +1,7 @@
+# AllFinal, written by hand (tests/behaviour/expected/semantics/AllFinal-orthogonal-state-completes-every.txt): an
+# orthogonal state completes when every region has reached its final state.
+start
+# Calls nothing (since the previous check).
+send a
+# Calls done (since the previous check); active then: Done.
+send c

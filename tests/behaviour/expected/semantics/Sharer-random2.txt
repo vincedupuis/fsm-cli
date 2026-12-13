@@ -1,0 +1,1099 @@
+> start
+trace Sharer transition Sharer.initial#1 initial -> P
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> set g false
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g false
+call Sharer xB1
+trace Sharer exit B1 B1
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> set g true
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send back
+trace Sharer event back back
+trace Sharer exit Out Out
+trace Sharer transition Out#1 Out -> P (back)
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send e
+trace Sharer event e e
+active: Out
+> stop
+trace Sharer exit Out Out
+active:
+> resume
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send back
+trace Sharer event back back
+trace Sharer exit Out Out
+trace Sharer transition Out#1 Out -> P (back)
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send back
+trace Sharer event back back
+trace Sharer exit Out Out
+trace Sharer transition Out#1 Out -> P (back)
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> set g false
+active: P A B1
+> set g false
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g false
+call Sharer xB1
+trace Sharer exit B1 B1
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> set g true
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> stop
+trace Sharer exit Out Out
+active:
+> resume
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send e
+trace Sharer event e e
+active: Out
+> send back
+trace Sharer event back back
+trace Sharer exit Out Out
+trace Sharer transition Out#1 Out -> P (back)
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> stop
+trace Sharer exit Out Out
+active:
+> resume
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send back
+trace Sharer event back back
+trace Sharer exit Out Out
+trace Sharer transition Out#1 Out -> P (back)
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send back
+trace Sharer event back back
+trace Sharer exit Out Out
+trace Sharer transition Out#1 Out -> P (back)
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> send back
+trace Sharer event back back
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send back
+trace Sharer event back back
+trace Sharer exit Out Out
+trace Sharer transition Out#1 Out -> P (back)
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send back
+trace Sharer event back back
+trace Sharer exit Out Out
+trace Sharer transition Out#1 Out -> P (back)
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> stop
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B1 B1
+active: P A B1
+> stop
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B1 B1
+active: P A B1
+> set g false
+active: P A B1
+> send back
+trace Sharer event back back
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g false
+call Sharer xB1
+trace Sharer exit B1 B1
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> set g true
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send back
+trace Sharer event back back
+trace Sharer exit Out Out
+trace Sharer transition Out#1 Out -> P (back)
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> send back
+trace Sharer event back back
+active: P A B1
+> stop
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B1 B1
+active: P A B1
+> set g false
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g false
+call Sharer xB1
+trace Sharer exit B1 B1
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> set g false
+active: P A B2
+> send back
+trace Sharer event back back
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send back
+trace Sharer event back back
+active: P A B2
+> send back
+trace Sharer event back back
+active: P A B2
+> set g false
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> set g false
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> set g false
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send back
+trace Sharer event back back
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g false
+trace Sharer exit B2 B2
+trace Sharer transition P#2 P -> B2 (e)
+call Sharer loc
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> set g true
+active: P A B2
+> stop
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B2 B2
+call Sharer eB2
+active: P A B2
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+trace Sharer exit B2 B2
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send back
+trace Sharer event back back
+trace Sharer exit Out Out
+trace Sharer transition Out#1 Out -> P (back)
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> stop
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+active:
+> resume
+trace Sharer enter P P
+trace Sharer enter A A
+trace Sharer enter B1 B1
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> stop
+trace Sharer exit Out Out
+active:
+> resume
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send back
+trace Sharer event back back
+trace Sharer exit Out Out
+trace Sharer transition Out#1 Out -> P (back)
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> send back
+trace Sharer event back back
+trace Sharer exit Out Out
+trace Sharer transition Out#1 Out -> P (back)
+trace Sharer enter P P
+trace Sharer transition region1*.initial#1 initial -> A
+trace Sharer enter A A
+trace Sharer transition region2*.initial#1 initial -> B1
+trace Sharer enter B1 B1
+active: P A B1
+> send e
+trace Sharer event e e
+check Sharer g true
+call Sharer xA
+trace Sharer exit A A
+call Sharer xB1
+trace Sharer exit B1 B1
+call Sharer xP
+trace Sharer exit P P
+trace Sharer transition P#1 P -> Out (e)
+call Sharer leave
+trace Sharer enter Out Out
+call Sharer eOut
+active: Out
+> stop
+trace Sharer exit Out Out
+active:

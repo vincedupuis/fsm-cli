@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "name": "Both",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "exit": "exitS()",
+      "points": [
+        {
+          "name": "out",
+          "type": "exitPoint",
+          "transitions": [
+            { "type": "external", "target": "Done" }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A1" },
+          "elements": [
+            {
+              "name": "A1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "a", "target": "A2" }
+              ]
+            },
+            {
+              "name": "A2",
+              "type": "state",
+              "exit": "leaveA2()",
+              "transitions": [
+                { "type": "external", "action": "fromA()", "target": "S.out" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "B1" },
+          "elements": [
+            {
+              "name": "B1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "b", "target": "B2" }
+              ]
+            },
+            {
+              "name": "B2",
+              "type": "state",
+              "exit": "leaveB2()",
+              "transitions": [
+                { "type": "external", "action": "fromB()", "target": "S.out" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    { "name": "Done", "type": "state" }
+  ]
+}

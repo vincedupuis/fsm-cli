@@ -1,0 +1,696 @@
+> start
+trace Pinged transition Pinged.initial#1 initial -> Idle
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> send ping
+trace Pinged event ping ping
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> send ping
+trace Pinged event ping ping
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> send close
+trace Pinged event close close
+violation Pinged precondition close
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send close
+trace Pinged event close close
+violation Pinged precondition close
+active: Idle
+> send ping
+trace Pinged event ping ping
+active: Idle
+> send ping
+trace Pinged event ping ping
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send ping
+trace Pinged event ping ping
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send ping
+trace Pinged event ping ping
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send ping
+trace Pinged event ping ping
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+trace Pinged event ping ping
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send close
+trace Pinged event close close
+violation Pinged precondition close
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send ping
+trace Pinged event ping ping
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> stop
+trace Pinged exit Idle Idle
+active:
+> resume
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> send open
+trace Pinged event open open
+violation Pinged precondition open
+active: Busy
+> send close
+trace Pinged event close close
+trace Pinged exit Busy Busy
+trace Pinged transition Busy#1 Busy -> Idle (close)
+trace Pinged enter Idle Idle
+active: Idle
+> send open
+trace Pinged event open open
+trace Pinged exit Idle Idle
+trace Pinged transition Idle#1 Idle -> Busy (open)
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:
+> resume
+trace Pinged enter Busy Busy
+active: Busy
+> stop
+trace Pinged exit Busy Busy
+active:

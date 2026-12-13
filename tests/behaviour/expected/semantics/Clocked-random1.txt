@@ -1,0 +1,161 @@
+> start
+trace Clocked transition Clocked.initial#1 initial -> Waiting
+trace Clocked enter Waiting Waiting
+call Clocked waiting
+active: Waiting
+> advance 250
+trace Clocked event Waiting_after_250ms Waiting_after_250ms
+trace Clocked exit Waiting Waiting
+trace Clocked transition Waiting#1 Waiting -> Rung (after(250ms))
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> advance 1
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:
+> resume
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> advance 250
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:
+> resume
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> advance 250
+active: Rung
+> advance 250
+active: Rung
+> advance 250
+active: Rung
+> advance 250
+active: Rung
+> advance 1
+active: Rung
+> advance 1
+active: Rung
+> advance 1
+active: Rung
+> advance 125
+active: Rung
+> advance 1
+active: Rung
+> advance 250
+active: Rung
+> advance 125
+active: Rung
+> advance 250
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:
+> resume
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> advance 250
+active: Rung
+> advance 125
+active: Rung
+> advance 1
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:
+> resume
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> advance 250
+active: Rung
+> advance 250
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:
+> resume
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> advance 250
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:
+> resume
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> advance 125
+active: Rung
+> advance 125
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:
+> resume
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> advance 250
+active: Rung
+> advance 1
+active: Rung
+> advance 250
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:
+> resume
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> advance 250
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:
+> resume
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> advance 250
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:
+> resume
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> advance 1
+active: Rung
+> advance 1
+active: Rung
+> advance 250
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:
+> resume
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> advance 125
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:
+> resume
+trace Clocked enter Rung Rung
+call Clocked rung
+active: Rung
+> stop
+trace Clocked exit Rung Rung
+active:

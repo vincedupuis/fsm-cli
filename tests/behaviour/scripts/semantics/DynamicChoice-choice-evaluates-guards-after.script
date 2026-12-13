@@ -1,0 +1,5 @@
+# DynamicChoice, written by hand (tests/behaviour/expected/semantics/DynamicChoice-choice-evaluates-guards-after.txt): a
+# choice evaluates its guards after the effects before it.
+start
+# Calls act, ok (since the previous check).
+send e

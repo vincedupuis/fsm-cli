@@ -6,6 +6,8 @@ active: Home
 trace SeveralGuards event go go
 trace SeveralGuards exit Home Home
 trace SeveralGuards transition Home#1 Home -> choice (go)
+check SeveralGuards fast false
+check SeveralGuards cheap false
 trace SeveralGuards transition choice1*#3 choice -> Walk
 trace SeveralGuards enter Walk Walk
 active: Walk

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "EntryMachine",
+  "type": "behavioral",
+  "points": [
+    {
+      "name": "inside",
+      "type": "entryPoint",
+      "transitions": [
+        { "type": "local", "action": "viaInside()", "target": "C1" }
+      ]
+    },
+    { "name": "away", "type": "exitPoint" }
+  ],
+  "initial": { "target": "A" },
+  "elements": [
+    { "name": "A", "type": "state" },
+    {
+      "name": "C",
+      "type": "state",
+      "entry": "enterC()",
+      "initial": { "target": "C0" },
+      "elements": [
+        { "name": "C0", "type": "state" },
+        {
+          "name": "C1",
+          "type": "state",
+          "entry": "enterC1()",
+          "exit": "exitC1()",
+          "transitions": [
+            { "type": "external", "trigger": "quit", "action": "bye()", "target": "EntryMachine.away" }
+          ]
+        }
+      ]
+    }
+  ]
+}

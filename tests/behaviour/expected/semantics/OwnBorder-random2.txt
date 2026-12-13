@@ -1,0 +1,1333 @@
+> start
+trace OwnBorder transition OwnBorder.initial#1 initial -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send on
+trace OwnBorder event on on
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send off
+trace OwnBorder event off off
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send on
+trace OwnBorder event on on
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send on
+trace OwnBorder event on on
+active: C A
+> send skip
+trace OwnBorder event skip skip
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send off
+trace OwnBorder event off off
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send skip
+trace OwnBorder event skip skip
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send on
+trace OwnBorder event on on
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> stop
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+active:
+> resume
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send on
+trace OwnBorder event on on
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send skip
+trace OwnBorder event skip skip
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send off
+trace OwnBorder event off off
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C#1 C -> Off (off)
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send skip
+trace OwnBorder event skip skip
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#2 Off -> skip (skip)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.skip#1 skip -> out
+call OwnBorder pass
+call OwnBorder xC
+trace OwnBorder exit C C
+trace OwnBorder transition C.out#1 out -> Off
+trace OwnBorder enter Off Off
+call OwnBorder eOff
+active: Off
+> send on
+trace OwnBorder event on on
+call OwnBorder xOff
+trace OwnBorder exit Off Off
+trace OwnBorder transition Off#1 Off -> in (on)
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder transition C.in#1 in -> C
+call OwnBorder start
+trace OwnBorder transition C.initial#1 initial -> A
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> send on
+trace OwnBorder event on on
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:
+> resume
+trace OwnBorder enter C C
+call OwnBorder eC
+trace OwnBorder enter A A
+call OwnBorder eA
+active: C A
+> stop
+call OwnBorder xA
+trace OwnBorder exit A A
+call OwnBorder xC
+trace OwnBorder exit C C
+active:

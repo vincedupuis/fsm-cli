@@ -1,0 +1,852 @@
+> start
+trace Contract transition Contract.initial#1 initial -> P
+trace Contract enter P P
+trace Contract transition region1*.initial#1 initial -> A
+trace Contract enter A A
+trace Contract transition region2*.initial#1 initial -> B
+trace Contract enter B B
+active: P A B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A B2
+> send e
+trace Contract event e e
+trace Contract exit A A
+trace Contract transition A#1 A -> A2 (e)
+trace Contract enter A2 A2
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send e
+trace Contract event e e
+violation Contract precondition e
+active: P A2 B
+> send e
+trace Contract event e e
+violation Contract precondition e
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send f
+trace Contract event f f
+violation Contract precondition f
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send f
+trace Contract event f f
+violation Contract precondition f
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send e
+trace Contract event e e
+violation Contract precondition e
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send f
+trace Contract event f f
+violation Contract precondition f
+active: P A2 B2
+> send f
+trace Contract event f f
+violation Contract precondition f
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B B
+active: P A2 B
+> send e
+trace Contract event e e
+violation Contract precondition e
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send e
+trace Contract event e e
+violation Contract precondition e
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send f
+trace Contract event f f
+violation Contract precondition f
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> send f
+trace Contract event f f
+trace Contract exit B B
+trace Contract transition B#1 B -> B2 (f)
+trace Contract enter B2 B2
+active: P A2 B2
+> stop
+trace Contract exit A2 A2
+trace Contract exit B2 B2
+trace Contract exit P P
+active:
+> resume
+trace Contract enter P P
+trace Contract enter A2 A2
+trace Contract enter B2 B2
+active: P A2 B2
+> send e
+trace Contract event e e
+trace Contract exit B2 B2
+trace Contract transition B2#1 B2 -> B (e)
+trace Contract enter B B
+active: P A2 B
+> stop
+trace Contract exit A2 A2
+trace Contract exit B B
+trace Contract exit P P
+active:

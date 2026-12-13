@@ -1,0 +1,9 @@
+# Deferred, written by hand (tests/behaviour/expected/semantics/Deferred-events-arrival-order-after.txt): deferred
+# events: in arrival order, after the completion events, before the other waiting events.
+sends sendC c
+start
+send a
+# Calls nothing (since the previous check).
+send b
+# Calls sendC, mid, fa, fb, fc (since the previous check).
+send done

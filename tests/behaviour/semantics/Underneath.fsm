@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "Underneath",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "transitions": [
+        { "type": "local", "trigger": "e, k", "action": "loc()", "target": "B2" }
+      ],
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A" },
+          "elements": [
+            {
+              "name": "A",
+              "type": "state",
+              "transitions": [
+                { "type": "internal", "trigger": "e", "action": "inA()" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "B1" },
+          "elements": [
+            { "name": "B1", "type": "state", "exit": "xB1()" },
+            { "name": "B2", "type": "state", "entry": "eB2()" }
+          ]
+        }
+      ]
+    }
+  ]
+}

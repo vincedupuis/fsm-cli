@@ -1,0 +1,33 @@
+> set g1 true
+active:
+> set g2 true
+active:
+> start
+trace ChoiceGuards transition ChoiceGuards.initial#1 initial -> S
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> set g1 false
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 false
+check ChoiceGuards g2 true
+trace ChoiceGuards transition choice1*#3 choice -> Y
+trace ChoiceGuards enter Y Y
+active: Y

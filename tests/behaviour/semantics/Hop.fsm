@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Hop",
+  "type": "behavioral",
+  "points": [
+    {
+      "name": "e",
+      "type": "entryPoint",
+      "transitions": [
+        { "type": "local", "target": "W" }
+      ]
+    },
+    { "name": "q", "type": "exitPoint" }
+  ],
+  "initial": { "target": "W" },
+  "elements": [
+    {
+      "name": "W",
+      "type": "state",
+      "entry": "eW()",
+      "exit": "xW()",
+      "transitions": [
+        { "type": "external", "trigger": "leave", "target": "Hop.q" }
+      ]
+    }
+  ]
+}

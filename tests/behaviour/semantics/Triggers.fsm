@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Triggers",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go, start", "target": "T" }
+      ]
+    },
+    {
+      "name": "T",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "S" }
+      ]
+    }
+  ]
+}

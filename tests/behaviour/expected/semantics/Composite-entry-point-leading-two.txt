@@ -1,0 +1,24 @@
+> set okP true
+active:
+> start
+trace Composite transition Composite.initial#1 initial -> Idle
+call Composite boot
+trace Composite enter Idle Idle
+active: Idle
+> send jump
+trace Composite event jump jump
+trace Composite exit Idle Idle
+trace Composite transition Idle#2 Idle -> deep (jump)
+trace Composite enter P P
+call Composite enterP
+trace Composite transition P.deep#1 deep -> Q2
+call Composite viaDeep
+trace Composite transition region1*.initial#1 initial -> A
+call Composite initA
+trace Composite enter A A
+trace Composite enter Q Q
+call Composite enterQ
+trace Composite enter Q2 Q2
+call Composite enterQ2
+check Composite okP true
+active: P A Q Q2

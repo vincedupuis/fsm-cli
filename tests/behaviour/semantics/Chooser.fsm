@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Chooser",
+  "type": "behavioral",
+  "initial": { "target": "X" },
+  "elements": [
+    {
+      "name": "X",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "e", "guard": "g()", "action": "subAct()", "target": "Y" }
+      ]
+    },
+    { "name": "Y", "type": "state" }
+  ]
+}

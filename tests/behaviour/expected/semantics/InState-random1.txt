@@ -1,0 +1,500 @@
+> start
+trace InState transition InState.initial#1 initial -> S
+trace InState enter S S
+call InState enterS
+active: S
+> stop
+call InState leaveS
+trace InState exit S S
+active:
+> resume
+trace InState enter S S
+call InState enterS
+active: S
+> send e
+trace InState event e e
+call InState leaveS
+trace InState exit S S
+trace InState transition S#1 S -> T (e)
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> send e
+trace InState event e e
+active: T
+> send e
+trace InState event e e
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:
+> resume
+trace InState enter T T
+active: T
+> stop
+trace InState exit T T
+active:

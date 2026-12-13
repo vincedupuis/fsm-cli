@@ -1,0 +1,13 @@
+> start
+trace Order transition Order.initial#1 initial -> Cart
+trace Order enter Cart Cart
+active: Cart
+> send checkout
+trace Order event checkout checkout
+trace Order exit Cart Cart
+trace Order transition Cart#1 Cart -> Payment (checkout)
+trace Order enter Payment Payment
+trace Order.Payment transition Payment.initial#1 initial -> Authorizing
+trace Order.Payment enter Authorizing Authorizing
+call Order.Payment requestAuthorization
+active: Payment

@@ -1,0 +1,25 @@
+> start
+trace Any transition Any.initial#1 initial -> S
+trace Any enter S S
+active: S
+> send other
+trace Any event other other
+trace Any transition S#1 S -> S (all)
+call Any took
+active: S
+> send later
+trace Any event later later
+active: S
+> advance 1000
+trace Any event S_after_1s S_after_1s
+check Any never false
+active: S
+> send go
+trace Any event go go
+trace Any exit S S
+trace Any transition S#2 S -> T (go)
+trace Any enter T T
+trace Any event later later
+trace Any transition T#2 T -> T (later)
+call Any later
+active: T

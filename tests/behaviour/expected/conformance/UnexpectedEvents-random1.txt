@@ -16,6 +16,7 @@ trace UnexpectedEvents enter Closed Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked false
 violation UnexpectedEvents precondition Closed -> Opened (open)
 active: Closed
 > send unlock
@@ -72,6 +73,7 @@ trace UnexpectedEvents enter Closed Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked false
 violation UnexpectedEvents precondition Closed -> Opened (open)
 active: Closed
 > stop
@@ -82,10 +84,12 @@ trace UnexpectedEvents enter Closed Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked false
 violation UnexpectedEvents precondition Closed -> Opened (open)
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked false
 violation UnexpectedEvents precondition Closed -> Opened (open)
 active: Closed
 > stop
@@ -93,16 +97,6 @@ trace UnexpectedEvents exit Closed Closed
 active:
 > resume
 trace UnexpectedEvents enter Closed Closed
-active: Closed
-> stop
-trace UnexpectedEvents exit Closed Closed
-active:
-> resume
-trace UnexpectedEvents enter Closed Closed
-active: Closed
-> send open
-trace UnexpectedEvents event open open
-violation UnexpectedEvents precondition Closed -> Opened (open)
 active: Closed
 > stop
 trace UnexpectedEvents exit Closed Closed
@@ -112,6 +106,18 @@ trace UnexpectedEvents enter Closed Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked false
+violation UnexpectedEvents precondition Closed -> Opened (open)
+active: Closed
+> stop
+trace UnexpectedEvents exit Closed Closed
+active:
+> resume
+trace UnexpectedEvents enter Closed Closed
+active: Closed
+> send open
+trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked false
 violation UnexpectedEvents precondition Closed -> Opened (open)
 active: Closed
 > send lock
@@ -136,6 +142,7 @@ active: Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked true
 trace UnexpectedEvents exit Closed Closed
 trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
 trace UnexpectedEvents enter Opened Opened
@@ -170,6 +177,7 @@ trace UnexpectedEvents enter Closed Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked true
 trace UnexpectedEvents exit Closed Closed
 trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
 trace UnexpectedEvents enter Opened Opened
@@ -182,6 +190,7 @@ trace UnexpectedEvents enter Closed Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked true
 trace UnexpectedEvents exit Closed Closed
 trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
 trace UnexpectedEvents enter Opened Opened
@@ -266,6 +275,7 @@ trace UnexpectedEvents enter Closed Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked false
 violation UnexpectedEvents precondition Closed -> Opened (open)
 active: Closed
 > stop
@@ -334,6 +344,7 @@ violation UnexpectedEvents precondition close
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked false
 violation UnexpectedEvents precondition Closed -> Opened (open)
 active: Closed
 > stop
@@ -344,6 +355,7 @@ trace UnexpectedEvents enter Closed Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked false
 violation UnexpectedEvents precondition Closed -> Opened (open)
 active: Closed
 > send lock
@@ -376,6 +388,7 @@ violation UnexpectedEvents precondition close
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked false
 violation UnexpectedEvents precondition Closed -> Opened (open)
 active: Closed
 > stop
@@ -424,6 +437,7 @@ active: Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked true
 trace UnexpectedEvents exit Closed Closed
 trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
 trace UnexpectedEvents enter Opened Opened
@@ -446,6 +460,7 @@ trace UnexpectedEvents enter Closed Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked true
 trace UnexpectedEvents exit Closed Closed
 trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
 trace UnexpectedEvents enter Opened Opened
@@ -513,6 +528,7 @@ trace UnexpectedEvents enter Closed Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked false
 violation UnexpectedEvents precondition Closed -> Opened (open)
 active: Closed
 > stop
@@ -525,12 +541,14 @@ active: Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked false
 violation UnexpectedEvents precondition Closed -> Opened (open)
 active: Closed
 > set isUnlocked true
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked true
 trace UnexpectedEvents exit Closed Closed
 trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
 trace UnexpectedEvents enter Opened Opened
@@ -588,6 +606,7 @@ trace UnexpectedEvents enter Closed Closed
 active: Closed
 > send open
 trace UnexpectedEvents event open open
+check UnexpectedEvents isUnlocked true
 trace UnexpectedEvents exit Closed Closed
 trace UnexpectedEvents transition Closed#1 Closed -> Opened (open)
 trace UnexpectedEvents enter Opened Opened

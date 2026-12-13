@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Clocked",
+  "type": "behavioral",
+  "initial": { "target": "Waiting" },
+  "elements": [
+    {
+      "name": "Waiting",
+      "type": "state",
+      "entry": "waiting()",
+      "transitions": [
+        { "type": "external", "trigger": "after(250ms)", "target": "Rung" }
+      ]
+    },
+    { "name": "Rung", "type": "state", "entry": "rung()" }
+  ]
+}

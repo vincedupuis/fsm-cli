@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "EntryDefault",
+  "type": "behavioral",
+  "initial": { "target": "A" },
+  "elements": [
+    {
+      "name": "A",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "C.in" }
+      ]
+    },
+    {
+      "name": "C",
+      "type": "state",
+      "entry": "enterC()",
+      "points": [
+        { "name": "in", "type": "entryPoint" }
+      ],
+      "initial": { "target": "D" },
+      "elements": [
+        { "name": "D", "type": "state" }
+      ]
+    }
+  ]
+}

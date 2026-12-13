@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "JunctionGuards",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "e", "target": "junction1*" }
+      ]
+    },
+    {
+      "name": "X",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "S" }
+      ]
+    },
+    {
+      "name": "Y",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "S" }
+      ]
+    },
+    { "name": "Z", "type": "state" },
+    {
+      "name": "junction1*",
+      "type": "junction",
+      "transitions": [
+        { "type": "external", "guard": "else", "target": "Z" },
+        { "type": "external", "guard": "g1()", "target": "X" },
+        { "type": "external", "guard": "g2()", "target": "Y" }
+      ]
+    }
+  ]
+}

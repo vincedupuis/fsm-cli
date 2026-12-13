@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Inner",
+  "type": "behavioral",
+  "initial": { "target": "O" },
+  "elements": [
+    {
+      "name": "O",
+      "type": "state",
+      "transitions": [
+        { "type": "internal", "trigger": "e", "action": "outer()" }
+      ],
+      "initial": { "target": "A" },
+      "elements": [
+        {
+          "name": "A",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "e", "action": "inner()", "target": "A2" }
+          ]
+        },
+        { "name": "A2", "type": "state" }
+      ]
+    }
+  ]
+}

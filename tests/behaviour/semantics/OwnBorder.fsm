@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "name": "OwnBorder",
+  "type": "behavioral",
+  "initial": { "target": "Off" },
+  "elements": [
+    {
+      "name": "Off",
+      "type": "state",
+      "entry": "eOff()",
+      "exit": "xOff()",
+      "transitions": [
+        { "type": "external", "trigger": "on", "target": "C.in" },
+        { "type": "external", "trigger": "skip", "target": "C.skip" }
+      ]
+    },
+    {
+      "name": "C",
+      "type": "state",
+      "entry": "eC()",
+      "exit": "xC()",
+      "transitions": [
+        { "type": "external", "trigger": "off", "target": "Off" }
+      ],
+      "points": [
+        {
+          "name": "in",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "action": "start()", "target": "C" }
+          ]
+        },
+        {
+          "name": "skip",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "action": "pass()", "target": "C.out" }
+          ]
+        },
+        {
+          "name": "out",
+          "type": "exitPoint",
+          "transitions": [
+            { "type": "external", "target": "Off" }
+          ]
+        }
+      ],
+      "initial": { "target": "A" },
+      "elements": [
+        { "name": "A", "type": "state", "entry": "eA()", "exit": "xA()" }
+      ]
+    }
+  ]
+}

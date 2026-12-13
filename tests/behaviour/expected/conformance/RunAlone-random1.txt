@@ -1,20 +1,5 @@
-> start
-trace RunAlone transition RunAlone.initial#1 initial -> Idle
-trace RunAlone enter Idle Idle
-active: Idle
-> stop
-trace RunAlone exit Idle Idle
-active:
-> resume
-trace RunAlone enter Idle Idle
-active: Idle
-> send stop
-trace RunAlone event stop stop
-active: Idle
-> send go
-trace RunAlone event go go
-trace RunAlone exit Idle Idle
-trace RunAlone transition Idle#1 Idle -> Running (go)
+> startAt quick
+trace RunAlone transition RunAlone.quick#1 quick -> Running
 trace RunAlone enter Running Running
 active: Running
 > send stop
@@ -22,6 +7,12 @@ trace RunAlone event stop stop
 trace RunAlone exit Running Running
 trace RunAlone transition Running#1 Running -> done (stop)
 exitPoint RunAlone done
+active:
+> send stop
+trace RunAlone event stop stop
+active:
+> send go
+trace RunAlone event go go
 active:
 > send go
 trace RunAlone event go go
@@ -555,4 +546,10 @@ trace RunAlone transition Running#1 Running -> done (stop)
 exitPoint RunAlone done
 active:
 > stop
+active:
+> resume
+trace RunAlone enter Running Running
+active: Running
+> stop
+trace RunAlone exit Running Running
 active:

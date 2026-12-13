@@ -1,0 +1,840 @@
+> start
+trace Tests transition Tests.initial#1 initial -> O
+trace Tests enter O O
+trace Tests transition region1*.initial#1 initial -> A
+trace Tests enter A A
+trace Tests transition region2*.initial#1 initial -> Idle
+trace Tests enter Idle Idle
+active: O A Idle
+> send rest
+trace Tests event rest rest
+active: O A Idle
+> send finish
+trace Tests event finish finish
+trace Tests exit A A
+trace Tests transition A#1 A -> Done (finish)
+trace Tests enter Done Done
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send rest
+trace Tests event rest rest
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send rest
+trace Tests event rest rest
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send rest
+trace Tests event rest rest
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> send finish
+trace Tests event finish finish
+active: O Done Busy
+> send finish
+trace Tests event finish finish
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send rest
+trace Tests event rest rest
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send rest
+trace Tests event rest rest
+active: O Done Idle
+> send finish
+trace Tests event finish finish
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send finish
+trace Tests event finish finish
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send rest
+trace Tests event rest rest
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send finish
+trace Tests event finish finish
+active: O Done Idle
+> send finish
+trace Tests event finish finish
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send rest
+trace Tests event rest rest
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> send finish
+trace Tests event finish finish
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send rest
+trace Tests event rest rest
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send finish
+trace Tests event finish finish
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send work
+trace Tests event work work
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> stop
+trace Tests exit Done Done
+trace Tests exit Idle Idle
+trace Tests exit O O
+active:
+> resume
+trace Tests enter O O
+trace Tests enter Done Done
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send work
+trace Tests event work work
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> send rest
+trace Tests event rest rest
+trace Tests exit Busy Busy
+trace Tests transition Busy#1 Busy -> Idle (rest)
+trace Tests enter Idle Idle
+active: O Done Idle
+> send work
+trace Tests event work work
+trace Tests exit Idle Idle
+trace Tests transition Idle#1 Idle -> Busy (work)
+trace Tests enter Busy Busy
+active: O Done Busy
+> stop
+trace Tests exit Done Done
+trace Tests exit Busy Busy
+trace Tests exit O O
+active:

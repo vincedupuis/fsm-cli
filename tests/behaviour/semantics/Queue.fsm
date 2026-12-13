@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Queue",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "action": "sendAB()", "target": "T" },
+        { "type": "external", "trigger": "a", "target": "Wrong" }
+      ]
+    },
+    {
+      "name": "T",
+      "type": "state",
+      "transitions": [
+        { "type": "internal", "trigger": "a", "action": "fa()" },
+        { "type": "internal", "trigger": "b", "action": "fb()" },
+        { "type": "internal", "trigger": "c", "action": "fc()" }
+      ]
+    },
+    { "name": "Wrong", "type": "state" }
+  ]
+}

@@ -1,0 +1,32 @@
+> sends sendC c
+active:
+> start
+trace Deferred transition Deferred.initial#1 initial -> Busy
+trace Deferred enter Busy Busy
+active: Busy
+> send a
+trace Deferred event a a
+active: Busy
+> send b
+trace Deferred event b b
+active: Busy
+> send done
+trace Deferred event done done
+trace Deferred exit Busy Busy
+trace Deferred transition Busy#1 Busy -> Mid (done)
+call Deferred sendC
+trace Deferred enter Mid Mid
+trace Deferred exit Mid Mid
+trace Deferred transition Mid#1 Mid -> Idle
+call Deferred mid
+trace Deferred enter Idle Idle
+trace Deferred event a a
+trace Deferred transition Idle#1 Idle -> Idle (a)
+call Deferred fa
+trace Deferred event b b
+trace Deferred transition Idle#2 Idle -> Idle (b)
+call Deferred fb
+trace Deferred event c c
+trace Deferred transition Idle#3 Idle -> Idle (c)
+call Deferred fc
+active: Idle

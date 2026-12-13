@@ -1,0 +1,19 @@
+> start
+trace EntryFork transition EntryFork.initial#1 initial -> Idle
+trace EntryFork enter Idle Idle
+active: Idle
+> send go
+trace EntryFork event go go
+trace EntryFork exit Idle Idle
+trace EntryFork transition Idle#1 Idle -> in (go)
+trace EntryFork enter P P
+call EntryFork enterP
+trace EntryFork transition P.in#1 in -> B
+call EntryFork toB
+trace EntryFork transition P.in#2 in -> A
+call EntryFork toA
+trace EntryFork enter A A
+call EntryFork enterA
+trace EntryFork enter B B
+call EntryFork enterB
+active: P A B

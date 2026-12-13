@@ -1,0 +1,6 @@
+# Picker, written by hand (tests/behaviour/expected/semantics/Picker-one-event-orthogonal-regions.txt): one event in
+# orthogonal regions: a submachine's guards are evaluated first, its transitions fire at its state's place.
+set g true
+start
+# Calls S.g, act, S.subAct (since the previous check); active then: P A2 S.
+send e

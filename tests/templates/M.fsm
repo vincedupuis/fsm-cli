@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "M",
+  "type": "behavioral",
+  "initial": { "target": "A" },
+  "elements": [
+    {
+      "name": "A",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "b", "target": "B" },
+        { "type": "external", "trigger": "c", "target": "C" }
+      ]
+    },
+    { "name": "B", "type": "state" },
+    { "name": "C", "type": "state" }
+  ]
+}

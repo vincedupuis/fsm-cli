@@ -1,0 +1,26 @@
+> sends sendAB a
+active:
+> sends sendAB b
+active:
+> sends fa c
+active:
+> start
+trace Queue transition Queue.initial#1 initial -> S
+trace Queue enter S S
+active: S
+> send go
+trace Queue event go go
+trace Queue exit S S
+trace Queue transition S#1 S -> T (go)
+call Queue sendAB
+trace Queue enter T T
+trace Queue event a a
+trace Queue transition T#1 T -> T (a)
+call Queue fa
+trace Queue event b b
+trace Queue transition T#2 T -> T (b)
+call Queue fb
+trace Queue event c c
+trace Queue transition T#3 T -> T (c)
+call Queue fc
+active: T

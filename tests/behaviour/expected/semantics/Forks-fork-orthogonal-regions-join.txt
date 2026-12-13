@@ -1,0 +1,40 @@
+> start
+trace Forks transition Forks.initial#1 initial -> Idle
+trace Forks enter Idle Idle
+active: Idle
+> send go
+trace Forks event go go
+trace Forks exit Idle Idle
+trace Forks transition Idle#1 Idle -> fork (go)
+trace Forks transition fork1*#1 fork -> A1
+call Forks toA
+trace Forks transition fork1*#2 fork -> B1
+call Forks toB
+trace Forks enter P P
+call Forks enterP
+trace Forks enter A1 A1
+trace Forks enter B1 B1
+active: P A1 B1
+> send a
+trace Forks event a a
+trace Forks exit A1 A1
+trace Forks transition A1#1 A1 -> A2 (a)
+trace Forks enter A2 A2
+call Forks a2
+active: P A2 B1
+> send b
+trace Forks event b b
+trace Forks exit B1 B1
+trace Forks transition B1#1 B1 -> B2 (b)
+trace Forks enter B2 B2
+call Forks b2
+trace Forks exit A2 A2
+trace Forks exit B2 B2
+call Forks exitP
+trace Forks exit P P
+trace Forks transition A2#1 A2 -> join
+trace Forks transition B2#1 B2 -> join
+trace Forks transition join1*#1 join -> Done
+trace Forks enter Done Done
+call Forks done
+active: Done

@@ -1,0 +1,549 @@
+> start
+trace AllFinal transition AllFinal.initial#1 initial -> P
+trace AllFinal enter P P
+trace AllFinal transition region1*.initial#1 initial -> A
+trace AllFinal enter A A
+trace AllFinal transition region2*.initial#1 initial -> C
+trace AllFinal enter C C
+active: P A C
+> send a
+trace AllFinal event a a
+trace AllFinal exit A A
+trace AllFinal transition A#1 A -> P_Final (a)
+trace AllFinal enter final1* P_Final
+active: P P_Final C
+> stop
+trace AllFinal exit final1* P_Final
+trace AllFinal exit C C
+trace AllFinal exit P P
+active:
+> resume
+trace AllFinal enter P P
+trace AllFinal transition region1*.initial#1 initial -> A
+trace AllFinal enter A A
+trace AllFinal enter C C
+active: P A C
+> send a
+trace AllFinal event a a
+trace AllFinal exit A A
+trace AllFinal transition A#1 A -> P_Final (a)
+trace AllFinal enter final1* P_Final
+active: P P_Final C
+> stop
+trace AllFinal exit final1* P_Final
+trace AllFinal exit C C
+trace AllFinal exit P P
+active:
+> resume
+trace AllFinal enter P P
+trace AllFinal transition region1*.initial#1 initial -> A
+trace AllFinal enter A A
+trace AllFinal enter C C
+active: P A C
+> send c
+trace AllFinal event c c
+trace AllFinal exit C C
+trace AllFinal transition C#1 C -> P_Final_2 (c)
+trace AllFinal enter final2* P_Final_2
+active: P A P_Final_2
+> send a
+trace AllFinal event a a
+trace AllFinal exit A A
+trace AllFinal transition A#1 A -> P_Final (a)
+trace AllFinal enter final1* P_Final
+trace AllFinal exit final1* P_Final
+trace AllFinal exit final2* P_Final_2
+trace AllFinal exit P P
+trace AllFinal transition P#1 P -> Done
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send a
+trace AllFinal event a a
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:
+> resume
+trace AllFinal enter Done Done
+call AllFinal done
+active: Done
+> send c
+trace AllFinal event c c
+active: Done
+> stop
+trace AllFinal exit Done Done
+active:

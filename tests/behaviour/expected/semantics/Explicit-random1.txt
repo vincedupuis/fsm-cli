@@ -1,0 +1,781 @@
+> start
+trace Explicit transition Explicit.initial#1 initial -> A
+trace Explicit enter A A
+active: A
+> stop
+trace Explicit exit A A
+active:
+> resume
+trace Explicit enter A A
+active: A
+> send n
+trace Explicit event n n
+active: A
+> send go
+trace Explicit event go go
+trace Explicit exit A A
+trace Explicit transition A#1 A -> X2 (go)
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit transition region2*.initial#1 initial -> Y
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send go
+trace Explicit event go go
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> send n
+trace Explicit event n n
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:
+> resume
+trace Explicit enter P P
+call Explicit enterP
+trace Explicit enter X2 X2
+call Explicit enterX2
+trace Explicit enter Y Y
+call Explicit enterY
+active: P X2 Y
+> stop
+trace Explicit exit X2 X2
+trace Explicit exit Y Y
+trace Explicit exit P P
+active:

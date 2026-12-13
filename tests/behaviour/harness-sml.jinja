@@ -16,33 +16,36 @@ lang: cpp
 #include <string>
 
 struct {{ M }}_HarnessActions : {{ M }}Actions {
-    harness::Harness& h;
-    std::string prefix;
+    harness::Harness& fsmHarness_;
+    std::string fsmPrefix_;
 {% for s in states if s.submachine %}
     {{ s.submachine.machine }}_HarnessActions sub_{{ s.name }};
 {% endfor %}
 
-    {{ M }}_HarnessActions(harness::Harness& h, std::string prefix)
-        : h(h), prefix(prefix){% for s in states if s.submachine %}, sub_{{ s.name }}(h, prefix + ".{{ s.name }}"){% endfor %} {}
+    {{ M }}_HarnessActions(harness::Harness& log, const std::string& prefix)
+        : fsmHarness_(log), fsmPrefix_(prefix){% for s in states if s.submachine %}, sub_{{ s.name }}(log, prefix + ".{{ s.name }}"){% endfor %} {}
 {% for a in actions %}
-    void {{ a | id }}() override { h.log("call " + prefix + " {{ a }}"); }
+    void {{ a | id }}() override {
+        fsmHarness_.log("call " + fsmPrefix_ + " {{ a }}");
+        fsmHarness_.called(fsmPrefix_, "{{ a }}");
+    }
 {% endfor %}
 {% for c in conditions %}
-    bool {{ c | id }}() override { return h.condition("{{ c }}"); }
+    bool {{ c | id }}() override { return fsmHarness_.condition(fsmPrefix_, "{{ c }}"); }
 {% endfor %}
 {% for a in activities %}
-    void start{{ a | pascal }}() override { h.log("start " + prefix + " {{ a }}"); }
-    void stop{{ a | pascal }}() override { h.log("stop " + prefix + " {{ a }}"); }
+    void start{{ a | pascal }}() override { fsmHarness_.log("start " + fsmPrefix_ + " {{ a }}"); }
+    void stop{{ a | pascal }}() override { fsmHarness_.log("stop " + fsmPrefix_ + " {{ a }}"); }
 {% endfor %}
 {% if features.constraints %}
     void onConstraintViolation({{ M }}Constraint kind, const char* element) override {
         const char* name = kind == {{ M }}Constraint::invariant ? "invariant"
             : kind == {{ M }}Constraint::precondition ? "precondition" : "postcondition";
-        h.log("violation " + prefix + " " + name + " " + element);
+        fsmHarness_.log("violation " + fsmPrefix_ + " " + name + " " + element);
     }
 {% endif %}
 {% if features.terminate %}
-    void onTerminate() override { h.log("terminate " + prefix); }
+    void onTerminate() override { fsmHarness_.log("terminate " + fsmPrefix_); }
 {% endif %}
 {% for s in states if s.submachine %}
     {{ s.submachine.machine }}Actions& submachine{{ s.name | pascal }}() override { return sub_{{ s.name }}; }
@@ -58,7 +61,7 @@ inline const char* {{ M }}_stateName({{ M }}State s) {
     return "?";
 }
 
-inline int run_{{ M }}(const std::vector<harness::Command>& script) {
+inline int run_{{ M }}(harness::Script& script) {
     harness::Harness h;
     {{ M }}_HarnessActions actions(h, "{{ M }}");
 {% if features.anyTimers %}
@@ -66,9 +69,10 @@ inline int run_{{ M }}(const std::vector<harness::Command>& script) {
 {% else %}
     {{ M }} machine(actions);
 {% endif %}
-    struct Listener : {{ M }}::Listener {
+    // The listener without onTrace (`untraced`: the trace hook is optional), and with it.
+    struct Untraced : {{ M }}::Listener {
         harness::Harness& h;
-        explicit Listener(harness::Harness& h) : h(h) {}
+        explicit Untraced(harness::Harness& log) : h(log) {}
         void onFinished() override { h.log("finished {{ M }}"); }
 {% if exitPoints %}
         void onExitPoint({{ M }}ExitPoint point) override {
@@ -79,12 +83,30 @@ inline int run_{{ M }}(const std::vector<harness::Command>& script) {
             }
         }
 {% endif %}
+    } untraced(h);
+    struct Listener : Untraced {
+        explicit Listener(harness::Harness& log) : Untraced(log) {}
         void onTrace(const char* machine, const char* kind, const char* id, const char* name) override {
             h.log(std::string("trace ") + machine + " " + kind + " " + id + " " + name);
         }
     } listener(h);
     machine.setListener(&listener);
-    for (const harness::Command& c : script) {
+    h.send = [&machine](const std::string& event) {
+{% for e in events %}
+        if (event == "{{ e.name }}") machine.{{ e.name | id }}();
+{% endfor %}
+        (void)machine;
+        (void)event;
+    };
+    h.active = [&machine]() {
+        std::string active = "active:";
+        for ({{ M }}State s : machine.activeStates()) {
+            active += std::string(" ") + {{ M }}_stateName(s);
+        }
+        return active;
+    };
+    harness::Command c;
+    while (script.next(c)) {
         h.log("> " + c.text);
         try {
             if (c.op == "set") {
@@ -97,13 +119,21 @@ inline int run_{{ M }}(const std::vector<harness::Command>& script) {
             } else if (c.op == "startAt" && c.arg == "{{ p.name }}") {
                 machine.startMachineAt({{ M }}EntryPoint::{{ p.name | id }});
 {% endfor %}
+            } else if (c.op == "sends") {
+                h.sends[c.arg].push_back(c.value);
+            } else if (c.op == "watch") {
+                h.watched.push_back(c.arg);
             } else if (c.op == "stop") {
                 machine.stopMachine();
+            } else if (c.op == "untraced") {
+                machine.setListener(&untraced);
             } else if (c.op == "resume") {
                 machine.resumeMachine();
 {% if features.anyTimers %}
             } else if (c.op == "advance") {
                 h.timers.advance(std::stoull(c.arg));
+            } else if (c.op == "pending") {
+                h.log("pending" + h.timers.delays());
 {% endif %}
 {% for e in events %}
             } else if (c.op == "send" && c.arg == "{{ e.name }}") {
@@ -124,16 +154,14 @@ inline int run_{{ M }}(const std::vector<harness::Command>& script) {
         } catch (const std::exception&) {
             h.log("exception");
         }
-        std::string active = "active:";
-        for ({{ M }}State s : machine.activeStates()) {
-            active += std::string(" ") + {{ M }}_stateName(s);
-        }
-        h.log(active + (machine.isFinished() ? " (finished)" : "") + (machine.isTerminated() ? " (terminated)" : ""));
+        h.log(h.active() + (machine.isFinished() ? " (finished)" : "") + (machine.isTerminated() ? " (terminated)" : ""));
+        std::cout.flush();
     }
     return 0;
 }
 {% endfilter %}
 {% filter file(M ~ ".info") %}
+kind {{ machine.kind }}
 defaultEntry {{ "true" if features.defaultEntry else "false" }}
 entryPoints{% for p in entryPoints %} {{ p.name }}{% endfor %}
 

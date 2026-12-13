@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "Explicit",
+  "type": "behavioral",
+  "initial": { "target": "A" },
+  "elements": [
+    {
+      "name": "A",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "X2" }
+      ]
+    },
+    {
+      "name": "P",
+      "type": "state",
+      "entry": "enterP()",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "X" },
+          "elements": [
+            {
+              "name": "X",
+              "type": "state",
+              "entry": "enterX()",
+              "transitions": [
+                { "type": "external", "trigger": "n", "target": "X2" }
+              ]
+            },
+            { "name": "X2", "type": "state", "entry": "enterX2()" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "Y" },
+          "elements": [
+            { "name": "Y", "type": "state", "entry": "enterY()" }
+          ]
+        }
+      ]
+    }
+  ]
+}

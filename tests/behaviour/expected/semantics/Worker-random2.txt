@@ -1,0 +1,411 @@
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> done work
+trace Worker exit W W
+trace Worker transition W#1 W -> Final
+trace Worker enter final1* Final
+finished Worker
+active: Final (finished)
+> stop
+trace Worker exit final1* Final
+active: (finished)
+> start
+trace Worker transition Worker.initial#1 initial -> W
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:
+> resume
+trace Worker enter W W
+start Worker work
+active: W
+> stop
+stop Worker work
+trace Worker exit W W
+active:

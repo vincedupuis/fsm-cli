@@ -1,0 +1,7 @@
+# Priority, written by hand (tests/behaviour/expected/semantics/Priority-inner-transitions-take-orthogonal.txt): inner
+# transitions take priority, and orthogonal regions both react.
+start
+# Calls fx, fy (since the previous check); active then: P X2 Y2.
+send e
+# Active then: Out.
+send e

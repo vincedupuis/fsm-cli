@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "Ortho",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "X" },
+          "elements": [
+            {
+              "name": "X",
+              "type": "state",
+              "transitions": [
+                { "type": "internal", "trigger": "e", "action": "fx()" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "Y" },
+          "elements": [
+            {
+              "name": "Y",
+              "type": "state",
+              "transitions": [
+                { "type": "internal", "trigger": "e", "guard": "g()" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

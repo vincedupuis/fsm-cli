@@ -1,0 +1,629 @@
+> start
+trace DeferCompletion transition DeferCompletion.initial#1 initial -> S
+trace DeferCompletion enter S S
+active: S
+> send f
+trace DeferCompletion event f f
+trace DeferCompletion exit S S
+trace DeferCompletion transition S#1 S -> U (f)
+trace DeferCompletion enter U U
+trace DeferCompletion exit U U
+trace DeferCompletion transition U#1 U -> V
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send f
+trace DeferCompletion event f f
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:
+> resume
+trace DeferCompletion enter V V
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> send e
+trace DeferCompletion event e e
+trace DeferCompletion transition V#1 V -> V (e)
+call DeferCompletion handled
+active: V
+> stop
+trace DeferCompletion exit V V
+active:

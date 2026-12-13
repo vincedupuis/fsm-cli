@@ -1,0 +1,23 @@
+> start
+trace Both transition Both.initial#1 initial -> S
+trace Both enter S S
+trace Both transition region1*.initial#1 initial -> A1
+trace Both enter A1 A1
+trace Both transition region2*.initial#1 initial -> B1
+trace Both enter B1 B1
+active: S A1 B1
+> send a
+trace Both event a a
+trace Both exit A1 A1
+trace Both transition A1#1 A1 -> A2 (a)
+trace Both enter A2 A2
+call Both leaveA2
+trace Both exit A2 A2
+trace Both transition A2#1 A2 -> out
+call Both fromA
+trace Both exit B1 B1
+call Both exitS
+trace Both exit S S
+trace Both transition S.out#1 out -> Done
+trace Both enter Done Done
+active: Done

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Host",
+  "type": "behavioral",
+  "initial": { "target": "C" },
+  "elements": [
+    {
+      "name": "C",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "leave", "target": "Out" }
+      ],
+      "initial": { "target": "P" },
+      "deepHistory": {},
+      "elements": [
+        { "name": "P", "type": "state", "submachine": "Sub.fsm" }
+      ]
+    },
+    {
+      "name": "Out",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "C.deepHistory" },
+        { "type": "external", "trigger": "restart", "target": "C" }
+      ]
+    }
+  ]
+}

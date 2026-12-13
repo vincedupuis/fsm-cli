@@ -1,0 +1,627 @@
+> start
+trace Hop transition Hop.initial#1 initial -> W
+trace Hop enter W W
+call Hop eW
+active: W
+> stop
+call Hop xW
+trace Hop exit W W
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> stop
+call Hop xW
+trace Hop exit W W
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> stop
+call Hop xW
+trace Hop exit W W
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> stop
+call Hop xW
+trace Hop exit W W
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> stop
+call Hop xW
+trace Hop exit W W
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> stop
+call Hop xW
+trace Hop exit W W
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> stop
+call Hop xW
+trace Hop exit W W
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> stop
+call Hop xW
+trace Hop exit W W
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> stop
+call Hop xW
+trace Hop exit W W
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> stop
+call Hop xW
+trace Hop exit W W
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> stop
+call Hop xW
+trace Hop exit W W
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> stop
+call Hop xW
+trace Hop exit W W
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> send leave
+trace Hop event leave leave
+active:
+> stop
+active:
+> resume
+trace Hop enter W W
+call Hop eW
+active: W
+> send leave
+trace Hop event leave leave
+call Hop xW
+trace Hop exit W W
+trace Hop transition W#1 W -> q (leave)
+exitPoint Hop q
+active:
+> stop
+active:

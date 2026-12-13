@@ -50,6 +50,9 @@ messages or the exit codes is a change of behavior, listed first. Versions befor
 - Rust (1.97.0), the CI runners and the workflows' actions are pinned.
 - [docs/VALIDATION.md](docs/VALIDATION.md), for validating `fsm` as a tool of a regulated development process, and
   [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md), its requirements and the tests that verify them.
+- The behaviour of the generated code is tested with MSVC too (`/W4 /WX`), with GCC and Clang, before each release as
+  in CI (`.github/workflows/behaviour.yml`); on scripts for each of UML's run-time rules (`tests/uml-semantics.md`)
+  and on random machines; and a run-to-completion step that never ends fails it.
 
 ### Known issues
 

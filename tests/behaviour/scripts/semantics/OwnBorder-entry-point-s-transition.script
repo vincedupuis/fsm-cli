@@ -1,0 +1,5 @@
+# OwnBorder, written by hand (tests/behaviour/expected/semantics/OwnBorder-entry-point-s-transition.txt): an entry
+# point's transition to its own state's border enters its regions by default, after the effect.
+start
+# Calls xOff, eC, start, eA (since the previous check); active then: C A.
+send on

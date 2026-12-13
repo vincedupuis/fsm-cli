@@ -1,0 +1,9 @@
+# Valve, written by hand (tests/behaviour/expected/semantics/Valve-protocol-machines-select-branch.txt): protocol
+# machines select a branch by its precondition, and check the branch's postcondition.
+start
+# Calls isWide (since the previous check); active then: Ajar.
+send open
+send close
+set isWide true
+# Calls isWide, isOpen, !postcondition: choice -> Wide (since the previous check); active then: Wide.
+send open

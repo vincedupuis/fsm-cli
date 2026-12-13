@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "OrthoTerm",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A" },
+          "elements": [
+            {
+              "name": "A",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "kill", "target": "terminate1*" }
+              ]
+            },
+            { "name": "terminate1*", "type": "terminate" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "B" },
+          "elements": [
+            {
+              "name": "B",
+              "type": "state",
+              "exit": "exitB()",
+              "transitions": [
+                { "type": "external", "trigger": "kill", "action": "tooLate()", "target": "B2" }
+              ]
+            },
+            { "name": "B2", "type": "state" }
+          ]
+        }
+      ]
+    }
+  ]
+}

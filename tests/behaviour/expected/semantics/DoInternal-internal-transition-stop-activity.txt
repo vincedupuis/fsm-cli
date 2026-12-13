@@ -1,0 +1,15 @@
+> start
+trace DoInternal transition DoInternal.initial#1 initial -> S
+trace DoInternal enter S S
+start DoInternal work
+active: S
+> send e
+trace DoInternal event e e
+trace DoInternal transition S#1 S -> S (e)
+call DoInternal fx
+active: S
+> done work
+trace DoInternal exit S S
+trace DoInternal transition S#2 S -> T
+trace DoInternal enter T T
+active: T

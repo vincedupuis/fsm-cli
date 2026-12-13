@@ -1,0 +1,7 @@
+# Defer, written by hand (tests/behaviour/expected/semantics/Defer-deferred-events-replayed-after.txt): deferred events
+# are replayed after a state change.
+start
+# Active then: Busy.
+send req
+# Calls handle (since the previous check); active then: Handling.
+send done

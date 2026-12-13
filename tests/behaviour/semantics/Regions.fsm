@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Regions",
+  "type": "behavioral",
+  "initial": { "target": "O" },
+  "elements": [
+    {
+      "name": "O",
+      "type": "state",
+      "exit": "exitO()",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A" },
+          "elements": [
+            {
+              "name": "A",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "e", "guard": "ga()", "action": "fa()", "target": "Out1" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "B" },
+          "elements": [
+            {
+              "name": "B",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "e", "guard": "gb()", "action": "fb()", "target": "Out2" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    { "name": "Out1", "type": "state" },
+    { "name": "Out2", "type": "state" }
+  ]
+}

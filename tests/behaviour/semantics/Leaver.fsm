@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "Leaver",
+  "type": "behavioral",
+  "points": [
+    { "name": "done", "type": "exitPoint" }
+  ],
+  "initial": { "target": "W" },
+  "elements": [
+    {
+      "name": "W",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "finish", "action": "inner()", "target": "Leaver.done" }
+      ]
+    }
+  ]
+}

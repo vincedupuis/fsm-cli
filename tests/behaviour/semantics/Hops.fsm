@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "Hops",
+  "type": "behavioral",
+  "initial": { "target": "C1" },
+  "elements": [
+    {
+      "name": "C1",
+      "type": "state",
+      "entry": "enterC1()",
+      "exit": "exitC1()",
+      "points": [
+        {
+          "name": "x1",
+          "type": "exitPoint",
+          "transitions": [
+            { "type": "external", "action": "e3()", "target": "T" }
+          ]
+        }
+      ],
+      "initial": { "target": "C2" },
+      "elements": [
+        {
+          "name": "C2",
+          "type": "state",
+          "entry": "enterC2()",
+          "exit": "exitC2()",
+          "points": [
+            {
+              "name": "x2",
+              "type": "exitPoint",
+              "transitions": [
+                { "type": "external", "action": "e2()", "target": "C1.x1" }
+              ]
+            }
+          ],
+          "initial": { "target": "S" },
+          "elements": [
+            {
+              "name": "S",
+              "type": "state",
+              "exit": "exitS()",
+              "transitions": [
+                { "type": "external", "trigger": "go", "action": "e1()", "target": "C2.x2" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    { "name": "T", "type": "state", "entry": "enterT()" }
+  ]
+}

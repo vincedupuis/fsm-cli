@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "EntryFork",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "P.in" }
+      ]
+    },
+    {
+      "name": "P",
+      "type": "state",
+      "entry": "enterP()",
+      "points": [
+        {
+          "name": "in",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "action": "toB()", "target": "B" },
+            { "type": "local", "action": "toA()", "target": "A" }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "name": "region1*",
+          "elements": [
+            { "name": "A", "type": "state", "entry": "enterA()" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "elements": [
+            { "name": "B", "type": "state", "entry": "enterB()" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Loopback, written by hand (tests/behaviour/expected/semantics/Loopback-exit-point-or-exit.txt): an exit point or exit
+# reference can lead back into its own state.
+# Calls eC, eC1 (since the previous check).
+start
+# Calls xC1, xC, toIn, eC, eC2 (since the previous check).
+send x
+# Calls xC2, xC, toC, eC, eC1 (since the previous check).
+send y
+# Calls xC1, xC, eS, S.eW (since the previous check).
+send s
+# Calls S.xW, xS, qToE, eS, S.eW (since the previous check).
+send leave
+# Calls S.xW, xS, eS, S.eW (since the previous check); active then: S.
+send again

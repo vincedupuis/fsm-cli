@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "DoOrder",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "entry": "enter()",
+      "do": "work()",
+      "exit": "leave()",
+      "transitions": [
+        { "type": "external", "trigger": "e", "target": "T" }
+      ]
+    },
+    { "name": "T", "type": "state" }
+  ]
+}

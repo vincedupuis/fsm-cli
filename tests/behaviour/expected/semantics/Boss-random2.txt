@@ -1,0 +1,432 @@
+> start
+trace Boss transition Boss.initial#1 initial -> P
+trace Boss enter P P
+trace Boss.P transition Worker.initial#1 initial -> W
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> done P.work
+trace Boss.P exit W W
+trace Boss.P transition W#1 W -> Final
+trace Boss.P enter final1* Final
+trace Boss.P exit final1* Final
+trace Boss exit P P
+trace Boss transition P#1 P -> Final
+trace Boss enter final1* Final
+finished Boss
+active: Final (finished)
+> stop
+trace Boss exit final1* Final
+active: (finished)
+> start
+trace Boss transition Boss.initial#1 initial -> P
+trace Boss enter P P
+trace Boss.P transition Worker.initial#1 initial -> W
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> done P.work
+trace Boss.P exit W W
+trace Boss.P transition W#1 W -> Final
+trace Boss.P enter final1* Final
+trace Boss.P exit final1* Final
+trace Boss exit P P
+trace Boss transition P#1 P -> Final
+trace Boss enter final1* Final
+finished Boss
+active: Final (finished)
+> stop
+trace Boss exit final1* Final
+active: (finished)
+> start
+trace Boss transition Boss.initial#1 initial -> P
+trace Boss enter P P
+trace Boss.P transition Worker.initial#1 initial -> W
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> done P.work
+trace Boss.P exit W W
+trace Boss.P transition W#1 W -> Final
+trace Boss.P enter final1* Final
+trace Boss.P exit final1* Final
+trace Boss exit P P
+trace Boss transition P#1 P -> Final
+trace Boss enter final1* Final
+finished Boss
+active: Final (finished)
+> stop
+trace Boss exit final1* Final
+active: (finished)
+> start
+trace Boss transition Boss.initial#1 initial -> P
+trace Boss enter P P
+trace Boss.P transition Worker.initial#1 initial -> W
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> done P.work
+trace Boss.P exit W W
+trace Boss.P transition W#1 W -> Final
+trace Boss.P enter final1* Final
+trace Boss.P exit final1* Final
+trace Boss exit P P
+trace Boss transition P#1 P -> Final
+trace Boss enter final1* Final
+finished Boss
+active: Final (finished)
+> stop
+trace Boss exit final1* Final
+active: (finished)
+> start
+trace Boss transition Boss.initial#1 initial -> P
+trace Boss enter P P
+trace Boss.P transition Worker.initial#1 initial -> W
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> done P.work
+trace Boss.P exit W W
+trace Boss.P transition W#1 W -> Final
+trace Boss.P enter final1* Final
+trace Boss.P exit final1* Final
+trace Boss exit P P
+trace Boss transition P#1 P -> Final
+trace Boss enter final1* Final
+finished Boss
+active: Final (finished)
+> stop
+trace Boss exit final1* Final
+active: (finished)
+> start
+trace Boss transition Boss.initial#1 initial -> P
+trace Boss enter P P
+trace Boss.P transition Worker.initial#1 initial -> W
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> done P.work
+trace Boss.P exit W W
+trace Boss.P transition W#1 W -> Final
+trace Boss.P enter final1* Final
+trace Boss.P exit final1* Final
+trace Boss exit P P
+trace Boss transition P#1 P -> Final
+trace Boss enter final1* Final
+finished Boss
+active: Final (finished)
+> stop
+trace Boss exit final1* Final
+active: (finished)
+> start
+trace Boss transition Boss.initial#1 initial -> P
+trace Boss enter P P
+trace Boss.P transition Worker.initial#1 initial -> W
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> done P.work
+trace Boss.P exit W W
+trace Boss.P transition W#1 W -> Final
+trace Boss.P enter final1* Final
+trace Boss.P exit final1* Final
+trace Boss exit P P
+trace Boss transition P#1 P -> Final
+trace Boss enter final1* Final
+finished Boss
+active: Final (finished)
+> stop
+trace Boss exit final1* Final
+active: (finished)
+> start
+trace Boss transition Boss.initial#1 initial -> P
+trace Boss enter P P
+trace Boss.P transition Worker.initial#1 initial -> W
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> done P.work
+trace Boss.P exit W W
+trace Boss.P transition W#1 W -> Final
+trace Boss.P enter final1* Final
+trace Boss.P exit final1* Final
+trace Boss exit P P
+trace Boss transition P#1 P -> Final
+trace Boss enter final1* Final
+finished Boss
+active: Final (finished)
+> stop
+trace Boss exit final1* Final
+active: (finished)
+> start
+trace Boss transition Boss.initial#1 initial -> P
+trace Boss enter P P
+trace Boss.P transition Worker.initial#1 initial -> W
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> done P.work
+trace Boss.P exit W W
+trace Boss.P transition W#1 W -> Final
+trace Boss.P enter final1* Final
+trace Boss.P exit final1* Final
+trace Boss exit P P
+trace Boss transition P#1 P -> Final
+trace Boss enter final1* Final
+finished Boss
+active: Final (finished)
+> stop
+trace Boss exit final1* Final
+active: (finished)
+> start
+trace Boss transition Boss.initial#1 initial -> P
+trace Boss enter P P
+trace Boss.P transition Worker.initial#1 initial -> W
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> done P.work
+trace Boss.P exit W W
+trace Boss.P transition W#1 W -> Final
+trace Boss.P enter final1* Final
+trace Boss.P exit final1* Final
+trace Boss exit P P
+trace Boss transition P#1 P -> Final
+trace Boss enter final1* Final
+finished Boss
+active: Final (finished)
+> stop
+trace Boss exit final1* Final
+active: (finished)
+> start
+trace Boss transition Boss.initial#1 initial -> P
+trace Boss enter P P
+trace Boss.P transition Worker.initial#1 initial -> W
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:
+> resume
+trace Boss enter P P
+trace Boss.P enter W W
+start Boss.P work
+active: P
+> stop
+stop Boss.P work
+trace Boss.P exit W W
+trace Boss exit P P
+active:

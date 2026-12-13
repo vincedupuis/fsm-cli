@@ -1,0 +1,435 @@
+> start
+trace DynamicChoice transition DynamicChoice.initial#1 initial -> S
+trace DynamicChoice enter S S
+active: S
+> set ok false
+active: S
+> set ok false
+active: S
+> send e
+trace DynamicChoice event e e
+trace DynamicChoice exit S S
+trace DynamicChoice transition S#1 S -> choice (e)
+call DynamicChoice act
+check DynamicChoice ok false
+trace DynamicChoice transition choice1*#2 choice -> B
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> set ok true
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> set ok true
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> set ok true
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> set ok true
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> set ok false
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> set ok false
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> set ok false
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> set ok true
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> set ok true
+active: B
+> set ok true
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> set ok false
+active: B
+> set ok true
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> set ok false
+active: B
+> set ok true
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> set ok false
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> set ok false
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> set ok true
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> send e
+trace DynamicChoice event e e
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> stop
+trace DynamicChoice exit B B
+active:
+> resume
+trace DynamicChoice enter B B
+active: B
+> stop
+trace DynamicChoice exit B B
+active:

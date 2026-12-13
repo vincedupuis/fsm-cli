@@ -1,0 +1,582 @@
+> start
+trace GuardsFirst transition GuardsFirst.initial#1 initial -> P
+trace GuardsFirst enter P P
+trace GuardsFirst transition region1*.initial#1 initial -> A
+trace GuardsFirst enter A A
+trace GuardsFirst transition region2*.initial#1 initial -> B
+trace GuardsFirst enter B B
+active: P A B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen false
+trace GuardsFirst exit A A
+trace GuardsFirst transition A#1 A -> A2 (e)
+call GuardsFirst open
+trace GuardsFirst enter A2 A2
+active: P A2 B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen false
+active: P A2 B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen false
+active: P A2 B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen false
+active: P A2 B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen false
+active: P A2 B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen false
+active: P A2 B
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B B
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B B
+active: P A2 B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen false
+active: P A2 B
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B B
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B B
+active: P A2 B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen false
+active: P A2 B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen false
+active: P A2 B
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B B
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B B
+active: P A2 B
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B B
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B B
+active: P A2 B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen false
+active: P A2 B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen false
+active: P A2 B
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B B
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B B
+active: P A2 B
+> set isOpen true
+active: P A2 B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen true
+trace GuardsFirst exit B B
+trace GuardsFirst transition B#1 B -> B2 (e)
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen false
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> set isOpen false
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen true
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen false
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> set isOpen true
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen false
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> set isOpen false
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen true
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen true
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen true
+active: P A2 B2
+> set isOpen false
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen false
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen true
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen false
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> set isOpen false
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen false
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen true
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen false
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:
+> resume
+trace GuardsFirst enter P P
+trace GuardsFirst enter A2 A2
+trace GuardsFirst enter B2 B2
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> set isOpen false
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> send e
+trace GuardsFirst event e e
+active: P A2 B2
+> stop
+trace GuardsFirst exit A2 A2
+trace GuardsFirst exit B2 B2
+trace GuardsFirst exit P P
+active:

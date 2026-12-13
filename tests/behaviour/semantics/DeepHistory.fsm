@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "DeepHistory",
+  "type": "behavioral",
+  "initial": { "target": "C" },
+  "elements": [
+    {
+      "name": "C",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "leave", "target": "Out" }
+      ],
+      "initial": { "target": "D" },
+      "deepHistory": {},
+      "elements": [
+        {
+          "name": "D",
+          "type": "state",
+          "initial": { "target": "D1" },
+          "elements": [
+            {
+              "name": "D1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "next", "target": "D2" }
+              ]
+            },
+            { "name": "D2", "type": "state" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Out",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "C.deepHistory" }
+      ]
+    }
+  ]
+}

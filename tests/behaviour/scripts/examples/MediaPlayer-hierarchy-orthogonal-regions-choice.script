@@ -1,0 +1,30 @@
+# MediaPlayer, written by hand (tests/behaviour/expected/examples/MediaPlayer-hierarchy-orthogonal-regions-choice.txt):
+# MediaPlayer: hierarchy, orthogonal regions, choice, exit point, deep history, timer, do activity.
+# Calls powerDown (since the previous check); active then: Off.
+start
+# Calls ampOn, rewind (since the previous check).
+send powerOn
+# Active then: On Playing Stereo HD.
+send play
+send toggleAudio
+# Active then: On Playing Mono SD.
+send lowBandwidth
+# Calls startBlinkLed (since the previous check).
+send pause
+# Pending timers: 300000.
+pending
+# Calls updateVolume (since the previous check).
+send volumeChanged
+# Calls stopBlinkLed, saveBookmark, rewind (since the previous check); active then: On Stopped.
+advance 300000
+# Calls isTrayJammed, openTray, rewind (since the previous check).
+send eject
+set isTrayJammed true
+# Calls isTrayJammed, ampOff, showError (since the previous check); active then: Fault.
+send eject
+# Calls ampOn, rewind (since the previous check); active then: On Stopped.
+send reset
+# Calls ampOff, powerDown (since the previous check).
+send powerOff
+# The machine has finished.
+send unplug

@@ -1,0 +1,7 @@
+# Self, written by hand (tests/behaviour/expected/semantics/Self-transitions-leave-re-enter.txt): self transitions leave
+# and re-enter; internal transitions do not.
+start
+# Calls out, fx, in (since the previous check).
+send self
+# Calls fx (since the previous check).
+send internal

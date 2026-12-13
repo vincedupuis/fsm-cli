@@ -1,0 +1,568 @@
+> start
+trace Leaver transition Leaver.initial#1 initial -> W
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> stop
+trace Leaver exit W W
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> stop
+trace Leaver exit W W
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> stop
+trace Leaver exit W W
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> stop
+trace Leaver exit W W
+active:
+> resume
+trace Leaver enter W W
+active: W
+> stop
+trace Leaver exit W W
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> stop
+trace Leaver exit W W
+active:
+> resume
+trace Leaver enter W W
+active: W
+> stop
+trace Leaver exit W W
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> stop
+trace Leaver exit W W
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> stop
+trace Leaver exit W W
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> stop
+trace Leaver exit W W
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> stop
+trace Leaver exit W W
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> send finish
+trace Leaver event finish finish
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> stop
+trace Leaver exit W W
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> stop
+active:
+> resume
+trace Leaver enter W W
+active: W
+> send finish
+trace Leaver event finish finish
+trace Leaver exit W W
+trace Leaver transition W#1 W -> done (finish)
+call Leaver inner
+exitPoint Leaver done
+active:
+> stop
+active:

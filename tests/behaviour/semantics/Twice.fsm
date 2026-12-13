@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Twice",
+  "type": "behavioral",
+  "initial": { "target": "Working" },
+  "elements": [
+    {
+      "name": "Working",
+      "type": "state",
+      "do": "crunch(); crunch()",
+      "transitions": [
+        { "type": "external", "target": "Done" }
+      ]
+    },
+    { "name": "Done", "type": "state" }
+  ]
+}

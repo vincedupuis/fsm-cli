@@ -1,0 +1,8 @@
+# Queue, written by hand (tests/behaviour/expected/semantics/Queue-order-events-first-first.txt): order of events: first
+# in, first out; an event sent from an action waits for its transition to end.
+sends sendAB a
+sends sendAB b
+sends fa c
+start
+# Calls sendAB, fa, fb, fc (since the previous check); active then: T.
+send go

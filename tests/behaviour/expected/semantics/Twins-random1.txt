@@ -1,0 +1,760 @@
+> start
+trace Twins transition Twins.initial#1 initial -> A
+trace Twins enter A A
+trace Twins.A transition Twin.initial#1 initial -> X
+trace Twins.A enter X X
+call Twins.A enterX
+active: A
+> stop
+trace Twins.A exit X X
+trace Twins exit A A
+active:
+> resume
+trace Twins enter A A
+trace Twins.A enter X X
+call Twins.A enterX
+active: A
+> stop
+trace Twins.A exit X X
+trace Twins exit A A
+active:
+> resume
+trace Twins enter A A
+trace Twins.A enter X X
+call Twins.A enterX
+active: A
+> send n
+trace Twins event n n
+trace Twins.A event n n
+trace Twins.A exit X X
+trace Twins.A transition X#1 X -> Y (n)
+trace Twins.A enter Y Y
+call Twins.A enterY
+active: A
+> stop
+trace Twins.A exit Y Y
+trace Twins exit A A
+active:
+> resume
+trace Twins enter A A
+trace Twins.A enter Y Y
+call Twins.A enterY
+active: A
+> send n
+trace Twins event n n
+trace Twins.A event n n
+active: A
+> send next
+trace Twins event next next
+trace Twins.A exit Y Y
+trace Twins exit A A
+trace Twins transition A#1 A -> B (next)
+trace Twins enter B B
+trace Twins.B transition Twin.initial#1 initial -> X
+trace Twins.B enter X X
+call Twins.B enterX
+active: B
+> send next
+trace Twins event next next
+active: B
+> stop
+trace Twins.B exit X X
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter X X
+call Twins.B enterX
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+trace Twins.B exit X X
+trace Twins.B transition X#1 X -> Y (n)
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send next
+trace Twins event next next
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send next
+trace Twins event next next
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send next
+trace Twins event next next
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send next
+trace Twins event next next
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send next
+trace Twins event next next
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send next
+trace Twins event next next
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send next
+trace Twins event next next
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> send next
+trace Twins event next next
+active: B
+> send next
+trace Twins event next next
+active: B
+> send n
+trace Twins event n n
+trace Twins.B event n n
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:
+> resume
+trace Twins enter B B
+trace Twins.B enter Y Y
+call Twins.B enterY
+active: B
+> stop
+trace Twins.B exit Y Y
+trace Twins exit B B
+active:

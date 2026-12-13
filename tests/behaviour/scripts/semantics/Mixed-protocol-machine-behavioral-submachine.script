@@ -1,0 +1,6 @@
+# Mixed, written by hand (tests/behaviour/expected/semantics/Mixed-protocol-machine-behavioral-submachine.txt): a
+# protocol machine with a behavioral submachine runs the submachine's behaviors.
+# Calls S.doIt (since the previous check).
+start
+# Calls S.act (since the previous check).
+send go

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "Nested",
+  "type": "behavioral",
+  "initial": { "target": "A" },
+  "elements": [
+    {
+      "name": "A",
+      "type": "state",
+      "exit": "exitA()",
+      "transitions": [
+        { "type": "external", "trigger": "dive", "action": "diving()", "target": "Deep" }
+      ]
+    },
+    {
+      "name": "C",
+      "type": "state",
+      "entry": "enterC()",
+      "exit": "exitC()",
+      "initial": { "target": "C0" },
+      "elements": [
+        {
+          "name": "D",
+          "type": "state",
+          "entry": "enterD()",
+          "exit": "exitD()",
+          "initial": { "target": "D0" },
+          "elements": [
+            { "name": "D0", "type": "state" },
+            {
+              "name": "Deep",
+              "type": "state",
+              "entry": "enterDeep()",
+              "exit": "exitDeep()",
+              "transitions": [
+                { "type": "external", "trigger": "surface", "action": "surfacing()", "target": "A" },
+                { "type": "external", "trigger": "up", "action": "up()", "target": "C0" }
+              ]
+            }
+          ]
+        },
+        { "name": "C0", "type": "state" }
+      ]
+    }
+  ]
+}

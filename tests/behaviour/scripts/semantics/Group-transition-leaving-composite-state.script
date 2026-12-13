@@ -1,0 +1,5 @@
+# Group, written by hand (tests/behaviour/expected/semantics/Group-transition-leaving-composite-state.txt): a transition
+# leaving a composite state exits its substates from the innermost.
+start
+# Calls xE, xD, xC, fx (since the previous check).
+send e

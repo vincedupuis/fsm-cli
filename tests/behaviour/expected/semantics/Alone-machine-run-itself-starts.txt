@@ -1,0 +1,12 @@
+> startAt in
+trace Alone transition Alone.in#1 in -> A
+call Alone viaIn
+trace Alone enter A A
+active: A
+> send quit
+trace Alone event quit quit
+call Alone xA
+trace Alone exit A A
+trace Alone transition A#1 A -> out (quit)
+exitPoint Alone out
+active:

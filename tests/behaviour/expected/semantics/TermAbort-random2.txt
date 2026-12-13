@@ -1,0 +1,1158 @@
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done crunch
+active: P S R
+> stop
+call TermAbort leaveS
+trace TermAbort exit S S
+stop TermAbort spin
+call TermAbort leaveR
+trace TermAbort exit R R
+call TermAbort leaveP
+trace TermAbort exit P P
+active:
+> resume
+trace TermAbort enter P P
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done crunch
+active: P S R
+> send kill
+trace TermAbort event kill kill
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done crunch
+active: P S R
+> send kill
+trace TermAbort event kill kill
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> stop
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+stop TermAbort spin
+call TermAbort leaveR
+trace TermAbort exit R R
+call TermAbort leaveP
+trace TermAbort exit P P
+active:
+> resume
+trace TermAbort enter P P
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done crunch
+active: P S R
+> send kill
+trace TermAbort event kill kill
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> stop
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+stop TermAbort spin
+call TermAbort leaveR
+trace TermAbort exit R R
+call TermAbort leaveP
+trace TermAbort exit P P
+active:
+> resume
+trace TermAbort enter P P
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> stop
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+stop TermAbort spin
+call TermAbort leaveR
+trace TermAbort exit R R
+call TermAbort leaveP
+trace TermAbort exit P P
+active:
+> resume
+trace TermAbort enter P P
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done crunch
+active: P S R
+> done crunch
+active: P S R
+> send kill
+trace TermAbort event kill kill
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> stop
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+stop TermAbort spin
+call TermAbort leaveR
+trace TermAbort exit R R
+call TermAbort leaveP
+trace TermAbort exit P P
+active:
+> resume
+trace TermAbort enter P P
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done spin
+active: P S R
+> done crunch
+active: P S R
+> send kill
+trace TermAbort event kill kill
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done spin
+active: P S R
+> done crunch
+active: P S R
+> send kill
+trace TermAbort event kill kill
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done crunch
+active: P S R
+> send kill
+trace TermAbort event kill kill
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done crunch
+active: P S R
+> stop
+call TermAbort leaveS
+trace TermAbort exit S S
+stop TermAbort spin
+call TermAbort leaveR
+trace TermAbort exit R R
+call TermAbort leaveP
+trace TermAbort exit P P
+active:
+> resume
+trace TermAbort enter P P
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done crunch
+active: P S R
+> done spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> send kill
+trace TermAbort event kill kill
+stop TermAbort crunch
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done crunch
+active: P S R
+> done crunch
+active: P S R
+> send kill
+trace TermAbort event kill kill
+call TermAbort leaveS
+trace TermAbort exit S S
+trace TermAbort transition S#1 S -> terminate (kill)
+call TermAbort fx
+stop TermAbort spin
+terminate TermAbort
+active: P R (terminated)
+> stop
+active: P R (terminated)
+> start
+trace TermAbort transition TermAbort.initial#1 initial -> P
+trace TermAbort enter P P
+trace TermAbort transition region1*.initial#1 initial -> S
+trace TermAbort enter S S
+start TermAbort crunch
+trace TermAbort transition region2*.initial#1 initial -> R
+trace TermAbort enter R R
+start TermAbort spin
+active: P S R
+> done spin
+active: P S R
+> done crunch
+active: P S R
+> stop
+call TermAbort leaveS
+trace TermAbort exit S S
+call TermAbort leaveR
+trace TermAbort exit R R
+call TermAbort leaveP
+trace TermAbort exit P P
+active:

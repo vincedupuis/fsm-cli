@@ -1,0 +1,10 @@
+> start
+trace Work transition Work.initial#1 initial -> Working
+trace Work enter Working Working
+start Work crunch
+active: Working
+> done crunch
+trace Work exit Working Working
+trace Work transition Working#1 Working -> Done
+trace Work enter Done Done
+active: Done

@@ -1,0 +1,5 @@
+> start
+trace GuardedCompletion transition GuardedCompletion.initial#1 initial -> S
+trace GuardedCompletion enter S S
+check GuardedCompletion ok false
+active: S

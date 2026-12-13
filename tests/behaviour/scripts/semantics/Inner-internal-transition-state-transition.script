@@ -1,0 +1,5 @@
+# Inner, written by hand (tests/behaviour/expected/semantics/Inner-internal-transition-state-transition.txt): an
+# internal transition of a state and a transition of its substate on the same event: only the substate's fires.
+start
+# Calls inner (since the previous check); active then: O A2.
+send e

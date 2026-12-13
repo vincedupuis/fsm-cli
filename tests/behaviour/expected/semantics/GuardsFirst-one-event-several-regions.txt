@@ -1,0 +1,18 @@
+> start
+trace GuardsFirst transition GuardsFirst.initial#1 initial -> P
+trace GuardsFirst enter P P
+trace GuardsFirst transition region1*.initial#1 initial -> A
+trace GuardsFirst enter A A
+trace GuardsFirst transition region2*.initial#1 initial -> B
+trace GuardsFirst enter B B
+active: P A B
+> set isOpen false
+active: P A B
+> send e
+trace GuardsFirst event e e
+check GuardsFirst isOpen false
+trace GuardsFirst exit A A
+trace GuardsFirst transition A#1 A -> A2 (e)
+call GuardsFirst open
+trace GuardsFirst enter A2 A2
+active: P A2 B

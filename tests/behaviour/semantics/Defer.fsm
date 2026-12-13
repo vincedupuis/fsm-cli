@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Defer",
+  "type": "behavioral",
+  "initial": { "target": "Busy" },
+  "elements": [
+    {
+      "name": "Busy",
+      "type": "state",
+      "defer": "req",
+      "transitions": [
+        { "type": "external", "trigger": "done", "target": "Idle" }
+      ]
+    },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "req", "target": "Handling" }
+      ]
+    },
+    { "name": "Handling", "type": "state", "entry": "handle()" }
+  ]
+}

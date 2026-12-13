@@ -1,0 +1,53 @@
+> start
+trace Host transition Host.initial#1 initial -> C
+trace Host enter C C
+trace Host transition C.initial#1 initial -> P
+trace Host enter P P
+trace Host.P transition Sub.initial#1 initial -> S1
+trace Host.P enter S1 S1
+call Host.P enterS1
+active: C P
+> send step
+trace Host event step step
+trace Host.P event step step
+trace Host.P exit S1 S1
+trace Host.P transition S1#1 S1 -> S2 (step)
+trace Host.P enter S2 S2
+call Host.P enterS2
+active: C P
+> send leave
+trace Host event leave leave
+trace Host.P exit S2 S2
+trace Host exit P P
+trace Host exit C C
+trace Host transition C#1 C -> Out (leave)
+trace Host enter Out Out
+active: Out
+> send back
+trace Host event back back
+trace Host exit Out Out
+trace Host transition Out#1 Out -> deepHistory (back)
+trace Host enter C C
+trace Host enter P P
+trace Host.P enter S2 S2
+call Host.P enterS2
+active: C P
+> send leave
+trace Host event leave leave
+trace Host.P exit S2 S2
+trace Host exit P P
+trace Host exit C C
+trace Host transition C#1 C -> Out (leave)
+trace Host enter Out Out
+active: Out
+> send restart
+trace Host event restart restart
+trace Host exit Out Out
+trace Host transition Out#2 Out -> C (restart)
+trace Host enter C C
+trace Host transition C.initial#1 initial -> P
+trace Host enter P P
+trace Host.P transition Sub.initial#1 initial -> S1
+trace Host.P enter S1 S1
+call Host.P enterS1
+active: C P

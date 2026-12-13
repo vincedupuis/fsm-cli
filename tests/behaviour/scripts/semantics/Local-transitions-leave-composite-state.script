@@ -1,0 +1,7 @@
+# Local, written by hand (tests/behaviour/expected/semantics/Local-transitions-leave-composite-state.txt): local
+# transitions do not leave their composite state; external ones do.
+start
+# Calls exitC1, enterC2 (since the previous check).
+send local
+# Calls exitC, enterC (since the previous check); active then: C C1.
+send external

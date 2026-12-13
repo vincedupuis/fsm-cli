@@ -21,16 +21,27 @@ cargo test                  # unit tests (the JSON reader, grammar, front matter
                             # test cases, the schemas, and tests/uml-constraints.md: each UML constraint and the
                             # cases showing it), tests/drawings.rs (tests/drawings: machines and their SVG, byte for byte),
                             # tests/generated.rs (tests/generated: what the bundled templates generate for the examples and
-                            # docs/conformance, byte for byte), tests/requirements.rs (docs/REQUIREMENTS.md: every
-                            # requirement's evidence exists, every integration test and behaviour script is named by
-                            # one) and tests/cli.rs (the program as a process)
+                            # docs/conformance, byte for byte), tests/templates.rs (the template language, what sml warns
+                            # about and refuses: tests/templates), tests/codemodel.rs (the code model as templates see
+                            # it, the model hash: tests/codemodel), tests/behaviour.rs's checks without a compiler
+                            # (tests/uml-semantics.md: UML's run-time rules, each with the behaviour scripts showing it;
+                            # random machines validated and generated), tests/requirements.rs (docs/REQUIREMENTS.md:
+                            # every requirement's evidence exists, every integration test and behaviour script is named
+                            # by one, or, a script, by a rule of tests/uml-semantics.md) and tests/cli.rs (the program as
+                            # a process)
 FSM_UPDATE_CASES=1 cargo test --test cases   # writes tests/cases/*/expected.json: check the change first
 FSM_UPDATE_DRAWINGS=1 cargo test --test drawings   # writes tests/drawings/*.svg: check the drawings first
 FSM_UPDATE_GENERATED=1 cargo test --test generated   # writes tests/generated: review the diff of the generated code first
 FSM_SML_INCLUDE=<folder with boost/sml.hpp> cargo test --test behaviour -- --ignored
                             # the generated C++ and TypeScript compiled and run on the same scripts (tests/behaviour):
-                            # they must print the same lines, and tests/behaviour/expected's; needs g++ (CXX), tsc (TSC)
-                            # and node (NODE); FSM_BEHAVIOUR_SANITIZE=1 adds the address and UB sanitizers
+                            # they must print the same lines, and tests/behaviour/expected's, never `exception` nor
+                            # `stuck`; the machines of the examples, docs/conformance, tests/behaviour/models and
+                            # tests/behaviour/semantics (one or a few of UML's run-time rules each), then random machines
+                            # (tests/behaviour/random_machines.rs: C++ = TypeScript, not recorded); needs a C++ compiler
+                            # (CXX: g++, clang++ or MSVC's cl), tsc (TSC) and node (NODE); FSM_BEHAVIOUR_SANITIZE=1 adds
+                            # the address and UB sanitizers (GCC, Clang), FSM_BEHAVIOUR_ONLY=<text> runs only the
+                            # machines whose <folder>/<Machine> contains it (models/Outer, random/Fuzz12),
+                            # FSM_BEHAVIOUR_RANDOM=<count> runs that many random seeds (default 150)
 FSM_UPDATE_BEHAVIOUR=1 FSM_SML_INCLUDE=… cargo test --test behaviour -- --ignored   # writes tests/behaviour/expected: review the diff
 cargo clippy --workspace --all-targets
 cargo fmt                   # rustfmt.toml: 120 columns
@@ -75,8 +86,12 @@ The library (`src/`) holds the pipeline; the program (`src/cli/`) holds the comm
 - **Ids** are derived from the names as README.md, "Ids", describes: problems, the code model and generated code's traces use them.
 - **Old files** (XMI) are refused with their own message. fsm-cli has no XML code.
 - **Output:** a change that alters generated files, messages or exit codes is a change of behavior: say so, in the commit and in CHANGELOG.md. `tests/generated` holds what the bundled templates generate for the examples and `docs/conformance`: a change of the templates or the code model rewrites it (`FSM_UPDATE_GENERATED=1`), and its diff, reviewed file by file, is the change of the generated code. Its behaviour is tested by `tests/behaviour.rs`: the C++ and the TypeScript must do the same, line for line; a
-  script written by hand (`tests/behaviour/scripts`) says above each step what it must do.
-- **Requirements:** `docs/REQUIREMENTS.md` lists what `fsm` must do, each requirement with its evidence; a new integration test or behaviour script is named there, under the requirement it verifies (`tests/requirements.rs`). `docs/VALIDATION.md` (for validating `fsm` as a tool) describes the evidence each release comes with: keep it in step with the tests and the release workflow.
+  script written by hand (`tests/behaviour/scripts`) says above each step what it must do, and its output is reviewed
+  against that and UML; a random script's output is only recorded. A change of the generated code's semantics gets a
+  script (with a machine of `tests/behaviour/semantics` when no other shows it), named by its rule in
+  `tests/uml-semantics.md`; a rule of UML's chapter 14 that isn't there is a hole. The C++ is compiled with GCC, Clang
+  and MSVC by `.github/workflows/behaviour.yml`, in CI and before a release.
+- **Requirements:** `docs/REQUIREMENTS.md` lists what `fsm` must do, each requirement with its evidence; a new integration test or behaviour script is named there, under the requirement it verifies, or, a script showing one of UML's run-time rules, by that rule in `tests/uml-semantics.md` (`tests/requirements.rs`). `docs/VALIDATION.md` (for validating `fsm` as a tool) describes the evidence each release comes with: keep it in step with the tests and the release workflow.
 - Templates are Jinja only (`.jinja`): `.hbs` is refused with a pointer to the README's "Coming from the Handlebars templates".
 - MiniJinja evaluates a `for ... if` filter before the loop's body runs: a `namespace` flag set in the body must be tested inside the loop, not in its filter.
 - Templates are data: no filter or function may run code or read files from the template's repository.
@@ -89,7 +104,7 @@ On a clean, pushed main: set the version in `Cargo.toml` and `Cargo.lock` (`-v` 
 CHANGELOG.md's "Unreleased" section the version and the date (`## 0.18.0 (2026-12-11)`), with its changes of behavior
 and its known issues, commit "Release <version>", tag `v<version>` and push main and the tag. The tag starts
 `.github/workflows/release.yml`: it checks that the tag is the version and that CHANGELOG.md has its section, runs
-`cargo test` on Linux, macOS and Windows, builds each platform's executable on that platform and checks it there as it
+`cargo test` on Linux, macOS and Windows, the behaviour of the generated code (`behaviour.yml`), builds each platform's executable on that platform and checks it there as it
 is shipped (`cargo xtask verify <fsm>`: its version, and what it generates against `tests/generated`), then attaches to
 the GitHub Release, with the version's CHANGELOG.md section as its notes:
 
@@ -99,5 +114,5 @@ the GitHub Release, with the version's CHANGELOG.md section as its notes:
 
 A tag can't be reused: if the workflow fails, fix, push and release the next patch version. Check the run with `gh run list -R vincedupuis/fsm-cli`.
 
-Rust (`rust-toolchain.toml`), the runners, the actions (by commit), Boost.SML and TypeScript (CI's behaviour job) are
+Rust (`rust-toolchain.toml`), the runners, the actions (by commit), Boost.SML and TypeScript (`behaviour.yml`) are
 pinned: update them on purpose, in their own commit, and say so in CHANGELOG.md.

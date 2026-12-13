@@ -1,6 +1,7 @@
-# On a version tag (v0.1.0), tests fsm-cli on Linux, macOS and Windows, builds it on each platform, checks each
-# executable there as it is shipped (cargo xtask verify: the version it prints, and what it generates, against
-# tests/generated), and attaches to the GitHub Release of that tag:
+# On a version tag (v0.1.0), tests fsm-cli on Linux, macOS and Windows, and the behaviour of the generated code
+# (behaviour.yml: the C++ compiled with GCC, Clang and MSVC, and the TypeScript, run on the same scripts), builds it on
+# each platform, checks each executable there as it is shipped (cargo xtask verify: the version it prints, and what it
+# generates, against tests/generated), and attaches to the GitHub Release of that tag:
 # - per platform, fsm-<version>-<platform>.tar.gz (.zip on Windows): the `fsm` executable with the templates/ folder
 #   next to it, where `-t <name>` finds them;
 # - fsm-templates-<version>.tar.gz (templates/), fsm-schemas-<version>.tar.gz (schemas/), fsm-cases-<version>.tar.gz
@@ -45,6 +46,9 @@ jobs:
 
       - name: Test
         run: cargo test --locked
+
+  behaviour:
+    uses: ./.github/workflows/behaviour.yml
 
   build:
     needs: test
@@ -153,7 +157,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: [build, assets]
+    needs: [build, assets, behaviour]
     runs-on: ubuntu-24.04
     permissions:
       contents: write

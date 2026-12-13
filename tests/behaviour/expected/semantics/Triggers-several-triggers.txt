@@ -1,0 +1,22 @@
+> start
+trace Triggers transition Triggers.initial#1 initial -> S
+trace Triggers enter S S
+active: S
+> send go
+trace Triggers event go go
+trace Triggers exit S S
+trace Triggers transition S#1 S -> T (go, start)
+trace Triggers enter T T
+active: T
+> send back
+trace Triggers event back back
+trace Triggers exit T T
+trace Triggers transition T#1 T -> S (back)
+trace Triggers enter S S
+active: S
+> send start
+trace Triggers event start start
+trace Triggers exit S S
+trace Triggers transition S#1 S -> T (go, start)
+trace Triggers enter T T
+active: T

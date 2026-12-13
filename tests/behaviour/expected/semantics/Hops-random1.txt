@@ -1,0 +1,555 @@
+> start
+trace Hops transition Hops.initial#1 initial -> C1
+trace Hops enter C1 C1
+call Hops enterC1
+trace Hops transition C1.initial#1 initial -> C2
+trace Hops enter C2 C2
+call Hops enterC2
+trace Hops transition C2.initial#1 initial -> S
+trace Hops enter S S
+active: C1 C2 S
+> stop
+call Hops exitS
+trace Hops exit S S
+call Hops exitC2
+trace Hops exit C2 C2
+call Hops exitC1
+trace Hops exit C1 C1
+active:
+> resume
+trace Hops enter C1 C1
+call Hops enterC1
+trace Hops enter C2 C2
+call Hops enterC2
+trace Hops enter S S
+active: C1 C2 S
+> stop
+call Hops exitS
+trace Hops exit S S
+call Hops exitC2
+trace Hops exit C2 C2
+call Hops exitC1
+trace Hops exit C1 C1
+active:
+> resume
+trace Hops enter C1 C1
+call Hops enterC1
+trace Hops enter C2 C2
+call Hops enterC2
+trace Hops enter S S
+active: C1 C2 S
+> send go
+trace Hops event go go
+call Hops exitS
+trace Hops exit S S
+trace Hops transition S#1 S -> x2 (go)
+call Hops e1
+call Hops exitC2
+trace Hops exit C2 C2
+trace Hops transition C2.x2#1 x2 -> x1
+call Hops e2
+call Hops exitC1
+trace Hops exit C1 C1
+trace Hops transition C1.x1#1 x1 -> T
+call Hops e3
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> stop
+trace Hops exit T T
+active:
+> resume
+trace Hops enter T T
+call Hops enterT
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> send go
+trace Hops event go go
+active: T
+> stop
+trace Hops exit T T
+active:

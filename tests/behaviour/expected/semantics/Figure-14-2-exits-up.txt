@@ -1,0 +1,27 @@
+> start
+trace Figure transition Figure.initial#1 initial -> S
+trace Figure enter S S
+trace Figure transition S.initial#1 initial -> S1
+trace Figure enter S1 S1
+trace Figure transition S1.initial#1 initial -> S11
+trace Figure enter S11 S11
+active: S S1 S11
+> send sig
+trace Figure event sig sig
+call Figure xS11
+trace Figure exit S11 S11
+trace Figure transition S11#1 S11 -> x (sig)
+call Figure t1
+call Figure xS1
+trace Figure exit S1 S1
+trace Figure transition S1.x#1 x -> n
+call Figure t2
+trace Figure enter T1 T1
+call Figure eT1
+trace Figure enter T11 T11
+call Figure eT11
+trace Figure transition T11.n#1 n -> T111
+call Figure t3
+trace Figure enter T111 T111
+call Figure eT111
+active: S T1 T11 T111

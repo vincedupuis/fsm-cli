@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "Term",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "exit": "leaveS()",
+      "transitions": [
+        { "type": "external", "trigger": "kill", "target": "terminate1*" },
+        { "type": "internal", "trigger": "ping", "action": "pong()" }
+      ]
+    },
+    { "name": "terminate1*", "type": "terminate" }
+  ]
+}

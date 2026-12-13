@@ -1,0 +1,14 @@
+> start
+trace DynamicJunction transition DynamicJunction.initial#1 initial -> S
+trace DynamicJunction enter S S
+active: S
+> send e
+trace DynamicJunction event e e
+check DynamicJunction ok false
+check DynamicJunction ok false
+trace DynamicJunction exit S S
+trace DynamicJunction transition S#1 S -> junction (e)
+call DynamicJunction act
+trace DynamicJunction transition junction1*#2 junction -> B
+trace DynamicJunction enter B B
+active: B

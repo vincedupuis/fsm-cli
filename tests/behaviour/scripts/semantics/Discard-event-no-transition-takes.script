@@ -1,0 +1,6 @@
+# Discard, written by hand (tests/behaviour/expected/semantics/Discard-event-no-transition-takes.txt): an event that no
+# transition takes and no state defers is discarded.
+start
+send b
+# Active then: T.
+send a

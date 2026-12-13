@@ -1,0 +1,11 @@
+# Selects, written by hand (tests/behaviour/expected/semantics/Selects-protocol-machines-completion-or.txt): protocol
+# machines: a completion or time event transition's precondition selects it, as a guard, never a violation.
+start
+# Calls ok (since the previous check); active then: S2.
+send go
+# Calls late (since the previous check); active then: S2.
+advance 1000
+send back
+set ok true
+# Calls ok (since the previous check); active then: S3.
+send go

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Sub",
+  "type": "behavioral",
+  "initial": { "target": "S1" },
+  "elements": [
+    {
+      "name": "S1",
+      "type": "state",
+      "entry": "enterS1()",
+      "transitions": [
+        { "type": "external", "trigger": "step, after(2s)", "target": "S2" }
+      ]
+    },
+    { "name": "S2", "type": "state", "entry": "enterS2()" }
+  ]
+}

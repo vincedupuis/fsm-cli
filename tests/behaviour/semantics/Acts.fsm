@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Acts",
+  "type": "behavioral",
+  "initial": { "target": "X" },
+  "elements": [
+    {
+      "name": "X",
+      "type": "state",
+      "entry": "doIt()",
+      "transitions": [
+        { "type": "external", "trigger": "go", "action": "act()", "target": "Y" }
+      ]
+    },
+    { "name": "Y", "type": "state" }
+  ]
+}

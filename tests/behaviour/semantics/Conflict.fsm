@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Conflict",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "e", "guard": "a()", "target": "X" },
+        { "type": "external", "trigger": "e", "guard": "b()", "target": "Y" }
+      ]
+    },
+    {
+      "name": "X",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "S" }
+      ]
+    },
+    {
+      "name": "Y",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "S" }
+      ]
+    }
+  ]
+}

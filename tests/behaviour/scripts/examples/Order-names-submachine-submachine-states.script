@@ -1,0 +1,7 @@
+# Order, written by hand (tests/behaviour/expected/examples/Order-names-submachine-submachine-states.txt): names a
+# submachine by the submachine states leading to it.
+start
+# Calls ~Order event checkout, ~Order exit Cart, ~Order transition Cart#1, ~Order enter Payment, ~Order.Payment
+# transition Payment.initial#1, ~Order.Payment enter Authorizing, Payment.requestAuthorization (since the previous
+# check).
+send checkout

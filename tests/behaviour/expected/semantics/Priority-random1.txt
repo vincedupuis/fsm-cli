@@ -1,0 +1,513 @@
+> start
+trace Priority transition Priority.initial#1 initial -> P
+trace Priority enter P P
+trace Priority transition region1*.initial#1 initial -> X
+trace Priority enter X X
+trace Priority transition region2*.initial#1 initial -> Y
+trace Priority enter Y Y
+active: P X Y
+> send e
+trace Priority event e e
+trace Priority exit X X
+trace Priority transition X#1 X -> X2 (e)
+call Priority fx
+trace Priority enter X2 X2
+trace Priority exit Y Y
+trace Priority transition Y#1 Y -> Y2 (e)
+call Priority fy
+trace Priority enter Y2 Y2
+active: P X2 Y2
+> send e
+trace Priority event e e
+trace Priority exit X2 X2
+trace Priority exit Y2 Y2
+trace Priority exit P P
+trace Priority transition P#1 P -> Out (e)
+trace Priority enter Out Out
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> stop
+trace Priority exit Out Out
+active:
+> resume
+trace Priority enter Out Out
+active: Out
+> send f
+trace Priority event f f
+active: Out
+> send e
+trace Priority event e e
+active: Out
+> stop
+trace Priority exit Out Out
+active:

@@ -1,0 +1,13 @@
+# Traced, written by hand (tests/behaviour/expected/semantics/Traced-reports-events-states-entered.txt): reports events,
+# states entered and left, and every segment of the transitions taken.
+# Calls ~Traced transition Traced.initial#1, ~Traced enter S (since the previous check).
+start
+# Calls ~Traced event e, g, g, ~Traced exit S, ~Traced transition S#1, ~Traced transition junction1*#2, ~Traced enter Y
+# (since the previous check).
+send e
+send back
+set g true
+set h true
+# Calls ~Traced event e, g, ~Traced exit S, ~Traced transition S#1, ~Traced transition junction1*#1, h, ~Traced
+# transition choice1*#1, ~Traced enter X (since the previous check).
+send e

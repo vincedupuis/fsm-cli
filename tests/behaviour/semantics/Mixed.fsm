@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "Mixed",
+  "type": "protocol",
+  "context": "Mixer",
+  "initial": { "target": "S" },
+  "elements": [
+    { "name": "S", "type": "state", "submachine": "Acts.fsm" }
+  ]
+}

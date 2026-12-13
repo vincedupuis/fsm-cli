@@ -1,12 +1,14 @@
 //! The requirements (`docs/REQUIREMENTS.md`) and their evidence: every requirement names evidence that exists (a test,
 //! `<file>::<function>`, that is a `#[test]` function of that file, or a file or folder of the repository), and every
 //! integration test (`#[test]` in `tests/*.rs`, this file's aside) and every script of `tests/behaviour/scripts` is
-//! named by a requirement.
+//! named by a requirement, or, for a script, by a rule of `tests/uml-semantics.md` when a requirement names that list.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 const PREFIXES: [&str; 6] = ["FMT", "VAL", "CLI", "TPL", "GEN", "SEM"];
+/// UML's run-time rules, each with the behaviour scripts showing it.
+const SEMANTICS: &str = "tests/uml-semantics.md";
 
 fn root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -115,6 +117,17 @@ fn every_requirement_has_evidence_and_every_test_a_requirement() {
                 }
             } else if !root().join(item).exists() {
                 problems.push(format!("{}: {item} doesn't exist", r.id));
+            }
+        }
+    }
+
+    // A requirement naming tests/uml-semantics.md names the scripts of its rules (tests/behaviour.rs::uml_semantics
+    // checks that they exist).
+    if named.contains(SEMANTICS) {
+        let list = std::fs::read_to_string(root().join(SEMANTICS)).unwrap();
+        for line in list.lines() {
+            if let Some(script) = line.strip_prefix("- `").and_then(|s| s.strip_suffix('`')) {
+                named.insert(script.to_string());
             }
         }
     }

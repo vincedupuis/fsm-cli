@@ -1,0 +1,6 @@
+# Term, written by hand (tests/behaviour/expected/semantics/Term-terminate-source-left-machine.txt): terminate: the
+# source is left, then the machine stops.
+start
+send kill
+# Calls leaveS, onTerminate (since the previous check); the machine has terminated.
+send ping

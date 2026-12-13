@@ -1,0 +1,599 @@
+> start
+trace Regions transition Regions.initial#1 initial -> O
+trace Regions enter O O
+trace Regions transition region1*.initial#1 initial -> A
+trace Regions enter A A
+trace Regions transition region2*.initial#1 initial -> B
+trace Regions enter B B
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> set gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> set ga false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> set gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga false
+check Regions gb false
+active: O A B
+> set ga true
+active: O A B
+> stop
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+active:
+> resume
+trace Regions enter O O
+trace Regions enter A A
+trace Regions enter B B
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga true
+check Regions gb false
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+trace Regions transition A#1 A -> Out1 (e)
+call Regions fa
+trace Regions enter Out1 Out1
+active: Out1
+> set gb false
+active: Out1
+> set gb false
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> set gb true
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> set ga true
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> set ga true
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> set ga false
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> set gb true
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:
+> resume
+trace Regions enter Out1 Out1
+active: Out1
+> set ga false
+active: Out1
+> send e
+trace Regions event e e
+active: Out1
+> stop
+trace Regions exit Out1 Out1
+active:

@@ -1,0 +1,5 @@
+# OrthoTerm, written by hand (tests/behaviour/expected/semantics/OrthoTerm-terminate-region-other-regions.txt):
+# terminate in a region: the other regions do not fire.
+start
+# Calls onTerminate (since the previous check); the machine has terminated.
+send kill

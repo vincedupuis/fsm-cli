@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "RouteShare",
+  "type": "behavioral",
+  "initial": { "target": "A" },
+  "elements": [
+    {
+      "name": "A",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "e1", "target": "ch" },
+        { "type": "external", "trigger": "n", "target": "B" }
+      ]
+    },
+    {
+      "name": "B",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "e2", "target": "ch" }
+      ]
+    },
+    { "name": "X", "type": "state" },
+    {
+      "name": "C",
+      "type": "state",
+      "initial": { "target": "C1" },
+      "elements": [
+        { "name": "C1", "type": "state" },
+        {
+          "name": "ch",
+          "type": "choice",
+          "transitions": [
+            { "type": "external", "guard": "ok()", "target": "C1" },
+            { "type": "external", "guard": "else", "target": "X" }
+          ]
+        }
+      ]
+    }
+  ]
+}

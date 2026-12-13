@@ -1,0 +1,686 @@
+> start
+trace Nested transition Nested.initial#1 initial -> A
+trace Nested enter A A
+active: A
+> send surface
+trace Nested event surface surface
+active: A
+> send dive
+trace Nested event dive dive
+call Nested exitA
+trace Nested exit A A
+trace Nested transition A#1 A -> Deep (dive)
+call Nested diving
+trace Nested enter C C
+call Nested enterC
+trace Nested enter D D
+call Nested enterD
+trace Nested enter Deep Deep
+call Nested enterDeep
+active: C D Deep
+> stop
+call Nested exitDeep
+trace Nested exit Deep Deep
+call Nested exitD
+trace Nested exit D D
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter D D
+call Nested enterD
+trace Nested enter Deep Deep
+call Nested enterDeep
+active: C D Deep
+> send up
+trace Nested event up up
+call Nested exitDeep
+trace Nested exit Deep Deep
+call Nested exitD
+trace Nested exit D D
+trace Nested transition Deep#2 Deep -> C0 (up)
+call Nested up
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:
+> resume
+trace Nested enter C C
+call Nested enterC
+trace Nested enter C0 C0
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send surface
+trace Nested event surface surface
+active: C C0
+> send dive
+trace Nested event dive dive
+active: C C0
+> send up
+trace Nested event up up
+active: C C0
+> stop
+trace Nested exit C0 C0
+call Nested exitC
+trace Nested exit C C
+active:

@@ -1,0 +1,586 @@
+> start
+trace HistoryNone transition HistoryNone.initial#1 initial -> Out
+trace HistoryNone enter Out Out
+active: Out
+> stop
+trace HistoryNone exit Out Out
+active:
+> resume
+trace HistoryNone enter Out Out
+active: Out
+> send back
+trace HistoryNone event back back
+trace HistoryNone exit Out Out
+trace HistoryNone transition Out#1 Out -> deepHistory (back)
+trace HistoryNone enter C C
+trace HistoryNone transition C.initial#1 initial -> D1
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> send back
+trace HistoryNone event back back
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:
+> resume
+trace HistoryNone enter C C
+trace HistoryNone enter D1 D1
+active: C D1
+> stop
+trace HistoryNone exit D1 D1
+trace HistoryNone exit C C
+active:

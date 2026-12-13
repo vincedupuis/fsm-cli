@@ -1,0 +1,1224 @@
+> start
+trace LocalSelf1 transition LocalSelf1.initial#1 initial -> C
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> stop
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> stop
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> stop
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> stop
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> stop
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> stop
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> stop
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> stop
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> stop
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send next
+trace LocalSelf1 event next next
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send next
+trace LocalSelf1 event next next
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition S0a#1 S0a -> S0b (next)
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> stop
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0b S0b
+active: C S0b
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0b
+trace LocalSelf1 exit S0b S0b
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> send reset
+trace LocalSelf1 event reset reset
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+trace LocalSelf1 transition C#1 C -> C (reset)
+call LocalSelf1 r
+trace LocalSelf1 transition C.initial#1 initial -> S0a
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:
+> resume
+trace LocalSelf1 enter C C
+call LocalSelf1 eC
+trace LocalSelf1 enter S0a S0a
+call LocalSelf1 e0a
+active: C S0a
+> stop
+call LocalSelf1 x0a
+trace LocalSelf1 exit S0a S0a
+call LocalSelf1 xC
+trace LocalSelf1 exit C C
+active:

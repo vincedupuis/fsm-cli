@@ -1,0 +1,7 @@
+# Session, written by hand (tests/behaviour/expected/semantics/Session-protocol-machines-deferred-events.txt): protocol
+# machines: deferred events, time events and completion transitions are no violation.
+start
+send open
+send open
+# Calls nothing (since the previous check); active then: Busy.
+advance 1000

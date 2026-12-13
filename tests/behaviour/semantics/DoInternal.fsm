@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "DoInternal",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "do": "work()",
+      "transitions": [
+        { "type": "internal", "trigger": "e", "action": "fx()" },
+        { "type": "external", "target": "T" }
+      ]
+    },
+    { "name": "T", "type": "state" }
+  ]
+}

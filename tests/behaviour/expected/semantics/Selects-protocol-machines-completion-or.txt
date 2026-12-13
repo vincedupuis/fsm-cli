@@ -1,0 +1,33 @@
+> start
+trace Selects transition Selects.initial#1 initial -> S1
+trace Selects enter S1 S1
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok false
+active: S2
+> advance 1000
+trace Selects event S2_after_1s S2_after_1s
+check Selects late false
+active: S2
+> send back
+trace Selects event back back
+trace Selects exit S2 S2
+trace Selects transition S2#1 S2 -> S1 (back)
+trace Selects enter S1 S1
+active: S1
+> set ok true
+active: S1
+> send go
+trace Selects event go go
+trace Selects exit S1 S1
+trace Selects transition S1#1 S1 -> S2 (go)
+trace Selects enter S2 S2
+check Selects ok true
+trace Selects exit S2 S2
+trace Selects transition S2#2 S2 -> S3
+trace Selects enter S3 S3
+active: S3

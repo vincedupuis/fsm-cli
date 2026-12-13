@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "RegionOrder",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "P" }
+      ]
+    },
+    {
+      "name": "P",
+      "type": "state",
+      "entry": "enterP()",
+      "exit": "exitP()",
+      "transitions": [
+        { "type": "external", "trigger": "leave", "target": "Idle" }
+      ],
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A" },
+          "elements": [
+            { "name": "A", "type": "state", "entry": "enterA()", "exit": "exitA()" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "B" },
+          "elements": [
+            { "name": "B", "type": "state", "entry": "enterB()", "exit": "exitB()" }
+          ]
+        }
+      ]
+    }
+  ]
+}

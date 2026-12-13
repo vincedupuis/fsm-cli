@@ -1,0 +1,5 @@
+# NestedLeave, written by hand (tests/behaviour/expected/semantics/NestedLeave-one-event-orthogonal-regions.txt): one
+# event in orthogonal regions: of two transitions leaving states one inside the other, the inner one fires first.
+start
+# Calls xA, xB, xP1, a, eOut1, xX, xP2, x, eOut2 (since the previous check); active then: Out2.
+send e

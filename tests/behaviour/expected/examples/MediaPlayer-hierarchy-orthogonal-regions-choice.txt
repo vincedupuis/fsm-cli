@@ -1,0 +1,112 @@
+> start
+trace MediaPlayer transition MediaPlayer.initial#1 initial -> Off
+trace MediaPlayer enter Off Off
+call MediaPlayer powerDown
+active: Off
+> send powerOn
+trace MediaPlayer event powerOn powerOn
+trace MediaPlayer exit Off Off
+trace MediaPlayer transition Off#1 Off -> On (powerOn)
+trace MediaPlayer enter On On
+call MediaPlayer ampOn
+trace MediaPlayer transition On.initial#1 initial -> Stopped
+trace MediaPlayer enter Stopped Stopped
+call MediaPlayer rewind
+active: On Stopped
+> send play
+trace MediaPlayer event play play
+trace MediaPlayer exit Stopped Stopped
+trace MediaPlayer transition Stopped#1 Stopped -> Playing (play)
+trace MediaPlayer enter Playing Playing
+trace MediaPlayer transition audio.initial#1 initial -> Stereo
+trace MediaPlayer enter Stereo Stereo
+trace MediaPlayer transition video.initial#1 initial -> HD
+trace MediaPlayer enter HD HD
+active: On Playing Stereo HD
+> send toggleAudio
+trace MediaPlayer event toggleAudio toggleAudio
+trace MediaPlayer exit Stereo Stereo
+trace MediaPlayer transition Stereo#1 Stereo -> Mono (toggleAudio)
+trace MediaPlayer enter Mono Mono
+active: On Playing Mono HD
+> send lowBandwidth
+trace MediaPlayer event lowBandwidth lowBandwidth
+trace MediaPlayer exit HD HD
+trace MediaPlayer transition HD#1 HD -> SD (lowBandwidth)
+trace MediaPlayer enter SD SD
+active: On Playing Mono SD
+> send pause
+trace MediaPlayer event pause pause
+trace MediaPlayer exit Mono Mono
+trace MediaPlayer exit SD SD
+trace MediaPlayer exit Playing Playing
+trace MediaPlayer transition Playing#1 Playing -> Paused (pause)
+trace MediaPlayer enter Paused Paused
+start MediaPlayer blinkLed
+active: On Paused
+> pending
+pending 300000
+active: On Paused
+> send volumeChanged
+trace MediaPlayer event volumeChanged volumeChanged
+trace MediaPlayer transition Paused#3 Paused -> Paused (volumeChanged)
+call MediaPlayer updateVolume
+active: On Paused
+> advance 300000
+trace MediaPlayer event Paused_after_5m Paused_after_5m
+stop MediaPlayer blinkLed
+trace MediaPlayer exit Paused Paused
+trace MediaPlayer transition Paused#4 Paused -> Stopped (after(5m))
+call MediaPlayer saveBookmark
+trace MediaPlayer enter Stopped Stopped
+call MediaPlayer rewind
+active: On Stopped
+> send eject
+trace MediaPlayer event eject eject
+trace MediaPlayer exit Stopped Stopped
+trace MediaPlayer transition Stopped#2 Stopped -> choice (eject)
+check MediaPlayer isTrayJammed false
+trace MediaPlayer transition choice1*#1 choice -> Stopped
+call MediaPlayer openTray
+trace MediaPlayer enter Stopped Stopped
+call MediaPlayer rewind
+active: On Stopped
+> set isTrayJammed true
+active: On Stopped
+> send eject
+trace MediaPlayer event eject eject
+trace MediaPlayer exit Stopped Stopped
+trace MediaPlayer transition Stopped#2 Stopped -> choice (eject)
+check MediaPlayer isTrayJammed true
+trace MediaPlayer transition choice1*#2 choice -> fault
+call MediaPlayer ampOff
+trace MediaPlayer exit On On
+trace MediaPlayer transition On.fault#1 fault -> Fault
+trace MediaPlayer enter Fault Fault
+call MediaPlayer showError
+active: Fault
+> send reset
+trace MediaPlayer event reset reset
+trace MediaPlayer exit Fault Fault
+trace MediaPlayer transition Fault#1 Fault -> deepHistory (reset)
+trace MediaPlayer enter On On
+call MediaPlayer ampOn
+trace MediaPlayer enter Stopped Stopped
+call MediaPlayer rewind
+active: On Stopped
+> send powerOff
+trace MediaPlayer event powerOff powerOff
+trace MediaPlayer exit Stopped Stopped
+call MediaPlayer ampOff
+trace MediaPlayer exit On On
+trace MediaPlayer transition On#1 On -> Off (powerOff)
+trace MediaPlayer enter Off Off
+call MediaPlayer powerDown
+active: Off
+> send unplug
+trace MediaPlayer event unplug unplug
+trace MediaPlayer exit Off Off
+trace MediaPlayer transition Off#2 Off -> Final (unplug)
+trace MediaPlayer enter final1* Final
+finished MediaPlayer
+active: Final (finished)

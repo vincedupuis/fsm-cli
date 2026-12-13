@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Group",
+  "type": "behavioral",
+  "initial": { "target": "C" },
+  "elements": [
+    {
+      "name": "C",
+      "type": "state",
+      "exit": "xC()",
+      "transitions": [
+        { "type": "external", "trigger": "e", "action": "fx()", "target": "Out" }
+      ],
+      "initial": { "target": "D" },
+      "elements": [
+        {
+          "name": "D",
+          "type": "state",
+          "exit": "xD()",
+          "initial": { "target": "E" },
+          "elements": [
+            { "name": "E", "type": "state", "exit": "xE()" }
+          ]
+        }
+      ]
+    },
+    { "name": "Out", "type": "state" }
+  ]
+}

@@ -1,0 +1,24 @@
+> set ga true
+active:
+> set gb true
+active:
+> start
+trace Regions transition Regions.initial#1 initial -> O
+trace Regions enter O O
+trace Regions transition region1*.initial#1 initial -> A
+trace Regions enter A A
+trace Regions transition region2*.initial#1 initial -> B
+trace Regions enter B B
+active: O A B
+> send e
+trace Regions event e e
+check Regions ga true
+check Regions gb true
+trace Regions exit A A
+trace Regions exit B B
+call Regions exitO
+trace Regions exit O O
+trace Regions transition A#1 A -> Out1 (e)
+call Regions fa
+trace Regions enter Out1 Out1
+active: Out1

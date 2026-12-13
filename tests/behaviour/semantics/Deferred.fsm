@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "Deferred",
+  "type": "behavioral",
+  "initial": { "target": "Busy" },
+  "elements": [
+    {
+      "name": "Busy",
+      "type": "state",
+      "defer": "a, b",
+      "transitions": [
+        { "type": "external", "trigger": "done", "action": "sendC()", "target": "Mid" }
+      ]
+    },
+    {
+      "name": "Mid",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "action": "mid()", "target": "Idle" },
+        { "type": "internal", "trigger": "a", "action": "tooEarly()" }
+      ]
+    },
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "internal", "trigger": "a", "action": "fa()" },
+        { "type": "internal", "trigger": "b", "action": "fb()" },
+        { "type": "internal", "trigger": "c", "action": "fc()" }
+      ]
+    }
+  ]
+}

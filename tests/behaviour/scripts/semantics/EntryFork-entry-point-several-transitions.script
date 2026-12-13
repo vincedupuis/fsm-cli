@@ -1,0 +1,5 @@
+# EntryFork, written by hand (tests/behaviour/expected/semantics/EntryFork-entry-point-several-transitions.txt): an
+# entry point with several transitions works as a fork.
+start
+# Calls enterP, toB, toA, enterA, enterB (since the previous check); active then: P A B.
+send go

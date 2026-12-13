@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Twin",
+  "type": "behavioral",
+  "initial": { "target": "X" },
+  "elements": [
+    {
+      "name": "X",
+      "type": "state",
+      "entry": "enterX()",
+      "transitions": [
+        { "type": "external", "trigger": "n", "target": "Y" }
+      ]
+    },
+    { "name": "Y", "type": "state", "entry": "enterY()" }
+  ]
+}

@@ -1,0 +1,9 @@
+# Triggers, written by hand (tests/behaviour/expected/semantics/Triggers-several-triggers.txt): a transition with
+# several triggers fires on each of them.
+start
+# go, the first trigger: S -> T.
+send go
+# back: T -> S.
+send back
+# start, the second trigger: S -> T again.
+send start

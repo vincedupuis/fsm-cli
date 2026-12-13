@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "name": "Brief",
+  "type": "behavioral",
+  "initial": { "target": "final1*" },
+  "elements": [
+    { "name": "final1*", "type": "final" }
+  ]
+}

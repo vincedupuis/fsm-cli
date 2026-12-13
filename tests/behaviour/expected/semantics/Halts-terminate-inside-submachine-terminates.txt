@@ -1,0 +1,19 @@
+> start
+trace Halts transition Halts.initial#1 initial -> P
+trace Halts enter P P
+trace Halts transition region1*.initial#1 initial -> S
+trace Halts enter S S
+trace Halts.S transition Halter.initial#1 initial -> X
+trace Halts.S enter X X
+trace Halts transition region2*.initial#1 initial -> B
+trace Halts enter B B
+start Halts spin
+active: P S B
+> send k
+trace Halts event k k
+trace Halts.S event k k
+trace Halts.S exit X X
+trace Halts.S transition X#1 X -> terminate (k)
+stop Halts spin
+terminate Halts
+active: P S B (terminated)

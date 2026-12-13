@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Waits",
+  "type": "behavioral",
+  "initial": { "target": "C" },
+  "elements": [
+    {
+      "name": "C",
+      "type": "state",
+      "do": "work()",
+      "transitions": [
+        { "type": "external", "target": "D" }
+      ],
+      "initial": { "target": "C1" },
+      "elements": [
+        {
+          "name": "C1",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "fin", "target": "final1*" }
+          ]
+        },
+        { "name": "final1*", "type": "final" }
+      ]
+    },
+    {
+      "name": "S",
+      "type": "state",
+      "submachine": "Brief.fsm",
+      "do": "work2()",
+      "transitions": [
+        { "type": "external", "target": "D" }
+      ]
+    },
+    {
+      "name": "D",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "toS", "target": "S" }
+      ]
+    }
+  ]
+}

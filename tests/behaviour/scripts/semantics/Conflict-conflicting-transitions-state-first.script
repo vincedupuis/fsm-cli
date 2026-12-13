@@ -1,0 +1,11 @@
+# Conflict, written by hand (tests/behaviour/expected/semantics/Conflict-conflicting-transitions-state-first.txt):
+# conflicting transitions of a state: the first enabled one in file order fires.
+set a true
+set b true
+start
+# Active then: X.
+send e
+send back
+set a false
+# Active then: Y.
+send e

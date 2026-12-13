@@ -1,0 +1,17 @@
+> startAt inside
+trace EntryMachine transition EntryMachine.inside#1 inside -> C1
+call EntryMachine viaInside
+trace EntryMachine enter C C
+call EntryMachine enterC
+trace EntryMachine enter C1 C1
+call EntryMachine enterC1
+active: C C1
+> send quit
+trace EntryMachine event quit quit
+call EntryMachine exitC1
+trace EntryMachine exit C1 C1
+trace EntryMachine exit C C
+trace EntryMachine transition C1#1 C1 -> away (quit)
+call EntryMachine bye
+exitPoint EntryMachine away
+active:

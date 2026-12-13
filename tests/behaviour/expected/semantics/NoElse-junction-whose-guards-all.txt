@@ -1,0 +1,19 @@
+> start
+trace NoElse transition NoElse.initial#1 initial -> S
+trace NoElse enter S S
+active: S
+> send e
+trace NoElse event e e
+check NoElse c false
+active: S
+> set c true
+active: S
+> send e
+trace NoElse event e e
+check NoElse c true
+call NoElse leaveS
+trace NoElse exit S S
+trace NoElse transition S#1 S -> junction (e)
+trace NoElse transition junction1*#1 junction -> X
+trace NoElse enter X X
+active: X

@@ -1,0 +1,508 @@
+> start
+trace Defer transition Defer.initial#1 initial -> Busy
+trace Defer enter Busy Busy
+active: Busy
+> stop
+trace Defer exit Busy Busy
+active:
+> resume
+trace Defer enter Busy Busy
+active: Busy
+> stop
+trace Defer exit Busy Busy
+active:
+> resume
+trace Defer enter Busy Busy
+active: Busy
+> send done
+trace Defer event done done
+trace Defer exit Busy Busy
+trace Defer transition Busy#1 Busy -> Idle (done)
+trace Defer enter Idle Idle
+active: Idle
+> send req
+trace Defer event req req
+trace Defer exit Idle Idle
+trace Defer transition Idle#1 Idle -> Handling (req)
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send done
+trace Defer event done done
+active: Handling
+> send req
+trace Defer event req req
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:
+> resume
+trace Defer enter Handling Handling
+call Defer handle
+active: Handling
+> stop
+trace Defer exit Handling Handling
+active:

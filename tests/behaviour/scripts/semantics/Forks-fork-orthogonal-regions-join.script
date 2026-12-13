@@ -1,0 +1,9 @@
+# Forks, written by hand (tests/behaviour/expected/semantics/Forks-fork-orthogonal-regions-join.txt): fork, orthogonal
+# regions and join.
+start
+# Calls toA, toB, enterP (since the previous check); active then: P A1 B1.
+send go
+# Active then: P A2 B1.
+send a
+# Calls a2, b2, exitP, done (since the previous check); active then: Done.
+send b

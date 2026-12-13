@@ -1,0 +1,810 @@
+> start
+trace HistoryDefault transition HistoryDefault.initial#1 initial -> Out
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault transition C.history#1 history -> D2
+call HistoryDefault byDefault
+trace HistoryDefault enter D2 D2
+active: C D2
+> stop
+trace HistoryDefault exit D2 D2
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D2 D2
+active: C D2
+> send fin
+trace HistoryDefault event fin fin
+trace HistoryDefault exit D2 D2
+trace HistoryDefault transition D2#1 D2 -> Final (fin)
+trace HistoryDefault enter final1* Final
+active: C Final
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit final1* Final
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault transition C.history#1 history -> D2
+call HistoryDefault byDefault
+trace HistoryDefault enter D2 D2
+active: C D2
+> stop
+trace HistoryDefault exit D2 D2
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D2 D2
+active: C D2
+> send n
+trace HistoryDefault event n n
+trace HistoryDefault exit D2 D2
+trace HistoryDefault transition D2#2 D2 -> D1 (n)
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send fin
+trace HistoryDefault event fin fin
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send back
+trace HistoryDefault event back back
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send fin
+trace HistoryDefault event fin fin
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send back
+trace HistoryDefault event back back
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send fin
+trace HistoryDefault event fin fin
+active: C D1
+> send fin
+trace HistoryDefault event fin fin
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send fin
+trace HistoryDefault event fin fin
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send n
+trace HistoryDefault event n n
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send n
+trace HistoryDefault event n n
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> stop
+trace HistoryDefault exit Out Out
+active:
+> resume
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> send leave
+trace HistoryDefault event leave leave
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+trace HistoryDefault transition C#1 C -> Out (leave)
+trace HistoryDefault enter Out Out
+active: Out
+> send back
+trace HistoryDefault event back back
+trace HistoryDefault exit Out Out
+trace HistoryDefault transition Out#1 Out -> history (back)
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:
+> resume
+trace HistoryDefault enter C C
+trace HistoryDefault enter D1 D1
+active: C D1
+> stop
+trace HistoryDefault exit D1 D1
+trace HistoryDefault exit C C
+active:

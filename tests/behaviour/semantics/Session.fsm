@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Session",
+  "type": "protocol",
+  "context": "Session",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "open", "target": "Busy" }
+      ]
+    },
+    {
+      "name": "Busy",
+      "type": "state",
+      "defer": "open",
+      "transitions": [
+        { "type": "external", "trigger": "after(1s)", "target": "Cooling" }
+      ]
+    },
+    {
+      "name": "Cooling",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "target": "Idle" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "Points",
+  "type": "behavioral",
+  "initial": { "target": "A" },
+  "elements": [
+    {
+      "name": "A",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "C.in" }
+      ]
+    },
+    {
+      "name": "C",
+      "type": "state",
+      "entry": "enterC()",
+      "exit": "exitC()",
+      "points": [
+        {
+          "name": "in",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "action": "viaIn()", "target": "Inner" }
+          ]
+        },
+        {
+          "name": "out",
+          "type": "exitPoint",
+          "transitions": [
+            { "type": "external", "action": "viaOut()", "target": "After" }
+          ]
+        }
+      ],
+      "initial": { "target": "Other" },
+      "elements": [
+        {
+          "name": "Inner",
+          "type": "state",
+          "entry": "inner()",
+          "transitions": [
+            { "type": "external", "trigger": "quit", "action": "viaQuit()", "target": "C.out" }
+          ]
+        },
+        { "name": "Other", "type": "state" }
+      ]
+    },
+    { "name": "After", "type": "state" }
+  ]
+}

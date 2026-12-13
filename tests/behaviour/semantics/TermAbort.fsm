@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "TermAbort",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "exit": "leaveP()",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "S" },
+          "elements": [
+            {
+              "name": "S",
+              "type": "state",
+              "do": "crunch()",
+              "exit": "leaveS()",
+              "transitions": [
+                { "type": "external", "trigger": "kill", "action": "fx()", "target": "terminate1*" }
+              ]
+            },
+            { "name": "terminate1*", "type": "terminate" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "R" },
+          "elements": [
+            { "name": "R", "type": "state", "do": "spin()", "exit": "leaveR()" }
+          ]
+        }
+      ]
+    }
+  ]
+}

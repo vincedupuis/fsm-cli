@@ -1,0 +1,11 @@
+> start
+trace InternalPriority transition InternalPriority.initial#1 initial -> C
+trace InternalPriority enter C C
+trace InternalPriority transition C.initial#1 initial -> A
+trace InternalPriority enter A A
+active: C A
+> send e
+trace InternalPriority event e e
+trace InternalPriority transition A#1 A -> A (e)
+call InternalPriority fx
+active: C A

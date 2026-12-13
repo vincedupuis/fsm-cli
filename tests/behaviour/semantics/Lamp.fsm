@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "Lamp",
+  "type": "protocol",
+  "context": "Lamp",
+  "initial": { "target": "Off" },
+  "elements": [
+    {
+      "name": "Off",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "press", "postcondition": "isLit()", "target": "On" }
+      ]
+    },
+    {
+      "name": "On",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "press", "target": "Off" }
+      ]
+    }
+  ]
+}

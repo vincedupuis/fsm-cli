@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "LocalSelf1",
+  "type": "behavioral",
+  "initial": { "target": "C" },
+  "elements": [
+    {
+      "name": "C",
+      "type": "state",
+      "entry": "eC()",
+      "exit": "xC()",
+      "transitions": [
+        { "type": "local", "trigger": "reset", "action": "r()", "target": "C" }
+      ],
+      "initial": { "target": "S0a" },
+      "elements": [
+        {
+          "name": "S0a",
+          "type": "state",
+          "entry": "e0a()",
+          "exit": "x0a()",
+          "transitions": [
+            { "type": "external", "trigger": "next", "target": "S0b" }
+          ]
+        },
+        { "name": "S0b", "type": "state", "exit": "x0b()" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+> start
+trace DeferComposite transition DeferComposite.initial#1 initial -> C
+trace DeferComposite enter C C
+trace DeferComposite transition C.initial#1 initial -> A
+trace DeferComposite enter A A
+active: C A
+> send e
+trace DeferComposite event e e
+active: C A
+> send n
+trace DeferComposite event n n
+trace DeferComposite exit A A
+trace DeferComposite transition A#1 A -> A2 (n)
+trace DeferComposite enter A2 A2
+trace DeferComposite event e e
+active: C A2
+> send leave
+trace DeferComposite event leave leave
+trace DeferComposite exit A2 A2
+trace DeferComposite exit C C
+trace DeferComposite transition C#1 C -> Out (leave)
+trace DeferComposite enter Out Out
+trace DeferComposite event e e
+trace DeferComposite exit Out Out
+trace DeferComposite transition Out#1 Out -> Done (e)
+trace DeferComposite enter Done Done
+active: Done

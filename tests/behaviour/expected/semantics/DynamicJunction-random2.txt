@@ -1,0 +1,460 @@
+> start
+trace DynamicJunction transition DynamicJunction.initial#1 initial -> S
+trace DynamicJunction enter S S
+active: S
+> stop
+trace DynamicJunction exit S S
+active:
+> resume
+trace DynamicJunction enter S S
+active: S
+> send e
+trace DynamicJunction event e e
+check DynamicJunction ok false
+check DynamicJunction ok false
+trace DynamicJunction exit S S
+trace DynamicJunction transition S#1 S -> junction (e)
+call DynamicJunction act
+trace DynamicJunction transition junction1*#2 junction -> B
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> set ok true
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> set ok true
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> set ok true
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> set ok false
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> set ok false
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> set ok true
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> set ok true
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> set ok true
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> set ok false
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> set ok false
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> set ok false
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> set ok false
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> set ok false
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> stop
+trace DynamicJunction exit B B
+active:
+> resume
+trace DynamicJunction enter B B
+active: B
+> send e
+trace DynamicJunction event e e
+active: B
+> stop
+trace DynamicJunction exit B B
+active:

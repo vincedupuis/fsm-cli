@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "name": "TrafficLight",
+  "type": "behavioral",
+  "initial": { "target": "Red" },
+  "elements": [
+    { "name": "Red", "type": "state" }
+  ]
+}

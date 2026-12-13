@@ -1,0 +1,548 @@
+> start
+trace ChoiceGuards transition ChoiceGuards.initial#1 initial -> S
+trace ChoiceGuards enter S S
+active: S
+> set g2 true
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 false
+check ChoiceGuards g2 true
+trace ChoiceGuards transition choice1*#3 choice -> Y
+trace ChoiceGuards enter Y Y
+active: Y
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit Y Y
+trace ChoiceGuards transition Y#1 Y -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 false
+check ChoiceGuards g2 true
+trace ChoiceGuards transition choice1*#3 choice -> Y
+trace ChoiceGuards enter Y Y
+active: Y
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit Y Y
+trace ChoiceGuards transition Y#1 Y -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> send back
+trace ChoiceGuards event back back
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 false
+check ChoiceGuards g2 true
+trace ChoiceGuards transition choice1*#3 choice -> Y
+trace ChoiceGuards enter Y Y
+active: Y
+> stop
+trace ChoiceGuards exit Y Y
+active:
+> resume
+trace ChoiceGuards enter Y Y
+active: Y
+> send e
+trace ChoiceGuards event e e
+active: Y
+> stop
+trace ChoiceGuards exit Y Y
+active:
+> resume
+trace ChoiceGuards enter Y Y
+active: Y
+> set g1 false
+active: Y
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit Y Y
+trace ChoiceGuards transition Y#1 Y -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> set g1 true
+active: S
+> send back
+trace ChoiceGuards event back back
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> stop
+trace ChoiceGuards exit X X
+active:
+> resume
+trace ChoiceGuards enter X X
+active: X
+> set g1 true
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> stop
+trace ChoiceGuards exit S S
+active:
+> resume
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> send e
+trace ChoiceGuards event e e
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> send back
+trace ChoiceGuards event back back
+active: S
+> stop
+trace ChoiceGuards exit S S
+active:
+> resume
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> set g2 false
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> stop
+trace ChoiceGuards exit S S
+active:
+> resume
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> send e
+trace ChoiceGuards event e e
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> set g1 true
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> set g2 false
+active: S
+> stop
+trace ChoiceGuards exit S S
+active:
+> resume
+trace ChoiceGuards enter S S
+active: S
+> stop
+trace ChoiceGuards exit S S
+active:
+> resume
+trace ChoiceGuards enter S S
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> send back
+trace ChoiceGuards event back back
+active: S
+> send back
+trace ChoiceGuards event back back
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 true
+trace ChoiceGuards transition choice1*#2 choice -> X
+trace ChoiceGuards enter X X
+active: X
+> stop
+trace ChoiceGuards exit X X
+active:
+> resume
+trace ChoiceGuards enter X X
+active: X
+> send e
+trace ChoiceGuards event e e
+active: X
+> send back
+trace ChoiceGuards event back back
+trace ChoiceGuards exit X X
+trace ChoiceGuards transition X#1 X -> S (back)
+trace ChoiceGuards enter S S
+active: S
+> set g1 false
+active: S
+> send e
+trace ChoiceGuards event e e
+trace ChoiceGuards exit S S
+trace ChoiceGuards transition S#1 S -> choice (e)
+check ChoiceGuards g1 false
+check ChoiceGuards g2 false
+trace ChoiceGuards transition choice1*#1 choice -> Z
+trace ChoiceGuards enter Z Z
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> set g2 true
+active: Z
+> set g1 false
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> stop
+trace ChoiceGuards exit Z Z
+active:
+> resume
+trace ChoiceGuards enter Z Z
+active: Z
+> stop
+trace ChoiceGuards exit Z Z
+active:
+> resume
+trace ChoiceGuards enter Z Z
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> set g2 false
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> stop
+trace ChoiceGuards exit Z Z
+active:
+> resume
+trace ChoiceGuards enter Z Z
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> set g2 false
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> stop
+trace ChoiceGuards exit Z Z
+active:
+> resume
+trace ChoiceGuards enter Z Z
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> stop
+trace ChoiceGuards exit Z Z
+active:
+> resume
+trace ChoiceGuards enter Z Z
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> stop
+trace ChoiceGuards exit Z Z
+active:
+> resume
+trace ChoiceGuards enter Z Z
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> stop
+trace ChoiceGuards exit Z Z
+active:
+> resume
+trace ChoiceGuards enter Z Z
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> set g2 true
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> send e
+trace ChoiceGuards event e e
+active: Z
+> stop
+trace ChoiceGuards exit Z Z
+active:
+> resume
+trace ChoiceGuards enter Z Z
+active: Z
+> send back
+trace ChoiceGuards event back back
+active: Z
+> set g1 false
+active: Z
+> set g1 false
+active: Z
+> stop
+trace ChoiceGuards exit Z Z
+active:

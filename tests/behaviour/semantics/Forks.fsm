@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "name": "Forks",
+  "type": "behavioral",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "fork1*" }
+      ]
+    },
+    {
+      "name": "P",
+      "type": "state",
+      "entry": "enterP()",
+      "exit": "exitP()",
+      "regions": [
+        {
+          "name": "region1*",
+          "elements": [
+            {
+              "name": "A1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "a", "target": "A2" }
+              ]
+            },
+            {
+              "name": "A2",
+              "type": "state",
+              "entry": "a2()",
+              "transitions": [
+                { "type": "external", "target": "join1*" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "region2*",
+          "elements": [
+            {
+              "name": "B1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "b", "target": "B2" }
+              ]
+            },
+            {
+              "name": "B2",
+              "type": "state",
+              "entry": "b2()",
+              "transitions": [
+                { "type": "external", "target": "join1*" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    { "name": "Done", "type": "state", "entry": "done()" },
+    {
+      "name": "fork1*",
+      "type": "fork",
+      "transitions": [
+        { "type": "external", "action": "toA()", "target": "A1" },
+        { "type": "external", "action": "toB()", "target": "B1" }
+      ]
+    },
+    {
+      "name": "join1*",
+      "type": "join",
+      "transitions": [
+        { "type": "external", "target": "Done" }
+      ]
+    }
+  ]
+}

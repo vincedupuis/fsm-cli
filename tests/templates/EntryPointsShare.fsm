@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "name": "EntryPointsShare",
+  "type": "behavioral",
+  "points": [
+    {
+      "name": "in1",
+      "type": "entryPoint",
+      "transitions": [
+        { "type": "local", "target": "C.cin" }
+      ]
+    },
+    {
+      "name": "in2",
+      "type": "entryPoint",
+      "transitions": [
+        { "type": "local", "target": "C.cin" }
+      ]
+    }
+  ],
+  "initial": { "target": "A" },
+  "elements": [
+    {
+      "name": "A",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "go", "target": "C" }
+      ]
+    },
+    {
+      "name": "C",
+      "type": "state",
+      "points": [
+        {
+          "name": "cin",
+          "type": "entryPoint",
+          "transitions": [
+            { "type": "local", "action": "fx()", "target": "Y1" }
+          ]
+        }
+      ],
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "D2" },
+          "elements": [
+            {
+              "name": "D",
+              "type": "state",
+              "initial": { "target": "D1" },
+              "elements": [
+                { "name": "D1", "type": "state" },
+                { "name": "D2", "type": "state" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "Y1" },
+          "elements": [
+            { "name": "Y1", "type": "state" }
+          ]
+        }
+      ]
+    }
+  ]
+}

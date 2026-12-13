@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Chief",
+  "type": "behavioral",
+  "initial": { "target": "R" },
+  "elements": [
+    {
+      "name": "R",
+      "type": "state",
+      "submachine": "Boss.fsm",
+      "transitions": [
+        { "type": "external", "target": "End" }
+      ]
+    },
+    { "name": "End", "type": "state" }
+  ]
+}

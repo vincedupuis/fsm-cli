@@ -26,10 +26,10 @@ commit), and holds:
 
 | Evidence | What it shows |
 | --- | --- |
-| `cargo test` on Linux, macOS and Windows | The unit tests; the test cases of the format and validation (`tests/cases`: every machine with the problems `fsm` reports for it, and `tests/uml-constraints.md`, each UML constraint with the cases showing it refused); every machine the validator accepts builds its code model (`src/combinations.rs`); the drawings; the program as a process. |
+| `cargo test` on Linux, macOS and Windows | The unit tests; the test cases of the format and validation (`tests/cases`: every machine with the problems `fsm` reports for it, and `tests/uml-constraints.md`, each UML constraint with the cases showing it refused); every machine the validator accepts builds its code model (`src/combinations.rs`), and random machines it accepts generate with both templates; the templates' language and warnings; the code model; the drawings; the program as a process. |
 | `tests/generated` | What the bundled templates generate for every example machine and every machine of `docs/conformance`, byte for byte, with what `fsm` reports. A change of the generated code shows as a reviewed diff of these files. |
 | `cargo xtask verify` | Each shipped executable, on its own platform, as shipped (with its `templates/`): it prints its version and generates what `tests/generated` holds. |
-| Behaviour tests (`tests/behaviour.rs`, CI) | The generated C++ (GCC and Clang, `-Wall -Wextra -Werror`, with the address and undefined behavior sanitizers) and TypeScript (`tsc --strict`) run the same scripts and must print the same calls, line for line, and those of `tests/behaviour/expected`. Below: what they can't show. |
+| Behaviour tests (`tests/behaviour.rs`, `.github/workflows/behaviour.yml`: in CI, and before each release, which waits for them) | The generated C++ (GCC and Clang, `-Wall -Wextra -Werror`, with the address and undefined behavior sanitizers; MSVC, `/W4 /WX`) and TypeScript (`tsc --strict`) run the same scripts and must print the same calls and traces, line for line, and those of `tests/behaviour/expected`, without throwing or getting stuck in a step. The scripts are written by hand for the examples, the UML conformance examples and machines written for them, `tests/uml-semantics.md` naming the ones that show each of UML's run-time rules, or made up at random for each machine; random machines the validator accepts run random scripts too. Below: what they can't show. |
 | [docs/REQUIREMENTS.md](REQUIREMENTS.md) | What `fsm` must do, each requirement with the tests that verify it (`tests/requirements.rs` checks that every one has evidence). |
 | [CHANGELOG.md](../CHANGELOG.md) | Each version's changes of behavior (generated files, messages, exit codes) and its known issues. |
 | `SHA256SUMS`, attestations | The SHA-256 of every file, and a build provenance attestation of each, signed by GitHub for the workflow run that built it: `gh attestation verify <file> -R vincedupuis/fsm-cli`. |
@@ -66,9 +66,15 @@ interfaces it gives you (actions, conditions, events, the clock), and review the
 Both bundled templates are rendered from the same code model, the machine as `fsm` works it out (what each transition
 exits and enters, in which order). Comparing the C++ with the TypeScript finds where a template or its runtime differs
 from the other; it can't find an error in the code model, which both would repeat alike. Only expectations reviewed
-against UML catch those: the scripts written by hand (`tests/behaviour/scripts`, each step saying above it what it must
-do) and their reviewed output. The random scripts' expected output is recorded, not reviewed: it shows that the
-behaviour didn't change, not that it is right.
+against UML catch those. The expected output is of two kinds:
+
+- **Reviewed:** the output of the scripts written by hand (`tests/behaviour/scripts`), each step saying above it what
+  it must do, `tests/uml-semantics.md` naming the rule of UML it shows. It is reviewed against those comments and UML
+  when the script is written or its output changes: a change of the generated code's behaviour shows as a diff of these
+  files.
+- **Recorded:** the output of the random scripts (`<Machine>-random1.txt`, `-random2.txt`), kept as it was when last
+  recorded, not reviewed: it shows that the behaviour didn't change, not that it is right. The random machines' runs
+  aren't kept: they show only that the C++ and the TypeScript do the same, without throwing or getting stuck.
 
 ### The C++ of the `sml` template
 
@@ -86,7 +92,7 @@ behaviour didn't change, not that it is right.
   out. The code needs C++ exceptions enabled. A project following MISRA C++ or AUTOSAR C++14, or a Class C unit, has to
   justify both, or write its own template.
 - **Coding standards** are not checked: the behaviour tests compile the code with GCC and Clang (`-Wall -Wextra
-  -Werror`), not against MISRA or another standard. Run your own static analysis on it.
+  -Werror`) and MSVC (`/W4 /WX`), not against MISRA or another standard. Run your own static analysis on it.
 
 ## Known issues
 

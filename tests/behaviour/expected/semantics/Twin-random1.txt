@@ -1,0 +1,580 @@
+> start
+trace Twin transition Twin.initial#1 initial -> X
+trace Twin enter X X
+call Twin enterX
+active: X
+> stop
+trace Twin exit X X
+active:
+> resume
+trace Twin enter X X
+call Twin enterX
+active: X
+> send n
+trace Twin event n n
+trace Twin exit X X
+trace Twin transition X#1 X -> Y (n)
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> send n
+trace Twin event n n
+active: Y
+> stop
+trace Twin exit Y Y
+active:
+> resume
+trace Twin enter Y Y
+call Twin enterY
+active: Y
+> stop
+trace Twin exit Y Y
+active:

@@ -1,0 +1,6 @@
+# Composite, written by hand (tests/behaviour/expected/semantics/Composite-entry-point-leading-two.txt): an entry point
+# leading two levels down.
+set okP true
+start
+# Calls enterP, viaDeep, initA, enterQ, enterQ2, okP (since the previous check); active then: P A Q Q2.
+send jump

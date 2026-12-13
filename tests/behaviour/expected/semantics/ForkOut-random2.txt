@@ -1,0 +1,928 @@
+> start
+trace ForkOut transition ForkOut.initial#1 initial -> C
+trace ForkOut enter C C
+call ForkOut enterC
+trace ForkOut transition C.initial#1 initial -> S
+trace ForkOut enter S S
+active: C S
+> send go
+trace ForkOut event go go
+call ForkOut exitS
+trace ForkOut exit S S
+trace ForkOut transition S#1 S -> fork (go)
+call ForkOut e1
+call ForkOut exitC
+trace ForkOut exit C C
+trace ForkOut transition fork1*#1 fork -> A
+call ForkOut toA
+trace ForkOut transition fork1*#2 fork -> B
+call ForkOut toB
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:
+> resume
+trace ForkOut enter P P
+call ForkOut enterP
+trace ForkOut enter A A
+call ForkOut enterA
+trace ForkOut enter B B
+call ForkOut enterB
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> send go
+trace ForkOut event go go
+active: P A B
+> stop
+trace ForkOut exit A A
+trace ForkOut exit B B
+trace ForkOut exit P P
+active:

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "HistoryDefault",
+  "type": "behavioral",
+  "initial": { "target": "Out" },
+  "elements": [
+    {
+      "name": "Out",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "C.history" }
+      ]
+    },
+    {
+      "name": "C",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "leave", "target": "Out" }
+      ],
+      "initial": { "target": "D1" },
+      "history": { "target": "D2", "action": "byDefault()" },
+      "elements": [
+        { "name": "D1", "type": "state" },
+        {
+          "name": "D2",
+          "type": "state",
+          "transitions": [
+            { "type": "external", "trigger": "fin", "target": "final1*" },
+            { "type": "external", "trigger": "n", "target": "D1" }
+          ]
+        },
+        { "name": "final1*", "type": "final" }
+      ]
+    }
+  ]
+}

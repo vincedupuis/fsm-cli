@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Pinged",
+  "type": "protocol",
+  "context": "Pinged",
+  "initial": { "target": "Idle" },
+  "elements": [
+    {
+      "name": "Idle",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "open", "target": "Busy" }
+      ]
+    },
+    {
+      "name": "Busy",
+      "type": "state",
+      "defer": "ping",
+      "transitions": [
+        { "type": "external", "trigger": "close", "target": "Idle" }
+      ]
+    }
+  ]
+}

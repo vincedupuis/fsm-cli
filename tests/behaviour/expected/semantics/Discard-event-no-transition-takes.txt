@@ -1,0 +1,13 @@
+> start
+trace Discard transition Discard.initial#1 initial -> S
+trace Discard enter S S
+active: S
+> send b
+trace Discard event b b
+active: S
+> send a
+trace Discard event a a
+trace Discard exit S S
+trace Discard transition S#1 S -> T (a)
+trace Discard enter T T
+active: T

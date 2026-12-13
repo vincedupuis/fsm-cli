@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Discard",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "S",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "a", "target": "T" }
+      ]
+    },
+    {
+      "name": "T",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "b", "target": "S" }
+      ]
+    }
+  ]
+}

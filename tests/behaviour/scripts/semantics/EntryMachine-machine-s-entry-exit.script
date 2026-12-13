@@ -1,0 +1,6 @@
+# EntryMachine, written by hand (tests/behaviour/expected/semantics/EntryMachine-machine-s-entry-exit.txt): the
+# machine's own entry and exit points.
+# Calls viaInside, enterC, enterC1 (since the previous check); active then: C C1.
+startAt inside
+# Calls exitC1, bye, @exit away (since the previous check); active then: none.
+send quit

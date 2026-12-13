@@ -1,0 +1,19 @@
+> start
+trace Fork transition Fork.initial#1 initial -> Idle
+trace Fork enter Idle Idle
+active: Idle
+> send go
+trace Fork event go go
+trace Fork exit Idle Idle
+trace Fork transition Idle#1 Idle -> fork (go)
+trace Fork transition fork1*#1 fork -> B
+call Fork toB
+trace Fork transition fork1*#2 fork -> A
+call Fork toA
+trace Fork enter P P
+call Fork enterP
+trace Fork enter A A
+call Fork enterA
+trace Fork enter B B
+call Fork enterB
+active: P A B

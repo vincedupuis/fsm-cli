@@ -1,0 +1,14 @@
+# Order with its Payment submachine, written by hand (tests/behaviour/expected/examples/Order-untraced.txt): the trace
+# hook is optional: without it, the machine and its submachine run as they do with it, and only the trace lines are
+# gone.
+start
+# Traced: Cart is entered.
+untraced
+# From here, no trace line. Cart -> Payment: the submachine starts by default, calls as in Order-checkout.
+send checkout
+# Declined: Payment leaves through its exit point failed, then Order goes to PaymentFailed.
+send declined
+# Retry: Payment is entered again through its entry point retry.
+send retryPayment
+# Approved: Payment finishes, and Order's completion transition goes to Shipped.
+send approved

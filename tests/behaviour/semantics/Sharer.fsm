@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "Sharer",
+  "type": "behavioral",
+  "initial": { "target": "P" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "exit": "xP()",
+      "transitions": [
+        { "type": "external", "trigger": "e", "guard": "g()", "action": "leave()", "target": "Out" },
+        { "type": "local", "trigger": "e", "action": "loc()", "target": "B2" }
+      ],
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A" },
+          "elements": [
+            { "name": "A", "type": "state", "exit": "xA()" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "B1" },
+          "elements": [
+            { "name": "B1", "type": "state", "exit": "xB1()" },
+            { "name": "B2", "type": "state", "entry": "eB2()" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Out",
+      "type": "state",
+      "entry": "eOut()",
+      "transitions": [
+        { "type": "external", "trigger": "back", "target": "P" }
+      ]
+    }
+  ]
+}

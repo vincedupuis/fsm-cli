@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Twins",
+  "type": "behavioral",
+  "initial": { "target": "A" },
+  "elements": [
+    {
+      "name": "A",
+      "type": "state",
+      "submachine": "Twin.fsm",
+      "transitions": [
+        { "type": "external", "trigger": "next", "target": "B" }
+      ]
+    },
+    { "name": "B", "type": "state", "submachine": "Twin.fsm" }
+  ]
+}

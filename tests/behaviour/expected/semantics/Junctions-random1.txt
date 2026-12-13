@@ -1,0 +1,447 @@
+> start
+trace Junctions transition Junctions.initial#1 initial -> S
+trace Junctions enter S S
+active: S
+> set c false
+active: S
+> stop
+call Junctions leaveS
+trace Junctions exit S S
+active:
+> resume
+trace Junctions enter S S
+active: S
+> send e
+trace Junctions event e e
+check Junctions g false
+check Junctions g false
+active: S
+> send e
+trace Junctions event e e
+check Junctions g false
+check Junctions g false
+active: S
+> send e
+trace Junctions event e e
+check Junctions g false
+check Junctions g false
+active: S
+> set g true
+active: S
+> send e
+trace Junctions event e e
+check Junctions g true
+check Junctions c false
+check Junctions g true
+check Junctions c false
+call Junctions leaveS
+trace Junctions exit S S
+trace Junctions transition S#1 S -> junction (e)
+trace Junctions transition junction1*#2 junction -> Y
+call Junctions toY
+trace Junctions enter Y Y
+active: Y
+> set c false
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> set c false
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> set c true
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> set c true
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> set g false
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> set c true
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> set g false
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> set c true
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> set c true
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> set g true
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> set c true
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> set c false
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> stop
+trace Junctions exit Y Y
+active:
+> resume
+trace Junctions enter Y Y
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> set c false
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> send e
+trace Junctions event e e
+active: Y
+> stop
+trace Junctions exit Y Y
+active:

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Worker",
+  "type": "behavioral",
+  "initial": { "target": "W" },
+  "elements": [
+    {
+      "name": "W",
+      "type": "state",
+      "do": "work()",
+      "transitions": [
+        { "type": "external", "target": "final1*" }
+      ]
+    },
+    { "name": "final1*", "type": "final" }
+  ]
+}

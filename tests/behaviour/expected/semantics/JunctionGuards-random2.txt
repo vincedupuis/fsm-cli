@@ -1,0 +1,441 @@
+> start
+trace JunctionGuards transition JunctionGuards.initial#1 initial -> S
+trace JunctionGuards enter S S
+active: S
+> send e
+trace JunctionGuards event e e
+check JunctionGuards g1 false
+check JunctionGuards g2 false
+check JunctionGuards g1 false
+check JunctionGuards g2 false
+trace JunctionGuards exit S S
+trace JunctionGuards transition S#1 S -> junction (e)
+trace JunctionGuards transition junction1*#1 junction -> Z
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> set g1 false
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> set g1 false
+active: Z
+> set g1 false
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> set g1 false
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> set g1 true
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> set g1 true
+active: Z
+> set g2 true
+active: Z
+> set g2 false
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> set g2 true
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> set g2 false
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> set g1 true
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> set g1 true
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> set g1 false
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> set g2 false
+active: Z
+> send back
+trace JunctionGuards event back back
+active: Z
+> set g1 true
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> set g2 false
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> set g2 true
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> set g2 true
+active: Z
+> send e
+trace JunctionGuards event e e
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:
+> resume
+trace JunctionGuards enter Z Z
+active: Z
+> stop
+trace JunctionGuards exit Z Z
+active:

@@ -1,0 +1,10 @@
+# Keywords, written by hand (tests/behaviour/expected/semantics/Keywords-c-as-names-lost.txt): C++ keywords as names,
+# lost completion events, timers and final states.
+# Calls delete, ready (since the previous check); active then: default.
+start
+# Calls new (since the previous check).
+send union
+# Pending timers: 1500.
+pending
+# Calls class (since the previous check); the machine has finished.
+advance 1500

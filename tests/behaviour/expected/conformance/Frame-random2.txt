@@ -2,12 +2,6 @@
 trace Frame transition Frame.initial#1 initial -> Running
 trace Frame enter Running Running
 active: Running
-> stop
-trace Frame exit Running Running
-active:
-> resume
-trace Frame enter Running Running
-active: Running
 > send stop
 trace Frame event stop stop
 trace Frame exit Running Running
@@ -590,4 +584,10 @@ trace Frame transition Running#1 Running -> end (stop)
 exitPoint Frame end
 active:
 > stop
+active:
+> resume
+trace Frame enter Running Running
+active: Running
+> stop
+trace Frame exit Running Running
 active:

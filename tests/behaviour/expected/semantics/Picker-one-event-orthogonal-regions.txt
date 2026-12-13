@@ -1,0 +1,25 @@
+> set g true
+active:
+> start
+trace Picker transition Picker.initial#1 initial -> P
+trace Picker enter P P
+trace Picker transition region1*.initial#1 initial -> A
+trace Picker enter A A
+trace Picker transition region2*.initial#1 initial -> S
+trace Picker enter S S
+trace Picker.S transition Chooser.initial#1 initial -> X
+trace Picker.S enter X X
+active: P A S
+> send e
+trace Picker event e e
+trace Picker.S event e e
+check Picker.S g true
+trace Picker exit A A
+trace Picker transition A#1 A -> A2 (e)
+call Picker act
+trace Picker enter A2 A2
+trace Picker.S exit X X
+trace Picker.S transition X#1 X -> Y (e)
+call Picker.S subAct
+trace Picker.S enter Y Y
+active: P A2 S

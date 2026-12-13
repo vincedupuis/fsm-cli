@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "name": "ForkOut",
+  "type": "behavioral",
+  "initial": { "target": "C" },
+  "elements": [
+    {
+      "name": "C",
+      "type": "state",
+      "entry": "enterC()",
+      "exit": "exitC()",
+      "initial": { "target": "S" },
+      "elements": [
+        {
+          "name": "S",
+          "type": "state",
+          "exit": "exitS()",
+          "transitions": [
+            { "type": "external", "trigger": "go", "action": "e1()", "target": "fork1*" }
+          ]
+        },
+        {
+          "name": "fork1*",
+          "type": "fork",
+          "transitions": [
+            { "type": "external", "action": "toA()", "target": "A" },
+            { "type": "external", "action": "toB()", "target": "B" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "P",
+      "type": "state",
+      "entry": "enterP()",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A" },
+          "elements": [
+            { "name": "A", "type": "state", "entry": "enterA()" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "B" },
+          "elements": [
+            { "name": "B", "type": "state", "entry": "enterB()" }
+          ]
+        }
+      ]
+    }
+  ]
+}

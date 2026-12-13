@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Halter",
+  "type": "behavioral",
+  "initial": { "target": "X" },
+  "elements": [
+    {
+      "name": "X",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "k", "target": "terminate1*" }
+      ]
+    },
+    { "name": "terminate1*", "type": "terminate" }
+  ]
+}

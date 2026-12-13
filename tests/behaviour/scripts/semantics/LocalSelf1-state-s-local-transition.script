@@ -1,0 +1,6 @@
+# LocalSelf1, written by hand (tests/behaviour/expected/semantics/LocalSelf1-state-s-local-transition.txt): a state's
+# local transition to itself enters its regions again by default, without its own exit and entry.
+start
+send next
+# Calls x0b, r, e0a (since the previous check); active then: C S0a.
+send reset

@@ -1,0 +1,13 @@
+> start
+trace Term transition Term.initial#1 initial -> S
+trace Term enter S S
+active: S
+> send kill
+trace Term event kill kill
+call Term leaveS
+trace Term exit S S
+trace Term transition S#1 S -> terminate (kill)
+terminate Term
+active: (terminated)
+> send ping
+active: (terminated)

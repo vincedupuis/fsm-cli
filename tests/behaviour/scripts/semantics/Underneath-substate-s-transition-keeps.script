@@ -1,0 +1,7 @@
+# Underneath, written by hand (tests/behaviour/expected/semantics/Underneath-substate-s-transition-keeps.txt): a
+# substate's transition keeps a local transition of its enclosing state from firing, even in another region.
+start
+# Calls inA (since the previous check); active then: P A B1.
+send e
+# Calls xB1, loc, eB2 (since the previous check); active then: P A B2.
+send k

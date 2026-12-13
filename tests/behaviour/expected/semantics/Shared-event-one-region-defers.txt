@@ -1,0 +1,21 @@
+> start
+trace Shared transition Shared.initial#1 initial -> P
+trace Shared enter P P
+trace Shared transition region1*.initial#1 initial -> A
+trace Shared enter A A
+trace Shared transition region2*.initial#1 initial -> B
+trace Shared enter B B
+active: P A B
+> send e
+trace Shared event e e
+trace Shared exit B B
+trace Shared transition B#1 B -> B2 (e)
+call Shared takenB
+trace Shared enter B2 B2
+active: P A B2
+> send n
+trace Shared event n n
+trace Shared exit A A
+trace Shared transition A#1 A -> A2 (n)
+trace Shared enter A2 A2
+active: P A2 B2

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "name": "WaysJunction",
+  "type": "behavioral",
+  "initial": { "target": "S" },
+  "elements": [
+    {
+      "name": "P",
+      "type": "state",
+      "entry": "enterP()",
+      "regions": [
+        {
+          "name": "region1*",
+          "initial": { "target": "A1" },
+          "elements": [
+            {
+              "name": "A1",
+              "type": "state",
+              "transitions": [
+                { "type": "external", "trigger": "a", "target": "A2" }
+              ]
+            },
+            { "name": "A2", "type": "state" }
+          ]
+        },
+        {
+          "name": "region2*",
+          "initial": { "target": "B1" },
+          "elements": [
+            { "name": "B1", "type": "state" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "S",
+      "type": "state",
+      "transitions": [
+        { "type": "external", "trigger": "e", "target": "p" }
+      ]
+    },
+    {
+      "name": "p",
+      "type": "junction",
+      "transitions": [
+        { "type": "external", "guard": "deep()", "target": "f" },
+        { "type": "external", "guard": "else", "target": "A2" }
+      ]
+    },
+    {
+      "name": "f",
+      "type": "fork",
+      "transitions": [
+        { "type": "external", "target": "A2" },
+        { "type": "external", "target": "B1" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "EntryOnly",
+  "type": "behavioral",
+  "points": [
+    {
+      "name": "in",
+      "type": "entryPoint",
+      "transitions": [
+        { "type": "local", "target": "A" }
+      ]
+    }
+  ],
+  "elements": [
+    { "name": "A", "type": "state" }
+  ]
+}

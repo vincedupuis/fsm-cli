@@ -1,0 +1,6 @@
+# DynamicJunction, written by hand
+# (tests/behaviour/expected/semantics/DynamicJunction-junction-evaluates-guards-before.txt): a junction evaluates its
+# guards before the effects of its compound transition.
+start
+# Calls ok, ok, act (since the previous check).
+send e
