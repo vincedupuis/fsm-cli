@@ -4,7 +4,7 @@ What changed in each version of `fsm`, from 0.18.0 on, and its known issues. A c
 messages or the exit codes is a change of behavior, listed first. Versions before 0.18.0: the notes of their
 [GitHub Releases](https://github.com/vincedupuis/fsm-cli/releases).
 
-## Unreleased
+## 0.18.0 (2026-12-13)
 
 ### Changes of behavior
 
