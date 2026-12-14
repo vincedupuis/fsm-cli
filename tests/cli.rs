@@ -125,7 +125,7 @@ fn write_and_check() {
     let o = fsm(&dir, &["write", "Lamp.fsm", "-t", "ts", "-o", "out", "--check"]);
     assert_eq!(o.status.code(), Some(0), "{}", stderr(&o));
     // The template's line ends don't change the generator hash (a checkout on Windows may convert them)...
-    std::fs::write(dir.join("crlf.jinja"), template.replace('\n', "\r\n")).unwrap();
+    std::fs::write(dir.join("crlf.jinja"), template.replace("\r\n", "\n").replace('\n', "\r\n")).unwrap();
     let o = fsm(&dir, &["write", "Lamp.fsm", "-t", "crlf.jinja", "-o", "out", "--check"]);
     assert_eq!(o.status.code(), Some(0), "{}", stderr(&o));
     // ... but another template does: the files are out of date, at the line of the generator hash.
